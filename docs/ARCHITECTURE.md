@@ -3159,6 +3159,13 @@ A call whose account is not among the kept ones shows no label, never a guess;
 nor does a phone known to have had one SIM. A SIM taken out keeps its name, so
 its old calls still say which it was. No new permission.
 
+The card icon before the name becomes the carrier's own mark when the name is
+one of Vodafone, Orange (or Mobinil), WE (or Telecom Egypt) and e& (or
+Etisalat): `SimCarrier.of` matches whole words, so "Owen" is not WE, and any
+other name keeps the card icon. The four marks are small PNG badges in
+`res/drawable-nodpi/sim_logo_*.png`, supplied by the app's author; their owners
+are credited in [NOTICE.md](../NOTICE.md).
+
 **Finding a call.** Both tabs can be searched - by name or number, and on
 Recordings by the time the row shows - and narrowed by chips: favourites,
 kept, messages, and on Recordings the phone and each messenger, on Calls the

@@ -1,1 +1,1 @@
-On a phone with two SIMs, each call in the lists now shows which SIM it went through, under the caller's name.
+On a phone with two SIMs, each call in the lists now shows which SIM it went through, with the carrier's logo, under the caller's name.

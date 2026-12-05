@@ -44,6 +44,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shadow
@@ -65,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.calls.SimCarrier
 import com.khaledhassan.joseph.language.Language
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.playback.Output
@@ -404,7 +406,12 @@ private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modif
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Icon(SimIcons.Card, contentDescription = null, tint = tint, modifier = Modifier.size(11.dp))
+        val carrier = SimCarrier.of(name)
+        if (carrier != null) {
+            Image(painterResource(carrier.logo), contentDescription = null, modifier = Modifier.size(12.dp))
+        } else {
+            Icon(SimIcons.Card, contentDescription = null, tint = tint, modifier = Modifier.size(11.dp))
+        }
         Text(shown, style = style, color = tint, maxLines = 1, softWrap = false)
     }
 }
