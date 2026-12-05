@@ -154,7 +154,7 @@ private fun ListChip(chip: ListChip, selected: Boolean, calls: Boolean, words: B
                     chipVector(chip.kind),
                     contentDescription = Strings.get(R.string.narrowing_only_calls_with_favourite_contacts),
                     tint = favouriteTint(selected),
-                    modifier = Modifier.size(18.dp).starBounce(selected, JemRecColors.favorite),
+                    modifier = Modifier.size(18.dp),
                 )
             },
         )

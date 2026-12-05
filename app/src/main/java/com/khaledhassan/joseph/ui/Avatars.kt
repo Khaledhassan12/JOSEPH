@@ -200,14 +200,10 @@ internal fun CallerAvatar(
  */
 @Composable
 internal fun Modifier.liftedShadow(): Modifier {
-    val colour = liftGlow()
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val colour = if (dark) Color.White.copy(alpha = 0.55f) else Color.Black
     return shadow(5.dp, CircleShape, ambientColor = colour, spotColor = colour)
 }
-
-/** The colour of that shadow: black on a light look, a pale glow on a dark one. */
-@Composable
-internal fun liftGlow(): Color =
-    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) Color.White.copy(alpha = 0.55f) else Color.Black
 
 /**
  * The contact's picture, decoded off the main thread, or null.

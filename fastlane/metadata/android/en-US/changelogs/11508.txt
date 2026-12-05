@@ -1,1 +1,0 @@
-Small, gentle motion: cards lift when pressed, Calls rows slide in, the recording dot pulses while a call is recorded, the tab pill slides, and the favourites star bounces.

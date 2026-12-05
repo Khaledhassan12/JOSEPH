@@ -95,7 +95,7 @@ internal fun CallButtonPill(face: Face, onRecord: () -> Unit, onNotNow: () -> Un
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // Lit once the recorder has said it records, not before.
-                if (face == Face.RECORDING) Dot(pulse = true)
+                if (face == Face.RECORDING) Dot()
                 Text(
                     if (face == Face.RECORDING) Strings.get(R.string.settings_recording) else Strings.get(R.string.callbuttonpill_starting),
                     style = MaterialTheme.typography.titleMedium,
@@ -107,8 +107,8 @@ internal fun CallButtonPill(face: Face, onRecord: () -> Unit, onNotNow: () -> Un
 
 /** The record mark, in the icon's red. */
 @Composable
-private fun Dot(pulse: Boolean = false) {
-    Box(Modifier.size(14.dp).then(if (pulse) Modifier.pulsing() else Modifier).clip(CircleShape).background(JemRecColors.iconRecord))
+private fun Dot() {
+    Box(Modifier.size(14.dp).clip(CircleShape).background(JemRecColors.iconRecord))
 }
 
 /** Material's extended FAB's, and over its 48 dp target. */

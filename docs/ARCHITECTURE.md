@@ -3168,16 +3168,6 @@ are credited in [NOTICE.md](../NOTICE.md).
 The caller's circle in each row is lifted by the very same shadow (`liftedShadow` in
 `Avatars.kt`).
 
-**Motion.** A few small movements, all in `Motion.kt` or beside what they move,
-Compose animation only and none of them changes what a tap does. A recording
-card in the Memo look rises 2 dp with a growing shadow while pressed
-(`memoCard`'s `lift`, read from the row's own interaction source). The first
-eight rows of the Calls tab fade and rise in, 45 ms apart (`entrance`). The
-dot on the in-call "Recording" button pulses (`pulsing`) only while that face
-shows, so it stops with the call. The Recordings | Calls pill is one shape that
-slides to the chosen tab. The Favourites chip's star swells and settles with a
-soft ring when switched on (`starBounce`).
-
 **Finding a call.** Both tabs can be searched - by name or number, and on
 Recordings by the time the row shows - and narrowed by chips: favourites,
 kept, messages, and on Recordings the phone and each messenger, on Calls the

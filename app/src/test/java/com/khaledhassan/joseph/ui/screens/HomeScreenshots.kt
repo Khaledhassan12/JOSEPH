@@ -1,9 +1,7 @@
 package com.khaledhassan.joseph.ui.screens
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithText
@@ -203,22 +201,6 @@ class HomeScreenshots : ScreenTest() {
     @Test fun wifiNotAllowed() {
         home(Fixtures.ready().copy(daemonRunning = false, networkNotAllowed = true))
         snap("home-allow-this-wifi")
-    }
-
-    /** A recording's card with a finger held on it: risen 2 dp, its shadow grown. */
-    @Test fun rowPressed() {
-        home(Fixtures.ready())
-        compose.onAllNodesWithText("Olivia Bennett")[0].performTouchInput { down(center) }
-        compose.mainClock.advanceTimeBy(400)
-        snap("home-row-pressed")
-    }
-
-    @Config(qualifiers = "+night")
-    @Test fun rowPressedDark() {
-        home(Fixtures.ready())
-        compose.onAllNodesWithText("Olivia Bennett")[0].performTouchInput { down(center) }
-        compose.mainClock.advanceTimeBy(400)
-        snap("home-row-pressed-dark")
     }
 
     @Test fun calls() {
