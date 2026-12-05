@@ -68,7 +68,7 @@ internal fun SelectableAvatar(
     edge: Color?,
     onClick: () -> Unit,
 ) {
-    val lift = liftedShadow()
+    val lift = Modifier.liftedShadow()
     val rotation by animateFloatAsState(
         targetValue = if (selected) 180f else 0f,
         animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
@@ -139,7 +139,7 @@ internal fun CallerAvatar(
     edge: Color? = null,
     lifted: Boolean = true,
 ) {
-    val lift = if (lifted) liftedShadow() else Modifier
+    val lift = if (lifted) Modifier.liftedShadow() else Modifier
     val initials = initialsOf(caller)
     val bitmap = rememberContactPhoto(photo)
     // A SOLID circle, not a tonal container. secondaryContainer is a pale blue
@@ -199,10 +199,10 @@ internal fun CallerAvatar(
  * of the same size. Round, and clips what it is put on to a circle.
  */
 @Composable
-internal fun liftedShadow(): Modifier {
+internal fun Modifier.liftedShadow(): Modifier {
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val colour = if (dark) Color.White.copy(alpha = 0.55f) else Color.Black
-    return Modifier.shadow(5.dp, CircleShape, ambientColor = colour, spotColor = colour)
+    return shadow(5.dp, CircleShape, ambientColor = colour, spotColor = colour)
 }
 
 /**

@@ -445,7 +445,7 @@ private fun SimLogo(carrier: SimCarrier) {
                 scaleY = grow
                 alpha = settle
             }
-            .then(liftedShadow()),
+            .liftedShadow(),
     )
 }
 
