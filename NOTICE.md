@@ -102,6 +102,6 @@ draws the app's text in Arabic; the looks' own faces have no Arabic letters.
 
 The Vodafone, Orange, WE and e& (Etisalat) marks drawn in a small badge beside
 a SIM's name in the Recordings and Calls lists belong to their owners and are
-theirs alone. They were supplied by the app's author, are only resized and
-cropped to the badge, and show only to say which carrier a SIM is. Joseph is
+theirs alone. They were supplied by the app's author, are only resized, cropped and set
+on a round badge, and show only to say which carrier a SIM is. Joseph is
 not made, endorsed or sponsored by any of these companies.

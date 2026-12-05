@@ -32,7 +32,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
@@ -44,6 +47,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -408,13 +413,45 @@ private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modif
     ) {
         val carrier = SimCarrier.of(name)
         if (carrier != null) {
-            Image(painterResource(carrier.logo), contentDescription = null, modifier = Modifier.size(12.dp))
+            SimLogo(carrier)
         } else {
             Icon(SimIcons.Card, contentDescription = null, tint = tint, modifier = Modifier.size(11.dp))
         }
         Text(shown, style = style, color = tint, maxLines = 1, softWrap = false)
     }
 }
+
+/**
+ * A carrier's mark in a round badge, the same size for every carrier, with a
+ * soft shadow under it. It settles in once - a small swell from a little
+ * smaller, fading in over a third of a second - and then stays still, so a
+ * list of calls is not busy.
+ */
+@Composable
+private fun SimLogo(carrier: SimCarrier) {
+    var arrived by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { arrived = true }
+    val settle by animateFloatAsState(
+        targetValue = if (arrived) 1f else 0f,
+        animationSpec = tween(durationMillis = 350),
+        label = "simLogo",
+    )
+    Image(
+        painterResource(carrier.logo),
+        contentDescription = null,
+        modifier = Modifier
+            .size(SIM_LOGO_SIZE)
+            .graphicsLayer {
+                val grow = 0.8f + 0.2f * settle
+                scaleX = grow
+                scaleY = grow
+                alpha = settle
+            }
+            .shadow(2.dp, CircleShape),
+    )
+}
+
+private val SIM_LOGO_SIZE = 13.dp
 
 /** The longest SIM name drawn whole, in characters. */
 private const val SIM_NAME_MOST = 14

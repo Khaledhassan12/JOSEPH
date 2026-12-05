@@ -3163,7 +3163,7 @@ The card icon before the name becomes the carrier's own mark when the name is
 one of Vodafone, Orange (or Mobinil), WE (or Telecom Egypt) and e& (or
 Etisalat): `SimCarrier.of` matches whole words, so "Owen" is not WE, and any
 other name keeps the card icon. The four marks are small PNG badges in
-`res/drawable-nodpi/sim_logo_*.png`, supplied by the app's author; their owners
+`res/drawable-nodpi/sim_logo_*.png`, all round and centred, drawn at one size with a soft shadow and a one-time third-of-a-second fade and swell (`SimLogo`); supplied by the app's author; their owners
 are credited in [NOTICE.md](../NOTICE.md).
 
 **Finding a call.** Both tabs can be searched - by name or number, and on
