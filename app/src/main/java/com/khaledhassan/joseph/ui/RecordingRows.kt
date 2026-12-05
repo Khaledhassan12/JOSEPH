@@ -47,9 +47,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -413,7 +411,7 @@ private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modif
     ) {
         val carrier = SimCarrier.of(name)
         if (carrier != null) {
-            SimLogo(carrier, tint)
+            SimLogo(carrier)
         } else {
             Icon(SimIcons.Card, contentDescription = null, tint = tint, modifier = Modifier.size(11.dp))
         }
@@ -428,10 +426,7 @@ private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modif
  * list of calls is not busy.
  */
 @Composable
-private fun SimLogo(carrier: SimCarrier, tint: Color) {
-    // A dark shadow shows on a light look and is lost on black, so on a dark
-    // look (light text) the shadow is a pale glow: the badge still lifts.
-    val glow = if (tint.luminance() > 0.5f) Color.White.copy(alpha = 0.55f) else Color.Black
+private fun SimLogo(carrier: SimCarrier) {
     var arrived by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { arrived = true }
     val settle by animateFloatAsState(
@@ -450,7 +445,7 @@ private fun SimLogo(carrier: SimCarrier, tint: Color) {
                 scaleY = grow
                 alpha = settle
             }
-            .shadow(5.dp, CircleShape, ambientColor = glow, spotColor = glow),
+            .then(liftedShadow()),
     )
 }
 

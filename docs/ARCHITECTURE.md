@@ -3165,6 +3165,8 @@ Etisalat): `SimCarrier.of` matches whole words, so "Owen" is not WE, and any
 other name keeps the card icon. The four marks are small PNG badges in
 `res/drawable-nodpi/sim_logo_*.png`, all round and centred, drawn at one size, lifted by a shadow (a pale glow on the dark looks, where a dark one would vanish) and a one-time third-of-a-second fade and swell (`SimLogo`); supplied by the app's author; their owners
 are credited in [NOTICE.md](../NOTICE.md).
+The caller's circle in each row is lifted by the very same shadow (`liftedShadow` in
+`Avatars.kt`).
 
 **Finding a call.** Both tabs can be searched - by name or number, and on
 Recordings by the time the row shows - and narrowed by chips: favourites,
