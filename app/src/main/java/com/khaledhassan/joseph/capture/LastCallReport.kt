@@ -21,7 +21,7 @@ import com.khaledhassan.joseph.system.ThisPhone
  */
 object LastCallReport {
 
-    fun text(context: Context, appVersion: String, recorder: String?): String = text(
+    fun text(context: Context, appVersion: String, recorder: String?, simCheck: String? = null): String = text(
         appVersion = appVersion,
         phone = ThisPhone.phone,
         android = ThisPhone.android,
@@ -30,6 +30,7 @@ object LastCallReport {
         answering = AnsweringMachine.enabled(context),
         monoCalls = MonoCallsSetting.of(context),
         recorder = recorder,
+        simCheck = simCheck,
     )
 
     /** Pure: the report from what was read. [recorder]: the recorder's
@@ -43,6 +44,7 @@ object LastCallReport {
         answering: Boolean,
         monoCalls: Boolean,
         recorder: String?,
+        simCheck: String? = null,
     ): String = buildString {
         appendLine("Joseph $appVersion - call report")
         appendLine(ThisPhone.line(phone, android))
@@ -56,6 +58,7 @@ object LastCallReport {
                 // in its own lines below.
                 "; phone calls in mono " + (if (monoCalls) "on" else "off"),
         )
+        simCheck?.let { appendLine(it) }
         append(
             recorder ?: "Recorder: could not be asked - it is not running, or it is older than this app.",
         )

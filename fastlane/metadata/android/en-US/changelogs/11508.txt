@@ -1,0 +1,1 @@
+SIM names now show with one SIM too, and Diagnostics' report has a SIM check line.

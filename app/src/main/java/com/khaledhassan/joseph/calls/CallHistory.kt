@@ -216,6 +216,19 @@ object CallHistory {
         }
     }
 
+    /** The call report's SIM check line (SimCheck): the newest calls' account
+     *  ids against the SIMs listed and kept. */
+    fun simCheck(context: Context, listed: List<String>?): String {
+        val logged = if (CallLogLookup.granted(context)) {
+            runCatching { query(context).take(CHECKED).map { it.simId } }.getOrDefault(emptyList())
+        } else {
+            emptyList()
+        }
+        return SimCheck.line(listed, SimNames.read(context), logged)
+    }
+
+    private const val CHECKED = 6
+
     private fun query(context: Context): List<Logged> =
         CallLogRows.read(
             context,

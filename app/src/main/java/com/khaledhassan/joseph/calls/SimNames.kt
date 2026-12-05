@@ -25,12 +25,21 @@ import com.khaledhassan.joseph.Prefs
  * the recorder lists only the SIMs in it. Kept ids stay, so an old call still
  * says which SIM it was; a newer name for an id replaces the older.
  *
- * ONLY WITH TWO
+ * ONE SIM IS ENOUGH (1.15.8)
  *
- * On a phone that has only ever had one SIM, a label says nothing and costs a
- * line of every row, so none is shown until two different SIMs are known.
- * And a call whose account is not one of the kept names says nothing at all:
- * a guess at which SIM it was is worse than a row without one.
+ * Until 1.15.7 no label was shown before two different SIMs were known. It
+ * hid the name on a phone whose user wants to see which SIM took the call
+ * even when only one is in it, so the rule is gone: a known name is shown.
+ * A call whose account is not one of the kept names still says nothing at
+ * all: a guess at which SIM it was is worse than a row without one.
+ *
+ * THE ID, READ TOLERANTLY
+ *
+ * The call log and the recorder's list should write an account's id the same
+ * way, but a maker's phone may differ in case, separators or the ICCID's
+ * check digit. So an id is compared by its letters and digits alone, and a
+ * long id also matches another it starts with. Two names matching one id
+ * equally is no match.
  */
 object SimNames {
 
@@ -70,12 +79,30 @@ object SimNames {
     fun read(context: Context): Map<String, String> =
         parse(Prefs.of(context).getString(KEY_NAMES, null)).toMap()
 
+    /** An id by its letters and digits alone, lower case. Pure. */
+    internal fun key(id: String): String = id.filter { it.isLetterOrDigit() }.lowercase()
+
+    /** Whether two ids are the same account: the same key, or - both long,
+     *  like an ICCID - one the start of the other. Pure. */
+    internal fun same(a: String, b: String): Boolean {
+        val x = key(a)
+        val y = key(b)
+        if (x.isEmpty() || y.isEmpty()) return false
+        if (x == y) return true
+        return x.length >= LONG && y.length >= LONG && (x.startsWith(y) || y.startsWith(x))
+    }
+
+    private const val LONG = 10
+
     /**
-     * The name of the SIM [simId] is, or null: with fewer than two SIMs
-     * known, with no id on the call, or with an id not among them. Pure.
+     * The name of the SIM [simId] is, or null: with no id on the call, or an
+     * id not among the kept ones, or one that two different names match.
+     * Pure.
      */
     fun nameOf(names: Map<String, String>, simId: String?): String? {
-        if (simId == null || names.size < 2) return null
-        return names[simId]
+        if (simId == null) return null
+        names[simId]?.let { return it }
+        val found = names.filterKeys { same(it, simId) }.values.toSet()
+        return found.singleOrNull()
     }
 }

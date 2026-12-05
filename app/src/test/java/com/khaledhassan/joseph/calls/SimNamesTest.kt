@@ -19,9 +19,28 @@ class SimNamesTest {
         assertNull(SimNames.nameOf(two, "somebody-else"))
     }
 
-    @Test fun withOneSimKnownNothingIsSaid() {
-        assertNull(SimNames.nameOf(mapOf("8944-A" to "Vodafone"), "8944-A"))
+    @Test fun withOneSimKnownItIsStillNamed() {
+        assertEquals("Vodafone", SimNames.nameOf(mapOf("8944-A" to "Vodafone"), "8944-A"))
         assertNull(SimNames.nameOf(emptyMap(), "8944-A"))
+    }
+
+    @Test fun anIdWrittenWithOtherCaseOrSeparatorsIsTheSame() {
+        val one = mapOf("89 20-01AB" to "Orange")
+        assertEquals("Orange", SimNames.nameOf(one, "892001ab"))
+    }
+
+    @Test fun aLongIdWithAnExtraCheckDigitIsTheSame() {
+        val one = mapOf("8920010123456789012" to "WE")
+        assertEquals("WE", SimNames.nameOf(one, "89200101234567890125"))
+    }
+
+    @Test fun shortIdsOnlyMatchWhole() {
+        assertNull(SimNames.nameOf(mapOf("1" to "A"), "12"))
+    }
+
+    @Test fun twoNamesMatchingOneIdSayNothing() {
+        val two = mapOf("8920010123456789012" to "A", "89200101234567890129" to "B")
+        assertNull(SimNames.nameOf(two, "89200101234567890125123"))
     }
 
     @Test fun theKeptNamesReadBackAsTheyWereWritten() {

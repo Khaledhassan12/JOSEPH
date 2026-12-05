@@ -78,7 +78,7 @@ data class Recording(
     /** One of a call's recordings, not the whole call: see
      *  RecordingMarks.Parts. */
     val part: Boolean = false,
-    /** The SIM the call went through, by name: only on a phone with two SIMs,
+    /** The SIM the call went through, by name: even with one SIM,
      *  and only where the call log says which (SimNames). */
     val sim: String? = null,
 ) {
