@@ -3147,6 +3147,18 @@ Missed, declined and blocked calls are marked as such. Calls Google Meet puts
 in the call log are not listed: they are not phone calls (above). The tab needs
 call-log access, the same optional permission that names callers in the list.
 
+**Which SIM.** On a phone with two SIMs, a small outlined label after the time
+names the SIM a call went through, in both lists and every look. The call log
+says which phone account took each call (`PHONE_ACCOUNT_ID`), and nothing about
+its name; the name is Telecom's, and listing accounts from the app would take
+`READ_PHONE_STATE`, which Joseph does not hold. The recorder, running as the
+shell, already lists the SIMs with their ids for *Answer on*, so those ids and
+names are kept (`SimNames`, preference `sim_names`) each time the recorder is
+asked: when the Calls tab opens, when the answering settings open, at each ring.
+A call whose account is not among the kept ones shows no label, never a guess;
+nor does a phone known to have had one SIM. A SIM taken out keeps its name, so
+its old calls still say which it was. No new permission.
+
 **Finding a call.** Both tabs can be searched - by name or number, and on
 Recordings by the time the row shows - and narrowed by chips: favourites,
 kept, messages, and on Recordings the phone and each messenger, on Calls the

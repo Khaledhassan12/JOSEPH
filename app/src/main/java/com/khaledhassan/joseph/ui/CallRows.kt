@@ -78,6 +78,7 @@ private fun CallMeta(call: CallHistory.Call, day: Day, style: TextStyle, tint: C
         time = timeUnder(day, call.at, names),
         arrowTint = if (unanswered(call)) MaterialTheme.colorScheme.error else tint,
         arrowWords = kindWord(call),
+        sim = call.sim,
     )
 }
 

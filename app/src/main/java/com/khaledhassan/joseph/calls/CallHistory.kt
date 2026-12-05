@@ -6,6 +6,7 @@ import android.provider.CallLog
 import android.util.Log
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.recordings.Recording
+import kotlinx.coroutines.CancellationException
 
 /**
  * The phone's call log, each call matched to its recording or told why it has
@@ -67,12 +68,24 @@ object CallHistory {
         /** The recording to play, when there is one. */
         val recording: Recording? = null,
         val status: Status,
+        /** The phone account the call went through, as the log has it. */
+        val simId: String? = null,
+        /** The SIM's name, when the phone has two and this one is known
+         *  (SimNames.nameOf): what the row shows. */
+        val sim: String? = null,
     ) {
         val incoming: Boolean get() = kind != Kind.OUTGOING
     }
 
     /** One row of the call log, before it is matched. */
-    internal data class Logged(val at: Long, val seconds: Int, val kind: Kind, val label: String, val number: String?)
+    internal data class Logged(
+        val at: Long,
+        val seconds: Int,
+        val kind: Kind,
+        val label: String,
+        val number: String?,
+        val simId: String? = null,
+    )
 
     /**
      * Debug builds only: invented calls for screenshots, the way
@@ -89,6 +102,10 @@ object CallHistory {
         // The daemon's files not collected yet: their calls were recorded.
         // Without them, each read as "Not recorded", in red.
         val pending = CallMatch.pendingRecorded(CaptureDaemon.listPendingOrNull(context).orEmpty())
+        // The SIMs' names, from the recorder, for the line under each call.
+        // Not being able to ask only leaves the names already kept.
+        runCatching { CaptureDaemon.sims(context)?.let { SimNames.remember(context, it.all) } }
+            .onFailure { if (it is CancellationException) throw it }
         val logged = runCatching { query(context) }
             .onFailure { Log.w(TAG, "calls: could not read the call log", it) }
             .getOrDefault(emptyList())
@@ -103,12 +120,14 @@ object CallHistory {
         )
         // Names and photos from the contacts provider, one lookup per number.
         val contacts = mutableMapOf<String, CallLogLookup.Contact>()
+        val simNames = SimNames.read(context)
         return matched.map { call ->
             val contact = CallLogLookup.contactFor(context, call.number, contacts)
             call.copy(
                 label = contact.name ?: call.label,
                 photo = contact.photo,
                 favorite = contact.starred,
+                sim = SimNames.nameOf(simNames, call.simId),
             )
         }
     }
@@ -193,7 +212,7 @@ object CallHistory {
                     null -> Status.NO_RECORDING
                 }
             }
-            Call(call.at, call.seconds, call.kind, call.label, call.number, recording = recording, status = status)
+            Call(call.at, call.seconds, call.kind, call.label, call.number, recording = recording, status = status, simId = call.simId)
         }
     }
 
@@ -207,12 +226,13 @@ object CallHistory {
                 CallLog.Calls.NUMBER,
                 CallLog.Calls.CACHED_NAME,
                 CallLog.Calls.PHONE_ACCOUNT_COMPONENT_NAME,
+                CallLog.Calls.PHONE_ACCOUNT_ID,
             ),
             // Every row: Meet's, in the call log too, are under Messenger
             // calls, and are left out with every other app's (CallLogRows).
             null, null,
             "${CallLog.Calls.DATE} DESC",
-        ).map { Logged(it.at, it.seconds, kindOf(it.type), it.label, it.number) }
+        ).map { Logged(it.at, it.seconds, kindOf(it.type), it.label, it.number, it.simId) }
 
     internal fun kindOf(type: Int): Kind = when (type) {
         CallLog.Calls.INCOMING_TYPE -> Kind.INCOMING

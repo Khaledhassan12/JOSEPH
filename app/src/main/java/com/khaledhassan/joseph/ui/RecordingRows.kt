@@ -311,6 +311,7 @@ internal fun RowMeta(recording: Recording, day: Day, style: TextStyle, tint: Col
         appIcon = appIcon,
         appName = app,
         message = recording.message,
+        sim = recording.sim,
         // With no caller the headline already is the date.
         time = if (recording.caller != null) {
             (recording.shownAt ?: recording.startedAtMillis)?.let { timeUnder(day, it, names) } ?: recording.whenLabel
@@ -341,6 +342,7 @@ internal fun DetailsLine(
     appIcon: ImageBitmap? = null,
     appName: String? = null,
     message: Boolean = false,
+    sim: String? = null,
 ) {
     YieldingRow(gap = 4.dp) {
         if (incoming != null) {
@@ -367,6 +369,9 @@ internal fun DetailsLine(
                 modifier = Modifier.layoutId(GivesWay(order = 3)),
             )
         }
+        if (sim != null) {
+            SimChip(sim, style, tint, Modifier.layoutId(GivesWay(order = 2, whole = true)))
+        }
         val app = appName
         if (app != null && appIcon == null) {
             Text(
@@ -380,6 +385,32 @@ internal fun DetailsLine(
         }
     }
 }
+
+/**
+ * The SIM a call went through, as a small outlined label after the time: the
+ * SIM mark and its name, in the line's own colour so it sits quietly in every
+ * look. Shown whole or not at all (GivesWay) - a name cut in half says
+ * nothing - and a long name is shortened before it is asked to fit.
+ */
+@Composable
+private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modifier) {
+    val shown = if (name.length > SIM_NAME_MOST) name.take(SIM_NAME_MOST - 1) + "…" else name
+    val words = Strings.get(R.string.recordingrows_sim, name)
+    Row(
+        modifier
+            .semantics(mergeDescendants = true) { contentDescription = words }
+            .border(1.dp, tint.copy(alpha = 0.45f), RoundedCornerShape(50))
+            .padding(horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Icon(SimIcons.Card, contentDescription = null, tint = tint, modifier = Modifier.size(11.dp))
+        Text(shown, style = style, color = tint, maxLines = 1, softWrap = false)
+    }
+}
+
+/** The longest SIM name drawn whole, in characters. */
+private const val SIM_NAME_MOST = 14
 
 /**
  * The length, with the play mark that says the row plays and for how long -

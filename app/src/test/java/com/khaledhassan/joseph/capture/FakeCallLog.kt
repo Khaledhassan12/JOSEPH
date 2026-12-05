@@ -38,6 +38,7 @@ class FakeCallLog : ContentProvider() {
                 "${CallLog.Calls.NUMBER} TEXT, " +
                 "${CallLog.Calls.CACHED_NAME} TEXT, " +
                 "${CallLog.Calls.PHONE_ACCOUNT_COMPONENT_NAME} TEXT, " +
+                "${CallLog.Calls.PHONE_ACCOUNT_ID} TEXT, " +
                 "${CallLog.Calls.COUNTRY_ISO} TEXT)",
         )
         return true
@@ -52,6 +53,7 @@ class FakeCallLog : ContentProvider() {
         name: String? = null,
         account: String? = TELEPHONY,
         country: String? = null,
+        sim: String? = null,
     ) {
         db.insert(
             "calls", null,
@@ -62,6 +64,7 @@ class FakeCallLog : ContentProvider() {
                 put(CallLog.Calls.NUMBER, number)
                 put(CallLog.Calls.CACHED_NAME, name)
                 put(CallLog.Calls.PHONE_ACCOUNT_COMPONENT_NAME, account)
+                put(CallLog.Calls.PHONE_ACCOUNT_ID, sim)
                 put(CallLog.Calls.COUNTRY_ISO, country)
             },
         )

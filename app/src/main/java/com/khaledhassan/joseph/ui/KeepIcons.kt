@@ -68,6 +68,18 @@ internal object CallIcons {
 }
 
 /**
+ * The SIM mark of the label under a call (SimChip): a card with a cut corner
+ * and its chip, drawn here for the same reason as the marks above. The card
+ * runs clockwise and the chip counter-clockwise, so the chip is a hole in it.
+ */
+internal object SimIcons {
+    val Card: ImageVector = pathIcon(
+        "SIM",
+        "M9,2L18,2Q20,2 20,4L20,20Q20,22 18,22L6,22Q4,22 4,20L4,7ZM8,12L8,18L16,18L16,12Z",
+    )
+}
+
+/**
  * A 24dp icon from one of Material's path strings - for the few icons the app
  * draws itself (here, and SettingsIcons) rather than pulling in
  * material-icons-extended.

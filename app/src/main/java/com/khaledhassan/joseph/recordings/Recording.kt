@@ -78,6 +78,9 @@ data class Recording(
     /** One of a call's recordings, not the whole call: see
      *  RecordingMarks.Parts. */
     val part: Boolean = false,
+    /** The SIM the call went through, by name: only on a phone with two SIMs,
+     *  and only where the call log says which (SimNames). */
+    val sim: String? = null,
 ) {
     /** When the call was, read from the name in any of its formats (see
      *  FileNames.parse); null if the name is not one of ours. Parsed once per

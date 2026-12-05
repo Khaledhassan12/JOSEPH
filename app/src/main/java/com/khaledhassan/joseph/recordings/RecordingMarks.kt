@@ -396,6 +396,7 @@ internal object RecordingMarks {
                 callerPhoto = caller?.photo,
                 number = caller?.number ?: fromName?.number,
                 callerFavorite = caller?.favorite ?: false,
+                sim = caller?.sim,
             )
         }
         return withDirections(context, named, callers)

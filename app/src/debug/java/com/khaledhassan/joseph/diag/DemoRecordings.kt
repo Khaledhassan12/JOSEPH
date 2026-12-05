@@ -129,6 +129,7 @@ internal object DemoRecordings {
                 favorite = call.favorite,
                 recording = recording,
                 status = CallHistory.Status.RECORDED,
+                sim = call.sim,
             )
         }
         fun unrecorded(minutesAgo: Long, kind: CallHistory.Kind, label: String, seconds: Int, status: CallHistory.Status) =
@@ -167,16 +168,18 @@ internal object DemoRecordings {
         val app: String? = null,
         /** A message the answering machine took. */
         val message: Boolean = false,
+        /** The SIM it went through, as a phone with two would say. */
+        val sim: String? = null,
     )
 
     private val CALLS = listOf(
         Call(14, true, "Olivia Bennett", "+442079460958", 252, 1_992_294,
-            favorite = true, photo = "demo_face_1"),
+            favorite = true, photo = "demo_face_1", sim = "Vodafone"),
         Call(3 * 60 + 20, false, "Marcus Chen", "+14155550136", 725, 5_663_129,
             photo = "demo_face_2", app = "whatsapp"),
-        Call(6 * 60 + 5, true, "+44 7700 900461", "+447700900461", 47, 360_448, message = true),
-        Call(26 * 60, false, "Priya Raman", "+919820098200", 158, 1_258_291),
-        Call(2 * 24 * 60 + 3 * 60, true, "Daniel Okafor", "+2348031234567", 2462, 18_664_653),
+        Call(6 * 60 + 5, true, "+44 7700 900461", "+447700900461", 47, 360_448, message = true, sim = "Orange"),
+        Call(26 * 60, false, "Priya Raman", "+919820098200", 158, 1_258_291, sim = "Vodafone"),
+        Call(2 * 24 * 60 + 3 * 60, true, "Daniel Okafor", "+2348031234567", 2462, 18_664_653, sim = "Orange"),
         Call(4 * 24 * 60 + 90, false, "477", "477", 79, 618_496),
         Call(9 * 24 * 60 + 5 * 60, true, "Sofia Marchetti", "+390612345678", 534, 4_089_446, app = "meet"),
         Call(23 * 24 * 60 + 7 * 60, false, null, null, 15, 120_832),
@@ -207,6 +210,7 @@ internal object DemoRecordings {
                 number = call.number,
                 callerFavorite = call.favorite,
                 message = call.message,
+                sim = call.sim,
             )
         }
     }

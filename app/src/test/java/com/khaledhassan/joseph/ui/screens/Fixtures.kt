@@ -40,6 +40,7 @@ object Fixtures {
         favorite: Boolean = false,
         kept: Boolean = false,
         whenLabel: String = "",
+        sim: String? = null,
     ) = Recording(
         name = "${stamp}_${if (incoming) "in" else "out"}${app?.let { "_$it" } ?: ""}.ogg",
         uri = Uri.parse("jemrec-test://$stamp"),
@@ -50,13 +51,14 @@ object Fixtures {
         caller = caller,
         callerFavorite = favorite,
         kept = kept,
+        sim = sim,
     )
 
     fun recordings(): List<Recording> = listOf(
-        recording("20261021_160200", true, "Olivia Bennett", "4:12", favorite = true, kept = true),
+        recording("20261021_160200", true, "Olivia Bennett", "4:12", favorite = true, kept = true, sim = "Vodafone"),
         recording("20261021_152400", false, "Marcus Chen", "12:05", app = "whatsapp"),
-        recording("20261021_101100", true, "+44 7700 900461", "0:47"),
-        recording("20261020_141600", false, "Priya Raman", "2:38"),
+        recording("20261021_101100", true, "+44 7700 900461", "0:47", sim = "Orange"),
+        recording("20261020_141600", false, "Priya Raman", "2:38", sim = "Vodafone"),
         recording("20261019_131600", true, "Daniel Okafor", "41:02", kept = true),
         recording("20261017_144600", false, "477", "1:19"),
         recording("20261012_111600", true, "Sofia Marchetti", "8:54"),
@@ -72,18 +74,18 @@ object Fixtures {
 
     fun calls(): List<CallHistory.Call> {
         val byName = recordings().associateBy { it.name.take(15) }
-        fun call(stamp: String, seconds: Int, kind: Kind, label: String, status: Status, favorite: Boolean = false) =
+        fun call(stamp: String, seconds: Int, kind: Kind, label: String, status: Status, favorite: Boolean = false, sim: String? = null) =
             CallHistory.Call(
                 at = utc(stamp), seconds = seconds, kind = kind, label = label, number = null,
-                favorite = favorite, recording = byName[stamp].takeIf { status == Status.RECORDED }, status = status,
+                favorite = favorite, recording = byName[stamp].takeIf { status == Status.RECORDED }, status = status, sim = sim,
             )
         return listOf(
-            call("20261021_160200", 252, Kind.INCOMING, "Olivia Bennett", Status.RECORDED, favorite = true),
-            call("20261021_152300", 0, Kind.MISSED, "+44 20 7946 0321", Status.NOT_CONNECTED),
+            call("20261021_160200", 252, Kind.INCOMING, "Olivia Bennett", Status.RECORDED, favorite = true, sim = "Vodafone"),
+            call("20261021_152300", 0, Kind.MISSED, "+44 20 7946 0321", Status.NOT_CONNECTED, sim = "Orange"),
             call("20261021_140500", 0, Kind.OUTGOING, "Priya Raman", Status.NOT_CONNECTED),
-            call("20261021_101100", 47, Kind.INCOMING, "+44 7700 900461", Status.RECORDED),
+            call("20261021_101100", 47, Kind.INCOMING, "+44 7700 900461", Status.RECORDED, sim = "Orange"),
             call("20261020_151500", 192, Kind.INCOMING, "Hana Sato", Status.RECORDING_OFF),
-            call("20261020_141600", 158, Kind.OUTGOING, "Priya Raman", Status.RECORDED),
+            call("20261020_141600", 158, Kind.OUTGOING, "Priya Raman", Status.RECORDED, sim = "Vodafone"),
             call("20261019_160000", 312, Kind.INCOMING, "Dr. Lena Vogel", Status.SKIPPED),
             call("20261018_153500", 58, Kind.INCOMING, "+1 202 555 0147", Status.NOT_RECORDED),
         )

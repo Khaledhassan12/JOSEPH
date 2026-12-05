@@ -26,6 +26,9 @@ internal object CallLogRows {
         val number: String?,
         val name: String?,
         val country: String?,
+        /** The phone account the call went through, as Telecom names it: for
+         *  the phone's own calling, the SIM (see SimNames). */
+        val simId: String? = null,
     ) {
         val incoming: Boolean get() = type == CallLog.Calls.INCOMING_TYPE
 
@@ -51,10 +54,11 @@ internal object CallLogRows {
             val type = column(CallLog.Calls.TYPE)
             val number = column(CallLog.Calls.NUMBER)
             val name = column(CallLog.Calls.CACHED_NAME)
-            val account = column(CallLog.Calls.PHONE_ACCOUNT_COMPONENT_NAME)
+            val component = column(CallLog.Calls.PHONE_ACCOUNT_COMPONENT_NAME)
+            val simId = column(CallLog.Calls.PHONE_ACCOUNT_ID)
             val country = column(CallLog.Calls.COUNTRY_ISO)
             while (cursor.moveToNext()) {
-                if (!CallLogLookup.isPhoneCall(cursor.text(account))) continue
+                if (!CallLogLookup.isPhoneCall(cursor.text(component))) continue
                 out += Row(
                     at = if (date < 0) 0L else cursor.getLong(date),
                     seconds = if (duration < 0) 0 else cursor.getInt(duration),
@@ -62,6 +66,7 @@ internal object CallLogRows {
                     number = cursor.text(number)?.takeIf { it.isNotBlank() },
                     name = cursor.text(name)?.takeIf { it.isNotBlank() },
                     country = cursor.text(country)?.takeIf { it.isNotBlank() },
+                    simId = cursor.text(simId)?.takeIf { it.isNotBlank() },
                 )
             }
         }

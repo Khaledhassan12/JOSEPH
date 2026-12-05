@@ -114,6 +114,8 @@ object CallLogLookup {
         /** The country the call was made or taken in, as the log has it -
          *  the one to read a number in that was dialled without its code. */
         val country: String? = null,
+        /** The phone account it went through, which names the SIM (SimNames). */
+        val simId: String? = null,
     )
 
     /** What is known about the other end of a call. */
@@ -126,6 +128,9 @@ object CallLogLookup {
         /** Which way the call went, as the log has it - for a recording whose
          *  name does not say (see FileNames.parse). */
         val incoming: Boolean? = null,
+        /** The SIM the call went through, by name - only on a phone with two
+         *  (SimNames.nameOf). */
+        val sim: String? = null,
     )
 
     /** What the contacts provider knows about a number: a name, a photo, and
@@ -176,6 +181,7 @@ object CallLogLookup {
         if (entries.isEmpty()) return emptyMap()
 
         val out = mutableMapOf<String, Caller>()
+        val simNames = SimNames.read(context)
         // One lookup per distinct number rather than per recording: several
         // calls with the same person is the normal case, not the exception.
         val contacts = mutableMapOf<String, Contact>()
@@ -200,6 +206,7 @@ object CallLogLookup {
                     match.number,
                     contact.starred,
                     match.incoming,
+                    sim = SimNames.nameOf(simNames, match.simId),
                 )
             }
         }
@@ -216,6 +223,7 @@ object CallLogLookup {
                 CallLog.Calls.CACHED_NAME,
                 CallLog.Calls.DURATION,
                 CallLog.Calls.PHONE_ACCOUNT_COMPONENT_NAME,
+                CallLog.Calls.PHONE_ACCOUNT_ID,
                 CallLog.Calls.COUNTRY_ISO,
             ),
             // Never a call that did not go off-hook here: a recording cannot
@@ -234,7 +242,7 @@ object CallLogLookup {
                 CallLog.Calls.ANSWERED_EXTERNALLY_TYPE.toString(),
             ),
             "${CallLog.Calls.DATE} DESC",
-        ).map { Entry(it.at, it.incoming, it.label, it.number, it.seconds, it.name, it.country) }
+        ).map { Entry(it.at, it.incoming, it.label, it.number, it.seconds, it.name, it.country, it.simId) }
 
     /**
      * When each call since a moment began, for the self-test's check that the

@@ -602,6 +602,7 @@
     <string name="recordingrows_select">Select</string>
     <string name="recordingrows_selected">Selected</string>
     <string name="recordingrows_share">Share</string>
+    <string name="recordingrows_sim">SIM: %1$s</string>
     <string name="recordingrows_start_selecting">Start selecting</string>
 
     <!-- recordingslist -->

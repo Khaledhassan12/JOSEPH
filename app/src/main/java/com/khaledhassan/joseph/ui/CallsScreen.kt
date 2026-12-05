@@ -190,6 +190,7 @@ internal fun Recording.forCall(call: CallHistory.Call): Recording = copy(
     caller = call.label,
     callerPhoto = call.photo,
     callerFavorite = call.favorite,
+    sim = call.sim,
     incoming = call.incoming,
     shownAt = call.at,
 )
