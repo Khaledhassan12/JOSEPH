@@ -393,7 +393,7 @@ internal fun DetailsLine(
  * nothing - and a long name is shortened before it is asked to fit.
  */
 @Composable
-private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modifier) {
+private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modifier = Modifier) {
     val shown = if (name.length > SIM_NAME_MOST) name.take(SIM_NAME_MOST - 1) + "…" else name
     val words = Strings.get(R.string.recordingrows_sim, name)
     Row(
