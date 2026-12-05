@@ -1,1 +1,1 @@
-SIM names now show with one SIM too, and Diagnostics' report has a SIM check line.
+SIM names show with one SIM too, Diagnostics' report has a SIM check line, and small gentle motion: cards lift, rows slide in, the recording dot pulses, the tab pill slides, the favourites star bounces.

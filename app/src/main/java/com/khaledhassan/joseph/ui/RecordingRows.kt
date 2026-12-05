@@ -2,6 +2,9 @@ package com.khaledhassan.joseph.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -188,10 +191,17 @@ internal val LocalPlayerHere = staticCompositionLocalOf { true }
  *  group of their own (instructionTap, HeaderParts). */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun Modifier.rowTaps(recording: Recording, state: UiState, events: RowEvents): Modifier {
+internal fun Modifier.rowTaps(
+    recording: Recording,
+    state: UiState,
+    events: RowEvents,
+    interactionSource: MutableInteractionSource? = null,
+): Modifier {
     val haptics = LocalHapticFeedback.current
+    val source = interactionSource ?: remember { MutableInteractionSource() }
+    val indication = LocalIndication.current
     if (!LocalRowsSelectable.current) {
-        return clickable(onClickLabel = Strings.get(R.string.recordingrows_play)) { haptics.tap(); events.play(recording) }
+        return clickable(interactionSource = source, indication = indication, onClickLabel = Strings.get(R.string.recordingrows_play)) { haptics.tap(); events.play(recording) }
     }
     // Selecting, the row says whether it is picked - TalkBack's "Selected" -
     // and what a tap does to it: the custom control's own state, as Android
@@ -204,6 +214,8 @@ internal fun Modifier.rowTaps(recording: Recording, state: UiState, events: RowE
         this
     }
     return selection.combinedClickable(
+        interactionSource = source,
+        indication = indication,
         onClickLabel = if (state.selecting) (if (picked) Strings.get(R.string.recordingrows_deselect) else Strings.get(R.string.recordingrows_select)) else Strings.get(R.string.recordingrows_play),
         onLongClickLabel = if (state.selecting) (if (picked) Strings.get(R.string.recordingrows_deselect) else Strings.get(R.string.recordingrows_select)) else Strings.get(R.string.recordingrows_start_selecting),
         onClick = {
@@ -770,8 +782,19 @@ internal val ThirdLineHeight = 36.dp
 private val MemoCard = RoundedCornerShape(20.dp)
 
 /** Memo's card, [ground] on its [edge]. */
-internal fun Modifier.memoCard(ground: Color, edge: Color): Modifier =
-    padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().clip(MemoCard).background(ground).border(1.dp, edge, MemoCard)
+internal fun Modifier.memoCard(ground: Color, edge: Color, lift: () -> Float = { 0f }, glow: Color = Color.Black): Modifier =
+    padding(horizontal = 16.dp, vertical = 4.dp)
+        // Pressed, the card rises 2 dp and its shadow grows ([lift], 0 to 1).
+        .graphicsLayer {
+            val up = lift()
+            translationY = -2.dp.toPx() * up
+            shadowElevation = 8.dp.toPx() * up
+            shape = MemoCard
+            clip = false
+            ambientShadowColor = glow
+            spotShadowColor = glow
+        }
+        .fillMaxWidth().clip(MemoCard).background(ground).border(1.dp, edge, MemoCard)
 
 /** Where the photo and lines sit in Memo's card - [bottom] more over a
  *  player - with [taps] over all of it. */
@@ -802,14 +825,19 @@ private fun MemoRow(recording: Recording, day: Day, state: UiState, events: RowE
     val scheme = MaterialTheme.colorScheme
     val current = !state.selecting && state.playingName == recording.name
     val shows = playerShows(recording, state)
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val lift by animateFloatAsState(if (pressed) 1f else 0f, tween(durationMillis = 120), label = "rowLift")
     Column(
         Modifier.memoCard(
             ground = if (current) c.cardPlaying else c.card,
             edge = if (current) c.cardPlayingEdge else c.cardEdge,
+            lift = { lift },
+            glow = liftGlow(),
         ),
     ) {
         RowHead(
-            modifier = Modifier.memoHead(taps = Modifier.rowTaps(recording, state, events), bottom = if (shows) 6.dp else 4.dp),
+            modifier = Modifier.memoHead(taps = Modifier.rowTaps(recording, state, events, source), bottom = if (shows) 6.dp else 4.dp),
             avatar = { RowAvatar(recording, state, events) },
             trailing = if (shows) earpieceSlot(state, events, tint = scheme.secondary, on = scheme.primary) else null,
         ) {
