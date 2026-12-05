@@ -3,7 +3,6 @@ package com.khaledhassan.joseph.ui
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -49,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -394,7 +394,7 @@ internal fun DetailsLine(
 }
 
 /**
- * The SIM a call went through, as a small outlined label after the time: the
+ * The SIM a call went through, as a small label after the time, with no outline: the
  * SIM mark and its name, in the line's own colour so it sits quietly in every
  * look. Shown whole or not at all (GivesWay) - a name cut in half says
  * nothing - and a long name is shortened before it is asked to fit.
@@ -406,14 +406,13 @@ private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modif
     Row(
         modifier
             .semantics(mergeDescendants = true) { contentDescription = words }
-            .border(1.dp, tint.copy(alpha = 0.45f), RoundedCornerShape(50))
-            .padding(horizontal = 6.dp),
+            .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         val carrier = SimCarrier.of(name)
         if (carrier != null) {
-            SimLogo(carrier)
+            SimLogo(carrier, tint)
         } else {
             Icon(SimIcons.Card, contentDescription = null, tint = tint, modifier = Modifier.size(11.dp))
         }
@@ -422,13 +421,16 @@ private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modif
 }
 
 /**
- * A carrier's mark in a round badge, the same size for every carrier, with a
- * soft shadow under it. It settles in once - a small swell from a little
+ * A carrier's mark in a round badge, the same size for every carrier, lifted
+ * off the row by a shadow so it stands out toward the front. It settles in once - a small swell from a little
  * smaller, fading in over a third of a second - and then stays still, so a
  * list of calls is not busy.
  */
 @Composable
-private fun SimLogo(carrier: SimCarrier) {
+private fun SimLogo(carrier: SimCarrier, tint: Color) {
+    // A dark shadow shows on a light look and is lost on black, so on a dark
+    // look (light text) the shadow is a pale glow: the badge still lifts.
+    val glow = if (tint.luminance() > 0.5f) Color.White.copy(alpha = 0.55f) else Color.Black
     var arrived by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { arrived = true }
     val settle by animateFloatAsState(
@@ -447,11 +449,11 @@ private fun SimLogo(carrier: SimCarrier) {
                 scaleY = grow
                 alpha = settle
             }
-            .shadow(2.dp, CircleShape),
+            .shadow(5.dp, CircleShape, ambientColor = glow, spotColor = glow),
     )
 }
 
-private val SIM_LOGO_SIZE = 13.dp
+private val SIM_LOGO_SIZE = 14.dp
 
 /** The longest SIM name drawn whole, in characters. */
 private const val SIM_NAME_MOST = 14
