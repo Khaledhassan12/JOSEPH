@@ -87,6 +87,12 @@ internal fun Modifier.starBounce(on: Boolean, glow: Color): Modifier {
  */
 @Composable
 internal fun Modifier.pulsing(): Modifier {
+    // The phone's "remove animations" (animator scale 0) stills it.
+    val resolver = androidx.compose.ui.platform.LocalContext.current.contentResolver
+    val still = remember {
+        android.provider.Settings.Global.getFloat(resolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }
+    if (still) return this
     val beat by rememberInfiniteTransition(label = "pulse").animateFloat(
         initialValue = 1f,
         targetValue = 0f,

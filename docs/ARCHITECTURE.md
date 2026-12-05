@@ -3155,8 +3155,8 @@ its name; the name is Telecom's, and listing accounts from the app would take
 shell, already lists the SIMs with their ids for *Answer on*, so those ids and
 names are kept (`SimNames`, preference `sim_names`) each time the recorder is
 asked: when the Calls tab opens, when the answering settings open, at each ring.
-A call whose account is not among the kept ones shows no label, never a guess (since 1.15.8 one SIM is enough, and ids are compared by letters and digits alone, a long one also matching another it starts with); *Copy a report* in Diagnostics adds a "SIM check" line (counts and the last four characters of each id) to show why a row has none;
-nor does a phone known to have had one SIM. A SIM taken out keeps its name, so
+A call whose account is not among the kept ones shows no label, never a guess. Since 1.15.8 one SIM is enough, on any number of SIMs, and ids are compared by their letters and digits alone (a long id also matching another it starts with, like an ICCID with its check digit); an id two names fit equally is no match. *Copy a report* in Diagnostics adds a "SIM check" line (counts and the last four characters of each id), the one place that shows why a row has no label.
+A SIM taken out keeps its name, so
 its old calls still say which it was. No new permission.
 
 The card icon before the name becomes the carrier's own mark when the name is

@@ -39,8 +39,8 @@ class SimNamesTest {
     }
 
     @Test fun twoNamesMatchingOneIdSayNothing() {
-        val two = mapOf("8920010123456789012" to "A", "89200101234567890129" to "B")
-        assertNull(SimNames.nameOf(two, "89200101234567890125123"))
+        val two = mapOf("8920010123456789012" to "A", "89200101234567890125" to "B")
+        assertNull(SimNames.nameOf(two, "892001012345678901251"))
     }
 
     @Test fun theKeptNamesReadBackAsTheyWereWritten() {
