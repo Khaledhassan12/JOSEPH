@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
@@ -165,14 +165,16 @@ fun CallsScreen(
             // how many each holds.
             days.forEachIndexed { run, (day, rows) ->
                 item(key = "day-$run", contentType = "day") { DayHeading(day, rows.size, calls = true) }
-                items(rows, key = { it.key }, contentType = { "call" }) { (key, call) ->
+                itemsIndexed(rows, key = { _, row -> row.key }, contentType = { _, _ -> "call" }) { index, (key, call) ->
                     val recording = call.recording
-                    if (recording != null) {
-                        CompositionLocalProvider(LocalPlayerHere provides (playerRow[recording.name] == key)) {
-                            RecordingRow(recording.forCall(call), day, state, vm)
+                    Box(Modifier.entrance(index)) {
+                        if (recording != null) {
+                            CompositionLocalProvider(LocalPlayerHere provides (playerRow[recording.name] == key)) {
+                                RecordingRow(recording.forCall(call), day, state, vm)
+                            }
+                        } else {
+                            CallRow(call, day)
                         }
-                    } else {
-                        CallRow(call, day)
                     }
                 }
             }
@@ -190,6 +192,7 @@ internal fun Recording.forCall(call: CallHistory.Call): Recording = copy(
     caller = call.label,
     callerPhoto = call.photo,
     callerFavorite = call.favorite,
+    sim = call.sim,
     incoming = call.incoming,
     shownAt = call.at,
 )

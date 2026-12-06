@@ -233,7 +233,10 @@ class MainViewModel @JvmOverloads constructor(
     fun copyCallReport() {
         val app = getApplication<Application>()
         actions.run(Action.COPY_REPORT) {
-            val text = LastCallReport.text(app, appVersion(app), CaptureDaemon.callReport(app))
+            val sims = CaptureDaemon.sims(app)
+            sims?.let { com.khaledhassan.joseph.calls.SimNames.remember(app, it.all) }
+            val check = com.khaledhassan.joseph.calls.CallHistory.simCheck(app, sims?.all?.map { it.first })
+            val text = LastCallReport.text(app, appVersion(app), CaptureDaemon.callReport(app), check)
             reportToClipboard(app, "Joseph call report", text)
         }
     }

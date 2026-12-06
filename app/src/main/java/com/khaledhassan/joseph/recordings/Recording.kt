@@ -81,6 +81,9 @@ data class Recording(
     /** Where a part stands among its call's parts in the list ("Part 1 of
      *  2"), where it has two or more: see PartNumbers. */
     val partOf: PartOf? = null,
+    /** The SIM the call went through, by name: even with one SIM,
+     *  and only where the call log says which (SimNames). */
+    val sim: String? = null,
 ) {
     /** A part's place among its call's: [index] of [of], counted from 1. */
     data class PartOf(val index: Int, val of: Int)

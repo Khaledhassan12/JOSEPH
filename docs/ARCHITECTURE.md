@@ -3507,6 +3507,37 @@ Missed, declined and blocked calls are marked as such. Calls Google Meet puts
 in the call log are not listed: they are not phone calls (above). The tab needs
 call-log access, the same optional permission that names callers in the list.
 
+**Which SIM.** A small label after the time, without an outline,
+names the SIM a call went through, in both lists and every look. The call log
+says which phone account took each call (`PHONE_ACCOUNT_ID`), and nothing about
+its name; the name is Telecom's, and listing accounts from the app would take
+`READ_PHONE_STATE`, which Joseph does not hold. The recorder, running as the
+shell, already lists the SIMs with their ids for *Answer on*, so those ids and
+names are kept (`SimNames`, preference `sim_names`) each time the recorder is
+asked: when the Calls tab opens, when the answering settings open, at each ring.
+A call whose account is not among the kept ones shows no label, never a guess. Since 1.15.8 one SIM is enough, on any number of SIMs, and ids are compared by their letters and digits alone (a long id also matching another it starts with, like an ICCID with its check digit); an id two names fit equally is no match. *Copy a report* in Diagnostics adds a "SIM check" line (counts and the last four characters of each id), the one place that shows why a row has no label.
+A SIM taken out keeps its name, so
+its old calls still say which it was. No new permission.
+
+The card icon before the name becomes the carrier's own mark when the name is
+one of Vodafone, Orange (or Mobinil), WE (or Telecom Egypt) and e& (or
+Etisalat): `SimCarrier.of` matches whole words, so "Owen" is not WE, and any
+other name keeps the card icon. The four marks are small PNG badges in
+`res/drawable-nodpi/sim_logo_*.png`, all round and centred, drawn at one size, lifted by a shadow (a pale glow on the dark looks, where a dark one would vanish) and a one-time third-of-a-second fade and swell (`SimLogo`); supplied by the app's author; their owners
+are credited in [NOTICE.md](../NOTICE.md).
+The caller's circle in each row is lifted by the very same shadow (`liftedShadow` in
+`Avatars.kt`).
+
+**Motion.** A few small movements, all in `Motion.kt` or beside what they move,
+Compose animation only and none of them changes what a tap does. A recording
+card in the Memo look rises 2 dp with a growing shadow while pressed
+(`memoCard`'s `lift`, read from the row's own interaction source). The first
+eight rows of the Calls tab fade and rise in, 45 ms apart (`entrance`). The
+dot on the in-call "Recording" button pulses (`pulsing`) only while that face
+shows, so it stops with the call. The Recordings | Calls pill is one shape that
+slides to the chosen tab. The Favourites chip's star swells and settles with a
+soft ring when switched on (`starBounce`).
+
 **Finding a call.** Both tabs can be searched - by name or number, and on
 Recordings by the time the row shows - and narrowed by chips: favourites,
 kept, messages, and on Recordings the phone and each messenger, on Calls the

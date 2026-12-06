@@ -41,6 +41,8 @@ class CallButtonWindowTest {
     private val window = CallButtonWindow(context) { ticket, record -> answers += ticket to record }
 
     @Before fun allowed() {
+        // The pulsing dot would keep the looper busy; the phone's remove-animations setting stills it.
+        android.provider.Settings.Global.putFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
         CallButton.setEnabled(context, true)
         ShadowSettings.setCanDrawOverlays(true)
     }

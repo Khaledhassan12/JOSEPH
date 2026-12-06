@@ -200,4 +200,24 @@ class CallLogQueriesTest {
         assertEquals(phoneCalls, CallLogLookup.answeredCallsSince(context, from).map { it.at }.toSet())
         assertEquals(phoneCalls, callsTab().map { it.at }.filter { it >= from }.toSet())
     }
+
+    @Test fun eachCallCarriesThePhoneAccountItWentThrough() {
+        grant()
+        val from = t + 200 * second
+        val first = from + 1 * second
+        val second_ = from + 2 * second
+        val none = from + 3 * second
+        log.add(first, CallLog.Calls.INCOMING_TYPE, seconds = 10, sim = "8944-A")
+        log.add(second_, CallLog.Calls.OUTGOING_TYPE, seconds = 10, sim = "8944-B")
+        log.add(none, CallLog.Calls.INCOMING_TYPE, seconds = 10, sim = " ")
+        val byTime = naming(from = from, to = from + 60 * second).associateBy { it.at }
+        assertEquals("8944-A", byTime.getValue(first).simId)
+        assertEquals("8944-B", byTime.getValue(second_).simId)
+        // A blank account is none, not a SIM called " ".
+        assertNull(byTime.getValue(none).simId)
+        val tab = callsTab().associateBy { it.at }
+        assertEquals("8944-A", tab.getValue(first).simId)
+        assertEquals("8944-B", tab.getValue(second_).simId)
+        assertNull(tab.getValue(none).simId)
+    }
 }

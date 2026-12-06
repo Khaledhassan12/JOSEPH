@@ -25,10 +25,12 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -66,6 +68,7 @@ internal fun SelectableAvatar(
     edge: Color?,
     onClick: () -> Unit,
 ) {
+    val lift = Modifier.liftedShadow()
     val rotation by animateFloatAsState(
         targetValue = if (selected) 180f else 0f,
         animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
@@ -74,6 +77,7 @@ internal fun SelectableAvatar(
     Box(
         modifier = Modifier
             .size(size)
+            .then(lift)
             .graphicsLayer {
                 rotationY = rotation
                 // Without a finite camera distance the turn looks flat and
@@ -96,7 +100,7 @@ internal fun SelectableAvatar(
         contentAlignment = Alignment.Center,
     ) {
         if (rotation <= 90f) {
-            CallerAvatar(caller, photo, size, container, content, edge)
+            CallerAvatar(caller, photo, size, container, content, edge, lifted = false)
         } else {
             Box(
                 modifier = Modifier
@@ -133,7 +137,9 @@ internal fun CallerAvatar(
     container: Color = MaterialTheme.colorScheme.secondary,
     content: Color = MaterialTheme.colorScheme.onSecondary,
     edge: Color? = null,
+    lifted: Boolean = true,
 ) {
+    val lift = if (lifted) Modifier.liftedShadow() else Modifier
     val initials = initialsOf(caller)
     val bitmap = rememberContactPhoto(photo)
     // A SOLID circle, not a tonal container. secondaryContainer is a pale blue
@@ -146,6 +152,7 @@ internal fun CallerAvatar(
     Box(
         modifier = Modifier
             .size(size)
+            .then(lift)
             .clip(CircleShape)
             .background(container)
             .then(if (edge != null) Modifier.border(1.dp, edge, CircleShape) else Modifier),
@@ -184,6 +191,23 @@ internal fun CallerAvatar(
         }
     }
 }
+
+/**
+ * The one shadow that lifts a round thing off its row - the caller's circle
+ * and the carrier's badge - so both read as standing out toward the front.
+ * A dark shadow is lost on the AMOLED black looks, so there it is a pale glow
+ * of the same size. Round, and clips what it is put on to a circle.
+ */
+@Composable
+internal fun Modifier.liftedShadow(): Modifier {
+    val colour = liftGlow()
+    return shadow(5.dp, CircleShape, ambientColor = colour, spotColor = colour)
+}
+
+/** The colour of that shadow: black on a light look, a pale glow on a dark one. */
+@Composable
+internal fun liftGlow(): Color =
+    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) Color.White.copy(alpha = 0.55f) else Color.Black
 
 /**
  * The contact's picture, decoded off the main thread, or null.

@@ -1,5 +1,8 @@
 package com.khaledhassan.joseph.ui
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -24,9 +27,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -295,50 +300,66 @@ private fun MemoButton(state: UiState, vm: MainViewModel, c: MemoColors) {
  *  the number of recordings on its own. */
 @Composable
 private fun MemoTabs(state: UiState, c: MemoColors, onSelect: (HomeTab) -> Unit) {
-    Row(
+    // The raised segment is one pill that slides to the chosen tab, not a
+    // background each tab gains and loses.
+    val place by animateFloatAsState(
+        targetValue = state.homeTab.ordinal.toFloat(),
+        animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
+        label = "tabPill",
+    )
+    Box(
         Modifier
             .fillMaxWidth()
             .padding(start = 4.dp, end = 10.dp)
             .heightIn(min = 44.dp)
             .clip(CircleShape)
             .background(c.track)
-            .padding(4.dp)
-            .selectableGroup(),
+            .padding(4.dp),
     ) {
-        for (tab in HomeTab.entries) {
-            val on = tab == state.homeTab
-            Row(
+        Box(Modifier.matchParentSize()) {
+            Box(
                 Modifier
-                    .weight(1f)
-                    .heightIn(min = 36.dp)
-                    .then(if (on) Modifier.shadow(1.dp, CircleShape) else Modifier)
-                    .clip(CircleShape)
-                    .background(if (on) c.segment else Color.Transparent)
-                    .selectable(selected = on, role = Role.Tab) { if (!on) onSelect(tab) },
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    tabLabel(tab),
-                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (on) MaterialTheme.colorScheme.onSurface else c.idle,
-                    maxLines = 1,
-                    autoSize = oneLineAutoSize(min = 10.dp, max = 15.sp),
-                    // Shrinks before the count is pushed off the segment.
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                tabCount(state, tab)?.let { count ->
+                    .fillMaxWidth(1f / HomeTab.entries.size)
+                    .fillMaxHeight()
+                    .graphicsLayer { translationX = place * size.width }
+                    .shadow(1.dp, CircleShape)
+                    .background(c.segment, CircleShape),
+            )
+        }
+        Row(Modifier.fillMaxWidth().selectableGroup()) {
+            for (tab in HomeTab.entries) {
+                val on = tab == state.homeTab
+                Row(
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 36.dp)
+                        .clip(CircleShape)
+                        .selectable(selected = on, role = Role.Tab) { if (!on) onSelect(tab) },
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Text(
-                        "$count",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = c.badgeInk,
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(c.badge)
-                            .padding(horizontal = 7.dp, vertical = 1.dp)
-                            .countSemantics(count),
+                        tabLabel(tab),
+                        fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium,
+                        color = if (on) MaterialTheme.colorScheme.onSurface else c.idle,
+                        maxLines = 1,
+                        autoSize = oneLineAutoSize(min = 10.dp, max = 15.sp),
+                        // Shrinks before the count is pushed off the segment.
+                        modifier = Modifier.weight(1f, fill = false),
                     )
+                    tabCount(state, tab)?.let { count ->
+                        Text(
+                            "$count",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = c.badgeInk,
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .background(c.badge)
+                                .padding(horizontal = 7.dp, vertical = 1.dp)
+                                .countSemantics(count),
+                        )
+                    }
                 }
             }
         }

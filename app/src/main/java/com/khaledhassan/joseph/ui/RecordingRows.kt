@@ -2,10 +2,13 @@ package com.khaledhassan.joseph.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +36,10 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
@@ -45,6 +51,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shadow
@@ -66,6 +74,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.calls.SimCarrier
 import com.khaledhassan.joseph.language.Language
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.playback.Output
@@ -183,10 +192,17 @@ internal val LocalPlayerHere = staticCompositionLocalOf { true }
  *  group of their own (instructionTap, HeaderParts). */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun Modifier.rowTaps(recording: Recording, state: UiState, events: RowEvents): Modifier {
+internal fun Modifier.rowTaps(
+    recording: Recording,
+    state: UiState,
+    events: RowEvents,
+    interactionSource: MutableInteractionSource? = null,
+): Modifier {
     val haptics = LocalHapticFeedback.current
+    val source = interactionSource ?: remember { MutableInteractionSource() }
+    val indication = LocalIndication.current
     if (!LocalRowsSelectable.current) {
-        return clickable(onClickLabel = Strings.get(R.string.recordingrows_play)) { haptics.tap(); events.play(recording) }
+        return clickable(interactionSource = source, indication = indication, onClickLabel = Strings.get(R.string.recordingrows_play)) { haptics.tap(); events.play(recording) }
     }
     // Selecting, the row says whether it is picked - TalkBack's "Selected" -
     // and what a tap does to it: the custom control's own state, as Android
@@ -199,6 +215,8 @@ internal fun Modifier.rowTaps(recording: Recording, state: UiState, events: RowE
         this
     }
     return selection.combinedClickable(
+        interactionSource = source,
+        indication = indication,
         onClickLabel = if (state.selecting) (if (picked) Strings.get(R.string.recordingrows_deselect) else Strings.get(R.string.recordingrows_select)) else Strings.get(R.string.recordingrows_play),
         onLongClickLabel = if (state.selecting) (if (picked) Strings.get(R.string.recordingrows_deselect) else Strings.get(R.string.recordingrows_select)) else Strings.get(R.string.recordingrows_start_selecting),
         onClick = {
@@ -313,7 +331,8 @@ internal fun RowMeta(recording: Recording, day: Day, style: TextStyle, tint: Col
         appIcon = appIcon,
         appName = app,
         message = recording.message,
-        part = recording.partOf?.let { "Part ${it.index} of ${it.of}" },
+        part = recording.partOf?.let { Strings.get(R.string.recordingrows_part_of, it.index, it.of) },
+        sim = recording.sim,
         // With no caller the headline already is the date.
         time = if (recording.caller != null) {
             (recording.shownAt ?: recording.startedAtMillis)?.let { timeUnder(day, it, names) } ?: recording.whenLabel
@@ -345,6 +364,7 @@ internal fun DetailsLine(
     appName: String? = null,
     message: Boolean = false,
     part: String? = null,
+    sim: String? = null,
 ) {
     YieldingRow(gap = 4.dp) {
         if (incoming != null) {
@@ -371,6 +391,9 @@ internal fun DetailsLine(
                 modifier = Modifier.layoutId(GivesWay(order = 3)),
             )
         }
+        if (sim != null) {
+            SimChip(sim, style, tint, Modifier.layoutId(GivesWay(order = 2, whole = true)))
+        }
         if (part != null) {
             Text(
                 "· $part",
@@ -394,6 +417,68 @@ internal fun DetailsLine(
         }
     }
 }
+
+/**
+ * The SIM a call went through, as a small label after the time, with no outline: the
+ * SIM mark and its name, in the line's own colour so it sits quietly in every
+ * look. Shown whole or not at all (GivesWay) - a name cut in half says
+ * nothing - and a long name is shortened before it is asked to fit.
+ */
+@Composable
+private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modifier = Modifier) {
+    val shown = if (name.length > SIM_NAME_MOST) name.take(SIM_NAME_MOST - 1) + "…" else name
+    val words = Strings.get(R.string.recordingrows_sim, name)
+    Row(
+        modifier
+            .semantics(mergeDescendants = true) { contentDescription = words }
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        val carrier = SimCarrier.of(name)
+        if (carrier != null) {
+            SimLogo(carrier)
+        } else {
+            Icon(SimIcons.Card, contentDescription = null, tint = tint, modifier = Modifier.size(11.dp))
+        }
+        Text(shown, style = style, color = tint, maxLines = 1, softWrap = false)
+    }
+}
+
+/**
+ * A carrier's mark in a round badge, the same size for every carrier, lifted
+ * off the row by a shadow so it stands out toward the front. It settles in once - a small swell from a little
+ * smaller, fading in over a third of a second - and then stays still, so a
+ * list of calls is not busy.
+ */
+@Composable
+private fun SimLogo(carrier: SimCarrier) {
+    var arrived by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { arrived = true }
+    val settle by animateFloatAsState(
+        targetValue = if (arrived) 1f else 0f,
+        animationSpec = tween(durationMillis = 350),
+        label = "simLogo",
+    )
+    Image(
+        painterResource(carrier.logo),
+        contentDescription = null,
+        modifier = Modifier
+            .size(SIM_LOGO_SIZE)
+            .graphicsLayer {
+                val grow = 0.8f + 0.2f * settle
+                scaleX = grow
+                scaleY = grow
+                alpha = settle
+            }
+            .liftedShadow(),
+    )
+}
+
+private val SIM_LOGO_SIZE = 14.dp
+
+/** The longest SIM name drawn whole, in characters. */
+private const val SIM_NAME_MOST = 14
 
 /**
  * The length, with the play mark that says the row plays and for how long -
@@ -718,8 +803,19 @@ internal val ThirdLineHeight = 36.dp
 private val MemoCard = RoundedCornerShape(20.dp)
 
 /** Memo's card, [ground] on its [edge]. */
-internal fun Modifier.memoCard(ground: Color, edge: Color): Modifier =
-    padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().clip(MemoCard).background(ground).border(1.dp, edge, MemoCard)
+internal fun Modifier.memoCard(ground: Color, edge: Color, lift: () -> Float = { 0f }, glow: Color = Color.Black): Modifier =
+    padding(horizontal = 16.dp, vertical = 4.dp)
+        // Pressed, the card rises 2 dp and its shadow grows ([lift], 0 to 1).
+        .graphicsLayer {
+            val up = lift()
+            translationY = -2.dp.toPx() * up
+            shadowElevation = 8.dp.toPx() * up
+            shape = MemoCard
+            clip = false
+            ambientShadowColor = glow
+            spotShadowColor = glow
+        }
+        .fillMaxWidth().clip(MemoCard).background(ground).border(1.dp, edge, MemoCard)
 
 /** Where the photo and lines sit in Memo's card - [bottom] more over a
  *  player - with [taps] over all of it. */
@@ -750,14 +846,19 @@ private fun MemoRow(recording: Recording, day: Day, state: UiState, events: RowE
     val scheme = MaterialTheme.colorScheme
     val current = !state.selecting && state.playingName == recording.name
     val shows = playerShows(recording, state)
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val lift by animateFloatAsState(if (pressed) 1f else 0f, tween(durationMillis = 120), label = "rowLift")
     Column(
         Modifier.memoCard(
             ground = if (current) c.cardPlaying else c.card,
             edge = if (current) c.cardPlayingEdge else c.cardEdge,
+            lift = { lift },
+            glow = liftGlow(),
         ),
     ) {
         RowHead(
-            modifier = Modifier.memoHead(taps = Modifier.rowTaps(recording, state, events), bottom = if (shows) 6.dp else 4.dp),
+            modifier = Modifier.memoHead(taps = Modifier.rowTaps(recording, state, events, source), bottom = if (shows) 6.dp else 4.dp),
             avatar = { RowAvatar(recording, state, events) },
             trailing = if (shows) earpieceSlot(state, events, tint = scheme.secondary, on = scheme.primary) else null,
         ) {

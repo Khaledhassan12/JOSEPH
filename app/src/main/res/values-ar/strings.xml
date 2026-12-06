@@ -607,6 +607,8 @@
     <string name="recordingrows_select">تحديد</string>
     <string name="recordingrows_selected">محدد</string>
     <string name="recordingrows_share">مشاركة</string>
+    <string name="recordingrows_sim">الشريحة: %1$s</string>
+    <string name="recordingrows_part_of">الجزء %1$d من %2$d</string>
     <string name="recordingrows_start_selecting">ابدأ التحديد</string>
 
     <!-- recordingslist -->

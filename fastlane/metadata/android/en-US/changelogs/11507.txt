@@ -1,1 +1,1 @@
-Settings the recorder missed, Off included, are put right at its next check. Calls recorded in parts say "Part 1 of 2". A silent recording saved late is warned about too, and a replay from the start no longer skips. Joseph's own update no longer reads as a background stop, and Wireless debugging is found past another app's port.
+On a phone with two SIMs, each call in the lists now shows which SIM it went through, with the carrier's logo, under the caller's name.

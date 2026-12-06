@@ -59,6 +59,8 @@ internal object AnswerConditions {
             putString(KEY_DEFAULT_SIM, sims.defaultId)
             putInt(KEY_SIM_COUNT, sims.all.size)
         }
+        // The same list names the SIM under each call (SimNames).
+        com.khaledhassan.joseph.calls.SimNames.remember(context, sims.all)
     }
 
     fun defaultSim(context: Context): String? = Prefs.of(context).getString(KEY_DEFAULT_SIM, null)
