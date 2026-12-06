@@ -8328,7 +8328,7 @@ def port_number_own():
         assert port() == "5555", "JemRec closed the port a computer opened"
         assert "closing port" not in revive_since(log_computer), "JemRec asked adbd to close a port it did not open"
         said = _start_without_wifi_line()
-        assert theirs in said and "Port 5555" in said, f"Settings did not say whose port 5555 is: {said[:300]}"
+        assert theirs in said and "port 5555" in said, f"Settings did not say whose port 5555 is: {said[:300]}"
         return (f"JemRec's port {own} opened; away from Wi-Fi, switched off, a computer's adb usb and adb tcpip 5555 "
                 "back to back; on Wi-Fi again JemRec left 5555, and Settings said it was not JemRec's")
     finally:

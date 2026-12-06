@@ -285,7 +285,7 @@ class LogLinesTest {
                 // port by its number, its first word made a capital
                 // (startWithoutWifiSummary, portWords).
                 "port 5555" to listOf("debugging port %1\$d"),
-                "Debugging port" to listOf(
+                "Debugging port 5555" to listOf(
                     "debugging port %1\$d",
                     "port.replaceFirstChar { it.uppercase() }",
                 ),
@@ -326,6 +326,42 @@ class LogLinesTest {
                     "Ln.i(\"recording: quality \" + Quality.words(Quality.bitRate))",
                     "(bps / 1000) + \" kbps\"",
                 ),
+                // settings_drift (1.14): a setting the recorder missed, sent
+                // again by the keep-alive (SettingsSync), as the app notes it
+                // and as the recorder takes each.
+                "revive: settings sent again:" to listOf(
+                    "w.keepInStep()?.let { w.note(\"revive: settings \$it\") }",
+                    "failed.isEmpty() -> \"sent again: \" + stale.joinToString { it.word }",
+                ),
+                "session: recording mode = 0" to listOf(
+                    "Ln.i(\"session: recording mode = \" + Calls.recordingMode);",
+                    "static final int MODE_OFF = 0;",
+                ),
+                "recording: quality 64 kbps from the app" to listOf(
+                    "Ln.i(\"recording: quality \" + Quality.words(Quality.bitRate) + \" from the app\");",
+                    "(bps / 1000) + \" kbps\"",
+                ),
+                // The run's end, written after any settings line (1.14's
+                // review round 1).
+                "revive: recorder up" to listOf(
+                    "\"revive: \${if (alive) \"recorder up\" else \"recorder down\"} (connect \${found.connect})\"",
+                ),
+                // session_proof (1.14): a revive with no session shown on any
+                // port (WirelessConnect), its attempt and its note.
+                "autoConnect: UNPROVED; not the phone's shell:" to listOf(
+                    "Log.w(TAG, \"autoConnect: \${attempt.line()}\")",
+                    "append(outcome.name)",
+                    "append(\"; not the phone's shell: \")",
+                    "        UNPROVED,\n",
+                ),
+                "revive: no ADB session (UNPROVED)" to listOf(
+                    "w.note(\"revive: no ADB session (\${found.connect}): \${it.message}\")",
+                    "        UNPROVED,\n",
+                ),
+                // port_note_stale (1.14): the debug op's port line, a note
+                // written with no port set (PortOp).
+                "armed=true" to listOf("\"ours=\${sw.isOurs(appContext)} armed=\${sw.armedThisBoot(appContext)} \" +"),
+                "ours=false" to listOf("\"ours=\${sw.isOurs(appContext)} armed=\${sw.armedThisBoot(appContext)} \" +"),
                 // Phone calls in mono (1.13): the app's line with the
                 // recorder's reply in it, the recorder's at its spawn, a
                 // call's start, the self-test's capture, and the report's
@@ -385,7 +421,7 @@ class LogLinesTest {
                 // Telecom's yes about an app's call, answered by its list
                 // (Checks.appCallUp, PhoneCapture.telecomSaid): the stand-in
                 // app's package named (app_call_ringing, app_call_not_listed).
-                "recording: Telecom said com.jemcik.jemrec is in a call of its own; its list shows none in front" to
+                "recording: Telecom said com.khaledhassan.joseph is in a call of its own; its list shows none in front" to
                     listOf(
                         "Ln.i(\"recording: \" + said)",
                         "\"Telecom said \" + String.join(\", \", saidYes)",
@@ -397,8 +433,8 @@ class LogLinesTest {
                 // (Platform.hiddenFromTrackers, 1.13.5), the reason said in
                 // the call's words (AppCallAnswer.because):
                 // app_call_not_listed.
-                "recording: Telecom said com.jemcik.jemrec is in a call of its own; its list shows none in front " +
-                    "(com.jemcik.jemrec keeps its calls from call trackers)" to
+                "recording: Telecom said com.khaledhassan.joseph is in a call of its own; its list shows none in front " +
+                    "(com.khaledhassan.joseph keeps its calls from call trackers)" to
                     listOf(
                         "Ln.i(\"recording: \" + said)",
                         "\" is in a call of its own\"",
@@ -408,7 +444,7 @@ class LogLinesTest {
                     ),
                 // The same answered by the app's call tracker (1.13.5,
                 // AppCallPicture): app_call_not_listed, tracking on.
-                "recording: Telecom said com.jemcik.jemrec is in a call of its own; the call tracker shows none in front" to
+                "recording: Telecom said com.khaledhassan.joseph is in a call of its own; the call tracker shows none in front" to
                     listOf(
                         "Ln.i(\"recording: \" + said)",
                         "\"Telecom said \" + String.join(\", \", saidYes)",
@@ -466,7 +502,7 @@ class LogLinesTest {
                 "backgroundkill: on open" to listOf("\"backgroundkill: \$where; \"", "checkOwnRecords(app, \"on open\")"),
                 "started stopped true" to
                     listOf("\"started stopped \${if (fromDaemon) \"not read (the recorder judged)\" else leftStopped}; \""),
-                "newest exit reason 10" to listOf("\"newest exit \${newest?.let { \"reason \${it.reason} importance "),
+                "newest exit reason 10" to listOf("\"newest exit \${newest?.let {", "\"reason \${it.reason} importance "),
                 "debugging off: the recorder says OFF NOW" to
                     listOf("\"debugging off: the recorder says \${reply ?: \"nothing\"}\"", "OFF_NOW = \"OFF NOW\""),
                 "debugging back on: USB_DEBUGGING" to listOf(

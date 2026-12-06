@@ -52,15 +52,15 @@ class AnswerSummaryTest {
         assertEquals("Not tested on this phone yet", testedSummary(AnswerUi()))
         assertEquals("Works on 2G", testedSummary(AnswerUi(results = mapOf("2G" to AnswerDiagnostics.Verdict.WORKS))))
         assertEquals(
-            "Works on 2G. Your VoLTE test was cleared by an update: test it again",
+            "Works on 2G. Your VoLTE test was cleared: before 0.31 a test over Wi-Fi Calling could be filed as VoLTE. Test again",
             testedSummary(AnswerUi(results = mapOf("2G" to AnswerDiagnostics.Verdict.WORKS), cleared = AnswerDiagnostics.Cleared.VOLTE)),
         )
         assertEquals(
-            "Your VoLTE test was cleared by an update: test it again",
+            "Your VoLTE test was cleared: before 0.31 a test over Wi-Fi Calling could be filed as VoLTE. Test again",
             testedSummary(AnswerUi(cleared = AnswerDiagnostics.Cleared.VOLTE)),
         )
         assertEquals(
-            "Your tests were cleared by an update: test again",
+            "Your tests were cleared: since 0.31 the greeting's way to the caller follows the call. Test again",
             testedSummary(AnswerUi(cleared = AnswerDiagnostics.Cleared.ROUTES)),
         )
     }
