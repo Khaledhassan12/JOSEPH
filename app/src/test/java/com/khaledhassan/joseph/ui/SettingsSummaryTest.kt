@@ -90,7 +90,9 @@ class SettingsSummaryTest {
         val off = UiState(startWithoutWifi = false)
         val waiting = UiState(startWithoutWifi = true)
         val open = waiting.copy(portSet = true, portOurs = true, portNumber = OWN)
-        listOf(off, waiting, open).forEach { assertTrue("ebugging port" in startWithoutWifiSummary(it)) }
+        // Named a debugging port, or under the Debugging heading by its number.
+        listOf(off, waiting).forEach { assertTrue("debugging port" in startWithoutWifiSummary(it)) }
+        assertTrue(startWithoutWifiSummary(open).startsWith("Port $OWN "))
         assertTrue("any network" in startWithoutWifiSummary(off))
         assertTrue("any network" in startWithoutWifiSummary(open))
         // Open until a reboot, which only Wi-Fi undoes once.
@@ -120,7 +122,7 @@ class SettingsSummaryTest {
         // An adbd slow to come back was taken for a failure, then the port
         // was there after all: the switch must not deny it, in red.
         val open = UiState(startWithoutWifi = true, portFailed = true, portSet = true, portOurs = true, portNumber = OWN)
-        assertTrue(startWithoutWifiSummary(open).startsWith("Debugging port $OWN is open"))
+        assertTrue(startWithoutWifiSummary(open).startsWith("Port $OWN is open"))
         assertFalse(startWithoutWifiFailed(open))
     }
 
@@ -263,16 +265,16 @@ class SettingsSummaryTest {
         // open until a restart, and nothing in the off text would say so.
         val stuck = UiState(startWithoutWifi = false, portSet = true, portOurs = true, portCloseFailed = true, portNumber = OWN)
         assertEquals(
-            "This phone would not close debugging port $OWN. It stays open until the phone restarts",
+            "Port $OWN would not close. It stays open until a restart",
             startWithoutWifiSummary(stuck),
         )
         assertTrue(startWithoutWifiFailed(stuck))
-        assertTrue(startWithoutWifiSummary(stuck.copy(debuggingOff = true)).contains("Shut while debugging is off"))
+        assertTrue(startWithoutWifiSummary(stuck.copy(debuggingOff = true)).contains("Debugging opens it until a restart"))
         // Closed after all, or a computer's port: nothing to say in red.
         assertFalse(startWithoutWifiFailed(stuck.copy(portSet = false)))
         assertFalse(startWithoutWifiFailed(stuck.copy(portOurs = false)))
         // Switched on again, the port it kept is simply open...
-        assertTrue(startWithoutWifiSummary(stuck.copy(startWithoutWifi = true)).startsWith("Debugging port $OWN is open"))
+        assertTrue(startWithoutWifiSummary(stuck.copy(startWithoutWifi = true)).startsWith("Port $OWN is open"))
         assertFalse(startWithoutWifiFailed(stuck.copy(startWithoutWifi = true)))
         // ...and, gone meanwhile (a computer's `adb usb`), not blamed on an
         // open that was never tried.
@@ -306,7 +308,7 @@ class SettingsSummaryTest {
         val on = UiState(startWithoutWifi = true, portSet = true, portOurs = true, debuggingOff = true, portNumber = OWN)
         val closing = UiState(startWithoutWifi = false, portSet = true, portOurs = true, debuggingOff = true, portNumber = OWN)
         listOf(on, closing).forEach {
-            assertTrue(startWithoutWifiSummary(it).startsWith("Debugging port $OWN is closed while debugging is off"))
+            assertTrue(startWithoutWifiSummary(it).startsWith("Port $OWN opens"))
             assertFalse(startWithoutWifiFailed(it))
         }
         assertTrue("with or without Wi-Fi" in startWithoutWifiSummary(on))

@@ -189,6 +189,9 @@ https://github.com/user-attachments/assets/73644c5b-4ac5-4fef-b319-7a7830e370ef
 | **Saved if the phone dies mid-call** | A call cut off by a dead battery, a crash or a forced restart is kept up to a few seconds before the cut, with no broken packets: the recorder puts what it has on the phone's storage every 5 seconds, and Joseph saves it once the phone is back and the recorder running. → [more](docs/ARCHITECTURE.md#a-phone-that-dies-mid-call) |
 | **Steady on Android 12 and 13** | Android can take a decoder away from an app in the middle of its work on 12 and 13. Joseph now decodes and converts in memory it holds itself, so working out a waveform or converting a Share no longer crashes it. → [more](docs/ARCHITECTURE.md#a-decoder-taken-away) |
 | **Lighter, and nothing lost** | With exact call tracking on, Android's call list is no longer read every second of some calls. Turning Joseph off, or changing a setting, is no longer lost when Android fails the first connection to the recorder. |
+| **A setting the recorder missed** | If the recorder did not pick a setting up - Off included - it is put right at its next check, usually within 15 minutes, instead of waiting for a restart. |
+| **Calls in parts, numbered** | A call recorded in parts says which part it is: "Part 1 of 2" in the Calls tab, and in the notification after the call. |
+| **Wireless debugging found past another app** | When another app answers where Wireless debugging should, Joseph passes it over and looks for the phone's own, up to three ports in one connect; setup says so when it cannot confirm that what answers is this phone's own shell. |
 | **Hear about problems** | A notification after each call, which also says when its recording came out silent, stopped early or is in parts; and one when the recorder is down, a call went unrecorded or was saved away from your folder, or the phone stopped Joseph in the background and the recorder has not come back, or held it back. The home screen says so while Joseph's notifications are off, its battery use is Restricted, its folder is out of reach, or a screen lock would stop the recorder - that one fixed with a tap. A call that came out wrong? *Copy a report* in Diagnostics says how it was recorded, for an issue on GitHub. → [more](docs/ARCHITECTURE.md#after-the-call-and-when-something-is-wrong) |
 | **Answering machine** | Off until you switch it on. Answers a phone call you have not taken after 5 to 30 seconds - after two rings when Do Not Disturb would silence the caller - plays the greeting you recorded and keeps the message, by the same rules as recording. Take the call or hang up from its notification while they speak. It stands down for a day after you call an emergency number. A test call tells you whether it works on your phone. → [more](docs/ARCHITECTURE.md#the-answering-machine) |
 | **Open your banking app** | Some banking apps won't open while Developer options or debugging is on. Turning Joseph off can hide Developer options too, or switch all debugging off; turning it on puts back what it switched off - away from Wi-Fi too, with *Start without Wi-Fi*. Settings → When Joseph is off. → [more](docs/ARCHITECTURE.md#off-and-debugging-with-it) |
@@ -234,9 +237,11 @@ some one, some silence. The **Self-test** answers it on yours in about a second:
 it opens a real capture over the same path a call takes and tells you what came
 out of it.
 
-**The answering machine** has been tried on two phones: the Honor, on 2G calls
-(its carrier would not register it for VoLTE), and a Galaxy S23 over VoLTE and
-Wi-Fi Calling. Whether a phone carries a greeting to the caller is up to its audio
+**The answering machine** has been tried on two phones by us: the Honor, on 2G
+calls (its carrier would not register it for VoLTE), and a Galaxy S23 over VoLTE
+and Wi-Fi Calling; and by a user on a Redmi Note 10T, where callers heard the
+greeting with *Phone calls in mono* on - whether its messages hold the
+caller's voice there is not known yet. Whether a phone carries a greeting to the caller is up to its audio
 hardware too - Android's own answer was wrong on the
 Honor - so the answering machine's settings hold its own checks and a test call.
 

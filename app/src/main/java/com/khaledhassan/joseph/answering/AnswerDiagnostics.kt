@@ -344,18 +344,25 @@ object AnswerDiagnostics {
         }
     }
 
-    /** The tested call types, in words: "Works on 2G", "Likely works on
-     *  VoLTE, not tested on 2G". Null when nothing was tested. Pure. */
+    /** The tested call types, in words, one clause per verdict: "Works on
+     *  2G and VoLTE; Does not work on Wi-Fi Calling". One clause per type,
+     *  as before 1.14, ran past Material's three lines in the Test call row
+     *  at 360 dp with four types; grouped, three types fit whatever their
+     *  verdicts, and four unless each has a verdict of its own (screen
+     *  tests, 2026-12-03). Null when nothing was tested. Pure. */
     fun summary(results: Map<String, Verdict>): String? {
         if (results.isEmpty()) return null
-        return results.entries.sortedBy { it.key }.joinToString("; ") { (type, v) ->
+        return Verdict.entries.mapNotNull { v ->
+            val types = results.filterValues { it == v }.keys.sorted()
+            if (types.isEmpty()) return@mapNotNull null
+            val on = if (types.size == 1) types[0] else types.dropLast(1).joinToString(", ") + " and " + types.last()
             when (v) {
                 Verdict.WORKS -> Strings.get(R.string.answerdiagnostics_works_on, type)
                 Verdict.LIKELY -> Strings.get(R.string.answerdiagnostics_very_likely_works_on, type)
                 Verdict.FAILS -> Strings.get(R.string.answerdiagnostics_does_not_work_on, type)
                 Verdict.INCONCLUSIVE -> Strings.get(R.string.answerdiagnostics_test_on_did_not_finish, type)
             }
-        }
+        }.joinToString("; ")
     }
 
     /** Everything a report needs, for the user to paste into an issue.

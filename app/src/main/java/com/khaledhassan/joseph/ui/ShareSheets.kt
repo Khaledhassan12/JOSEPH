@@ -1,6 +1,5 @@
 package com.khaledhassan.joseph.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,30 +48,30 @@ internal fun ShareSheets(state: UiState, vm: MainViewModel) {
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp),
                 )
+                // Material 3's current list item, the headline its content and
+                // the tap its own (material3 1.5 deprecated the headline
+                // overload): 10 dp above and below where that had 12 for three
+                // lines, and 12 beside the icon where it had 16 (material3
+                // 1.5's ListItem; the screen test drew the text 2 dp up and 4
+                // dp in, the rows as tall).
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.sharesheets_any_device_m4a)) },
+                    onClick = { haptics.tap(); vm.shareUniversal(recording) },
                     supportingContent = {
                         Text(stringResource(R.string.sharesheets_converts_first_plays_on_iphone_mac))
                     },
                     leadingContent = {
                         Icon(Icons.Filled.Share, contentDescription = null)
                     },
-                    modifier = Modifier.clickable {
-                        haptics.tap(); vm.shareUniversal(recording)
-                    },
-                )
+                ) { Text(stringResource(R.string.sharesheets_any_device_m4a)) }
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.sharesheets_original_ogg)) },
+                    onClick = { haptics.tap(); vm.shareOriginal(recording) },
                     supportingContent = {
                         Text(stringResource(R.string.sharesheets_no_conversion_smaller_best_for_android))
                     },
                     leadingContent = {
                         Icon(Icons.Filled.PlayArrow, contentDescription = null)
                     },
-                    modifier = Modifier.clickable {
-                        haptics.tap(); vm.shareOriginal(recording)
-                    },
-                )
+                ) { Text(stringResource(R.string.sharesheets_original_ogg)) }
             }
         }
     }

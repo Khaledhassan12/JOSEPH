@@ -17,8 +17,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.lifecycle.viewModelScope
 import androidx.media3.session.MediaController
@@ -32,17 +36,17 @@ import com.khaledhassan.joseph.ui.AnswerUi
 import com.khaledhassan.joseph.ui.AppScaffold
 import com.khaledhassan.joseph.ui.LocalNow
 import com.khaledhassan.joseph.ui.MainViewModel
+import com.khaledhassan.joseph.ui.SUMMARY_TAG
 import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.ui.forgetAppIcons
 import com.khaledhassan.joseph.ui.iconsLoadOn
 import com.khaledhassan.joseph.ui.theme.JemRecTheme
-import com.khaledhassan.joseph.ui.theme.LightDark
-import com.khaledhassan.joseph.ui.theme.LocalLookChoice
 import com.khaledhassan.joseph.ui.theme.LookChoice
 import com.khaledhassan.joseph.ui.theme.Looks
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.job
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.rules.ExternalResource
@@ -141,6 +145,16 @@ abstract class ScreenTest {
      * The waiting keeps the main looper turning: part of that work finishes
      * on the main thread, and blocking it to join (runBlocking) hung the
      * whole run. Capped, so a stuck job cannot hang it either.
+     *
+     * Then what the test started that outlives the screen - the recorder's
+     * sends (Actions.OUTLIVING, AnswerController's), which the screen's end
+     * does not cancel - is let end too, and a test that leaves one running
+     * fails by its own name. Left over, a send's return to the main thread
+     * was dropped when Robolectric made the next test's looper, and the
+     * send never ended: every later settle() waited for it in vain, and it
+     * kept the recorder's settings lock (DaemonClient.settingSends) - 23 of
+     * BusyPolicyTest's tests failed after BehaviourTest's sends (1.14's
+     * review of round 2's fixes).
      */
     @After fun stopViewModels() {
         models.forEach { it.viewModelScope.cancel() }
@@ -152,6 +166,27 @@ abstract class ScreenTest {
             main.idle()
             Thread.sleep(5)
         }
+        val outliving = listOf(com.khaledhassan.joseph.ui.OUTLIVING, com.khaledhassan.joseph.ui.AnswerController.outliving)
+        fun running() = outliving.flatMap { it.coroutineContext.job.children.filter { child -> !child.isCompleted } }
+        val sendsUntil = System.currentTimeMillis() + 15_000
+        while (running().isNotEmpty() && System.currentTimeMillis() < sendsUntil) {
+            main.idle()
+            Thread.sleep(5)
+        }
+        // One still running after the cap is cancelled before the test fails
+        // by name: left, it would call into a context already gone during
+        // the next test, M1's failure with the blame moved (1.14's second
+        // review of fixes, n7).
+        val left = running()
+        if (left.isNotEmpty()) {
+            left.forEach { it.cancel() }
+            val cancelledUntil = System.currentTimeMillis() + 5_000
+            while (running().isNotEmpty() && System.currentTimeMillis() < cancelledUntil) {
+                main.idle()
+                Thread.sleep(5)
+            }
+        }
+        check(left.isEmpty()) { "a send this test started outlived it: $left" }
     }
 
     /**
@@ -205,6 +240,7 @@ abstract class ScreenTest {
                 pm.setApplicationIcon(pkg, ShapeDrawable(OvalShape()).apply { paint.color = colour })
             }
         }
+        shownFontScale = fontScale
         compose.setContent {
             val density = LocalDensity.current
             // The choice the screen is drawn in. A picture pins the colours of
@@ -235,8 +271,26 @@ abstract class ScreenTest {
         AppScaffold(state, vm)
     }
 
-    /** Compares the screen with app/src/test/screenshots/[name].png. */
-    fun snap(name: String) = compose.onRoot().captureRoboImage(path(name), roborazziOptions = OPTIONS)
+    private var shownFontScale = 1f
+
+    /** Compares the screen with app/src/test/screenshots/[name].png - and at
+     *  the default text size, first holds every row's supporting text to
+     *  three lines (SUMMARY_TAG). */
+    fun snap(name: String) {
+        if (shownFontScale == 1f) {
+            val long = summaryLines().filter { it.second > 3 }
+            assertTrue("$name: supporting text past three lines: $long", long.isEmpty())
+        }
+        compose.onRoot().captureRoboImage(path(name), roborazziOptions = OPTIONS)
+    }
+
+    /** Each row's supporting text on screen now, with its line count. */
+    fun summaryLines(): List<Pair<String, Int>> =
+        compose.onAllNodesWithTag(SUMMARY_TAG, useUnmergedTree = true).fetchSemanticsNodes().mapNotNull { node ->
+            val laid = mutableListOf<TextLayoutResult>()
+            node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(laid)
+            laid.firstOrNull()?.let { it.layoutInput.text.text to it.lineCount }
+        }
 
     /** The same, for a dialog - which is a window of its own, over the screen. */
     @OptIn(ExperimentalRoborazziApi::class)

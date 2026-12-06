@@ -9,7 +9,6 @@ import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
-import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnsweringMachine
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.CallButton
@@ -22,11 +21,11 @@ import com.khaledhassan.joseph.capture.AudioAccess
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.capture.DebugNotificationCleaner
 import com.khaledhassan.joseph.capture.RecordingMode
-import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.playback.BothEarsSetting
 import com.khaledhassan.joseph.playback.PlayThrough
 import com.khaledhassan.joseph.playback.PlayThroughSetting
 import com.khaledhassan.joseph.recorder.DaemonClient
+import com.khaledhassan.joseph.recorder.SettingsSync
 import com.khaledhassan.joseph.recordings.FileNames
 import com.khaledhassan.joseph.recordings.MonoCallsSetting
 import com.khaledhassan.joseph.recordings.QualitySetting
@@ -414,7 +413,7 @@ internal class SettingsActions(
         state.update { it.copy(monoCalls = on) }
         actions.run(Action.TELL_RECORDER) {
             if (!CaptureDaemon.setCallForm(app)) {
-                log.say("the recorder will pick up mono or stereo when it next restarts")
+                log.say("the recorder will pick up mono or stereo ${SettingsSync.NEXT_CHECK}")
             }
         }
     }

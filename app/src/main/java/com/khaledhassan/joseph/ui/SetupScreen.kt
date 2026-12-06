@@ -643,9 +643,11 @@ private fun ConnectionCard(state: UiState, vm: MainViewModel) {
             } else {
                 // Both switches on but the session did not open - rarer.
                 // What the last connect found decides the words (#140):
-                // adbd turned Joseph's key away, or nothing on this phone
+                // adbd turned Joseph's key away; nothing on this phone
                 // answered as Wireless debugging - the look and the loopback
-                // probe both found no adbd (AdbdFinder).
+                // probe both found no adbd (AdbdFinder); or what answered was
+                // not shown to be the phone's shell (UNPROVED, 1.14). The
+                // last two have one remedy: Wireless debugging off and on.
                 val usbHidden = state.usbDebugging == GlobalSettings.Reading.UNKNOWN
                 when (state.connectOutcome) {
                     AdbTransport.ConnectOutcome.REFUSED -> {
@@ -664,12 +666,15 @@ private fun ConnectionCard(state: UiState, vm: MainViewModel) {
                             CopySetupReport(vm)
                         }
                     }
-                    AdbTransport.ConnectOutcome.NOT_FOUND -> {
+                    AdbTransport.ConnectOutcome.NOT_FOUND, AdbTransport.ConnectOutcome.UNPROVED -> {
                         Text(
-                            if (usbHidden) {
-                                stringResource(R.string.setup_wireless_debugging_is_on_but_2)
-                            } else {
-                                stringResource(R.string.setup_both_switches_are_on_but_2)
+                            when {
+                                state.connectOutcome == AdbTransport.ConnectOutcome.UNPROVED && usbHidden ->
+                                    stringResource(R.string.setup_wireless_debugging_is_on_but_unproved)
+                                state.connectOutcome == AdbTransport.ConnectOutcome.UNPROVED ->
+                                    stringResource(R.string.setup_both_switches_are_on_but_unproved)
+                                usbHidden -> stringResource(R.string.setup_wireless_debugging_is_on_but_2)
+                                else -> stringResource(R.string.setup_both_switches_are_on_but_2)
                             },
                             style = MaterialTheme.typography.bodyMedium,
                         )

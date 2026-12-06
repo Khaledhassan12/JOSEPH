@@ -51,7 +51,8 @@
     <string name="aftercall_new_message">رسالة جديدة</string>
     <string name="aftercall_no_audio">مفيش صوت للمكالمة اتسجل. بعض الموبايلات مابتسمحش بتسجيل المكالمات.</string>
     <string name="aftercall_no_sound_came_through_in">" مفيش صوت في اللي اتسجل."</string>
-    <string name="aftercall_no_sound_came_through_this">%1$s، %2$s%3$s. مفيش صوت اتسجل. ده بيحصل في المكالمات عبر الواي فاي، وفي بعض الموبايلات دايمًا. شغّل الفحص الذاتي علشان تتأكد من الموبايل ده.</string>
+    <string name="aftercall_no_sound_came_through_this">%1$s، %2$s%3$s. مفيش صوت اتسجل. ده بيحصل في المكالمات عبر الواي فاي، وفي بعض الموبايلات دايمًا%4$s. شغّل الفحص الذاتي علشان تتأكد من الموبايل ده.</string>
+    <string name="aftercall_phone_calls_in_mono_may">؛ وفي الحالة دي، مكالمات التليفون بصوت واحد (الإعدادات، حل المشاكل) ممكن ترجّع الصوت</string>
     <string name="aftercall_oldest_unsaved_recordings_removed">اتمسحت أقدم تسجيلات ما اتحفظتش</string>
     <string name="aftercall_open_joseph_to_delete_this">افتح Joseph علشان تحذف التسجيل ده.</string>
     <string name="aftercall_outgoing_call">مكالمة صادرة</string>
@@ -80,6 +81,7 @@
     <string name="answercontroller_nothing_was_recorded_try_again">ماتسجلش حاجة. جرّب تاني.</string>
     <string name="answercontroller_record_a_greeting_first">سجّل ترحيب الأول</string>
     <string name="answercontroller_run_the_checks_below_first">شغّل الفحوصات اللي تحت الأول</string>
+    <string name="answercontroller_this_phone_failed_the_checks">الموبايل ده فشل في الفحوصات اللي تحت</string>
     <string name="answercontroller_that_number_cannot_be_dialled">الرقم ده مايتطلبش</string>
     <string name="answercontroller_that_was_too_short_for">ده قصير أوي للترحيب. جرّب تاني.</string>
     <string name="answercontroller_the_answering_machine_s_checks">فحوصات الرد الآلي محتاجة المسجّل شغّال</string>
@@ -101,9 +103,11 @@
     <string name="answercontroller_the_recorder_does_not_have">المسجّل لسه معندوش الترحيب بتاعك، جرّب تاني بعد لحظة</string>
     <string name="answercontroller_the_recorder_no_longer_has">المسجّل مابقاش عنده مكالمة الاختبار دي</string>
     <string name="answercontroller_the_recorder_restarted_so_no">المسجّل اتعاد تشغيله، فمفيش مكالمة اختبار مجهّزة دلوقتي</string>
-    <string name="answercontroller_the_recorder_will_drop_the">المسجّل هيشيل الترحيب لما يتعاد تشغيله</string>
-    <string name="answercontroller_the_recorder_will_get_the">المسجّل هياخد الترحيب الجديد لما يتعاد تشغيله</string>
-    <string name="answercontroller_the_recorder_will_pick_up">المسجّل هيفعّل الرد الآلي لما يتعاد تشغيله</string>
+    <string name="answercontroller_the_recorder_will_drop_the">المسجّل هيشيل الترحيب في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
+    <string name="answercontroller_the_recorder_will_get_the">المسجّل هياخد الترحيب الجديد في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
+    <string name="answercontroller_the_recorder_will_get_the_new_next_check">المسجّل هياخد الترحيب الجديد في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
+    <string name="answercontroller_the_recorder_will_get_the_new_when_on">المسجّل هياخد الترحيب الجديد أول ما الرد الآلي يتشغّل</string>
+    <string name="answercontroller_the_recorder_will_pick_up">المسجّل هيفعّل الرد الآلي في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
     <string name="answercontroller_the_test_call_is_still">مكالمة الاختبار لسه شغّالة؛ هنقرا النتيجة لما الشاشة دي تتفتح</string>
     <string name="answercontroller_this_phone_or_carrier_does">الموبايل أو شركة الاتصالات مابيقبلوش التغيير ده</string>
     <string name="answercontroller_unchanged_error">ماقدرناش نقرا تحويل المكالمات في الموبايل، فماتغيّرش حاجة</string>
@@ -822,9 +826,9 @@
     <string name="settingsactions_recordings_will_be_saved_to">التسجيلات هتتحفظ في المجلد اللي اخترته</string>
     <string name="settingsactions_recordings_will_go_to_the">التسجيلات هتروح لمجلد Recordings العادي</string>
     <string name="settingsactions_the_answering_machine_is_off">الرد الآلي اتقفل كمان: لأنه محتاج التتبع الدقيق للمكالمات</string>
-    <string name="settingsactions_the_recorder_will_pick_up">المسجّل هياخد التتبع الدقيق للمكالمات لما يتعاد تشغيله</string>
-    <string name="settingsactions_the_recorder_will_pick_up_2">المسجّل هياخد تطبيقات المراسلة لما يتعاد تشغيله</string>
-    <string name="settingsactions_the_recorder_will_pick_up_3">المسجّل هياخد الجودة لما يتعاد تشغيله</string>
+    <string name="settingsactions_the_recorder_will_pick_up">المسجّل هياخد التتبع الدقيق للمكالمات في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
+    <string name="settingsactions_the_recorder_will_pick_up_2">المسجّل هياخد تطبيقات المراسلة في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
+    <string name="settingsactions_the_recorder_will_pick_up_3">المسجّل هياخد الجودة في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
     <string name="settingsactions_this_phone_has_no_page">الموبايل ده مفيهوش صفحة تسمح بيها</string>
 
     <!-- settingsbar -->
@@ -1179,6 +1183,8 @@
     <string name="setup_wireless_debugging_answers_but_turns">التصحيح اللاسلكي بيرد، بس بيرفض Joseph، زي ما بيحصل لما الاقتران يتمسح. اقترن تاني، ومفيش حاجة تانية بتضيع.</string>
     <string name="setup_wireless_debugging_is_on_but_2">التصحيح اللاسلكي شغال، بس مفيش حاجة في الموبايل بتبقى بترد كتصحيح لاسلكي. من الإعدادات، اقفل التصحيح اللاسلكي وافتحه تاني، وتأكد إن تصحيح USB شغال - Joseph بيتوصل وانت هناك - وبعدين ارجع.</string>
     <string name="setup_both_switches_are_on_but_2">الاتنين شغالين، بس مفيش حاجة في الموبايل بتبقى بترد كتصحيح لاسلكي. من الإعدادات، اقفل التصحيح اللاسلكي وافتحه تاني - Joseph بيتوصل وانت هناك - وبعدين ارجع.</string>
+    <string name="setup_wireless_debugging_is_on_but_unproved">التصحيح اللاسلكي شغال، بس Joseph ما قدرش يتأكد إن اللي بيرد عليه هو شل الموبايل نفسه. من الإعدادات، اقفل التصحيح اللاسلكي وافتحه تاني - Joseph بيتوصل وانت هناك - وبعدين ارجع.</string>
+    <string name="setup_both_switches_are_on_but_unproved">الاتنين شغالين، بس Joseph ما قدرش يتأكد إن اللي بيرد كتصحيح لاسلكي هو شل الموبايل نفسه. من الإعدادات، اقفل التصحيح اللاسلكي وافتحه تاني - Joseph بيتوصل وانت هناك - وبعدين ارجع.</string>
     <string name="settings_debugging_port_5555_is_closed_3">%1$s مقفول طول ما التصحيح مقفول. كمبيوتر أو تطبيق تاني فتحه: بيفتح مع التصحيح لحد إعادة التشغيل، فـ Joseph بيشتغل تاني بواي فاي أو من غيره</string>
     <string name="settings_debugging_port_5555_is_open_2">%1$s مفتوح لأي شبكة الموبايل بيدخلها. كمبيوتر أو تطبيق تاني فتحه: بيفضل مفتوح لحد إعادة التشغيل، وJoseph بيشتغل من خلاله من غير واي فاي</string>
     <string name="settings_port_words_number">منفذ التصحيح %1$d</string>

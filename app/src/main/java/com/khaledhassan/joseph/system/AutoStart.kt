@@ -137,6 +137,9 @@ internal object AutoStart {
     fun label(context: Context): String =
         labelFor(candidate(context)?.component?.packageName) ?: Strings.get(R.string.autostart_the_app_s_start_up)
 
+    /** [label] where the screen's own name is not known: the summary a test reads it by. */
+    internal const val ANY_LABEL = "the app's start-up settings"
+
     /** The screen's own name, or null for one whose name is not known here. */
     internal fun labelFor(pkg: String?): String? = when (pkg) {
         "com.hihonor.systemmanager", "com.huawei.systemmanager" -> Strings.get(R.string.autostart_app_launch)

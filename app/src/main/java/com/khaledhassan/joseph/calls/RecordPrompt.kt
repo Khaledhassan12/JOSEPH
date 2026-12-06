@@ -14,11 +14,10 @@ import android.os.VibratorManager
 import android.util.Log
 import androidx.core.content.edit
 import com.khaledhassan.joseph.Prefs
-import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.RecordPromptActivity
+import com.khaledhassan.joseph.calls.AfterCall.silenced
 import com.khaledhassan.joseph.capture.CallMonitorService
 import com.khaledhassan.joseph.hex
-import com.khaledhassan.joseph.language.Strings
 import java.security.SecureRandom
 
 /**
@@ -148,7 +147,7 @@ object RecordPrompt {
             // window opens. Not with the button over the call, which stays.
             .apply {
                 if (overTheCall) {
-                    setGroup(QUIET_GROUP).setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
+                    silenced(QUIET_GROUP)
                 } else {
                     setFullScreenIntent(fullScreen(context, incoming, ticket, app), true)
                 }
@@ -329,8 +328,9 @@ object RecordPrompt {
             intent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
+        // The icon as the deprecated int form made it (AOSP Notification.java).
         return Notification.Action.Builder(
-            android.R.drawable.ic_btn_speak_now, label, pending,
+            android.graphics.drawable.Icon.createWithResource("", android.R.drawable.ic_btn_speak_now), label, pending,
         ).build()
     }
 }

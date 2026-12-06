@@ -587,7 +587,7 @@ fun SettingsScreen(
                 row {
                     SettingsRow(
                         title = stringResource(R.string.settings_survive_a_restart),
-                        summary = Strings.get(R.string.settings_allow_joseph_in_so_it, autoStart),
+                        summary = surviveSummary(autoStart),
                         icon = Icons.Filled.Refresh,
                         onClick = { AutoStart.open(context) },
                         modifier = Modifier.bringIntoViewRequester(background),
@@ -596,6 +596,9 @@ fun SettingsScreen(
             }
             // For a phone whose calls come out with only its owner's voice
             // (issue #145): off is how every call was recorded before 1.13.
+            // Not offered for the answering machine: a Redmi's owner wrote
+            // that it worked once this was on, then that a message was still
+            // silent (discussion #74, 2026-12-01 and 12-03; ARCHITECTURE).
             // See MonoCallsSetting for why it is a choice.
             row {
                 SwitchRow(
@@ -713,6 +716,12 @@ private fun playThroughDetail(playThrough: PlayThrough): String = when (playThro
     PlayThrough.LOUDSPEAKER_AND_EAR -> Strings.get(R.string.settings_hold_the_phone_to_your)
     PlayThrough.EARPIECE -> Strings.get(R.string.settings_never_moves_to_the_loudspeaker)
 }
+
+/** Survive a restart's line, in the phone's own name for the screen it opens
+ *  (AutoStart.label) - the longest, "the app's start-up settings", within
+ *  three lines too (SettingsLinesTest). */
+internal fun surviveSummary(autoStart: String): String =
+    Strings.get(R.string.settings_allow_joseph_in_so_it, autoStart)
 
 /**
  * Why a switch that needs notification access was not turned on
@@ -875,11 +884,18 @@ internal fun rulesSentence(state: UiState): RulesSummary {
  *
  * Every line names the port's own number ([UiState.portNumber]): since 1.11
  * JemRec's is one picked for this phone, not 5555, and someone else's can be
- * any. Before a port exists, no number: "a debugging port".
+ * any. Before a port exists, no number: "a debugging port". Since 1.14 "Port
+ * 62817", not "Debugging port 62817": the row is under the Debugging heading,
+ * and the word took a line in Deck's type.
+ *
+ * Each within Material's three lines at 360 dp in every look, the number at
+ * its longest (SettingsLinesTest): they ran to seven before 1.14. What that left out is
+ * in the manual's Start without Wi-Fi section - that the Wi-Fi which closes
+ * the port is one that allows Wireless debugging, and that JemRec starts over
+ * someone else's port with no Wi-Fi.
  */
 internal fun startWithoutWifiSummary(state: UiState): String {
-    val port = portWords(state.portNumber)
-    val portFirst = port.replaceFirstChar { it.uppercase() }
+    val port = portName(state.portNumber)
     val theirs = state.portSet && !state.portOurs
     return when {
         !state.startWithoutWifi && state.portSet && state.portOurs && state.portCloseFailed ->

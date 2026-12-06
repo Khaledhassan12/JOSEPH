@@ -17,11 +17,17 @@ internal object PortOp : DiagOp {
         val readStart = System.nanoTime()
         val configured = sw.configuredPort()
         val readMs = (System.nanoTime() - readStart) / 1_000_000.0
+        val port = (configured as? com.khaledhassan.joseph.recorder.StartWithoutWifi.PortReading.Set)?.port
+        val said = when (configured) {
+            is com.khaledhassan.joseph.recorder.StartWithoutWifi.PortReading.Set -> configured.port.toString()
+            com.khaledhassan.joseph.recorder.StartWithoutWifi.PortReading.NotSet -> "unset"
+            com.khaledhassan.joseph.recorder.StartWithoutWifi.PortReading.Unknown -> "unknown"
+        }
         report(
             appContext, "port",
-            "switch=${sw.enabled(appContext)} configured=$configured " +
+            "switch=${sw.enabled(appContext)} configured=$said " +
                 "(getprop ${"%.1f".format(java.util.Locale.ROOT, readMs)} ms) " +
-                "own=${sw.ownPort(appContext)} answers=${configured?.takeIf { it > 0 }?.let(sw::answers)} " +
+                "own=${sw.ownPort(appContext)} answers=${port?.takeIf { it > 0 }?.let(sw::answers)} " +
                 "ours=${sw.isOurs(appContext)} armed=${sw.armedThisBoot(appContext)} " +
                 "failed=${sw.failedThisBoot(appContext)} step=${sw.step(appContext)} " +
                 "due now=${CaptureDaemon.portChangeDue(appContext)}",

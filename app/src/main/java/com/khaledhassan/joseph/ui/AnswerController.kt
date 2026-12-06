@@ -3,7 +3,6 @@ package com.khaledhassan.joseph.ui
 import android.app.Application
 import android.media.AudioTrack
 import android.util.Log
-import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnswerConditions
 import com.khaledhassan.joseph.answering.AnswerDiagnostics
 import com.khaledhassan.joseph.answering.AnsweringMachine
@@ -11,9 +10,9 @@ import com.khaledhassan.joseph.answering.EmergencyPause
 import com.khaledhassan.joseph.answering.Greeting
 import com.khaledhassan.joseph.calls.CallTracking
 import com.khaledhassan.joseph.capture.CaptureDaemon
-import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.DaemonClient
 import com.khaledhassan.joseph.recorder.DaemonClient.TestArming
+import com.khaledhassan.joseph.recorder.SettingsSync
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -86,7 +85,9 @@ data class AnswerUi(
     val blocked: String?
         get() = when {
             stageOne == null -> Strings.get(R.string.answercontroller_run_the_checks_below_first)
-            !stageOne.possible -> stageOne.problem
+            // Which check failed is on the Checks row below, in full: said
+            // here too, it took four lines of a switch row (1.14).
+            !stageOne.possible -> Strings.get(R.string.answercontroller_this_phone_failed_the_checks)
             !callTracking -> Strings.get(R.string.answercontroller_needs_exact_call_tracking_in)
             greetingSeconds == null -> Strings.get(R.string.answercontroller_record_a_greeting_first)
             else -> null
@@ -267,10 +268,17 @@ class AnswerController(
 
     /** The machine's settings sent to the recorder: told if they did not
      *  reach it, when [asked] by a tap here; only logged otherwise (the
-     *  checks run on opening, a take whose upload was told already). */
-    private fun push(asked: Boolean = true, on: CoroutineScope = scope) {
-        on.launch {
-            if (!CaptureDaemon.setAnswering(app)) {
+     *  checks run on opening, a take whose upload was told already). Past
+     *  the screen: a send can wait for another's (DaemonClient's
+     *  settingSends), and Joseph closed from Recents meanwhile took the
+     *  waiting send with it (1.14's review round 2). */
+    private fun push(asked: Boolean = true) {
+        outliving.launch {
+            // The greeting first, as every push sends them: with the machine
+            // off it is not kept in step (SettingsSync.stale), so switched on
+            // the recorder has it before it can play it.
+            val synced = !AnsweringMachine.enabled(app) || CaptureDaemon.syncGreeting(app)
+            if (!CaptureDaemon.setAnswering(app) || !synced) {
                 val words = Strings.get(R.string.answercontroller_the_recorder_will_pick_up)
                 if (asked) told(words) else say(words)
             }
@@ -449,10 +457,19 @@ class AnswerController(
                 // screen, which showed it in red as a fault of the greeting -
                 // it is saved, and shown - and kept it after the recorder,
                 // restarted, had it.
-                if (!sent) tell(Strings.get(R.string.answercontroller_the_recorder_will_get_the))
+                // On, the keep-alive sends it again; off, it is sent as the
+                // machine is switched on (push), not kept in step before.
+                if (!sent) {
+                    tell(
+                        Strings.get(
+                            if (AnsweringMachine.enabled(app)) R.string.answercontroller_the_recorder_will_get_the_new_next_check
+                            else R.string.answercontroller_the_recorder_will_get_the_new_when_on,
+                        ),
+                    )
+                }
                 // Told once: a recorder that missed the greeting misses the
-                // settings too. Past the screen, as the take is.
-                push(asked = sent, on = outliving)
+                // settings too.
+                push(asked = sent)
             }
             // Not sent - the recorder restarted, a socket cut, the wait out:
             // no word of the voice, which "Nothing was heard" blamed.
@@ -616,12 +633,14 @@ class AnswerController(
         Greeting.delete(app)
         AnsweringMachine.setEnabled(app, false)
         _state.update { it.copy(greetingSeconds = null, enabled = false) }
-        scope.launch {
+        // Past the screen, as push is.
+        outliving.launch {
             val dropped = CaptureDaemon.syncGreeting(app)
             val off = CaptureDaemon.setAnswering(app)
-            // Missed, the recorder keeps the deleted greeting until it next
-            // takes JemRec's settings - at its next start (Revive's
-            // pushMode). It answers no call meanwhile: the app gives it no
+            // Missed, the recorder keeps the deleted greeting until the next
+            // keep-alive run drops it (SettingsSync: a greeting gone is
+            // compared with the machine off too) or its next start
+            // (pushMode). It answers no call meanwhile: the app gives it no
             // go-ahead without a greeting (AnsweringMachine.decide).
             if (!dropped || !off) tell(Strings.get(R.string.answercontroller_the_recorder_will_drop_the))
         }
@@ -990,12 +1009,14 @@ class AnswerController(
         reportToClipboard(app, Strings.get(R.string.answercontroller_joseph_answering_machine_report), text)
     }
 
-    private companion object {
+    internal companion object {
         /** How often a take being recorded looks for a call. */
         private const val CALL_LOOK_MS = 500L
 
-        /** For what has to reach the recorder after the screen is gone. */
-        val outliving = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        /** For what has to reach the recorder after the screen is gone.
+         *  The screen tests let each test's sends end before the next
+         *  (ScreenTest.stopViewModels). */
+        internal val outliving = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
         const val TAG = "JemRec"
         /** The recorder's three seconds to answer a test, its wait of up to
