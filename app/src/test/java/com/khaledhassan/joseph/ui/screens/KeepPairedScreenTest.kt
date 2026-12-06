@@ -103,7 +103,8 @@ class KeepPairedScreenTest : ScreenTest() {
     @Test fun theSummarySaysWhatAndroidDoesAsTheSwitchStands() {
         val on = Fixtures.ready().copy(pairingKept = true)
         assertEquals(
-            "Keeps every pairing and allowed computer. Off drops old ones at once",
+            "No pairing is forgotten - nor a computer you allowed for USB debugging. " +
+                "Turned off, one older than Android's limit goes at once",
             keepPairedSummary(on),
         )
         assertEquals(

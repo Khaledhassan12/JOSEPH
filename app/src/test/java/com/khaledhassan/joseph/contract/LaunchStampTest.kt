@@ -15,7 +15,7 @@ import org.junit.Test
  */
 class LaunchStampTest {
 
-    private val launcher = Repo.code(Repo.text("app/src/main/java/com/jemcik/jemrec/recorder/DaemonLauncher.kt"), kotlin = true)
+    private val launcher = Repo.code(Repo.text("app/src/main/java/com/khaledhassan/joseph/recorder/DaemonLauncher.kt"), kotlin = true)
 
     /** Where each write of [field] starts: not its declaration, nor a test. */
     private fun writes(field: String) =

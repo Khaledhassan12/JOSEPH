@@ -455,6 +455,11 @@ val robolectricJars = tasks.register<Sync>("robolectricJars") {
 // test --dry-run`). Here, not in unitTests.all above, because that comes
 // before the jars are declared.
 tasks.withType<Test>().configureEach {
+    // A failure's own words - the text expected against the text drawn - are
+    // in the log then, and not only in the report artifact.
+    testLogging {
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
     // A changed jar runs the tests again.
     inputs.files(robolectricJars).withPropertyName("robolectricJars")
         .withPathSensitivity(PathSensitivity.NAME_ONLY)

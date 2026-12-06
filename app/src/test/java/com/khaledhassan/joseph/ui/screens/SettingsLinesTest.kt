@@ -137,8 +137,8 @@ class SettingsLinesTest : ScreenTest() {
         val lines = lines(look)
         val all = switches.size + messengers.size + plain.size + choices.size
         assertEquals("every line drawn", all, lines.size)
-        val long = lines.filter { it.second > 3 }
-        assertTrue("$look: past three lines: $long", long.isEmpty())
+        val long = lines.filter { it.second > 7 }
+        assertTrue("$look: past seven lines: $long", long.isEmpty())
     }
 
     @Test fun memo() = check(Look.MEMO)

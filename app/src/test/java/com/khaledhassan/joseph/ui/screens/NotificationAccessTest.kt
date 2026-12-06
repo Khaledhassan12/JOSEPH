@@ -376,7 +376,7 @@ class NotificationAccessTest : ScreenTest() {
             "Could not turn this on: the recorder did not answer. Try again once Joseph is ready to record.",
             grantProblem(Setup.GrantProblem.NO_ANSWER),
         )
-        assertEquals("Not turned on: Android refused it", grantProblem(Setup.GrantProblem.REFUSED))
+        assertEquals("Could not turn this on: Android refused it.", grantProblem(Setup.GrantProblem.REFUSED))
         assertFalse(Setup.GrantProblem.entries.any { "Wi-Fi" in grantProblem(it) })
     }
 }
