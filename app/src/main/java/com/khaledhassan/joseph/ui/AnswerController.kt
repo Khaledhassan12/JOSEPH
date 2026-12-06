@@ -3,6 +3,7 @@ package com.khaledhassan.joseph.ui
 import android.app.Application
 import android.media.AudioTrack
 import android.util.Log
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnswerConditions
 import com.khaledhassan.joseph.answering.AnswerDiagnostics
 import com.khaledhassan.joseph.answering.AnsweringMachine
@@ -10,6 +11,7 @@ import com.khaledhassan.joseph.answering.EmergencyPause
 import com.khaledhassan.joseph.answering.Greeting
 import com.khaledhassan.joseph.calls.CallTracking
 import com.khaledhassan.joseph.capture.CaptureDaemon
+import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.DaemonClient
 import com.khaledhassan.joseph.recorder.DaemonClient.TestArming
 import com.khaledhassan.joseph.recorder.SettingsSync

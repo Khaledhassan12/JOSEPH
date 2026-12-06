@@ -15,8 +15,10 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.Prefs
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.capture.AfterCallReceiver
 import com.khaledhassan.joseph.capture.AudioCheck
+import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.minutesSeconds
 import com.khaledhassan.joseph.recordings.DeleteResult
 import com.khaledhassan.joseph.recordings.FileNames

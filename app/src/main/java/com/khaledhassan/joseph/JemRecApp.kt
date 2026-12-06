@@ -4,6 +4,7 @@ import android.app.Application
 import android.util.Log
 import androidx.compose.foundation.ComposeFoundationFlags
 import androidx.compose.foundation.ExperimentalFoundationApi
+import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.BackgroundKill
 
 /**

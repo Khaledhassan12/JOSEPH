@@ -14,10 +14,12 @@ import android.os.VibratorManager
 import android.util.Log
 import androidx.core.content.edit
 import com.khaledhassan.joseph.Prefs
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.RecordPromptActivity
 import com.khaledhassan.joseph.calls.AfterCall.silenced
 import com.khaledhassan.joseph.capture.CallMonitorService
 import com.khaledhassan.joseph.hex
+import com.khaledhassan.joseph.language.Strings
 import java.security.SecureRandom
 
 /**

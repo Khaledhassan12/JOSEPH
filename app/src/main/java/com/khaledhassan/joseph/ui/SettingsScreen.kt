@@ -895,7 +895,8 @@ internal fun rulesSentence(state: UiState): RulesSummary {
  * someone else's port with no Wi-Fi.
  */
 internal fun startWithoutWifiSummary(state: UiState): String {
-    val port = portName(state.portNumber)
+    val port = portWords(state.portNumber)
+    val portFirst = port.replaceFirstChar { it.uppercase() }
     val theirs = state.portSet && !state.portOurs
     return when {
         !state.startWithoutWifi && state.portSet && state.portOurs && state.portCloseFailed ->

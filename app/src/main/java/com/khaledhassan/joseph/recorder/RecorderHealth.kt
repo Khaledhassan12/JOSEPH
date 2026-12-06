@@ -7,12 +7,15 @@ import android.util.Log
 import androidx.core.content.edit
 import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.Prefs
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.AfterCall.silenced
 import com.khaledhassan.joseph.capture.CaptureDaemon
+import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.system.AdbdState
 import com.khaledhassan.joseph.system.GlobalSettings
+import com.khaledhassan.joseph.widget.JosephWidgets
 
 /**
  * Says so when the recorder is down, instead of leaving the user to find out.

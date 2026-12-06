@@ -357,10 +357,10 @@ object AnswerDiagnostics {
             if (types.isEmpty()) return@mapNotNull null
             val on = if (types.size == 1) types[0] else types.dropLast(1).joinToString(", ") + " and " + types.last()
             when (v) {
-                Verdict.WORKS -> Strings.get(R.string.answerdiagnostics_works_on, type)
-                Verdict.LIKELY -> Strings.get(R.string.answerdiagnostics_very_likely_works_on, type)
-                Verdict.FAILS -> Strings.get(R.string.answerdiagnostics_does_not_work_on, type)
-                Verdict.INCONCLUSIVE -> Strings.get(R.string.answerdiagnostics_test_on_did_not_finish, type)
+                Verdict.WORKS -> Strings.get(R.string.answerdiagnostics_works_on, on)
+                Verdict.LIKELY -> Strings.get(R.string.answerdiagnostics_very_likely_works_on, on)
+                Verdict.FAILS -> Strings.get(R.string.answerdiagnostics_does_not_work_on, on)
+                Verdict.INCONCLUSIVE -> Strings.get(R.string.answerdiagnostics_test_on_did_not_finish, on)
             }
         }.joinToString("; ")
     }

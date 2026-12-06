@@ -104,11 +104,11 @@
     <string name="answercontroller_the_recorder_does_not_have">the recorder does not have your greeting yet - try again in a moment</string>
     <string name="answercontroller_the_recorder_no_longer_has">the recorder no longer has this test call</string>
     <string name="answercontroller_the_recorder_restarted_so_no">the recorder restarted, so no test call is armed now</string>
-    <string name="answercontroller_the_recorder_will_drop_the">the recorder will drop the greeting at Joseph's next check, usually within 15 minutes</string>
-    <string name="answercontroller_the_recorder_will_get_the">the recorder will get the new greeting at Joseph's next check, usually within 15 minutes</string>
-    <string name="answercontroller_the_recorder_will_get_the_new_next_check">the recorder will get the new greeting at Joseph's next check, usually within 15 minutes</string>
+    <string name="answercontroller_the_recorder_will_drop_the">the recorder will drop the greeting at Joseph\'s next check, usually within 15 minutes</string>
+    <string name="answercontroller_the_recorder_will_get_the">the recorder will get the new greeting at Joseph\'s next check, usually within 15 minutes</string>
+    <string name="answercontroller_the_recorder_will_get_the_new_next_check">the recorder will get the new greeting at Joseph\'s next check, usually within 15 minutes</string>
     <string name="answercontroller_the_recorder_will_get_the_new_when_on">the recorder will get the new greeting once the answering machine is on</string>
-    <string name="answercontroller_the_recorder_will_pick_up">the recorder will pick up the answering machine at Joseph's next check, usually within 15 minutes</string>
+    <string name="answercontroller_the_recorder_will_pick_up">the recorder will pick up the answering machine at Joseph\'s next check, usually within 15 minutes</string>
     <string name="answercontroller_the_test_call_is_still">the test call is still going on; how it went is read when this screen next opens</string>
     <string name="answercontroller_this_phone_or_carrier_does">this phone or carrier does not take this change</string>
     <string name="answercontroller_unchanged_error">the phone\'s forwarding could not be read, so nothing was changed</string>
@@ -827,9 +827,9 @@
     <string name="settingsactions_recordings_will_be_saved_to">recordings will be saved to the folder you chose</string>
     <string name="settingsactions_recordings_will_go_to_the">recordings will go to the standard Recordings folder</string>
     <string name="settingsactions_the_answering_machine_is_off">the answering machine is off too: it needs exact call tracking</string>
-    <string name="settingsactions_the_recorder_will_pick_up">the recorder will pick up exact call tracking at Joseph's next check, usually within 15 minutes</string>
-    <string name="settingsactions_the_recorder_will_pick_up_2">the recorder will pick up the messenger apps at Joseph's next check, usually within 15 minutes</string>
-    <string name="settingsactions_the_recorder_will_pick_up_3">the recorder will pick up the quality at Joseph's next check, usually within 15 minutes</string>
+    <string name="settingsactions_the_recorder_will_pick_up">the recorder will pick up exact call tracking at Joseph\'s next check, usually within 15 minutes</string>
+    <string name="settingsactions_the_recorder_will_pick_up_2">the recorder will pick up the messenger apps at Joseph\'s next check, usually within 15 minutes</string>
+    <string name="settingsactions_the_recorder_will_pick_up_3">the recorder will pick up the quality at Joseph\'s next check, usually within 15 minutes</string>
     <string name="settingsactions_this_phone_has_no_page">This phone has no page to allow it on</string>
 
     <!-- settingsbar -->
@@ -1152,8 +1152,8 @@
     <string name="setup_wireless_debugging_answers_but_turns">Wireless debugging answers, but turns Joseph away, as it does once a pairing is deleted. Pair again; nothing else is lost.</string>
     <string name="setup_wireless_debugging_is_on_but_2">Wireless debugging is on, but nothing on this phone answers for Wireless debugging. In Settings, turn Wireless debugging off and on again, and check that USB debugging is on - Joseph connects while you are there - then come back.</string>
     <string name="setup_both_switches_are_on_but_2">Both switches are on, but nothing on this phone answers for Wireless debugging. In Settings, turn Wireless debugging off and on again - Joseph connects while you are there - then come back.</string>
-    <string name="setup_wireless_debugging_is_on_but_unproved">Wireless debugging is on, but Joseph could not confirm that what answers for it is this phone's own. In Settings, turn Wireless debugging off and on again - Joseph connects while you are there - then come back.</string>
-    <string name="setup_both_switches_are_on_but_unproved">Both switches are on, but Joseph could not confirm that what answers for Wireless debugging is this phone's own. In Settings, turn Wireless debugging off and on again - Joseph connects while you are there - then come back.</string>
+    <string name="setup_wireless_debugging_is_on_but_unproved">Wireless debugging is on, but Joseph could not confirm that what answers for it is this phone\'s own. In Settings, turn Wireless debugging off and on again - Joseph connects while you are there - then come back.</string>
+    <string name="setup_both_switches_are_on_but_unproved">Both switches are on, but Joseph could not confirm that what answers for Wireless debugging is this phone\'s own. In Settings, turn Wireless debugging off and on again - Joseph connects while you are there - then come back.</string>
     <string name="settings_debugging_port_5555_is_closed_3">%1$s is closed while debugging is off. A computer or another app opened it: it opens with debugging until a restart, so Joseph turns back on with or without Wi-Fi</string>
     <string name="settings_debugging_port_5555_is_open_2">%1$s is open to any network the phone joins. A computer or another app opened it: it stays open until a restart, and Joseph starts over it with no Wi-Fi</string>
     <string name="settings_port_words_number">debugging port %1$d</string>
