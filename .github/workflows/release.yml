@@ -261,9 +261,9 @@ jobs:
           # site and SETUP.md give users to check against. Signed by another,
           # it would install over nothing already installed, and F-Droid,
           # which checks the developer's signature, would refuse it.
-          EXPECTED=50aeab3630f0198ea3845db51413b1ad29582f78240fa2df6fe55ba8537afdf8
+          EXPECTED=4bf811ddb26b2a4b459a2d87be7d985a7b09fb012fcc8dc93d4ce9886f78a3ae
           if ! grep -qi "certificate SHA-256 digest: $EXPECTED" <<<"$CERTS"; then
-            echo "::error::$APK is not signed with JemRec's key (SHA-256 $EXPECTED). Is the keystore secret the right one?"
+            echo "::error::$APK is not signed with Joseph's key (SHA-256 $EXPECTED). Is the keystore secret the right one?"
             exit 1
           fi
           echo "APK=$APK" >> "$GITHUB_ENV"
@@ -275,18 +275,35 @@ jobs:
           mkdir -p dist
           cp "$APK" "dist/joseph-${VERSION}.apk"
 
+      # The notes are written by hand and reviewed before the release: the file
+      # release-notes/<tag>.md at the released commit. No generated or
+      # placeholder body is ever public: the release is made as a draft with
+      # those notes, the signed APK is attached and checked, and only then
+      # is it published.
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # The release may already exist, which is the normal case when it was
-          # made with the web UI's "Create a new release" button. So this
-          # creates one only when it is missing. For a merge, this is also where
-          # the tag is made, on the commit just built. --target is ignored when
-          # the tag already exists.
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" \
-            --target "$SHA" \
-            --title "$TAG" \
-            --generate-notes \
-            --notes "Requires Android 12 (API 31) or newer. Signed with the project release key, so it installs over any earlier release of the same lineage."
+          NOTES="release-notes/${TAG}.md"
+          if [ ! -s "$NOTES" ]; then
+            echo "::error::$NOTES is missing or empty. Write the release notes there and merge it: no release is published without reviewed notes."
+            exit 1
+          fi
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --target "$SHA" --title "Joseph $VERSION" --notes-file "$NOTES"
+          else
+            gh release edit "$TAG" --title "Joseph $VERSION" --notes-file "$NOTES"
+          fi
           gh release upload "$TAG" dist/*.apk --clobber
+          want="joseph-${VERSION}.apk"
+          size=$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name==\"$want\") | .size")
+          if [ -z "$size" ] || [ "$size" -lt 1000000 ]; then
+            echo "::error::$want is missing from the release or too small ($size bytes): left as a draft."
+            exit 1
+          fi
+          body=$(gh release view "$TAG" --json body --jq .body)
+          if [ "$body" != "$(cat "$NOTES")" ]; then
+            echo "::error::The release body differs from $NOTES: left as a draft."
+            exit 1
+          fi
+          gh release edit "$TAG" --draft=false --prerelease=false --latest
