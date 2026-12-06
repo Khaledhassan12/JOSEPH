@@ -231,9 +231,8 @@ jobs:
   # run started by hand: the four reruns took 10 of #179's 38 minutes. See
   # DEVELOPMENT.md, "R8 run again".
   r8-again:
-    if: ${{ github.event.inputs.apk_only != 'true' }}
     needs: version
-    if: needs.version.outputs.unreleased == 'true'
+    if: ${{ github.event.inputs.apk_only != 'true' && needs.version.outputs.unreleased == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
