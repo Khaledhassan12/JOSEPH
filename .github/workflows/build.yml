@@ -66,7 +66,7 @@ jobs:
           echo "unreleased=$unreleased" >> "$GITHUB_OUTPUT"
 
   tests:
-    if: ${{ !inputs.apk_only }}
+    if: ${{ github.event.inputs.apk_only != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -76,15 +76,15 @@ jobs:
       # Robolectric runs offline: its Android jars are Gradle dependencies,
       # pinned, and kept by setup-gradle with the rest (app/build.gradle.kts).
       - name: Tests
-        if: ${{ !inputs.record_screens }}
+        if: ${{ github.event.inputs.record_screens != 'true' }}
         run: ./gradlew test
 
       - name: Tests, with the screenshots written anew
-        if: ${{ inputs.record_screens }}
+        if: ${{ github.event.inputs.record_screens == 'true' }}
         run: ./gradlew testDebugUnitTest -PrecordScreens=true --continue
 
       - name: Upload the new screenshots
-        if: ${{ always() && inputs.record_screens }}
+        if: ${{ always() && github.event.inputs.record_screens == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: new-screenshots
@@ -100,7 +100,7 @@ jobs:
           if-no-files-found: ignore
 
   checks:
-    if: ${{ !inputs.apk_only }}
+    if: ${{ github.event.inputs.apk_only != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -231,7 +231,7 @@ jobs:
   # run started by hand: the four reruns took 10 of #179's 38 minutes. See
   # DEVELOPMENT.md, "R8 run again".
   r8-again:
-    if: ${{ !inputs.apk_only }}
+    if: ${{ github.event.inputs.apk_only != 'true' }}
     needs: version
     if: needs.version.outputs.unreleased == 'true'
     runs-on: ubuntu-latest
@@ -311,7 +311,7 @@ jobs:
           R8_AGAIN: ${{ needs.r8-again.result }}
         run: |
           echo "version: $VERSION (unreleased: $UNRELEASED), tests: $TESTS, checks: $CHECKS, apks: $APKS, r8-again: $R8_AGAIN"
-          if [ "${{ inputs.apk_only }}" = true ]; then
+          if [ "${{ github.event.inputs.apk_only }}" = true ]; then
             [ "$APKS" = success ] || { echo "::error::The APK did not build."; exit 1; }
             echo "APK only: the checks sat out."
             exit 0
