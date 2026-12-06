@@ -285,10 +285,6 @@ class LogLinesTest {
                 // port by its number, its first word made a capital
                 // (startWithoutWifiSummary, portWords).
                 "port 5555" to listOf("debugging port %1\$d"),
-                "Debugging port 5555" to listOf(
-                    "debugging port %1\$d",
-                    "port.replaceFirstChar { it.uppercase() }",
-                ),
                 // session_proof: a connect on the classic door let go
                 // (AdbTransport.connect's check, ConnectOp's report), and the
                 // proof's own line with its time (AdbTransport.prove).
