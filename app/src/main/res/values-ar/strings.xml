@@ -1218,7 +1218,7 @@
     <string name="answerdiagnostics_message_recorded">كلام المتصل بعد النغمة اتسجل</string>
     <string name="answerdiagnostics_message_nothing">مفيش حاجة من المتصل بعد النغمة</string>
     <string name="answerdiagnostics_message_stopped">التسجيل وقف</string>
-    <string name="answerdiagnostics_message_in_form"> (%1$s)</string>
+    <string name="answerdiagnostics_message_in_form">(%1$s)</string>
     <string name="answerdiagnostics_problem_stopped_in_test">التسجيل وقف في اختبار %1$s</string>
     <string name="answerdiagnostics_problem_silent_in_test">مفيش صوت بعد النغمة في اختبار %1$s</string>
     <string name="answerdiagnostics_problem_mixer">%1$s. مكالمات التليفون بصوت واحد مش بتتستخدم في المكالمات دي.</string>

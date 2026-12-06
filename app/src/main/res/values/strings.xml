@@ -1185,7 +1185,7 @@
     <string name="answerdiagnostics_message_recorded">caller\'s side after the beep recorded</string>
     <string name="answerdiagnostics_message_nothing">nothing from the caller after the beep</string>
     <string name="answerdiagnostics_message_stopped">recording stopped</string>
-    <string name="answerdiagnostics_message_in_form"> (%1$s)</string>
+    <string name="answerdiagnostics_message_in_form">(%1$s)</string>
     <string name="answerdiagnostics_problem_stopped_in_test">Recording stopped in the %1$s test</string>
     <string name="answerdiagnostics_problem_silent_in_test">Silent after the beep in the %1$s test</string>
     <string name="answerdiagnostics_problem_mixer">%1$s. Phone calls in mono is not used for these calls.</string>

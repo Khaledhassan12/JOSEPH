@@ -204,7 +204,7 @@ object AnswerDiagnostics {
         MessageCheck.RECORDED -> Strings.get(R.string.answerdiagnostics_message_recorded)
         MessageCheck.NONE -> Strings.get(R.string.answerdiagnostics_message_nothing)
         MessageCheck.STOPPED -> Strings.get(R.string.answerdiagnostics_message_stopped)
-    } + Strings.get(R.string.answerdiagnostics_message_in_form, m.form)
+    } + " " + Strings.get(R.string.answerdiagnostics_message_in_form, m.form)
 
     /** What the no-call checks found. */
     data class StageOne(
