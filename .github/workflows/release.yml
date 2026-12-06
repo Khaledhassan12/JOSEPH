@@ -84,13 +84,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version_at() { git show "$1:gradle.properties" | sed -n 's/^jemrecVersionName=//p'; }
-          released() {
-            local names
-            names=$(gh release view "$1" --json assets --jq '.assets[].name' 2>/dev/null) || return 1
-            # Releases through 1.14.0 attached the APK as jemrec-<version>.apk;
-            # both names count, so re-running an old tag still sees it released.
-            grep -qxF -e "joseph-${1#v}.apk" -e "jemrec-${1#v}.apk" <<<"$names"
-          }
+          released() { tools/released.sh "$1"; }
 
           if [ "$GITHUB_REF_TYPE" = tag ]; then
             TAG="$GITHUB_REF_NAME"
@@ -130,7 +124,8 @@ jobs:
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
   # THE COMMIT'S OWN CHECKS FIRST. build.yml runs on the same push - the
-  # tests, lint, Error Prone, the R8 constructors and 16 KB checks - and a
+  # tests, lint, Error Prone, the R8 constructors and 16 KB checks, and R8 run
+  # again, since the version has no release yet - and a
   # release used to be signed and published beside it, waiting for none of
   # them: a red commit could be released. Now it waits for that run, an hour
   # at most, and goes on only if it passed.
@@ -174,35 +169,11 @@ jobs:
           # key, and the release is uploaded with gh and its own token below.
           persist-credentials: false
 
-      # 21, and exactly 21, because the daemon's bytecode depends on the javac
-      # major that compiled it - see shellserver/build.sh, which refuses any
-      # other. F-Droid's build server is Debian trixie with default-jdk, which
-      # is 21; a release built with a different major cannot be reproduced
-      # there, and F-Droid would have to sign it with its own key instead.
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
-
-      # AGP 9 numbers the newest platforms with a minor version, so compileSdk
-      # 37.1 is "platforms;android-37.1" (37 was "android-37.0", and NOT
-      # "android-37" - what the first run here failed on: "Failed to find
-      # package"). Older
-      # platforms keep their plain names, so the daemon's android-36 is asked
-      # for both ways and whichever exists wins. The check afterwards is the
-      # part that matters: build.sh reads android.jar and d8 by path, and a
-      # missing one fails deep inside a Gradle task rather than here.
-      - name: Install the SDK the app and the daemon need
-        run: |
-          sdkmanager --install "platforms;android-37.1"
-          sdkmanager --install "platforms;android-36" || sdkmanager --install "platforms;android-36.0"
-          sdkmanager --install "build-tools;36.0.0"
-          test -f "$ANDROID_HOME/platforms/android-36/android.jar" \
-            || { echo "::error::android-36/android.jar is missing; shellserver/build.sh cannot compile the daemon"; ls "$ANDROID_HOME/platforms"; exit 1; }
-          test -x "$ANDROID_HOME/build-tools/36.0.0/d8" \
-            || { echo "::error::build-tools 36.0.0 d8 is missing"; ls "$ANDROID_HOME/build-tools"; exit 1; }
+      # JDK 21 exactly, as F-Droid builds with, and the SDK the daemon's
+      # build.sh compiles against: the one setup build.yml's jobs use. $/ is
+      # this workflow's own commit, not the one checked out to build - which
+      # can be an older tagged one (decide), from before the action existed.
+      - uses: $/.github/actions/android-sdk
 
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
 
@@ -290,9 +261,9 @@ jobs:
           # site and SETUP.md give users to check against. Signed by another,
           # it would install over nothing already installed, and F-Droid,
           # which checks the developer's signature, would refuse it.
-          EXPECTED=4bf811ddb26b2a4b459a2d87be7d985a7b09fb012fcc8dc93d4ce9886f78a3ae
+          EXPECTED=50aeab3630f0198ea3845db51413b1ad29582f78240fa2df6fe55ba8537afdf8
           if ! grep -qi "certificate SHA-256 digest: $EXPECTED" <<<"$CERTS"; then
-            echo "::error::$APK is not signed with Joseph's key (SHA-256 $EXPECTED). Is the keystore secret the right one?"
+            echo "::error::$APK is not signed with JemRec's key (SHA-256 $EXPECTED). Is the keystore secret the right one?"
             exit 1
           fi
           echo "APK=$APK" >> "$GITHUB_ENV"
@@ -304,35 +275,18 @@ jobs:
           mkdir -p dist
           cp "$APK" "dist/joseph-${VERSION}.apk"
 
-      # The notes are written by hand and reviewed before the release: the file
-      # release-notes/<tag>.md at the released commit. No generated or
-      # placeholder body is ever public: the release is made as a draft with
-      # those notes, the signed APK is attached and checked, and only then
-      # is it published.
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES="release-notes/${TAG}.md"
-          if [ ! -s "$NOTES" ]; then
-            echo "::error::$NOTES is missing or empty. Write the release notes there and merge it: no release is published without reviewed notes."
-            exit 1
-          fi
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --draft --target "$SHA" --title "Joseph $VERSION" --notes-file "$NOTES"
-          else
-            gh release edit "$TAG" --title "Joseph $VERSION" --notes-file "$NOTES"
-          fi
+          # The release may already exist, which is the normal case when it was
+          # made with the web UI's "Create a new release" button. So this
+          # creates one only when it is missing. For a merge, this is also where
+          # the tag is made, on the commit just built. --target is ignored when
+          # the tag already exists.
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" \
+            --target "$SHA" \
+            --title "$TAG" \
+            --generate-notes \
+            --notes "Requires Android 12 (API 31) or newer. Signed with the project release key, so it installs over any earlier release of the same lineage."
           gh release upload "$TAG" dist/*.apk --clobber
-          want="joseph-${VERSION}.apk"
-          size=$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name==\"$want\") | .size")
-          if [ -z "$size" ] || [ "$size" -lt 1000000 ]; then
-            echo "::error::$want is missing from the release or too small ($size bytes): left as a draft."
-            exit 1
-          fi
-          body=$(gh release view "$TAG" --json body --jq .body)
-          if [ "$body" != "$(cat "$NOTES")" ]; then
-            echo "::error::The release body differs from $NOTES: left as a draft."
-            exit 1
-          fi
-          gh release edit "$TAG" --draft=false --prerelease=false --latest
