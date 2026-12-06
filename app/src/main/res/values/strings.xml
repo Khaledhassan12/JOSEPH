@@ -156,7 +156,7 @@
     <string name="answeringmachine_ask_the_carrier">Ask the carrier</string>
     <string name="answeringmachine_asking_the_recorder_how_it">Asking the recorder how it went...</string>
     <string name="answeringmachine_asking_your_carrier_this_takes">Asking your carrier... this takes a few seconds</string>
-    <string name="answeringmachine_best_someone_calls_you_the">Best: someone calls you. The next call in three minutes is answered with a short tone and your greeting, whoever is calling - then you are asked whether they heard it.</string>
+    <string name="answeringmachine_best_someone_calls_you_the">Best: someone calls you. The next call in three minutes is answered with a short tone and your greeting, whoever is calling - then you are asked whether they heard it. Ask them to say a few words after the beep: that checks a message would be recorded.</string>
     <string name="answeringmachine_both_sims">Both SIMs</string>
     <string name="answeringmachine_call_the_number">Call the number</string>
     <string name="answeringmachine_calling">Calling...</string>
@@ -1182,4 +1182,16 @@
     <string name="widget_stat_time">Total time</string>
     <string name="widget_hours_minutes">%1$s h %2$s min</string>
     <string name="widget_minutes">%1$s min</string>
+    <string name="answerdiagnostics_message_recorded">caller\'s side after the beep recorded</string>
+    <string name="answerdiagnostics_message_nothing">nothing from the caller after the beep</string>
+    <string name="answerdiagnostics_message_stopped">recording stopped</string>
+    <string name="answerdiagnostics_message_in_form"> (%1$s)</string>
+    <string name="answerdiagnostics_problem_stopped_in_test">Recording stopped in the %1$s test</string>
+    <string name="answerdiagnostics_problem_silent_in_test">Silent after the beep in the %1$s test</string>
+    <string name="answerdiagnostics_problem_mixer">%1$s. Phone calls in mono is not used for these calls.</string>
+    <string name="answerdiagnostics_problem_refused_mono">%1$s, and this phone would not record it in mono.</string>
+    <string name="answerdiagnostics_problem_switch_then_test">%1$s. Switch %2$s Phone calls in mono, then test again.</string>
+    <string name="answerdiagnostics_problem_switch_if_spoke">%1$s. If the caller spoke, switch %2$s Phone calls in mono.</string>
+    <string name="answerdiagnostics_mono_off">off</string>
+    <string name="answerdiagnostics_mono_on">on</string>
 </resources>

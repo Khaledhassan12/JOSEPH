@@ -1,0 +1,1 @@
+The answering machine's test call now checks that a message would be recorded: a Messages row says when a recording stopped or nothing of the caller reached it, names Phone calls in mono to try, and a tap on it opens that switch. A recording that stopped is no longer asked about the greeting.

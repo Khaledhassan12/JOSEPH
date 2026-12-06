@@ -239,11 +239,15 @@ out of it.
 
 **The answering machine** has been tried on two phones by us: the Honor, on 2G
 calls (its carrier would not register it for VoLTE), and a Galaxy S23 over VoLTE
-and Wi-Fi Calling; and by a user on a Redmi Note 10T, where callers heard the
-greeting with *Phone calls in mono* on - whether its messages hold the
-caller's voice there is not known yet. Whether a phone carries a greeting to the caller is up to its audio
-hardware too - Android's own answer was wrong on the
+and Wi-Fi Calling; and by a user on a Redmi Note 10T, where it works with
+*Phone calls in mono* on: callers heard the greeting, and the messages hold
+their voice. In stereo the same phone recorded a call answered by hand with both
+voices, but its answering machine did not work. Whether a phone carries a greeting to the caller is up to
+its audio hardware too - Android's own answer was wrong on the
 Honor - so the answering machine's settings hold its own checks and a test call.
+Ask the caller to say a few words after the beep: if the recording stops, or
+nothing of them reaches it, a **Messages** row says so and names *Phone calls in
+mono* to try, and a tap on it shows that switch in Settings.
 
 
 

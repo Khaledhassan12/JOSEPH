@@ -155,7 +155,7 @@
     <string name="answeringmachine_ask_the_carrier">اسأل الشركة</string>
     <string name="answeringmachine_asking_the_recorder_how_it">بنسأل المسجّل المكالمة عدّت إزاي...</string>
     <string name="answeringmachine_asking_your_carrier_this_takes">بنسأل شركة الاتصالات... ده بياخد كام ثانية</string>
-    <string name="answeringmachine_best_someone_calls_you_the">الأفضل: حد يتصل بيك. المكالمة الجاية خلال تلات دقايق هتتردّ عليها بنغمة قصيرة والترحيب بتاعك، أيًّا كان المتصل، وبعدين هنسألك هل سمعوه.</string>
+    <string name="answeringmachine_best_someone_calls_you_the">الأفضل: حد يتصل بيك. المكالمة الجاية خلال تلات دقايق هتتردّ عليها بنغمة قصيرة والترحيب بتاعك، أيًّا كان المتصل، وبعدين هنسألك هل سمعوه. اطلب منهم يقولوا كام كلمة بعد النغمة: ده بيتأكد إن الرسالة هتتسجل.</string>
     <string name="answeringmachine_both_sims">الشريحتين</string>
     <string name="answeringmachine_call_the_number">اتصل بالرقم</string>
     <string name="answeringmachine_calling">بنتصل...</string>
@@ -1215,4 +1215,16 @@
     <string name="widget_stat_time">إجمالي المدة</string>
     <string name="widget_hours_minutes">%1$s س %2$s د</string>
     <string name="widget_minutes">%1$s د</string>
+    <string name="answerdiagnostics_message_recorded">كلام المتصل بعد النغمة اتسجل</string>
+    <string name="answerdiagnostics_message_nothing">مفيش حاجة من المتصل بعد النغمة</string>
+    <string name="answerdiagnostics_message_stopped">التسجيل وقف</string>
+    <string name="answerdiagnostics_message_in_form"> (%1$s)</string>
+    <string name="answerdiagnostics_problem_stopped_in_test">التسجيل وقف في اختبار %1$s</string>
+    <string name="answerdiagnostics_problem_silent_in_test">مفيش صوت بعد النغمة في اختبار %1$s</string>
+    <string name="answerdiagnostics_problem_mixer">%1$s. مكالمات التليفون بصوت واحد مش بتتستخدم في المكالمات دي.</string>
+    <string name="answerdiagnostics_problem_refused_mono">%1$s، والموبايل ده مارضيش يسجّلها بصوت واحد.</string>
+    <string name="answerdiagnostics_problem_switch_then_test">%1$s. غيّر «مكالمات التليفون بصوت واحد» %2$s، وبعدين اختبر تاني.</string>
+    <string name="answerdiagnostics_problem_switch_if_spoke">%1$s. لو المتصل اتكلم، غيّر «مكالمات التليفون بصوت واحد» %2$s.</string>
+    <string name="answerdiagnostics_mono_off">على مقفول</string>
+    <string name="answerdiagnostics_mono_on">على مفتوح</string>
 </resources>
