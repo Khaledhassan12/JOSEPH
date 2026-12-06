@@ -35,6 +35,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
@@ -82,6 +83,7 @@ class SettingsLinesTest : ScreenTest() {
     private val switches = startWithoutWifi + keepPaired + Setup.GrantProblem.entries.map(::grantProblem)
 
     private val messengers = VoipApps.KNOWN.mapNotNull { it.note }
+        .map { RuntimeEnvironment.getApplication().getString(it) }
 
     private val answering = listOf(
         // The realistic most: three call types, each its own verdict.
