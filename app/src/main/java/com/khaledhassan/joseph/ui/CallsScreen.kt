@@ -103,6 +103,12 @@ fun CallsScreen(
     val entranceAt = remember(days) {
         days.flatMap { it.second }.withIndex().associate { (at, row) -> row.key to at }
     }
+    // The rows that take part in the entrance: the ones the tab opens with,
+    // and the record of which of them have already had their turn. A row that
+    // scrolls in later is simply there, and a row scrolled away and back is
+    // never animated a second time (Motion.entrance).
+    val opening = remember(days) { openingRows(days.flatMap { it.second }.map { it.key }) }
+    val entered = remember { mutableSetOf<Any>() }
     // The row each recording's player opens under: the topmost of the calls
     // that share it (LocalPlayerHere).
     val playerRow = remember(days) {
@@ -173,7 +179,7 @@ fun CallsScreen(
                 item(key = "day-$run", contentType = "day") { DayHeading(day, rows.size, calls = true) }
                 itemsIndexed(rows, key = { _, row -> row.key }, contentType = { _, _ -> "call" }) { _, (key, call) ->
                     val recording = call.recording
-                    Box(Modifier.entrance(entranceAt[key] ?: 0)) {
+                    Box(Modifier.entrance(key, entranceAt[key] ?: 0, entering = key in opening, entered = entered)) {
                         if (recording != null) {
                             CompositionLocalProvider(LocalPlayerHere provides (playerRow[recording.name] == key)) {
                                 RecordingRow(recording.forCall(call), day, state, vm)

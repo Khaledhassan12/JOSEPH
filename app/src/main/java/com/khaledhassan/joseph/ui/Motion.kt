@@ -38,19 +38,52 @@ import kotlinx.coroutines.delay
 
 /** How many rows, from the top, slide in when a list appears. Rows further
  *  down are already there by the time they scroll into view. */
-private const val ENTRANCE_ROWS = 8
+internal const val ENTRANCE_ROWS = 8
+
+/** The rows that take part in a list's entrance: the first [ENTRANCE_ROWS] it
+ *  opens with, by key. Pure. */
+internal fun openingRows(keys: List<Any>): Set<Any> = keys.take(ENTRANCE_ROWS).toSet()
+
+/** Whether [key] still has an entrance to play: it opened with the list, and
+ *  it has not played one already. Pure, so the rule can be held to without a
+ *  screen. */
+internal fun playsEntrance(key: Any, entering: Boolean, entered: Set<Any>): Boolean =
+    entering && key !in entered
 
 /**
- * A row that fades in and rises 14 dp into place, each one 45 ms after the
- * one above it. Played when the row is first composed - the Calls tab being
- * opened - and not again as the list scrolls: only the first [ENTRANCE_ROWS]
- * take part.
+ * A row that fades in and rises 14 dp into place, each one 45 ms after the one
+ * above it - played once, when the list opens, and never again.
+ *
+ * THE ANIMATION IS REMEMBERED BY THE ROW'S OWN KEY, AND THAT IS THE WHOLE
+ * POINT. A LazyColumn reuses an item's composition for a different row as the
+ * list scrolls; an animation remembered without its key stayed behind in that
+ * slot and the row that arrived inherited it. A row composed into a slot whose
+ * last occupant had been interrupted mid-entrance came back at alpha 0, and
+ * because the effect that would have brought it in was keyed on Unit it never
+ * ran again: the row was invisible until it was thrown away and composed
+ * afresh, which is what "rows disappear for a while while scrolling" was
+ * (Khaled, 1.16.0).
+ *
+ * So: [key] is the row's key, [entering] is true only for the rows the list
+ * opened with, and [entered] is the list's own record of what has already
+ * played. Anything else is at full strength the moment it appears, and a row
+ * whose entrance was cut short by scrolling snaps to full strength rather than
+ * waiting for an effect that will not come.
  */
 @Composable
-internal fun Modifier.entrance(index: Int): Modifier {
-    val shown = remember { Animatable(if (index < ENTRANCE_ROWS) 0f else 1f) }
-    LaunchedEffect(Unit) {
-        if (shown.value < 1f) {
+internal fun Modifier.entrance(
+    key: Any,
+    index: Int,
+    entering: Boolean,
+    entered: MutableSet<Any>,
+): Modifier {
+    val play = remember(key) { playsEntrance(key, entering, entered) }
+    val shown = remember(key) { Animatable(if (play) 0f else 1f) }
+    LaunchedEffect(key) {
+        if (play && shown.value < 1f) {
+            // Marked before it is played, not after: a row scrolled away
+            // mid-entrance and back again is a row that has had its turn.
+            entered += key
             delay(index * 45L)
             shown.animateTo(1f, tween(durationMillis = 300, easing = FastOutSlowInEasing))
         }
