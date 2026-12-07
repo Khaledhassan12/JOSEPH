@@ -81,7 +81,7 @@ class MergePlanTest {
         val at = Date(1_795_000_000_000L)
         val cleaned = CallMerge.fileName(at, incoming = true, typed = "  rent/keys: 12?  .ogg ")
         assertTrue(cleaned.endsWith("_in_rent keys 12.ogg"))
-        assertEquals(1, Regex("\\\\.ogg").findAll(cleaned).count())
+        assertEquals(1, Regex("\\.ogg").findAll(cleaned).count())
     }
 
     /** A name that is only spaces is no name at all. */
