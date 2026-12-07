@@ -1,6 +1,5 @@
 package com.khaledhassan.joseph.audio
 
-import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -94,9 +93,11 @@ class OggJoinTest {
         assertEquals("every packet of both parts plays", 960L * 8, joined.samples)
         assertEquals("the first part's two headers, then a page a packet", 10, pages.size)
 
+        // Compared by content: a ByteArray's equals is its identity, so
+        // assertArrayEquals over arrays of them would pass on nothing.
         val bodies = pages.drop(2).map { it.body }
-        assertArrayEquals("the first part's packets, as they were", a.toTypedArray(), bodies.take(5).toTypedArray())
-        assertArrayEquals("the second's after them, as they were", b.toTypedArray(), bodies.drop(5).toTypedArray())
+        assertTrue("the first part's packets, as they were", a.zip(bodies).all { (packet, body) -> packet.contentEquals(body) })
+        assertTrue("the second's after them, as they were", b.zip(bodies.drop(5)).all { (packet, body) -> packet.contentEquals(body) })
 
         assertEquals(
             "positions carry on across the seam",

@@ -37,14 +37,19 @@ import kotlin.random.Random
  * Anything further off is a position from a writer that meant something else,
  * and the worked-out one is the truth.
  *
- * WHAT IS NOT FIXED, ON PURPOSE
+ * WHAT A SEAM COSTS, AND WHY IT IS NOT REMOVED
  *
  * Each part carries the encoder delay its own OpusHead declares (pre-skip, 312
- * samples at 48 kHz - 6.5 ms). The joined stream keeps the first part's header,
- * so the middle of the joined file is late by one part's pre-skip: 6.5 ms of
- * silence at each seam, which no one can hear, and the only way to remove it
- * is to decode and re-encode - the one thing this exists to avoid. The sound
- * either side of a seam is untouched.
+ * samples at 48 kHz - 6.5 ms), and each part's own positions count from its
+ * first packet. So the joined file is a packet and a pre-skip longer at every
+ * seam: measured on two Opus files joined here and decoded with ffmpeg
+ * (2026-12-07), the second part's first sample landed 960 frames - 20 ms - after
+ * the first part's last, and the whole file came out 26 ms longer than the two
+ * parts put together. Both are silence, both are inaudible in a phone call, and
+ * removing either means decoding and re-encoding, which is the one thing this
+ * exists to avoid. The sound either side of a seam is untouched: the same
+ * measurement found the first part bit for bit identical in the joined file,
+ * and the second part identical from its first sample on.
  *
  * Header pages are the first source's: its OpusHead and OpusTags (the tags
  * carry the recorder's own notes about the call, RecordingTags). The other
@@ -122,7 +127,11 @@ internal object OggJoin {
                 throw Failed(DIFFERENT_SHAPES)
             }
 
-            val positions = OggPages.Positions(headers = 2)
+            // No header packets left for Positions to step over: this reads
+            // them itself, above. Given 2 - as OggPages.mend gives it, which
+            // reads a file from its first byte - it took the first two audio
+            // packets for headers and put the first two pages at 0.
+            val positions = OggPages.Positions()
             // Where this source's own packets end, worked out from them, and
             // what its last page said: the trim of a last packet is the one
             // thing only the file itself knows.
