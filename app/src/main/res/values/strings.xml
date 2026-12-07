@@ -1103,7 +1103,6 @@
     <string name="update_done_text">Tap to install</string>
     <string name="update_done_title">Joseph %1$s is downloaded</string>
     <string name="update_download_failed">The download did not start. Try again.</string>
-    <string name="update_downloading">Downloading %1$s%%</string>
     <string name="update_failed_incomplete">The file did not finish downloading. Tap Try again.</string>
     <string name="update_failed_network">The download stopped because the internet connection dropped. Check your connection and tap Try again.</string>
     <string name="update_failed_server">The download is not available right now. Try again in a few minutes.</string>
