@@ -55,6 +55,14 @@ import kotlin.random.Random
  * carry the recorder's own notes about the call, RecordingTags). The other
  * sources' headers are read and checked - an Ogg Opus stream of a different
  * channel count is not the same conversation - and dropped.
+ *
+ * WHAT A FAILED JOIN LEAVES
+ *
+ * The headers are written before the second source is read, so a join that
+ * fails part way leaves those and no page of the conversation: the last page
+ * written is never marked last, so it is not a stream a player would take for
+ * a whole one. CallMerge writes into a file it throws away unless the last
+ * page is written, so nothing a failed join left is ever a recording.
  */
 internal object OggJoin {
 
