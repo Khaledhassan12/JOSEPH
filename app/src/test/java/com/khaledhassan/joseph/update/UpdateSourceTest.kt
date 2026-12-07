@@ -43,11 +43,11 @@ class UpdateSourceTest {
      *  the number before it downloads a byte. */
     @Test
     fun theHashAssetIsFoundBesideTheApk() {
-        val json = one("1.15.0").replace(
+        val json = "[" + one("1.15.0").replace(
             "\"assets\":[",
             "\"assets\":[{\"name\":\"joseph-1.15.0.apk.sha256\",\"browser_download_url\":" +
                 "\"https://example.test/1.15.0.apk.sha256\",\"size\":96},",
-        )
+        ) + "]"
         val found = UpdateSource.parse(json, installedCode = 11200)
         assertEquals("https://example.test/1.15.0.apk.sha256", found.newest?.apkShaUrl)
     }
