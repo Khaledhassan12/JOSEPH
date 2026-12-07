@@ -29,8 +29,22 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [36], qualifiers = ScreenTest.PHONE)
 class MergeScreenshots : ScreenTest() {
 
+    /** "4:12" in milliseconds. The rows show the labels and the sheet adds
+     *  the parts up, so both come from one place. */
+    private fun lengthOf(label: String): Long {
+        val (minutes, seconds) = label.split(":")
+        return (minutes.toLong() * 60 + seconds.toLong()) * 1000L
+    }
+
     private val parts = Fixtures.recordings().take(3)
-        .mapIndexed { i, recording -> recording.copy(durationMillis = (47 + i * 63) * 1000L) }
+        .map { it.copy(durationMillis = lengthOf(it.durationLabel)) }
+
+    /** The list the screen reads, with those three parts in it: the sheet finds
+     *  its rows by name in the list, so their lengths have to be there and not
+     *  only in [parts] - otherwise the sheet adds up three zeroes. */
+    private val listed = Fixtures.recordings().map { recording ->
+        parts.firstOrNull { it.name == recording.name } ?: recording
+    }
 
     private fun home(state: UiState) {
         val vm = viewModel(state, AnswerUi(enabled = true))
@@ -41,6 +55,7 @@ class MergeScreenshots : ScreenTest() {
     @Test fun mergeSheet() {
         home(
             Fixtures.ready().copy(
+                recordings = listed,
                 mergeCalls = true,
                 selecting = true,
                 selected = parts.map { it.name }.toSet(),
