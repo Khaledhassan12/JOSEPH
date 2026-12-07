@@ -113,7 +113,6 @@ internal object LockPrompt {
                             when (errorCode) {
                                 BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED,
                                 BiometricPrompt.BIOMETRIC_ERROR_CANCELED,
-                                BiometricPrompt.BIOMETRIC_ERROR_NEGATIVE_BUTTON,
                                 -> Outcome.Cancelled
 
                                 BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT,

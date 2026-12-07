@@ -31,7 +31,7 @@ import com.khaledhassan.joseph.R
  * (isDeviceSecure). One row rather than three that would have to lie about
  * what they can tell apart.
  */
-internal enum class LockMethod(@StringRes val label: Int) {
+enum class LockMethod(@StringRes val label: Int) {
     FINGERPRINT(R.string.applock_fingerprint),
     FACE(R.string.applock_face),
     IRIS(R.string.applock_iris),

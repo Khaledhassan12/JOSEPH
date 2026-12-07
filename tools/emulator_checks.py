@@ -8950,6 +8950,10 @@ FILE_TAGS = [
     (_A + "language/*", ("screens",)),
     (_A + "update/*", ("screens", "revive")),
     (_A + "ui/*", ("screens",)),
+    # The app lock: the switch in Settings, the sheet that takes the phone's
+    # own protection, and the cover over the app. What the user sees, and what
+    # AppLockScreenshots draws.
+    (_A + "applock/*", ("screens",)),
     (_A + "RecordPromptActivity.kt", ("ask", "screens")),
     (_A + "TurnOffQuestionActivity.kt", ("debugging", "screens")),
     (_A + "JemRecApp.kt", ("call", "revive", "screens")),

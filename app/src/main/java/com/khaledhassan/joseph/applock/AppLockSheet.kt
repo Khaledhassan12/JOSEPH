@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.ui.SettingsRow
+import com.khaledhassan.joseph.ui.confirm
 import com.khaledhassan.joseph.ui.tap
 import kotlinx.coroutines.delay
 
