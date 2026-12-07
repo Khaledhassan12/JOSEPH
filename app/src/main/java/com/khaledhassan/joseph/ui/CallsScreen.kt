@@ -97,6 +97,12 @@ fun CallsScreen(
     val narrowing = state.callsNarrowing
     val shown = remember(state.calls, narrowing) { filterCalls(state.calls, narrowing) }
     val days = remember(shown, today) { byDay(keyedCalls(shown), now()) { it.call.at } }
+    // Where each row stands in the whole tab, not in its day: the entrance
+    // plays once from the top, instead of every day's first rows replaying it
+    // as they scroll in.
+    val entranceAt = remember(days) {
+        days.flatMap { it.second }.withIndex().associate { (at, row) -> row.first to at }
+    }
     // The row each recording's player opens under: the topmost of the calls
     // that share it (LocalPlayerHere).
     val playerRow = remember(days) {
@@ -165,9 +171,9 @@ fun CallsScreen(
             // how many each holds.
             days.forEachIndexed { run, (day, rows) ->
                 item(key = "day-$run", contentType = "day") { DayHeading(day, rows.size, calls = true) }
-                itemsIndexed(rows, key = { _, row -> row.key }, contentType = { _, _ -> "call" }) { index, (key, call) ->
+                itemsIndexed(rows, key = { _, row -> row.key }, contentType = { _, _ -> "call" }) { _, (key, call) ->
                     val recording = call.recording
-                    Box(Modifier.entrance(index)) {
+                    Box(Modifier.entrance(entranceAt[key] ?: 0)) {
                         if (recording != null) {
                             CompositionLocalProvider(LocalPlayerHere provides (playerRow[recording.name] == key)) {
                                 RecordingRow(recording.forCall(call), day, state, vm)

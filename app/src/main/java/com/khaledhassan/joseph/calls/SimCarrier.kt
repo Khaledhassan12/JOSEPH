@@ -31,7 +31,7 @@ enum class SimCarrier(@DrawableRes val logo: Int) {
             return when {
                 "vodafone" in words -> VODAFONE
                 "orange" in words || "mobinil" in words -> ORANGE
-                "etisalat" in words || "e&" in words || "e&" == text -> ETISALAT
+                "etisalat" in words || "e&" in words -> ETISALAT
                 "we" in words || "telecom egypt" in text -> WE
                 else -> null
             }

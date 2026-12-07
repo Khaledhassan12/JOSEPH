@@ -199,15 +199,15 @@ internal fun CallerAvatar(
  * of the same size. Round, and clips what it is put on to a circle.
  */
 @Composable
-internal fun Modifier.liftedShadow(): Modifier {
-    val colour = liftGlow()
-    return shadow(5.dp, CircleShape, ambientColor = colour, spotColor = colour)
+internal fun Modifier.liftedShadow(elevation: Dp = 5.dp, glowAlpha: Float = 0.55f): Modifier {
+    val colour = liftGlow(glowAlpha)
+    return shadow(elevation, CircleShape, ambientColor = colour, spotColor = colour)
 }
 
 /** The colour of that shadow: black on a light look, a pale glow on a dark one. */
 @Composable
-internal fun liftGlow(): Color =
-    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) Color.White.copy(alpha = 0.55f) else Color.Black
+internal fun liftGlow(alpha: Float = 0.55f): Color =
+    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) Color.White.copy(alpha = alpha) else Color.Black
 
 /**
  * The contact's picture, decoded off the main thread, or null.

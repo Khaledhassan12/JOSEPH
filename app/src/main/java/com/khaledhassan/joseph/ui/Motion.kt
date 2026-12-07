@@ -5,10 +5,15 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,7 +23,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
@@ -106,3 +114,61 @@ internal fun Modifier.pulsing(): Modifier {
         alpha = 0.55f + 0.45f * beat
     }
 }
+
+/**
+ * A row's press, for the cards and lanes that rise under a finger: [source] is
+ * what the row's taps report through, and [lift] is 0 to 1 as a finger lands
+ * and leaves. One place, so every look's rows rise by the same amount over the
+ * same time.
+ */
+internal class RowPress(val source: MutableInteractionSource, val lift: Float)
+
+@Composable
+internal fun rememberRowPress(): RowPress {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val lift by animateFloatAsState(if (pressed) 1f else 0f, tween(durationMillis = 120), label = "rowLift")
+    return RowPress(source, lift)
+}
+
+/**
+ * [lift] as a row draws it: up by [rise], its shadow growing from nothing to
+ * [shadow] as it rises, in [glow] - a pale one on the black looks, where a dark
+ * shadow is lost. The row is not clipped by this, so what casts the shadow is
+ * the card or the lane the row already draws.
+ */
+internal fun Modifier.rowLift(
+    lift: () -> Float,
+    shape: Shape,
+    glow: Color,
+    rise: Dp = 2.dp,
+    shadow: Dp = 8.dp,
+): Modifier = graphicsLayer {
+    val up = lift()
+    translationY = -rise.toPx() * up
+    shadowElevation = shadow.toPx() * up
+    this.shape = shape
+    clip = false
+    ambientShadowColor = glow
+    spotShadowColor = glow
+}
+
+/**
+ * Reports a press on a row that has nothing to tap, for the lift its card
+ * gives: the press a clickable row reports, without the click. A call with no
+ * recording is read, not opened, and still answers a finger.
+ */
+internal fun Modifier.reportsPress(source: MutableInteractionSource): Modifier =
+    pointerInput(source) {
+        detectTapGestures(
+            onPress = {
+                val press = PressInteraction.Press(it)
+                source.emit(press)
+                if (tryAwaitRelease()) {
+                    source.emit(PressInteraction.Release(press))
+                } else {
+                    source.emit(PressInteraction.Cancel(press))
+                }
+            },
+        )
+    }

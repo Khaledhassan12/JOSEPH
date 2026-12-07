@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RectangleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
@@ -453,8 +454,9 @@ private fun SimChip(name: String, style: TextStyle, tint: Color, modifier: Modif
  */
 @Composable
 private fun SimLogo(carrier: SimCarrier) {
-    var arrived by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { arrived = true }
+    val first = remember(carrier) { SimBadgesSettled.first(carrier) }
+    var arrived by remember(carrier) { mutableStateOf(!first) }
+    LaunchedEffect(carrier) { arrived = true }
     val settle by animateFloatAsState(
         targetValue = if (arrived) 1f else 0f,
         animationSpec = tween(durationMillis = 350),
@@ -471,11 +473,24 @@ private fun SimLogo(carrier: SimCarrier) {
                 scaleY = grow
                 alpha = settle
             }
-            .liftedShadow(),
+            // A third of the caller's circle across, so a fifth of its lift
+            // and a quarter of its glow: at the avatar's 5 dp the badge's halo
+            // was most of its radius and read as the outline it never had.
+            .liftedShadow(elevation = 1.dp, glowAlpha = 0.18f),
     )
 }
 
 private val SIM_LOGO_SIZE = 14.dp
+
+/** Which carriers' badges have already settled in this run of the app: the
+ *  swell plays the first time one is drawn, not again every time a row is
+ *  composed or scrolled back into view. */
+private object SimBadgesSettled {
+    private val seen: MutableSet<SimCarrier> =
+        java.util.Collections.synchronizedSet(java.util.EnumSet.noneOf(SimCarrier::class.java))
+
+    fun first(carrier: SimCarrier): Boolean = seen.add(carrier)
+}
 
 /** The longest SIM name drawn whole, in characters. */
 private const val SIM_NAME_MOST = 14
@@ -806,15 +821,7 @@ private val MemoCard = RoundedCornerShape(20.dp)
 internal fun Modifier.memoCard(ground: Color, edge: Color, lift: () -> Float = { 0f }, glow: Color = Color.Black): Modifier =
     padding(horizontal = 16.dp, vertical = 4.dp)
         // Pressed, the card rises 2 dp and its shadow grows ([lift], 0 to 1).
-        .graphicsLayer {
-            val up = lift()
-            translationY = -2.dp.toPx() * up
-            shadowElevation = 8.dp.toPx() * up
-            shape = MemoCard
-            clip = false
-            ambientShadowColor = glow
-            spotShadowColor = glow
-        }
+        .rowLift(lift, MemoCard, glow)
         .fillMaxWidth().clip(MemoCard).background(ground).border(1.dp, edge, MemoCard)
 
 /** Where the photo and lines sit in Memo's card - [bottom] more over a
@@ -824,16 +831,33 @@ internal fun Modifier.memoHead(taps: Modifier = Modifier, bottom: Dp = 4.dp): Mo
 
 /** Deck's track, on [ground] - the playing one's tint - with [taps] inside
  *  the ground and outside the padding. */
-internal fun Modifier.deckTrack(ground: Color = Color.Transparent, taps: Modifier = Modifier): Modifier =
-    heightIn(min = 64.dp).background(ground).then(taps).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)
+internal fun Modifier.deckTrack(
+    ground: Color = Color.Transparent,
+    taps: Modifier = Modifier,
+    lift: () -> Float = { 0f },
+    glow: Color = Color.Black,
+): Modifier =
+    heightIn(min = 64.dp)
+        // The band rises a little less than Memo's card: it is the whole width
+        // of the list, and a card's lift across that reads as the list moving.
+        .rowLift(lift, RectangleShape, glow, rise = 1.dp, shadow = 4.dp)
+        .background(ground).then(taps).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)
 
 /** Multitrack's lane: [ground] - the playing one's - on the line under it. */
 internal fun Modifier.multitrackLane(c: MultitrackColors, ground: Color = Color.Transparent): Modifier =
     background(ground).lineUnder(c.lane)
 
 /** A lane's row: the photo 12dp in, then its clip; [taps] as Deck's. */
-internal fun Modifier.multitrackRow(c: MultitrackColors, ground: Color = Color.Transparent, taps: Modifier = Modifier): Modifier =
-    heightIn(min = 64.dp).multitrackLane(c, ground).then(taps).padding(start = 12.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
+internal fun Modifier.multitrackRow(
+    c: MultitrackColors,
+    ground: Color = Color.Transparent,
+    taps: Modifier = Modifier,
+    lift: () -> Float = { 0f },
+    glow: Color = Color.Black,
+): Modifier =
+    heightIn(min = 64.dp)
+        .rowLift(lift, RectangleShape, glow, rise = 1.dp, shadow = 4.dp)
+        .multitrackLane(c, ground).then(taps).padding(start = 12.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
 
 /** Inside a lane's clip, the name, details and third line, 9dp in. */
 internal val MultitrackClipPadding = PaddingValues(start = 9.dp, end = 2.dp, top = 5.dp, bottom = 1.dp)
@@ -846,19 +870,17 @@ private fun MemoRow(recording: Recording, day: Day, state: UiState, events: RowE
     val scheme = MaterialTheme.colorScheme
     val current = !state.selecting && state.playingName == recording.name
     val shows = playerShows(recording, state)
-    val source = remember { MutableInteractionSource() }
-    val pressed by source.collectIsPressedAsState()
-    val lift by animateFloatAsState(if (pressed) 1f else 0f, tween(durationMillis = 120), label = "rowLift")
+    val press = rememberRowPress()
     Column(
         Modifier.memoCard(
             ground = if (current) c.cardPlaying else c.card,
             edge = if (current) c.cardPlayingEdge else c.cardEdge,
-            lift = { lift },
+            lift = { press.lift },
             glow = liftGlow(),
         ),
     ) {
         RowHead(
-            modifier = Modifier.memoHead(taps = Modifier.rowTaps(recording, state, events, source), bottom = if (shows) 6.dp else 4.dp),
+            modifier = Modifier.memoHead(taps = Modifier.rowTaps(recording, state, events, press.source), bottom = if (shows) 6.dp else 4.dp),
             avatar = { RowAvatar(recording, state, events) },
             trailing = if (shows) earpieceSlot(state, events, tint = scheme.secondary, on = scheme.primary) else null,
         ) {
@@ -930,8 +952,14 @@ private fun DeckRow(recording: Recording, day: Day, state: UiState, events: RowE
     val scheme = MaterialTheme.colorScheme
     val current = !state.selecting && state.playingName == recording.name
     val mono = deckMono
+    val press = rememberRowPress()
     RowHead(
-        modifier = Modifier.deckTrack(ground = if (current) c.rowPlaying else Color.Transparent, taps = Modifier.rowTaps(recording, state, events)),
+        modifier = Modifier.deckTrack(
+            ground = if (current) c.rowPlaying else Color.Transparent,
+            taps = Modifier.rowTaps(recording, state, events, press.source),
+            lift = { press.lift },
+            glow = liftGlow(),
+        ),
         avatar = { RowAvatar(recording, state, events) },
     ) {
         RowName(recording, MaterialTheme.typography.bodyLarge)
@@ -1091,8 +1119,15 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
     }
     val current = !state.selecting && state.playingName == recording.name
     val clip = RoundedCornerShape(8.dp)
+    val press = rememberRowPress()
     RowHead(
-        modifier = Modifier.multitrackRow(c, ground = if (current) c.lanePlaying else Color.Transparent, taps = Modifier.rowTaps(recording, state, events)),
+        modifier = Modifier.multitrackRow(
+            c,
+            ground = if (current) c.lanePlaying else Color.Transparent,
+            taps = Modifier.rowTaps(recording, state, events, press.source),
+            lift = { press.lift },
+            glow = liftGlow(),
+        ),
         avatar = {
             RowAvatar(recording, state, events, container = hue.copy(alpha = c.tint), content = hue, edge = hue.copy(alpha = c.edge))
         },

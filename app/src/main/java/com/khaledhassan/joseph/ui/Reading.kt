@@ -36,6 +36,8 @@ import com.khaledhassan.joseph.system.ShellGrant
 import com.khaledhassan.joseph.ui.theme.Look
 import com.khaledhassan.joseph.ui.theme.Looks
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -243,6 +245,11 @@ private val SETTINGS: List<Read> = listOf(
  * playback hears of the list (Playback.listRead), and the waveform fill-in
  * goes over it.
  */
+/** How often the recorder is asked whether a call is being recorded, while
+ *  the screen is up: often enough that the mark beats within a few seconds of
+ *  a call connecting, rarely enough that it is not a connection per second. */
+private const val WATCH_EVERY_MS = 3_000L
+
 internal class Reading(
     private val app: Application,
     private val scope: CoroutineScope,
@@ -254,6 +261,37 @@ internal class Reading(
     /** Readings begun, and the latest whose list is on screen. Main thread. */
     private var started = 0L
     private var applied = 0L
+
+    /** The watch on the recorder, while the screen is up (watchRecording). */
+    private var watchJob: Job? = null
+
+    /**
+     * The recorder's own word on whether a call is being recorded, read while
+     * the screen is up: the header's record mark beats with it.
+     *
+     * A round trip to the recorder that it answers from its own memory, every
+     * few seconds. A pulse that starts within one of a call connecting is
+     * what the mark is for, and asking more often than that buys nothing but
+     * a connection each time. Stopped when the screen goes, so a phone in a
+     * pocket is not asked anything.
+     */
+    fun watchRecording(on: Boolean) {
+        if (!on) {
+            watchJob?.cancel()
+            watchJob = null
+            if (state.value.recordingNow) state.update { it.copy(recordingNow = false) }
+            return
+        }
+        if (watchJob?.isActive == true) return
+        watchJob = scope.launch {
+            while (isActive) {
+                val watch = runCatching { CaptureDaemon.watch(app) }.getOrNull()
+                val now = watch != null && watch.recordingSince > 0
+                if (state.value.recordingNow != now) state.update { it.copy(recordingNow = now) }
+                delay(WATCH_EVERY_MS)
+            }
+        }
+    }
 
     /**
      * Fire and forget, for callers that only want the screen to catch up.

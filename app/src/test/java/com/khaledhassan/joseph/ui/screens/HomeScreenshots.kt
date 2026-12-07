@@ -65,6 +65,22 @@ class HomeScreenshots : ScreenTest() {
         snap("home")
     }
 
+    /** Arabic, where the tabs run from the right: the raised pill has to travel
+     *  the other way along the track. Un-mirrored it left the track on Calls
+     *  and both tabs looked unchosen (review, 2026-12-07). Both ends of the
+     *  track are here - the first tab, and the second. */
+    @Config(qualifiers = "ar-rEG-w360dp-h800dp-hdpi")
+    @Test fun recordingsArabic() {
+        home(Fixtures.ready())
+        snap("home-arabic")
+    }
+
+    @Config(qualifiers = "ar-rEG-w360dp-h800dp-hdpi")
+    @Test fun callsArabic() {
+        home(Fixtures.ready().copy(homeTab = HomeTab.CALLS))
+        snap("home-arabic-calls")
+    }
+
     @Config(qualifiers = "+night")
     @Test fun recordingsDark() {
         home(Fixtures.ready())

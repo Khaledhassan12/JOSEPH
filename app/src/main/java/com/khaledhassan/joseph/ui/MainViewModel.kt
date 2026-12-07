@@ -435,7 +435,13 @@ class MainViewModel @JvmOverloads constructor(
 
     /** In front, or not: a recording moves to the earpiece at the ear only
      *  while the screen is (EarWatch). */
-    fun screenResumed(resumed: Boolean) = playback.resumed(resumed)
+    fun screenResumed(resumed: Boolean) {
+        playback.resumed(resumed)
+        // And the recorder is watched for as long as the screen is: the
+        // header's mark beats while a call is being recorded, and nothing
+        // asks the recorder anything once the screen is gone.
+        reading.watchRecording(resumed)
+    }
 
     /** The player's earpiece button. */
     override fun chooseOutput(output: Output) = playback.choose(output)

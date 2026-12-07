@@ -185,6 +185,13 @@ data class UiState(
     val automatic: Boolean = true,
     /** Ask first's button over calls, switched on (CallButton.enabled). */
     val callButton: Boolean = false,
+    /**
+     * A call is being recorded right now, as the recorder itself says
+     * (CaptureDaemon.watch's recordingSince), read while the screen is up:
+     * the header's record mark beats while it is true. Not a setting, and
+     * false whenever the screen has not asked - Reading.watchRecording.
+     */
+    val recordingNow: Boolean = false,
     /** Android lets JemRec display over other apps, as the last reading found
      *  it: the button cannot show without. Null while not known: before the
      *  first reading, and while the recorder is asked to allow it. */

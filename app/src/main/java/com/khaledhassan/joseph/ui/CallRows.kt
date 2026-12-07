@@ -155,7 +155,14 @@ internal fun callLength(seconds: Int): String = minutesSeconds(seconds.toLong())
 private fun MemoCallRow(call: CallHistory.Call, day: Day) {
     val c = memoColors()
     val scheme = MaterialTheme.colorScheme
-    Column(Modifier.memoCard(c.card, c.cardEdge)) {
+    // Nothing to open here, but a finger still lifts the card: the press a
+    // clickable row reports, without the click.
+    val press = rememberRowPress()
+    Column(
+        Modifier
+            .memoCard(c.card, c.cardEdge, lift = { press.lift }, glow = liftGlow())
+            .reportsPress(press.source),
+    ) {
         RowHead(
             modifier = Modifier.memoHead(),
             avatar = { CallerAvatar(call.label, call.photo, size = RowPhoto) },
@@ -171,8 +178,11 @@ private fun MemoCallRow(call: CallHistory.Call, day: Day) {
 private fun DeckCallRow(call: CallHistory.Call, day: Day) {
     val scheme = MaterialTheme.colorScheme
     val mono = deckMono
+    val press = rememberRowPress()
     RowHead(
-        modifier = Modifier.deckTrack(),
+        modifier = Modifier
+            .deckTrack(lift = { press.lift }, glow = liftGlow())
+            .reportsPress(press.source),
         avatar = { CallerAvatar(call.label, call.photo, size = RowPhoto) },
     ) {
         NameLine(call.label, call.favorite, MaterialTheme.typography.bodyLarge)
@@ -190,8 +200,11 @@ private fun DeckCallRow(call: CallHistory.Call, day: Day) {
 private fun MultitrackCallRow(call: CallHistory.Call, day: Day) {
     val c = multitrackColors()
     val hue = hueFor(call.label, c)
+    val press = rememberRowPress()
     RowHead(
-        modifier = Modifier.multitrackRow(c),
+        modifier = Modifier
+            .multitrackRow(c, lift = { press.lift }, glow = liftGlow())
+            .reportsPress(press.source),
         avatar = {
             CallerAvatar(call.label, call.photo, size = RowPhoto, container = hue.copy(alpha = c.tint), content = hue, edge = hue.copy(alpha = c.edge))
         },

@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -43,6 +44,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.khaledhassan.joseph.R
@@ -289,7 +291,13 @@ private fun MemoButton(state: UiState, vm: MainViewModel, c: MemoColors) {
         contentAlignment = Alignment.Center,
     ) {
         if (state.enabled) {
-            Box(Modifier.size(26.dp).background(JemRecColors.iconRecord, CircleShape))
+            // A call being recorded right now beats, as the in-call pill's mark
+            // does: the same dot, saying the same thing in the same way.
+            Box(
+                Modifier.size(26.dp)
+                    .then(if (state.recordingNow) Modifier.pulsing() else Modifier)
+                    .background(JemRecColors.iconRecord, CircleShape),
+            )
         } else {
             Box(Modifier.size(26.dp).border(2.dp, c.offRing, CircleShape))
         }
@@ -302,6 +310,10 @@ private fun MemoButton(state: UiState, vm: MainViewModel, c: MemoColors) {
 private fun MemoTabs(state: UiState, c: MemoColors, onSelect: (HomeTab) -> Unit) {
     // The raised segment is one pill that slides to the chosen tab, not a
     // background each tab gains and loses.
+    // The track is laid out from the reading edge, so in Arabic the first tab
+    // is on the right and the pill has to travel the other way: un-mirrored,
+    // it left the track on Calls and neither tab looked chosen.
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val place by animateFloatAsState(
         targetValue = state.homeTab.ordinal.toFloat(),
         animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
@@ -321,7 +333,7 @@ private fun MemoTabs(state: UiState, c: MemoColors, onSelect: (HomeTab) -> Unit)
                 Modifier
                     .fillMaxWidth(1f / HomeTab.entries.size)
                     .fillMaxHeight()
-                    .graphicsLayer { translationX = place * size.width }
+                    .graphicsLayer { translationX = (if (rtl) -place else place) * size.width }
                     .shadow(1.dp, CircleShape)
                     .background(c.segment, CircleShape),
             )
