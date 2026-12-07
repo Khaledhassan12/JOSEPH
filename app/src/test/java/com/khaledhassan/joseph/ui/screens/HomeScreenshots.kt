@@ -335,6 +335,16 @@ class HomeScreenshots : ScreenTest() {
         snap("multitrack")
     }
 
+    /** Multitrack in daylight with a row picked: the state Khaled photographed
+     *  on his phone, where the selection band showed a hard edge behind the
+     *  card and the card carried a hairline outline (2026-12-07). One row
+     *  picked, one not, so both are in the same picture. */
+    @Test fun multitrackSelecting() {
+        val names = Fixtures.recordings().take(1).map { it.name }.toSet()
+        home(Fixtures.ready().copy(selecting = true, selected = names), look = multitrack)
+        snap("multitrack-selecting")
+    }
+
     @Config(qualifiers = "+night")
     @Test fun multitrackDark() {
         home(Fixtures.ready(), look = multitrack)

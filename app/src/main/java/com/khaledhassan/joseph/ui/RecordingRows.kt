@@ -51,6 +51,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
@@ -847,7 +848,9 @@ internal fun Modifier.deckTrack(
 
 /** Multitrack's lane: [ground] - the playing one's - on the line under it. */
 internal fun Modifier.multitrackLane(c: MultitrackColors, ground: Color = Color.Transparent): Modifier =
-    background(ground).lineUnder(c.lane)
+    // Rounded like the clip it sits under: a straight-edged band behind a
+    // rounded card read as two overlapping rectangles (Khaled, 2026-12-07).
+    background(ground, RoundedCornerShape(8.dp)).lineUnder(c.lane)
 
 /** A lane's row: the photo 12dp in, then its clip; [taps] as Deck's. */
 internal fun Modifier.multitrackRow(
@@ -1131,7 +1134,10 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
             glow = liftGlow(),
         ),
         avatar = {
-            RowAvatar(recording, state, events, container = hue.copy(alpha = c.tint), content = hue, edge = hue.copy(alpha = c.edge))
+            // No ring round the photo: a hairline there read as a stroke as
+            // well (Khaled, 2026-12-07). The disc is filled in the caller's
+            // colour, which places it without an outline.
+            RowAvatar(recording, state, events, container = hue.copy(alpha = c.tint), content = hue, edge = null)
         },
         gap = 10.dp,
     ) {
@@ -1139,9 +1145,14 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
         Column(
             Modifier
                 .fillMaxWidth()
+                // No stroke: a 1 dp line in the caller's colour read as an
+                // outline on a card, and an outline is the one thing he asked
+                // not to have. A soft shadow does the separating instead, so the
+                // card lifts off the lane rather than being drawn round
+                // (Khaled, 2026-12-07).
+                .shadow(2.dp, clip)
                 .clip(clip)
                 .background(hue.copy(alpha = c.tint))
-                .border(1.dp, hue.copy(alpha = c.edge), clip)
                 .padding(MultitrackClipPadding),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
@@ -1187,7 +1198,10 @@ private fun MultitrackPlaying(recording: Recording, day: Day, state: UiState, ev
                 .fillMaxWidth()
                 .clip(clip)
                 .background(hue.copy(alpha = c.tint))
-                .border(1.dp, hue.copy(alpha = c.edge), clip)
+                // No stroke here either: the open clip lifts off the lane
+                // with the same soft shadow the closed one does
+                // (Khaled, 2026-12-07).
+                .shadow(3.dp, clip)
                 // 8dp under the key to the clip's edge, as beside it.
                 .padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 4.dp),
         ) {
