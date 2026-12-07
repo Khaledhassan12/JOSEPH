@@ -167,7 +167,7 @@ class AppLockScreenshots : ScreenTest() {
 
     @Config(qualifiers = "+night")
     @Test fun theLockScreenInTheDark() {
-        show(LookChoice(Look.MEMO, LightDark.DARK)) {
+        show(look = LookChoice(Look.MEMO, LightDark.DARK)) {
             LockScreen(offer = BIOMETRIC_AND_PIN.first(), asking = false, note = 0, onUnlock = {})
         }
         snap("applock-locked-dark")
