@@ -17,11 +17,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import com.khaledhassan.joseph.rethrowingCancellation
+import com.khaledhassan.joseph.stampAt
 import kotlinx.coroutines.withTimeoutOrNull
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 /**
  * Does this phone record calls, right now?
@@ -515,13 +512,7 @@ object SelfTest {
     private fun calls(n: Int): String = if (n == 1) "1 call" else "$n calls"
 
     /** "14:05" today, "3 Oct 14:05" before that. */
-    private fun at(millis: Long): String {
-        val then = Calendar.getInstance().apply { timeInMillis = millis }
-        val now = Calendar.getInstance()
-        val today = then.get(Calendar.YEAR) == now.get(Calendar.YEAR) &&
-            then.get(Calendar.DAY_OF_YEAR) == now.get(Calendar.DAY_OF_YEAR)
-        return SimpleDateFormat(if (today) "HH:mm" else "d MMM HH:mm", Locale.US).format(Date(millis))
-    }
+    private fun at(millis: Long): String = stampAt(millis)
 }
 
 /**

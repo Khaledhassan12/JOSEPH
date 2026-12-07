@@ -1,5 +1,6 @@
 package com.khaledhassan.joseph.adb
 
+import com.khaledhassan.joseph.hex
 import java.io.File
 import java.security.SecureRandom
 import java.util.UUID
@@ -26,7 +27,7 @@ internal object ShellProof {
 
     /** 128 bits, as hex. */
     internal fun freshValue(random: SecureRandom = SecureRandom()): String =
-        ByteArray(16).also(random::nextBytes).joinToString("") { "%02x".format(it) }
+        hex(ByteArray(16).also(random::nextBytes))
 
     /**
      * [run] has the session run a command and gives back what it printed,

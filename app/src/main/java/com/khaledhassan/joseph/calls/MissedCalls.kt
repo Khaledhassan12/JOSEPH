@@ -11,9 +11,7 @@ import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.capture.AfterCallReceiver
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.language.Strings
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
+import com.khaledhassan.joseph.stampAt
 import java.util.Locale
 
 /**
@@ -205,11 +203,6 @@ internal object MissedCalls {
     /** "14:05" today, "3 Oct 14:05" before that: Latin digits and English
      *  months, as the rest of JemRec's times, among the notification's
      *  English words. */
-    internal fun at(millis: Long, now: Long = System.currentTimeMillis(), locale: Locale = Locale.US): String {
-        val then = Calendar.getInstance().apply { timeInMillis = millis }
-        val day = Calendar.getInstance().apply { timeInMillis = now }
-        val today = then.get(Calendar.YEAR) == day.get(Calendar.YEAR) &&
-            then.get(Calendar.DAY_OF_YEAR) == day.get(Calendar.DAY_OF_YEAR)
-        return SimpleDateFormat(if (today) "HH:mm" else "d MMM HH:mm", locale).format(Date(millis))
-    }
+    internal fun at(millis: Long, now: Long = System.currentTimeMillis(), locale: Locale = Locale.US): String =
+        stampAt(millis, now, locale)
 }

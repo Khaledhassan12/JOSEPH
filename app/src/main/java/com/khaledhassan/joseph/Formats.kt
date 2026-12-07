@@ -1,5 +1,8 @@
 package com.khaledhassan.joseph
 
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 
 // Two small formats the app prints in several places, each written once, so
@@ -74,4 +77,22 @@ internal fun hoursMinutesSeconds(totalSeconds: Long): String {
 private fun StringBuilder.appendTwoDigits(number: Long) {
     if (number < 10) append('0')
     append(number)
+}
+
+/**
+ * A time of day where the day it was on matters less than the time: "14:05"
+ * today, "3 Oct 14:05" before that. Latin digits and English months, as the
+ * app's other times are.
+ *
+ * One rule for the missed-calls notification and the self-test's report,
+ * which each kept a copy of it. Made where it is used rather than kept: a
+ * notification's few lines and a report are not a row's path, and the copies
+ * were the thing worth removing.
+ */
+internal fun stampAt(millis: Long, now: Long = System.currentTimeMillis(), locale: Locale = Locale.US): String {
+    val then = Calendar.getInstance().apply { timeInMillis = millis }
+    val day = Calendar.getInstance().apply { timeInMillis = now }
+    val today = then.get(Calendar.YEAR) == day.get(Calendar.YEAR) &&
+        then.get(Calendar.DAY_OF_YEAR) == day.get(Calendar.DAY_OF_YEAR)
+    return SimpleDateFormat(if (today) "HH:mm" else "d MMM HH:mm", locale).format(Date(millis))
 }

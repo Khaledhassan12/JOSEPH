@@ -2,6 +2,7 @@ package com.khaledhassan.joseph.update
 
 import android.content.Context
 import android.content.pm.PackageManager
+import com.khaledhassan.joseph.hex
 import java.io.File
 import java.security.MessageDigest
 
@@ -39,6 +40,5 @@ internal object UpdateSignature {
         differs(installed, apk)
     }.getOrNull()
 
-    private fun sha(bytes: ByteArray): String =
-        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+    private fun sha(bytes: ByteArray): String = hex(MessageDigest.getInstance("SHA-256").digest(bytes))
 }
