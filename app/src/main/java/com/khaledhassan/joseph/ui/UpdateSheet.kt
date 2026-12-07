@@ -18,12 +18,14 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.ModalBottomSheetDefaults
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.graphicsLayer
@@ -328,18 +330,40 @@ private fun Header(update: UpdateUi, release: Release?, installed: String, pulse
 private fun ReleaseBody(release: Release, skipped: List<ReleaseLine>, notesMax: Dp) {
     Column(Modifier.fillMaxWidth().padding(top = 20.dp)) {
         Text(stringResource(R.string.update_whats_new), style = MaterialTheme.typography.titleSmall)
-        Text(
-            if (release.notes.isBlank()) AnnotatedString(stringResource(R.string.update_no_notes)) else ReleaseNotesText.render(ReleaseNotesText.forLanguage(release.notes, Language.isArabic(LocalContext.current))),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier
-                .padding(top = 8.dp)
-                .heightIn(max = notesMax)
-                .verticalScroll(rememberScrollState()),
-        )
+        // The notes scroll in a box of their own, and the box says so: while
+        // there is more below the edge, the last line fades into the sheet, so
+        // a release cut at the bottom reads as a page to scroll rather than a
+        // sentence that stopped (review, 2026-12-07).
+        val scroll = rememberScrollState()
+        Box {
+            Text(
+                if (release.notes.isBlank()) AnnotatedString(stringResource(R.string.update_no_notes)) else ReleaseNotesText.render(ReleaseNotesText.forLanguage(release.notes, Language.isArabic(LocalContext.current))),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .heightIn(max = notesMax)
+                    .verticalScroll(scroll),
+            )
+            if (scroll.canScrollForward) {
+                Box(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(24.dp)
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color.Transparent, ModalBottomSheetDefaults.ContainerColor),
+                            ),
+                        ),
+                )
+            }
+        }
         val facts = listOfNotNull(
             release.apkSize.takeIf { it > 0 }?.let { stringResource(R.string.update_size, megabytes(it)) },
-            release.publishedAt.takeIf { it > 0 }?.let { stringResource(R.string.update_published, publishedOn(it)) },
+            release.publishedAt.takeIf { it > 0 }?.let {
+                stringResource(R.string.update_published, publishedOn(it, Language.nameLocale(LocalContext.current)))
+            },
         )
         if (facts.isNotEmpty()) {
             Text(
@@ -516,7 +540,8 @@ private fun percent(fraction: Float): String = "%d".format(Locale.US, (fraction 
 /** "22" for 22.5 MB: about is enough, and a decimal point is not. */
 private fun megabytes(bytes: Long): String = "%d".format(Locale.US, bytes / (1024 * 1024))
 
-/** The date a release was published, in the phone's own words for a date, in
- *  Latin digits as the looks' fonts need. */
-private fun publishedOn(millis: Long): String =
-    SimpleDateFormat("d MMM yyyy", Locale.US).format(Date(millis))
+/** The date a release was published: the month's name in the language the app
+ *  is shown in, and the digits Latin in both (Language.nameLocale), as every
+ *  date the rows show is - the looks' fonts have no Arabic-Indic digits. */
+private fun publishedOn(millis: Long, names: Locale): String =
+    SimpleDateFormat("d MMM yyyy", names).format(Date(millis))
