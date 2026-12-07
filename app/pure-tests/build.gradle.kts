@@ -87,6 +87,12 @@ sourceSets {
     }
 }
 
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    // SmallFormatsBenchmark prints its numbers, and a log that swallows the
+    // streams makes the measurement unreadable where it is read: CI.
+    testLogging { showStandardStreams = true }
+}
+
 java {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
