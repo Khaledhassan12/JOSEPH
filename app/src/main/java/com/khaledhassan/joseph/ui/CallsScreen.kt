@@ -101,7 +101,7 @@ fun CallsScreen(
     // plays once from the top, instead of every day's first rows replaying it
     // as they scroll in.
     val entranceAt = remember(days) {
-        days.flatMap { it.second }.withIndex().associate { (at, row) -> row.first to at }
+        days.flatMap { it.second }.withIndex().associate { (at, row) -> row.key to at }
     }
     // The row each recording's player opens under: the topmost of the calls
     // that share it (LocalPlayerHere).
