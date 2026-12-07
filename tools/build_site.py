@@ -3781,17 +3781,20 @@ FAQ = [
      "a distribution decision, not a technical one &mdash; the app itself never "
      "needed Play. The APK is on the Releases page instead."),
     ("How do I get a new version?",
-     "From <a href=\"https://github.com/Khaledhassan12/JOE/releases\">Releases</a> "
-     "on GitHub. Settings "
-     "&rarr; About shows the version you have, and <em>Check Updates</em> "
-     "finds the newest release and installs it from a sheet. To be "
-     "told of each release, an app that watches GitHub releases, such as "
-     "<a href=\"https://github.com/ImranR98/Obtainium\">Obtainium</a>, "
-     "installs updates from the releases page and notifies you of new ones; "
-     "or, with a GitHub account, <em>Watch &rarr; Custom &rarr; Releases</em> "
-     "on Joseph&rsquo;s repository. Joseph does not check for updates itself: "
-     "it would have to reach the internet and be allowed to install apps, and "
-     "it does neither."),
+     "Settings &rarr; About shows the version you have. <em>Check Updates</em> "
+     "there asks this project&rsquo;s "
+     "<a href=\"https://github.com/Khaledhassan12/JOE/releases\">Releases</a> "
+     "for a newer version and says what is new; with <em>Check for updates "
+     "automatically</em> on, it asks in the background too, and a notification "
+     "says when one is out. Tap <em>Install Joseph</em> in the sheet and it "
+     "downloads, with its progress on screen and <em>Minimize</em> if you want "
+     "the phone back; tap it again when the download is done and Android&rsquo;s "
+     "own installer puts the new version over the old one, keeping your "
+     "recordings, settings and pairing. If the download stops, the same button "
+     "says <em>Try again</em>. The APK is on the Releases page as well, and an "
+     "app that watches GitHub releases, such as "
+     "<a href=\"https://github.com/ImranR98/Obtainium\">Obtainium</a>, can "
+     "tell you of each one."),
     ("Is recording calls legal?",
      "It depends on where you and the other person are: some places need one "
      "party&rsquo;s consent, some everyone&rsquo;s, some a spoken notice. That "

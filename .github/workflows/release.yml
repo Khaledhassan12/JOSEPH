@@ -310,4 +310,20 @@ jobs:
             echo "::error::The release body differs from $NOTES: left as a draft."
             exit 1
           fi
+          # The digest has to be the digest of the file this release actually
+          # holds, in the form the app reads it: downloaded back from the
+          # release, hashed, compared with the first word of the published
+          # .apk.sha256. A mismatch leaves the release a draft and fails here,
+          # before anything is public (Khaled, 2026-12-07).
+          sha_name="${want}.sha256"
+          gh release download "$TAG" --pattern "$sha_name" --dir "$RUNNER_TEMP" --clobber
+          gh release download "$TAG" --pattern "$want" --dir "$RUNNER_TEMP" --clobber
+          said=$(awk '{print tolower($1)}' "$RUNNER_TEMP/$sha_name")
+          got=$(sha256sum "$RUNNER_TEMP/$want" | cut -d' ' -f1)
+          echo "the release says: $said"
+          echo "the attached file hashes to: $got"
+          if [ "$said" != "$got" ]; then
+            echo "::error::$want does not match the digest published beside it: left as a draft."
+            exit 1
+          fi
           gh release edit "$TAG" --draft=false --prerelease=false --latest

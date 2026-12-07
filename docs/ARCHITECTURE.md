@@ -4086,6 +4086,38 @@ no widget on the home screen a refresh reads nothing. A widget is not live: a
 recorder that stops where nothing in the process sees it shows at the next of
 these. A refresh is held to 8 s, inside the 10 a broadcast receiver gets.
 
+## Check for updates
+
+The sheet in Settings and the notification are one download, not two views of
+two. `UpdateDownload` holds the only state - the status, the bytes done, the
+total and a failure's reason - and both surfaces read it: the same percentage
+appears in both, and the Cancel in the notification and the one in the sheet
+are the same call. A phone that dies mid-way reconciles from the part file on
+the disk when Joseph comes back, so the download carries on instead of starting
+again.
+
+`UpdateDownload.cancel` has one caller, the notification's Cancel button, and a
+contract test keeps it that way (UpdateCancelTest). Nothing else may end a
+download: closing the sheet, minimizing it, leaving Settings, and dismissing
+Android's installer all leave the file and its state alone. That is what keeps
+a finished APK on the disk after a mistap in the installer, with Install
+offered again at once and nothing fetched a second time (Khaled, 2026-12-07).
+
+There is one button, and it is drawn only when there is something to do with
+it. It starts the download; while the download runs it is not drawn at all -
+the percentage, the bar, the note and Minimize are what is left - and when the
+file is whole and stored it comes back as Install Joseph. After a failure it is
+the retry, and the notification's tap does the same thing through
+`UpdateRetry`: carry on from the bytes already here, or, for a file that came
+down wrong and was deleted, start again from nothing.
+
+Every release publishes `joseph-<version>.apk.sha256` beside the APK, written
+by the release workflow from the file it uploads, and Joseph keeps that number
+with the release it was offered. Before anyone is offered Install, the
+downloaded file's SHA-256 is compared with it: a file that does not match is
+deleted and reported as CORRUPT rather than handed to Android, because a wrong
+file cannot be resumed into a right one.
+
 ## Three looks
 
 The app comes in three looks, picked in Settings → Theme: **Memo**, the
