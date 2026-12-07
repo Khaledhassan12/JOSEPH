@@ -147,7 +147,7 @@ object UpdateDownload {
                 finish(mine, Failure.STORAGE)
                 return code.toLong()
             }
-            val room = folder(context).usableSpace
+            val room = room(context)
             if (release.apkSize > 0 && room in 1 until release.apkSize + ROOM_MARGIN) {
                 finish(mine, Failure.STORAGE)
                 return code.toLong()
@@ -157,6 +157,19 @@ object UpdateDownload {
         }
         return code.toLong()
     }
+
+    /**
+     * How much the phone can still write, in bytes: StorageManager's own
+     * answer for the volume Joseph's files are on, which counts the cached
+     * data Android would clear to make room - the same number the installer
+     * weighs the APK against, where a File's usableSpace counts only what is
+     * free now. 0 when Android will not say, which reads as no check at all
+     * and lets the download start.
+     */
+    private fun room(context: Context): Long = runCatching {
+        context.getSystemService(android.os.storage.StorageManager::class.java)
+            .getAllocatableBytes(android.os.storage.StorageManager.UUID_DEFAULT)
+    }.getOrDefault(0L)
 
     /** [mine]'s thread. Marked live before it starts, so a caller that reads
      *  the state at once does not see a download that has not begun. */
