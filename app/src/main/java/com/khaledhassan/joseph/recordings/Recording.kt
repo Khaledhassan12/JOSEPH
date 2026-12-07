@@ -11,6 +11,7 @@ import com.khaledhassan.joseph.minutesSeconds
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 /**
  * One recording, described the way a person would describe it.
@@ -116,8 +117,14 @@ data class Recording(
 
     /** What the star is kept by (Favourites): the number, or the caller's name
      *  where the call log gave none. Null where nothing says who the call was
-     *  with - and a row with no star to tap. */
-    val favouriteKey: String? get() = Favourites.key(number, parsedName?.caller)
+     *  with - and a row with no star to tap.
+     *
+     *  Worked out once an instance, as [parsedName] is: it is read every time
+     *  a row composes, and Favourites.key filters the number's digits and
+     *  lower-cases the name to answer - three strings a row, three times a
+     *  second while a recording plays. It is a function of the number and the
+     *  name only, so a copy of the recording works it out again. */
+    val favouriteKey: String? by lazy { Favourites.key(number, parsedName?.caller) }
 
     /** Whether [incoming] is known. A messenger call whose app did not say
      *  which way it went shows no arrow rather than a guessed one. */
@@ -231,16 +238,42 @@ internal object Recordings {
     /** "Today 16:53" reads better than a date for the common case, which is a
      *  call from the last few minutes. In Latin digits and English words in
      *  any language, as the app's other times are (the looks' fonts have no
-     *  Arabic-Indic digits). */
+     *  Arabic-Indic digits).
+     *
+     *  Through [Stamps], which are made once a thread: every recording of
+     *  every list comes through here - twice a reading, with the call log's
+     *  rows on top - and three SimpleDateFormat objects a call was three a
+     *  row, on the reading's own way to the screen. */
     internal fun whenLabel(millis: Long, locale: Locale = Locale.US): String {
+        val stamps = stamps(locale)
         val stamp = Date(millis)
-        val day = SimpleDateFormat("yyyyMMdd", Locale.US)
-        val time = SimpleDateFormat("HH:mm", Locale.US).format(stamp)
-        return if (day.format(stamp) == day.format(Date())) {
-            Strings.get(R.string.recording_today, time)
+        return if (stamps.day.format(stamp) == stamps.day.format(Date())) {
+            Strings.get(R.string.recording_today, stamps.time.format(stamp))
         } else {
-            SimpleDateFormat("d MMM, HH:mm", locale).format(stamp)
+            stamps.date.format(stamp)
         }
+    }
+
+    /**
+     * The formatters a row's date is written with, kept per thread and remade
+     * only when the phone's time zone or the app's language changes - the
+     * same rule the list's day headings follow (ui.DaySections): a
+     * SimpleDateFormat is not cheap to build, and is not safe to share.
+     */
+    private class Stamps(val zone: String, val locale: Locale) {
+        private val at = TimeZone.getDefault()
+        val day = SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = at }
+        val time = SimpleDateFormat("HH:mm", Locale.US).apply { timeZone = at }
+        val date = SimpleDateFormat("d MMM, HH:mm", locale).apply { timeZone = at }
+    }
+
+    private val stampsHere = ThreadLocal<Stamps>()
+
+    private fun stamps(locale: Locale): Stamps {
+        // getDefault() hands back a fresh copy each time, so compared by id.
+        val zone = TimeZone.getDefault()
+        return stampsHere.get()?.takeIf { it.zone == zone.id && it.locale == locale }
+            ?: Stamps(zone.id, locale).also(stampsHere::set)
     }
 
     internal fun duration(millis: Long): String {

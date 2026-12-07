@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -144,7 +145,10 @@ internal fun CallerAvatar(
     lifted: Boolean = true,
 ) {
     val lift = if (lifted) Modifier.liftedShadow() else Modifier
-    val initials = initialsOf(caller)
+    // Once for each caller, not once a pass: initialsOf splits the name and
+    // builds two strings, and a row asks for this every time it composes -
+    // three times a second while a recording plays, for every row on screen.
+    val initials = remember(caller) { initialsOf(caller) }
     val bitmap = rememberContactPhoto(photo)
     // A SOLID circle, not a tonal container. secondaryContainer is a pale blue
     // and the cards are a pale grey, so on light theme the circle barely

@@ -358,7 +358,14 @@ internal class Reading(
                 emptyMap()
             }
             val settings = SETTINGS.map { it(app) }
-            Lists(recordings, trashed, calls, colours, callsRead) to settings
+            // What Auto Merge would join, worked out here with the list and
+            // not where it lands: it reads every recording against the others
+            // (by parts, then by caller and time), and it was worked out
+            // inside the state's own update - on the main thread, on the way
+            // to the frame that shows the list (Khaled's performance pass,
+            // 2026-12-07). Pure, so nothing of it changes.
+            val mergeGroups = MergeCandidates.groups(recordings)
+            Lists(recordings, trashed, calls, colours, callsRead, mergeGroups) to settings
         }
         val (lists, settings) = reading
 
@@ -367,10 +374,11 @@ internal class Reading(
         state.update { now ->
             asSaved(app, settings.fold(now) { s, put -> put(s) }).copy(
                 recordings = lists.recordings,
-                // Read here, with the list: the toolbar's Auto Merge icon and
-                // the sheet it opens both ask this, once per reading, instead
-                // of each recomposition working out again what is one call.
-                mergeGroups = MergeCandidates.groups(lists.recordings),
+                // Read with the list, off the main thread: the toolbar's Auto
+                // Merge icon and the sheet it opens both ask this, once per
+                // reading, instead of each recomposition working out again
+                // what is one call.
+                mergeGroups = lists.mergeGroups,
                 trashed = lists.trashed,
                 calls = lists.calls ?: now.calls,
                 callerColours = lists.colours,
@@ -389,7 +397,8 @@ internal class Reading(
         fill.start()
     }
 
-    /** The lists a reading takes in. */
+    /** The lists a reading takes in, and what is worked out from them
+     *  before they reach the screen. */
     private class Lists(
         val recordings: List<Recording>,
         val trashed: List<Recording>,
@@ -397,5 +406,7 @@ internal class Reading(
         val colours: Map<String, Int>,
         /** [calls] read from the call log, the permission held. */
         val callsRead: Boolean,
+        /** The groups Auto Merge would join, from [recordings]. */
+        val mergeGroups: List<MergeCandidates.Group>,
     )
 }
