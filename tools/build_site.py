@@ -2075,6 +2075,23 @@ SETUP = [
           "register it for VoLTE), and on a Galaxy S23 over VoLTE and Wi-Fi "
           "Calling. On a phone not tried yet, the test call is how to know."),
 
+    ("h2", "Merging split calls"),
+    ("p", "A call can come back as more than one recording: the phone dropped it "
+          "and it was connected again, or call waiting made two calls of one "
+          "conversation. To hear it as one file, turn on **Merge split calls** in "
+          "Settings → Recording, under *Exact call tracking*. It is off until you "
+          "turn it on."),
+    ("p", "Then select two or more recordings in the list: a merge button appears "
+          "in the toolbar at the top. The sheet lists the parts in the order they "
+          "will play, the first at the top, with an arrow either side of every part "
+          "to move it and the total time at the bottom. Tap **Merge** when the order "
+          "is right: the joined recording is saved beside the parts, named for the "
+          "call it came from."),
+    ("p", "The parts are not touched, so a merge you do not like costs you nothing: "
+          "delete the joined file. Nothing is re-encoded either: the joined "
+          "recording is the same audio as its parts, with 20 ms of silence where "
+          "they meet, which you cannot hear in a call."),
+
     ("h2", "Playing, sharing and deleting"),
     ("p", "Recordings are listed newest first, under **Today**, **Yesterday** "
           "and **Earlier**. A call recorded in parts - the recorder was started "
@@ -3592,6 +3609,12 @@ FEATURES = [
      "an emergency number. A test call tells you whether it works on your "
      "phone.",
      "the-answering-machine"),
+    ("Merge split calls",
+     "Off until you switch it on in Settings \u2192 Recording. Select two or more "
+     "recordings of one call and join them into a single file, in the order you "
+     "choose: the parts stay as they are, the joined recording is a new one, and "
+     "nothing is re-encoded.",
+     "merging-split-calls"),
     ("Three looks",
      "Memo, calm and simple; Deck, a pocket recorder with an LCD and a REC key; "
      "Multitrack, a sound editor with a colour for each caller. Light, true "
@@ -3915,7 +3938,7 @@ FEATURE_ROWS = [
                            "hung up during the greeting"),
      ["See every call", "Messenger calls"]),
     (lambda: crop("home", "A recording playing, as its waveform"),
-     ["Play, keep, clean up", "Name files your way"]),
+     ["Play, keep, clean up", "Name files your way", "Merge split calls"]),
     (shade, ["Hear about problems"]),
     (lambda: crop("answering", "The answering machine&rsquo;s settings"), ["Answering machine"]),
     (trio, ["Three looks"]),

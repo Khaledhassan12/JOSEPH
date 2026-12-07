@@ -3635,6 +3635,43 @@ nothing recorded before it - is not numbered: there is no other to count it
 against. Until 1.14 the parts were rows with nothing to tie them; the mark
 was kept and never drawn (1.4).
 
+## Merging a call's parts
+
+A call the recorder split into parts - the phone dropped it and it was
+connected again, or call waiting made two calls of one conversation - comes
+back as two files that belong together. **Merge split calls** is the switch
+that lets them be joined: off by default, in Settings → Recording, under
+*Exact call tracking*.
+
+With it on, selecting two or more recordings in the list puts a merge button in
+the toolbar. It opens a sheet that lists the parts in the order they will play,
+the first at the top, a number against each, an arrow either side of every part
+to move it; the total time of the joined recording is at the bottom, with one
+button that joins them. Nothing is joined until that button is pressed, and
+closing the sheet puts the user back where they were with nothing changed.
+
+**The parts stay.** The joined recording is a new file beside them, named for
+the call it came from, so a merge that comes out wrong costs nothing: delete
+it. A merge never moves, renames or deletes a part.
+
+**Nothing is re-encoded.** Every Opus packet of every part is copied as it is;
+only the container is written anew - the stream's serial number, each page's
+sequence number, and each page's position, which has to be worked out from the
+packets because every part counts from its own start. What that costs is one
+packet and one encoder delay at each seam: measured on two real recordings
+(2026-12-07), the second part's first sample landed 20 ms after the first
+part's last, and the joined file came out 26 ms longer than its parts put
+together. Both are silence, and both are inaudible in a phone call. Removing
+either means decoding and re-encoding the whole call, which is the one thing
+this exists to avoid.
+
+The joined recording inherits the first part's header, so its tags - the
+recorder's own notes about the call - are the first part's. The other parts'
+headers are read and checked: a part with a different channel count is refused
+rather than mixed in. A join that fails part way is thrown away, because the
+recording is only published once its last page is written, so a half-joined
+file never appears in the list.
+
 ## Playing a recording
 
 A recording plays inside the app, never handed to another: the first version

@@ -1,0 +1,1 @@
+Merge split calls, off until you turn it on in Settings: select two or more recordings of one call and join them into a single file, in the order you choose, with nothing re-encoded. The parts stay as they are; the joined recording is a new one.

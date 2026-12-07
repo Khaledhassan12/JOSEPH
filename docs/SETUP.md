@@ -496,6 +496,24 @@ Experimental. Tested on an Honor, on 2G calls (its carrier would not register
 it for VoLTE), and on a Galaxy S23 over VoLTE and Wi-Fi Calling. On a phone not
 tried yet, the test call is how to know.
 
+## Merging split calls
+
+A call can come back as more than one recording: the phone dropped it and it
+was connected again, or call waiting made two calls of one conversation. To
+hear it as one file, turn on **Merge split calls** in Settings → Recording,
+under *Exact call tracking*. It is off until you turn it on.
+
+Then select two or more recordings in the list: a merge button appears in the
+toolbar at the top. The sheet lists the parts in the order they will play, the
+first at the top, with an arrow either side of every part to move it and the
+total time at the bottom. Tap **Merge** when the order is right: the joined
+recording is saved beside the parts, named for the call it came from.
+
+The parts are not touched, so a merge you do not like costs you nothing: delete
+the joined file. Nothing is re-encoded either: the joined recording is the same
+audio as its parts, with 20 ms of silence where they meet, which you cannot
+hear in a call.
+
 ## Playing, sharing and deleting
 
 Recordings are listed newest first, under **Today**, **Yesterday** and
