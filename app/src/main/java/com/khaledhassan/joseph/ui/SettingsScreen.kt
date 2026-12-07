@@ -356,6 +356,20 @@ fun SettingsScreen(
                     },
                 )
             }
+            // Off until it is wanted: most people never have a call in parts,
+            // and the merge lives in the selection toolbar, where deletes are.
+            // Under the recording switches because that is what it is about -
+            // what happens to a recording once it is on the list. See
+            // MergeCallsSetting.
+            row {
+                SwitchRow(
+                    title = Strings.get(R.string.settings_merge_split_calls),
+                    summary = Strings.get(R.string.settings_merge_split_calls_what),
+                    icon = SettingsIcons.Join,
+                    checked = state.mergeCalls,
+                    onCheckedChange = vm::setMergeCalls,
+                )
+            }
         }
 
         SettingsGroup(stringResource(R.string.settings_look)) {
@@ -625,18 +639,6 @@ Box(Modifier.bringIntoViewRequester(mono)) {
                         onCheckedChange = vm::setMonoCalls,
                     )
                 }
-            }
-            // Off until it is wanted: most people never have a call in parts,
-            // and the merge lives in the selection toolbar, which is where
-            // deletes are. See MergeCallsSetting.
-            row {
-                SwitchRow(
-                    title = Strings.get(R.string.settings_merge_split_calls),
-                    summary = Strings.get(R.string.settings_merge_split_calls_what),
-                    icon = SettingsIcons.Join,
-                    checked = state.mergeCalls,
-                    onCheckedChange = vm::setMergeCalls,
-                )
             }
             row {
                 SettingsRow(

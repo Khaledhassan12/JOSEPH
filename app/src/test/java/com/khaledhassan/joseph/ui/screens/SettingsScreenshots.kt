@@ -92,13 +92,13 @@ class SettingsScreenshots : ScreenTest() {
     // The rest of the app in the other looks: Material's own pieces in each
     // look's colours, as Settings will be drawn.
 
-    @Config(qualifiers = "+h2700dp")
+    @Config(qualifiers = "+h2900dp")
     @Test fun overviewDeck() {
         settings(Fixtures.ready(), look = LookChoice(Look.DECK))
         snap("settings-deck")
     }
 
-    @Config(qualifiers = "+h2700dp-night")
+    @Config(qualifiers = "+h2900dp-night")
     @Test fun overviewMultitrackDark() {
         settings(Fixtures.ready(), look = LookChoice(Look.MULTITRACK))
         snap("settings-multitrack-dark")
@@ -107,28 +107,30 @@ class SettingsScreenshots : ScreenTest() {
     // Each look in light and dark: Deck dark (the user's own) and
     // Multitrack light, beside Memo's two above and the two over these.
 
-    @Config(qualifiers = "+h2700dp-night")
+    @Config(qualifiers = "+h2900dp-night")
     @Test fun overviewDeckDark() {
         settings(Fixtures.ready(), look = LookChoice(Look.DECK))
         snap("settings-deck-dark")
     }
 
-    @Config(qualifiers = "+h2700dp")
+    @Config(qualifiers = "+h2900dp")
     @Test fun overviewMultitrack() {
         settings(Fixtures.ready(), look = LookChoice(Look.MULTITRACK))
         snap("settings-multitrack")
     }
 
-    // The whole overview, so the screen is taller than a phone's: 2700 dp
-    // since 1.13, when Phone calls in mono pushed Start fresh and About past
-    // 2400 (About was already cut there).
-    @Config(qualifiers = "+h2700dp")
+    // The whole overview, so the screen is taller than a phone's: 2900 dp
+    // since 1.16, whose merge switch is one more row in the Recording group
+    // and pushed About past 2700 (2700 from 1.13, when Phone calls in mono
+    // pushed Start fresh and About past 2400, where About was already cut).
+    // Every overview below uses the same height, so none of them cuts About.
+    @Config(qualifiers = "+h2900dp")
     @Test fun overview() {
         settings(Fixtures.ready())
         snap("settings")
     }
 
-    @Config(qualifiers = "+h2700dp-night")
+    @Config(qualifiers = "+h2900dp-night")
     @Test fun overviewDark() {
         settings(Fixtures.ready())
         snap("settings-dark")
