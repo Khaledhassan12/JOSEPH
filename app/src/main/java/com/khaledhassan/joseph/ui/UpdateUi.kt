@@ -172,6 +172,10 @@ internal class UpdateController(
     private var lastNoticePercent = -1
     private var lastNoticeAt = 0L
 
+    /** How the notice last ended: 0 nothing, 1 done, 2 failed, 3 gone. An
+     *  ending is posted once, not on every pass of the loop. */
+    private var lastNoticeEnding = ENDING_NONE
+
     /** When the installer was last opened, against a double tap. */
     private var lastInstallTap = 0L
 
@@ -201,6 +205,9 @@ internal class UpdateController(
                 ),
             )
         }
+        // What the disk says before anything is asked: a download that
+        // outlived the process is a download, not a blank sheet.
+        saved?.let { UpdateDownload.reconcile(app, it) }
         watchDownload()
         check()
     }
@@ -289,8 +296,12 @@ internal class UpdateController(
             return
         }
         // Signed with another key: the installer would refuse, and the sheet
-        // already says what to do. Nothing is opened.
-        if (current.signatureDiffers) return
+        // already says what to do. Nothing is opened, and the tap is answered
+        // rather than swallowed.
+        if (current.signatureDiffers) {
+            log.tell(Strings.get(R.string.update_signature_differs))
+            return
+        }
         // The installer opening takes a moment: a tap in the meantime would
         // open it twice.
         val now = System.currentTimeMillis()
@@ -376,8 +387,14 @@ internal class UpdateController(
                 // A download that was going and is gone from the system's
                 // list was cancelled - from the notification's button.
                 val before = state.value.update
+                // A newer release found while this one downloaded is a
+                // different run, not a cancellation: the loop moves to it
+                // instead of calling the old download cancelled.
+                if (before.release?.versionCode != release.versionCode) {
+                    watchDownload()
+                    return@launch
+                }
                 val gone = progress == null && before.download?.running == true
-                val wasMinimized = before.minimized
                 state.update {
                     it.copy(
                         update = it.update.copy(
@@ -396,8 +413,16 @@ internal class UpdateController(
                     // sheet already says what to do about it.
                     checkSignature(release) { installWhenWhole(release) }
                 }
-                if (wasMinimized) noticeFor(release, progress, gone)
-                if (progress == null || !progress.running) break
+                // Both surfaces read this one reading, in this one pass: the
+                // sheet above, the notification here. The notice is kept
+                // whether the sheet is up or minimized - it is the download's
+                // own place, and it must never sit on a number the sheet has
+                // moved past (Khaled, 2026-12-07).
+                noticeFor(release, progress, gone)
+                // A paused run with no thread behind it is the disk's
+                // memory of a download, not a download: the loop stops and
+                // the button carries it on (UpdateDownload.start).
+                if (progress == null || !progress.running || !UpdateDownload.live()) break
                 delay(PROGRESS_MS)
             }
         }
@@ -437,22 +462,37 @@ internal class UpdateController(
         openInstaller(release)
     }
 
-    /** The notification follows the download while the sheet is away: a
-     *  refresh when the percentage moves or every few seconds, so Android is
-     *  not flooded and the notice's timeout (see UpdateProgressNotice) keeps
-     *  being pushed back. */
+    /**
+     * The notification, written from the same reading as the sheet: a refresh
+     * when the percentage moves or every few seconds, so Android is not
+     * flooded and the notice's timeout (see UpdateProgressNotice) keeps being
+     * pushed back - and, at the end, the one notice that says how it ended,
+     * posted once and left up.
+     */
     private fun noticeFor(release: Release, progress: UpdateDownload.State?, gone: Boolean) {
         when {
-            gone || progress == null -> UpdateProgressNotice.cancel(app)
+            gone || progress == null -> {
+                if (lastNoticeEnding != ENDING_GONE) {
+                    lastNoticeEnding = ENDING_GONE
+                    UpdateProgressNotice.cancel(app)
+                }
+            }
             progress.finished -> {
-                UpdateProgressNotice.done(app, release)
+                if (lastNoticeEnding != ENDING_DONE) {
+                    lastNoticeEnding = ENDING_DONE
+                    UpdateProgressNotice.done(app, release)
+                }
                 state.update { it.copy(update = it.update.copy(minimized = false)) }
             }
             progress.status == UpdateDownload.Status.FAILED -> {
-                UpdateProgressNotice.failed(app, release)
+                if (lastNoticeEnding != ENDING_FAILED) {
+                    lastNoticeEnding = ENDING_FAILED
+                    UpdateProgressNotice.failed(app, release)
+                }
                 state.update { it.copy(update = it.update.copy(minimized = false)) }
             }
             else -> {
+                lastNoticeEnding = ENDING_NONE
                 val percent = UpdateProgressNotice.percent(progress)
                 val now = System.currentTimeMillis()
                 if (percent != lastNoticePercent || now - lastNoticeAt >= NOTICE_HEARTBEAT_MS) {
@@ -473,5 +513,10 @@ internal class UpdateController(
         const val NOTICE_HEARTBEAT_MS = 5_000L
 
         const val INSTALL_TAP_MS = 1_500L
+
+        const val ENDING_NONE = 0
+        const val ENDING_DONE = 1
+        const val ENDING_FAILED = 2
+        const val ENDING_GONE = 3
     }
 }

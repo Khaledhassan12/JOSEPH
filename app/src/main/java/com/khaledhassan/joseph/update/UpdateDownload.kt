@@ -28,6 +28,13 @@ import java.io.File
  * KEPT UNTIL INSTALLED. Nothing here deletes a finished download. The file
  * goes when the version it holds is the version running (UpdateInstall.tidyUp)
  * or when the user cancels.
+ *
+ * ONE RUN, ONE STATE. [state] is the whole of what either surface knows: the
+ * sheet draws it and the notification is written from the same reading, in the
+ * same pass, so the two can never show different numbers (Khaled, 2026-12-07).
+ * It is rebuilt from what is on disk by [reconcile] when Joseph starts, so a
+ * download that outlived the process is not lost: a part file is a download
+ * that can carry on, not a silent nothing.
  */
 object UpdateDownload {
 
@@ -73,6 +80,10 @@ object UpdateDownload {
         @Volatile var total = 0L
         @Volatile var failure: Failure? = null
         @Volatile var cancelled = false
+        /** Whether a thread is moving this job's bytes. Set when the thread is
+         *  launched, cleared when it ends: a job rebuilt from the disk by
+         *  [reconcile] has none, and starting it again attaches one. */
+        @Volatile var live = false
     }
 
     @Volatile
@@ -80,6 +91,14 @@ object UpdateDownload {
 
     /** Tries after a dropped connection before the sheet is told it failed. */
     private const val RETRIES = 4
+
+    /** The wait before each retry, times the attempt: 1, 2, 3 and 4 seconds, so
+     *  a download that cannot go says so in ten seconds rather than twenty. */
+    private const val RETRY_STEP_MS = 1000
+
+    /** Left on the disk after the APK: room for the part file's own growth and
+     *  for what Android writes while it installs. */
+    private const val ROOM_MARGIN = 2L * 1024 * 1024
 
     /** Where the APK for [versionCode] is, or will be. */
     fun file(context: Context, versionCode: Int): File =
@@ -103,20 +122,48 @@ object UpdateDownload {
         if (whole(context, release)) return code.toLong()
         synchronized(this) {
             val current = job
-            if (current != null && current.code == code && current.status.let { it == Status.RUNNING || it == Status.PAUSED }) {
+            if (current != null && current.code == code) {
+                // Going already: nothing to do.
+                if (current.live) return code.toLong()
+                // A run that outlived the process, or one that stopped to
+                // wait: it carries on from the bytes on disk - UpdateFetch
+                // asks the server for the rest (Range).
+                current.cancelled = false
+                current.failure = null
+                current.status = Status.RUNNING
+                UpdateStore.download(context, code.toLong(), code)
+                launch(context, current, url, release)
                 return code.toLong()
             }
             current?.cancelled = true
             val mine = Job(code).also { it.total = release.apkSize }
             job = mine
-            UpdateStore.download(context, code.toLong(), code)
-            val app = context.applicationContext
-            Thread({ run(app, mine, url, release) }, "joseph-update-download").apply {
-                isDaemon = true
-                start()
+            // Asked before a byte is written: a disk that cannot hold the APK
+            // should say so at once, not after filling up.
+            if (context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) == null) {
+                finish(mine, Failure.STORAGE)
+                return code.toLong()
             }
+            val room = folder(context).usableSpace
+            if (release.apkSize > 0 && room in 1 until release.apkSize + ROOM_MARGIN) {
+                finish(mine, Failure.STORAGE)
+                return code.toLong()
+            }
+            UpdateStore.download(context, code.toLong(), code)
+            launch(context, mine, url, release)
         }
         return code.toLong()
+    }
+
+    /** [mine]'s thread. Marked live before it starts, so a caller that reads
+     *  the state at once does not see a download that has not begun. */
+    private fun launch(context: Context, mine: Job, url: String, release: Release) {
+        val app = context.applicationContext
+        mine.live = true
+        Thread({ run(app, mine, url, release) }, "joseph-update-download").apply {
+            isDaemon = true
+            start()
+        }
     }
 
     private fun run(context: Context, mine: Job, url: String, release: Release) {
@@ -151,7 +198,7 @@ object UpdateDownload {
                     // bytes already fetched are kept for the next request.
                     mine.status = Status.PAUSED
                     var waited = 0
-                    while (waited < attempt * 2000 && !mine.cancelled) {
+                    while (waited < attempt * RETRY_STEP_MS && !mine.cancelled) {
                         Thread.sleep(250)
                         waited += 250
                     }
@@ -179,6 +226,8 @@ object UpdateDownload {
         } catch (e: Throwable) {
             Log.w("JemRec", "update: the download failed - ${e.javaClass.simpleName}")
             finish(mine, Failure.UNKNOWN)
+        } finally {
+            mine.live = false
         }
     }
 
@@ -201,6 +250,10 @@ object UpdateDownload {
         return State(current.status, current.done, total, current.failure)
     }
 
+    /** Whether a thread is moving bytes right now: the difference between a
+     *  download that is going and one the disk remembers. */
+    fun live(): Boolean = job?.live == true
+
     /** Whether the APK for [release] is already here and whole. */
     fun whole(context: Context, release: Release): Boolean {
         val file = file(context, release.versionCode)
@@ -222,16 +275,57 @@ object UpdateDownload {
         sweep(context, installed = Int.MAX_VALUE)
     }
 
-    /** The user stopped the download: it stops, the bytes fetched so far go,
-     *  and the next Install Joseph starts clean. */
+    /**
+     * The user stopped the download: it stops and the bytes still on their way
+     * go, so the next Install Joseph starts clean.
+     *
+     * A WHOLE APK IS NOT DELETED. Cancelling is about the download, and a
+     * finished one is not a download: deleting it threw away a good file
+     * because a notice left in the shade had a Cancel button on it (found in
+     * the 1.16.1 review, 2026-12-07).
+     */
     fun cancel(context: Context) {
         val code = UpdateStore.downloadCode(context)
         job?.cancelled = true
         job = null
         UpdateStore.forgetDownload(context)
-        if (code != 0) {
-            runCatching { part(context, code).delete() }
-            runCatching { file(context, code).delete() }
+        if (code != 0) runCatching { part(context, code).delete() }
+    }
+
+    /**
+     * What is on the disk, said as a state, when Joseph has just started or the
+     * sheet has just opened: a whole APK is DONE, a part file is a download
+     * that can carry on (PAUSED, and the button says Continue), and a run that
+     * was recorded with nothing left on disk ended without its file.
+     *
+     * It only fills in when this process knows nothing: a run that is going
+     * here is the truth about itself.
+     */
+    fun reconcile(context: Context, release: Release) {
+        if (job != null) return
+        val code = release.versionCode
+        if (whole(context, release)) {
+            job = Job(code).also {
+                it.total = release.apkSize
+                it.done = release.apkSize
+                it.status = Status.DONE
+            }
+            return
+        }
+        if (UpdateStore.downloadCode(context) != code) return
+        val part = part(context, code)
+        job = if (part.isFile) {
+            Job(code).also {
+                it.total = if (release.apkSize > 0) release.apkSize else part.length()
+                it.done = part.length()
+                it.status = Status.PAUSED
+            }
+        } else {
+            Job(code).also {
+                it.total = release.apkSize
+                it.failure = Failure.INCOMPLETE
+                it.status = Status.FAILED
+            }
         }
     }
 
