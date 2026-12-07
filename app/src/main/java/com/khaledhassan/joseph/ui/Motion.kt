@@ -71,6 +71,10 @@ internal fun playsEntrance(key: Any, entering: Boolean, entered: Set<Any>): Bool
  * whose entrance was cut short by scrolling snaps to full strength rather than
  * waiting for an effect that will not come.
  */
+// [entered] is a ledger, not state: a row is marked once, and what the row
+// draws comes from the Animatable it remembers. Nothing observes the set, so
+// Compose's warning about mutable parameters does not apply to it.
+@Suppress("MutableParameters")
 @Composable
 internal fun Modifier.entrance(
     key: Any,

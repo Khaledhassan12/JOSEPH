@@ -247,8 +247,7 @@ internal class RecordingsList(
             log.tell(
                 when {
                     couldNot > 0 -> Strings.get(R.string.automerge_some_could_not, merged, couldNot)
-                    merged == 1 -> Strings.get(R.string.automerge_one)
-                    else -> Strings.get(R.string.automerge_n, merged)
+                    else -> Strings.plural(R.plurals.automerge_joined, merged, merged)
                 },
             )
             reading.refresh()
@@ -341,7 +340,7 @@ internal class RecordingsList(
                 is CallMerge.Outcome.Merged -> {
                     state.update { it.copy(merging = null, selecting = false, selected = emptySet()) }
                     log.tell(
-                        if (outcome.absorbed > 0) Strings.get(R.string.callmerge_merged_and_moved, outcome.absorbed)
+                        if (outcome.absorbed > 0) Strings.plural(R.plurals.callmerge_moved_parts, outcome.absorbed, outcome.absorbed)
                         else Strings.get(R.string.callmerge_merged),
                     )
                     reading.refresh()
