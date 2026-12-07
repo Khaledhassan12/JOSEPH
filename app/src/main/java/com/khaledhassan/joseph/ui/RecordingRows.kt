@@ -83,6 +83,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.calls.SimCarrier
+import com.khaledhassan.joseph.hoursMinutesSeconds
 import com.khaledhassan.joseph.language.Language
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.playback.Output
@@ -98,7 +99,6 @@ import com.khaledhassan.joseph.ui.theme.memoColors
 import com.khaledhassan.joseph.ui.theme.multitrackColors
 import com.khaledhassan.joseph.ui.theme.pressedFace
 import com.khaledhassan.joseph.ui.theme.pressedTint
-import java.util.Locale
 
 /**
  * What a recording's row can ask for: playing it, seeking and stopping,
@@ -1274,11 +1274,10 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
     }
 }
 
-/** Hours, minutes and seconds, as an editor's timecode: 00:01:43. */
-private fun timecode(ms: Int): String {
-    val s = ms / 1000
-    return "%02d:%02d:%02d".format(Locale.US, s / 3600, s / 60 % 60, s % 60)
-}
+/** Hours, minutes and seconds, as an editor's timecode: 00:01:43 - the
+ *  app's own format (hoursMinutesSeconds), which is written out rather than
+ *  formatted because the player asks for it every frame it is open. */
+private fun timecode(ms: Int): String = hoursMinutesSeconds((ms / 1000).toLong())
 
 /**
  * The lane that is playing: its clip opened up across the lane, holding

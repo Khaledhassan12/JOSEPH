@@ -26,6 +26,17 @@ class FormatsTest {
         assertEquals("125:07", minutesSeconds(7507))
     }
 
+    @Test fun hoursThenTwoDigitsEach() {
+        assertEquals("00:00:00", hoursMinutesSeconds(0))
+        assertEquals("00:00:07", hoursMinutesSeconds(7))
+        assertEquals("00:01:43", hoursMinutesSeconds(103))
+        assertEquals("01:00:00", hoursMinutesSeconds(3600))
+        assertEquals("59:59:59", hoursMinutesSeconds(215999))
+        assertEquals("99:59:59", hoursMinutesSeconds(359999))
+        // Past a hundred hours the hours take the room they need, as %02d did.
+        assertEquals("100:00:00", hoursMinutesSeconds(360000))
+    }
+
     /** Latin digits whatever the phone's language: Arabic's own are not in
      *  the looks' fonts. */
     @Test fun latinDigitsInAnyLanguage() {
@@ -33,6 +44,7 @@ class FormatsTest {
         try {
             java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ar-EG"))
             assertEquals("3:21", minutesSeconds(201))
+            assertEquals("00:01:43", hoursMinutesSeconds(103))
             assertEquals("0aff", hex(byteArrayOf(10, -1)))
         } finally {
             java.util.Locale.setDefault(before)

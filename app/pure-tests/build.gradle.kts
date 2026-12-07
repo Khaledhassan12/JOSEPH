@@ -69,6 +69,7 @@ val pureTests = listOf(
     "recordings/WriteOutcomeTest",
     "ui/DaySectionsTest",
     "widget/UsageStatsTest",
+    "SmallFormatsBenchmark",
 )
 
 sourceSets {
