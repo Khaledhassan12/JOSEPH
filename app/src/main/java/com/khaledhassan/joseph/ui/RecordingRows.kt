@@ -96,6 +96,8 @@ import com.khaledhassan.joseph.ui.theme.MultitrackColors
 import com.khaledhassan.joseph.ui.theme.deckColors
 import com.khaledhassan.joseph.ui.theme.memoColors
 import com.khaledhassan.joseph.ui.theme.multitrackColors
+import com.khaledhassan.joseph.ui.theme.pressedFace
+import com.khaledhassan.joseph.ui.theme.pressedTint
 import java.util.Locale
 
 /**
@@ -534,7 +536,7 @@ private fun SimLogo(carrier: SimCarrier) {
             // A third of the caller's circle across, so a fifth of its lift
             // and a quarter of its glow: at the avatar's 5 dp the badge's halo
             // was most of its radius and read as the outline it never had.
-            .liftedShadow(elevation = 1.dp, glowAlpha = 0.18f),
+            .liftedShadow(elevation = 1.dp),
     )
 }
 
@@ -875,13 +877,14 @@ internal val ThirdLineHeight = 36.dp
 
 private val MemoCard = RoundedCornerShape(20.dp)
 
-/** Memo's card, [ground] on its [edge]. */
-internal fun Modifier.memoCard(ground: Color, edge: Color, lift: () -> Float = { 0f }, glow: Color = Color.Black): Modifier =
+/** Memo's card, [ground] on its [edge]. Pressed, the card rises 3 dp and
+ *  its shadow grows to 12 dp ([lift], 0 to 1); 2 dp and 8 dp shipped in 1.16.0
+ *  and were too slight to notice on a phone (Khaled, 2026-12-07), so it is a
+ *  step clearer. On a dark look that shadow is not seen, and the card's own
+ *  face brightens instead - [ground] as pressedFace gives it. */
+internal fun Modifier.memoCard(ground: Color, edge: Color, lift: () -> Float = { 0f }): Modifier =
     padding(horizontal = 16.dp, vertical = 4.dp)
-        // Pressed, the card rises 3 dp and its shadow grows to 12 dp ([lift],
-        // 0 to 1). 2 dp and 8 dp shipped in 1.16.0 and were too slight to
-        // notice on a phone (Khaled, 2026-12-07), so it is a step clearer.
-        .rowLift(lift, MemoCard, glow, rise = 3.dp, shadow = 12.dp)
+        .rowLift(lift, MemoCard, rise = 3.dp, shadow = 12.dp)
         .fillMaxWidth().clip(MemoCard).background(ground).border(1.dp, edge, MemoCard)
 
 /** Where the photo and lines sit in Memo's card - [bottom] more over a
@@ -899,18 +902,23 @@ internal fun Modifier.memoHead(taps: Modifier = Modifier, bottom: Dp = 4.dp): Mo
  * saw on a press in every look (2026-12-07). So the track rises with no shadow
  * at all and lights [press] as it does: one highlight, in the band's own shape,
  * which is the whole width because the band is.
+ *
+ * On a dark look [press] is lit a step brighter than the face a playing track
+ * wears, because there no shadow is seen at all and a graphite band on black
+ * would be a darker patch rather than a lit one (Khaled, 2026-12-07).
  */
+@Composable
 internal fun Modifier.deckTrack(
     ground: Color = Color.Transparent,
     taps: Modifier = Modifier,
     lift: () -> Float = { 0f },
-    glow: Color = Color.Black,
     press: Color = Color.Transparent,
-): Modifier =
-    heightIn(min = 64.dp)
+): Modifier {
+    val lit = pressedFace(press, 1f, step = 0.16f)
+    return heightIn(min = 64.dp)
         // The band rises a little less than Memo's card: it is the whole width
         // of the list, and a card's lift across that reads as the list moving.
-        .rowLift(lift, RectangleShape, glow, rise = 2.dp, shadow = 0.dp)
+        .rowLift(lift, RectangleShape, rise = 2.dp, shadow = 0.dp)
         .background(ground)
         .drawBehind {
             val up = lift()
@@ -923,7 +931,7 @@ internal fun Modifier.deckTrack(
                 val side = 6.dp.toPx()
                 val top = 4.dp.toPx()
                 drawRoundRect(
-                    color = press.copy(alpha = press.alpha * up),
+                    color = lit.copy(alpha = press.alpha * up),
                     topLeft = Offset(side, top),
                     size = Size(size.width - side * 2, size.height - top * 2),
                     cornerRadius = CornerRadius(18.dp.toPx()),
@@ -931,6 +939,7 @@ internal fun Modifier.deckTrack(
             }
         }
         .then(taps).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)
+}
 
 /** Multitrack's lane: [ground] - the playing one's - on the line under it. */
 internal fun Modifier.multitrackLane(c: MultitrackColors, ground: Color = Color.Transparent): Modifier =
@@ -969,10 +978,9 @@ private fun MemoRow(recording: Recording, day: Day, state: UiState, events: RowE
     val press = rememberRowPress()
     Column(
         Modifier.memoCard(
-            ground = if (current) c.cardPlaying else c.card,
+            ground = pressedFace(if (current) c.cardPlaying else c.card, press.lift),
             edge = if (current) c.cardPlayingEdge else c.cardEdge,
             lift = { press.lift },
-            glow = liftGlow(),
         ),
     ) {
         RowHead(
@@ -1054,7 +1062,6 @@ private fun DeckRow(recording: Recording, day: Day, state: UiState, events: RowE
             ground = if (current) c.rowPlaying else Color.Transparent,
             taps = Modifier.rowTaps(recording, state, events, press.source, ripple = false),
             lift = { press.lift },
-            glow = liftGlow(),
             press = c.rowPlaying,
         ),
         avatar = { RowAvatar(recording, state, events) },
@@ -1240,9 +1247,12 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
                 // the card's own rounded shape: 1.5 dp at rest, 8 dp under a
                 // finger, so the card lifts off the lane rather than being
                 // drawn round (Khaled, 2026-12-07).
-                .rowLift({ press.lift }, clip, liftGlow(), rise = 2.dp, shadow = 8.dp, rest = 1.5.dp)
+                .rowLift({ press.lift }, clip, rise = 2.dp, shadow = 8.dp, rest = 1.5.dp)
                 .clip(clip)
-                .background(hue.copy(alpha = c.tint))
+                // On a dark look the shadow is not seen, so the clip's own
+                // tint brightens under the finger instead - the caller's
+                // colour, in the clip's own rounded shape.
+                .background(hue.copy(alpha = pressedTint(c.tint, press.lift)))
                 // The taps are the card's, not the lane's, so the highlight a
                 // press draws is inside the card's own radius. On the lane it
                 // was a full-width rectangle, straight edges and all, over a
@@ -1296,7 +1306,7 @@ private fun MultitrackPlaying(recording: Recording, day: Day, state: UiState, ev
                 // No stroke here either: the open clip lifts off the lane
                 // with the same soft shadow the closed one does
                 // (Khaled, 2026-12-07).
-                .shadow(3.dp, clip, ambientColor = liftGlow(), spotColor = liftGlow())
+                .shadow(3.dp, clip, ambientColor = LiftShadow, spotColor = LiftShadow)
                 // 8dp under the key to the clip's edge, as beside it.
                 .padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 4.dp),
         ) {

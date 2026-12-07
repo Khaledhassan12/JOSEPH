@@ -169,14 +169,15 @@ internal fun rememberRowPress(): RowPress {
 
 /**
  * [lift] as a row draws it: up by [rise], its shadow growing from nothing to
- * [shadow] as it rises, in [glow] - a pale one on the black looks, where a dark
- * shadow is lost. The row is not clipped by this, so what casts the shadow is
- * the card or the lane the row already draws.
+ * [shadow] as it rises - black, in both looks. On the black ones that shadow
+ * is not seen at all, so there the row's own face is what answers a finger
+ * (pressedFace): a pale glow instead drew the row's outline, not its depth
+ * (Khaled, 2026-12-07). The row is not clipped by this, so what casts the
+ * shadow is the card or the lane the row already draws.
  */
 internal fun Modifier.rowLift(
     lift: () -> Float,
     shape: Shape,
-    glow: Color,
     rise: Dp = 2.dp,
     shadow: Dp = 8.dp,
     /** The shadow it carries with nothing pressed. A card that is separated
@@ -189,8 +190,8 @@ internal fun Modifier.rowLift(
     shadowElevation = rest.toPx() + shadow.toPx() * up
     this.shape = shape
     clip = false
-    ambientShadowColor = glow
-    spotShadowColor = glow
+    ambientShadowColor = LiftShadow
+    spotShadowColor = LiftShadow
 }
 
 /**

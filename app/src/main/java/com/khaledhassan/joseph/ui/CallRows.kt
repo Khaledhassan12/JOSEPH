@@ -42,6 +42,7 @@ import com.khaledhassan.joseph.ui.theme.Look
 import com.khaledhassan.joseph.ui.theme.deckColors
 import com.khaledhassan.joseph.ui.theme.memoColors
 import com.khaledhassan.joseph.ui.theme.multitrackColors
+import com.khaledhassan.joseph.ui.theme.pressedFace
 
 /**
  * A call with no recording, on the Calls tab, in the look's own row - Memo's
@@ -161,7 +162,7 @@ private fun MemoCallRow(call: CallHistory.Call, day: Day) {
     val press = rememberRowPress()
     Column(
         Modifier
-            .memoCard(c.card, c.cardEdge, lift = { press.lift }, glow = liftGlow())
+            .memoCard(pressedFace(c.card, press.lift), c.cardEdge, lift = { press.lift })
             .reportsPress(press.source),
     ) {
         RowHead(
@@ -183,7 +184,7 @@ private fun DeckCallRow(call: CallHistory.Call, day: Day) {
     val press = rememberRowPress()
     RowHead(
         modifier = Modifier
-            .deckTrack(lift = { press.lift }, glow = liftGlow(), press = c.rowPlaying)
+            .deckTrack(lift = { press.lift }, press = c.rowPlaying)
             .reportsPress(press.source),
         avatar = { CallerAvatar(call.label, call.photo, size = RowPhoto) },
     ) {

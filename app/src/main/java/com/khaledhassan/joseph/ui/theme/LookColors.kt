@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.AndroidFont
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -221,6 +222,29 @@ val MultitrackDark = MultitrackColors(
     ),
     unknown = Color(0xFF9AA3AF), tint = 0.14f, edge = 0.55f,
 )
+
+/**
+ * [face] as a finger finds it: the same colour on the light looks, where the
+ * shadow growing under the row is what says it has been pressed, and a step
+ * brighter on the dark ones, where a shadow cannot be seen on black. There the
+ * face itself is the highlight - in the element's own shape and its own
+ * colour, since a pale glow round a shape reads as an outline of it (Khaled,
+ * 2026-12-07).
+ */
+@Composable
+@ReadOnlyComposable
+fun pressedFace(face: Color, lift: Float, step: Float = 0.12f): Color =
+    if (LocalDark.current && lift > 0f) lerp(face, Color.White, step * lift) else face
+
+/**
+ * [tint] as a finger finds it, for a face drawn as a colour at an alpha - a
+ * Multitrack clip: the same on the light looks, a step stronger on the dark
+ * ones, where nothing else says the clip was touched.
+ */
+@Composable
+@ReadOnlyComposable
+fun pressedTint(tint: Float, lift: Float, step: Float = 0.10f): Float =
+    if (LocalDark.current && lift > 0f) tint + step * lift else tint
 
 @Composable
 @ReadOnlyComposable

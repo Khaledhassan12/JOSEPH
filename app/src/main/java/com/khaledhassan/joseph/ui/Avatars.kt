@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -200,19 +199,24 @@ internal fun CallerAvatar(
 /**
  * The one shadow that lifts a round thing off its row - the caller's circle
  * and the carrier's badge - so both read as standing out toward the front.
- * A dark shadow is lost on the AMOLED black looks, so there it is a pale glow
- * of the same size. Round, and clips what it is put on to a circle.
+ * Round, and clips what it is put on to a circle.
+ *
+ * Black, in both looks. On the dark ones it was a pale glow, because a black
+ * shadow cannot be seen on black - but a pale ring round a disc is a ring, not
+ * a shadow, and round every avatar in a list it read as a halo (Khaled,
+ * 2026-12-07). A pale disc on a black page needs no shadow to stand off it:
+ * its own face does that.
  */
-@Composable
-internal fun Modifier.liftedShadow(elevation: Dp = 5.dp, glowAlpha: Float = 0.55f): Modifier {
-    val colour = liftGlow(glowAlpha)
-    return shadow(elevation, CircleShape, ambientColor = colour, spotColor = colour)
-}
+internal fun Modifier.liftedShadow(elevation: Dp = 5.dp): Modifier =
+    shadow(elevation, CircleShape, ambientColor = LiftShadow, spotColor = LiftShadow)
 
-/** The colour of that shadow: black on a light look, a pale glow on a dark one. */
-@Composable
-internal fun liftGlow(alpha: Float = 0.55f): Color =
-    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) Color.White.copy(alpha = alpha) else Color.Black
+/**
+ * The colour of a shadow, in both looks: black. A pale one is a glow, and a
+ * glow round a shape draws that shape's outline rather than lifting it off the
+ * page (Khaled, 2026-12-07, Deck dark: a halo round every avatar, a band with
+ * a lit edge under the finger).
+ */
+internal val LiftShadow = Color.Black
 
 /**
  * The contact's picture, decoded off the main thread, or null.

@@ -6,6 +6,7 @@ import com.khaledhassan.joseph.recordings.Waveforms
 import com.khaledhassan.joseph.ui.AnswerUi
 import com.khaledhassan.joseph.ui.AppScaffold
 import com.khaledhassan.joseph.ui.HomeTab
+import com.khaledhassan.joseph.ui.theme.LightDark
 import com.khaledhassan.joseph.ui.theme.Look
 import com.khaledhassan.joseph.ui.theme.LookChoice
 import org.junit.After
@@ -71,4 +72,26 @@ class PressedScreenshots : ScreenTest() {
 
     @Test fun callsMultitrack() =
         pressed("pressed-calls-multitrack", LookChoice(Look.MULTITRACK), HomeTab.CALLS, "+44 20 7946 0321")
+
+    // The same rows on the dark looks, where a shadow cannot be seen on black
+    // and the press has to be the row's own face - and where every avatar wore
+    // a pale halo that read as a ring (Khaled, 2026-12-07).
+
+    @Test fun recordingsMemoDark() =
+        pressed("pressed-memo-dark", LookChoice(lightDark = LightDark.DARK), HomeTab.RECORDINGS, "Marcus Chen")
+
+    @Test fun recordingsDeckDark() =
+        pressed("pressed-deck-dark", LookChoice(Look.DECK, LightDark.DARK), HomeTab.RECORDINGS, "Marcus Chen")
+
+    @Test fun recordingsMultitrackDark() =
+        pressed("pressed-multitrack-dark", LookChoice(Look.MULTITRACK, LightDark.DARK), HomeTab.RECORDINGS, "Marcus Chen")
+
+    @Test fun callsMemoDark() =
+        pressed("pressed-calls-memo-dark", LookChoice(lightDark = LightDark.DARK), HomeTab.CALLS, "+44 20 7946 0321")
+
+    @Test fun callsDeckDark() =
+        pressed("pressed-calls-deck-dark", LookChoice(Look.DECK, LightDark.DARK), HomeTab.CALLS, "+44 20 7946 0321")
+
+    @Test fun callsMultitrackDark() =
+        pressed("pressed-calls-multitrack-dark", LookChoice(Look.MULTITRACK, LightDark.DARK), HomeTab.CALLS, "+44 20 7946 0321")
 }
