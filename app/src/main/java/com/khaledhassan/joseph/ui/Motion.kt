@@ -52,6 +52,22 @@ internal fun playsEntrance(key: Any, entering: Boolean, entered: Set<Any>): Bool
     entering && key !in entered
 
 /**
+ * A list's record of which rows have already had their entrance.
+ *
+ * It is a class and not a Set because it is a parameter of a composable, and a
+ * mutable collection there is what Compose warns about: the warning is about
+ * values a screen is expected to observe, and nothing observes this one - a
+ * row's own animation is what it draws from, and this is only the note that
+ * says the animation has been played. Written once per row, never as state.
+ */
+internal class EntranceLedger {
+    private val played = mutableSetOf<Any>()
+    /** What has played so far, for [playsEntrance]. */
+    fun seen(): Set<Any> = played
+    fun mark(key: Any) { played += key }
+}
+
+/**
  * A row that fades in and rises 14 dp into place, each one 45 ms after the one
  * above it - played once, when the list opens, and never again.
  *
@@ -66,29 +82,25 @@ internal fun playsEntrance(key: Any, entering: Boolean, entered: Set<Any>): Bool
  * (Khaled, 1.16.0).
  *
  * So: [key] is the row's key, [entering] is true only for the rows the list
- * opened with, and [entered] is the list's own record of what has already
+ * opened with, and [ledger] is the list's own record of what has already
  * played. Anything else is at full strength the moment it appears, and a row
  * whose entrance was cut short by scrolling snaps to full strength rather than
  * waiting for an effect that will not come.
  */
-// [entered] is a ledger, not state: a row is marked once, and what the row
-// draws comes from the Animatable it remembers. Nothing observes the set, so
-// Compose's warning about mutable parameters does not apply to it.
-@Suppress("MutableParameters")
 @Composable
 internal fun Modifier.entrance(
     key: Any,
     index: Int,
     entering: Boolean,
-    entered: MutableSet<Any>,
+    ledger: EntranceLedger,
 ): Modifier {
-    val play = remember(key) { playsEntrance(key, entering, entered) }
+    val play = remember(key) { playsEntrance(key, entering, ledger.seen()) }
     val shown = remember(key) { Animatable(if (play) 0f else 1f) }
     LaunchedEffect(key) {
         if (play && shown.value < 1f) {
             // Marked before it is played, not after: a row scrolled away
             // mid-entrance and back again is a row that has had its turn.
-            entered += key
+            ledger.mark(key)
             delay(index * 45L)
             shown.animateTo(1f, tween(durationMillis = 300, easing = FastOutSlowInEasing))
         }
