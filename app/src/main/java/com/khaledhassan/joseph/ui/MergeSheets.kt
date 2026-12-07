@@ -23,10 +23,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -373,7 +372,7 @@ private fun MergeRow(
                 )
             },
         ) {
-            Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null)
+            Icon(if (playing) Icons.Filled.Close else Icons.Filled.PlayArrow, contentDescription = null)
         }
         IconButton(
             onClick = onUp,
@@ -404,7 +403,7 @@ private fun MergeRow(
             },
         ) {
             Icon(
-                if (excluded) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                if (excluded) SettingsIcons.Hidden else Icons.Filled.Check,
                 contentDescription = null,
                 tint = if (excluded) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
             )
