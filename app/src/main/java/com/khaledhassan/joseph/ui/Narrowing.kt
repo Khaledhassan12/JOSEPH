@@ -100,7 +100,16 @@ import com.khaledhassan.joseph.ui.theme.LookFonts
  * back to all - so the empty row says "everything" on its own.
  */
 @Composable
-internal fun ListChipRow(chips: List<ListChip>, on: Set<ListChip>, calls: Boolean, onTap: (ListChip) -> Unit) {
+internal fun ListChipRow(
+    chips: List<ListChip>,
+    on: Set<ListChip>,
+    calls: Boolean,
+    /** What goes after the last chip: the list's own action, when it has one
+     *  to offer - Auto Merge's icon, which appears only when there is
+     *  something worth joining and leaves when there is not. */
+    action: (@Composable () -> Unit)? = null,
+    onTap: (ListChip) -> Unit,
+) {
     // A lit chip in view whenever the row is drawn anew - the app reopened,
     // the tab switched to - with it on: past the screen's edge it said
     // nothing (on the Honor, Messages, 2026-10-23). B of the fixes sketched,
@@ -129,6 +138,7 @@ internal fun ListChipRow(chips: List<ListChip>, on: Set<ListChip>, calls: Boolea
                     ListChip(chip, chip in on, calls, words = false, onTap)
                 }
             }
+            action?.invoke()
         }
     }
 }
@@ -369,6 +379,7 @@ internal fun NarrowingHeader(
     chipsShown: Boolean,
     scrolled: Boolean,
     focus: FocusRequester,
+    action: (@Composable () -> Unit)? = null,
     toolbar: @Composable () -> Unit = {},
 ) {
     val haptics = LocalHapticFeedback.current
@@ -376,7 +387,7 @@ internal fun NarrowingHeader(
         toolbar()
         if (listed && !aside) {
             if (chipsShown) {
-                ListChipRow(narrowing.chips, narrowing.on, narrowing.calls) { chip -> haptics.tap(); narrowing.tap(chip) }
+                ListChipRow(narrowing.chips, narrowing.on, narrowing.calls, action = action) { chip -> haptics.tap(); narrowing.tap(chip) }
             }
             // Below the header row, and only when asked for. Expands and
             // fades in together so it reads as unfolding from the chip, not

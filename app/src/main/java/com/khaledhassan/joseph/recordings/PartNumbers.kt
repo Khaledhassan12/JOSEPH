@@ -27,14 +27,20 @@ import com.khaledhassan.joseph.calls.CallMatch
  */
 internal object PartNumbers {
 
-    /** [recordings], each part of a call with two or more given its
-     *  [Recording.partOf]. Pure. */
-    fun numbered(recordings: List<Recording>): List<Recording> {
+    /**
+     * The calls that came in parts, each as its parts in the order they were
+     * recorded, and only where there are two or more of them. Pure.
+     *
+     * The one place that decides what belongs to what: the list numbers the
+     * parts from it, and Auto Merge offers to join them from it, so a number
+     * and a merge can never disagree about which recordings are one call.
+     */
+    fun calls(recordings: List<Recording>): List<List<Recording>> {
         val parts = recordings.filter { it.part && it.matchedStart != null }
-        if (parts.size < 2) return recordings
-        val places = HashMap<String, Recording.PartOf>()
+        if (parts.size < 2) return emptyList()
         val firsts = parts.filter { it.callAt == null }
         val taken = HashSet<String>()
+        val calls = ArrayList<List<Recording>>()
         // By the call's start: a part that could be either of two calls'
         // first is the earlier call's, whatever order the list is in.
         parts.filter { it.callAt != null }
@@ -52,8 +58,20 @@ internal object PartNumbers {
                     .minByOrNull { kotlin.math.abs(checkNotNull(it.matchedStart) - callAt) }
                 first?.let { taken += it.name }
                 val all = (listOfNotNull(first) + joined).sortedBy { it.matchedStart }
-                if (all.size > 1) all.forEachIndexed { i, r -> places[r.name] = Recording.PartOf(i + 1, all.size) }
+                if (all.size > 1) calls += all
             }
-        return if (places.isEmpty()) recordings else recordings.map { r -> places[r.name]?.let { r.copy(partOf = it) } ?: r }
+        return calls
+    }
+
+    /** [recordings], each part of a call with two or more given its
+     *  [Recording.partOf]. Pure. */
+    fun numbered(recordings: List<Recording>): List<Recording> {
+        val calls = calls(recordings)
+        if (calls.isEmpty()) return recordings
+        val places = HashMap<String, Recording.PartOf>()
+        for (call in calls) {
+            call.forEachIndexed { i, r -> places[r.name] = Recording.PartOf(i + 1, call.size) }
+        }
+        return recordings.map { r -> places[r.name]?.let { r.copy(partOf = it) } ?: r }
     }
 }

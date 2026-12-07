@@ -4,6 +4,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import com.khaledhassan.joseph.ui.AnswerUi
 import com.khaledhassan.joseph.ui.AppScaffold
+import com.khaledhassan.joseph.recordings.MergeCandidates
+import com.khaledhassan.joseph.recordings.MergePlan
 import com.khaledhassan.joseph.ui.Merging
 import com.khaledhassan.joseph.ui.Screen
 import com.khaledhassan.joseph.ui.UiState
@@ -59,7 +61,7 @@ class MergeScreenshots : ScreenTest() {
                 mergeCalls = true,
                 selecting = true,
                 selected = parts.map { it.name }.toSet(),
-                merging = Merging(parts.map { it.name }),
+                merging = Merging(MergePlan(parts.map { it.name })),
             ),
         )
         snapWithDialog("home-merge-sheet-dark")
@@ -83,5 +85,58 @@ class MergeScreenshots : ScreenTest() {
             ),
         )
         snap("home-selecting-merge")
+    }
+
+    /** A part left out: struck through and faded, still there to be put back,
+     *  and the button counting what is left. */
+    @Config(qualifiers = "+night")
+    @Test fun mergeSheetWithAPartLeftOut() {
+        home(
+            Fixtures.ready().copy(
+                recordings = listed,
+                mergeCalls = true,
+                selecting = true,
+                selected = parts.map { it.name }.toSet(),
+                merging = Merging(MergePlan(parts.map { it.name }, excluded = setOf(parts[1].name))),
+            ),
+        )
+        snapWithDialog("home-merge-sheet-left-out-dark")
+    }
+
+    /** The parts added to a recording already there: the chips pick which
+     *  one, and the sheet says what happens to it. */
+    @Config(qualifiers = "+night")
+    @Test fun mergeSheetAddingToARecording() {
+        home(
+            Fixtures.ready().copy(
+                recordings = listed,
+                mergeCalls = true,
+                selecting = true,
+                selected = parts.map { it.name }.toSet(),
+                merging = Merging(MergePlan(parts.map { it.name }, target = parts[0].name)),
+            ),
+        )
+        snapWithDialog("home-merge-sheet-onto-dark")
+    }
+
+    /** Auto Merge's icon, in the chip row: shown only when the list knows of a
+     *  call that came in parts. */
+    @Test fun autoMergeIcon() {
+        home(
+            Fixtures.ready().copy(
+                recordings = listed,
+                mergeCalls = true,
+                mergeGroups = listOf(
+                    MergeCandidates.Group(parts.take(2).map { it.name }, 1_795_000_000_000L, parts.take(2).sumOf { it.durationMillis }),
+                ),
+            ),
+        )
+        snap("home-auto-merge")
+    }
+
+    /** And not there at all when there is nothing worth joining. */
+    @Test fun noAutoMergeIcon() {
+        home(Fixtures.ready().copy(recordings = listed, mergeCalls = true, mergeGroups = emptyList()))
+        snap("home-auto-merge-none")
     }
 }

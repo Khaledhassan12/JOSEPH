@@ -23,6 +23,7 @@ import com.khaledhassan.joseph.recorder.RecorderHealth
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recorder.StartWithoutWifi
 import com.khaledhassan.joseph.recordings.FileNames
+import com.khaledhassan.joseph.recordings.MergeCandidates
 import com.khaledhassan.joseph.recordings.MergeCallsSetting
 import com.khaledhassan.joseph.recordings.MonoCallsSetting
 import com.khaledhassan.joseph.recordings.QualitySetting
@@ -357,6 +358,10 @@ internal class Reading(
         state.update { now ->
             asSaved(app, settings.fold(now) { s, put -> put(s) }).copy(
                 recordings = lists.recordings,
+                // Read here, with the list: the toolbar's Auto Merge icon and
+                // the sheet it opens both ask this, once per reading, instead
+                // of each recomposition working out again what is one call.
+                mergeGroups = MergeCandidates.groups(lists.recordings),
                 trashed = lists.trashed,
                 calls = lists.calls ?: now.calls,
                 callerColours = lists.colours,

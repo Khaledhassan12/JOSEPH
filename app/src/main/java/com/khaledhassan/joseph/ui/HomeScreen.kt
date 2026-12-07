@@ -1,5 +1,11 @@
 package com.khaledhassan.joseph.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.scrollBy
@@ -23,6 +29,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -342,6 +349,7 @@ fun HomeScreen(
                 listed = state.recordings.isNotEmpty(),
                 chipsShown = !state.selecting,
                 scrolled = scrolled,
+                action = { AutoMergeAction(state, vm) },
             ) {
                 // NO "Recordings" TITLE, NO "Select" BUTTON. The screen is the
                 // recordings, so a heading only restated the obvious and cost a
@@ -690,4 +698,53 @@ private fun FolderLostCard(state: UiState, choose: () -> Unit, useStandard: () -
         // taken at once (FOLDER_CHOSEN bypasses the busy screen).
         notNowEnabled = !state.busy,
     )
+}
+
+/**
+ * Auto Merge, in the chip row where the list's own actions live: an icon that
+ * is there only while the list knows of a call that came in parts, and leaves
+ * - shrinking away, not blinking out - as soon as the join has taken it.
+ *
+ * It is the same answer the sheet would show ([MergeCandidates], read with the
+ * list in Reading), so the icon can never offer something the sheet then
+ * refuses. While it runs it is a spinner, because joining a long call reads and
+ * writes whole files and a button that looks untouched invites a second tap.
+ */
+@Composable
+private fun AutoMergeAction(state: UiState, vm: MainViewModel) {
+    val haptics = LocalHapticFeedback.current
+    val working = state.autoMerging
+    val worth = state.mergeCalls && state.mergeGroups.isNotEmpty() && !state.selecting && !state.listUnread
+    AnimatedVisibility(
+        visible = worth || working != null,
+        enter = fadeIn(tween(180)) + expandHorizontally(tween(220)),
+        exit = fadeOut(tween(120)) + shrinkHorizontally(tween(160)),
+    ) {
+        IconButton(
+            onClick = { haptics.tap(); vm.autoMerge() },
+            enabled = working == null,
+            modifier = Modifier.semantics {
+                contentDescription = Strings.get(R.string.automerge_icon)
+            },
+        ) {
+            if (working != null) {
+                // What it is doing, for a screen reader: the count is the only
+                // thing that changes while a long call is joined.
+                CircularProgressIndicator(
+                    Modifier
+                        .size(20.dp)
+                        .semantics {
+                            contentDescription = Strings.get(R.string.automerge_working, working.done, working.total)
+                        },
+                    strokeWidth = 2.dp,
+                )
+            } else {
+                Icon(
+                    SettingsIcons.Join,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+    }
 }

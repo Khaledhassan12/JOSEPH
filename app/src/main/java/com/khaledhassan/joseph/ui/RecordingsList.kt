@@ -5,6 +5,8 @@ import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.CallMerge
+import com.khaledhassan.joseph.recordings.MergeCandidates
+import com.khaledhassan.joseph.recordings.MergePlan
 import com.khaledhassan.joseph.recordings.RecordingMarks
 import com.khaledhassan.joseph.recordings.RecordingTags
 import com.khaledhassan.joseph.recordings.RecordingLibrary
@@ -176,18 +178,110 @@ internal class RecordingsList(
         val picked = current.recordings.filter { it.name in current.selected }
         if (picked.size < 2) return
         val order = picked.sortedBy { it.matchedStart ?: it.startedAtMillis ?: Long.MAX_VALUE }
-        state.update { it.copy(merging = Merging(order.map { recording -> recording.name })) }
+        state.update { it.copy(merging = Merging(MergePlan(order.map { recording -> recording.name }))) }
+    }
+
+    /**
+     * Auto Merge: everything the list already knows is one conversation, joined
+     * without a sheet.
+     *
+     * The icon is only shown when [MergeCandidates] has found something, so
+     * pressing it never opens an empty question. It runs the groups one after
+     * another, counting them into [UiState.autoMerging] so the toolbar can say
+     * how far it has got, and says one line at the end: a long call is a lot of
+     * bytes, and five messages about five joins is noise.
+     */
+    fun autoMerge() {
+        val current = state.value
+        if (current.autoMerging != null) return
+        val groups = current.mergeGroups
+        if (groups.isEmpty()) return
+        state.update { it.copy(autoMerging = AutoMerging(0, groups.size)) }
+        scope.launch {
+            val byName = state.value.recordings.associateBy { it.name }
+            var merged = 0
+            var couldNot = 0
+            var moved = 0
+            for ((index, group) in groups.withIndex()) {
+                val parts = group.names.mapNotNull { byName[it] }
+                if (parts.size >= 2) {
+                    when (val outcome = CallMerge.merge(app, parts)) {
+                        is CallMerge.Outcome.Merged -> {
+                            merged++
+                            moved += outcome.absorbed
+                        }
+                        is CallMerge.Outcome.Failed -> couldNot++
+                    }
+                }
+                state.update { it.copy(autoMerging = AutoMerging(index + 1, groups.size)) }
+            }
+            state.update { it.copy(autoMerging = null, selecting = false, selected = emptySet()) }
+            log.tell(
+                when {
+                    couldNot > 0 -> Strings.get(R.string.automerge_some_could_not, merged, couldNot)
+                    merged == 1 -> Strings.get(R.string.automerge_one)
+                    else -> Strings.get(R.string.automerge_n, merged)
+                },
+            )
+            reading.refresh()
+        }
     }
 
     /** One part of the merge moved a place: an arrow beside it in the sheet. */
-    fun moveMerging(from: Int, to: Int) {
-        state.update { current ->
-            val merging = current.merging ?: return@update current
-            if (merging.busy || from !in merging.names.indices || to !in merging.names.indices) return@update current
-            val names = merging.names.toMutableList()
-            names.add(to, names.removeAt(from))
-            current.copy(merging = merging.copy(names = names))
-        }
+    fun moveMerging(from: Int, to: Int) = state.update { current ->
+        val merging = current.merging ?: return@update current
+        if (merging.busy) current else current.copy(merging = merging.copy(plan = merging.plan.moved(from, to)))
+    }
+
+    /** The name the user gave the joined recording, as they type it. */
+    fun nameMerging(text: String) = state.update { current ->
+        val merging = current.merging ?: return@update current
+        if (merging.busy) current else current.copy(merging = merging.copy(plan = merging.plan.named(text)))
+    }
+
+    /** A part taken out of the merge, or put back where it was. */
+    fun toggleMergingPart(name: String) = state.update { current ->
+        val merging = current.merging ?: return@update current
+        if (merging.busy) current
+        else current.copy(merging = merging.copy(plan = merging.plan.without(name, out = !merging.plan.isExcluded(name))))
+    }
+
+    /** What happens to the parts once the joined file is whole. */
+    fun setMergingOriginals(policy: MergePlan.Originals) = state.update { current ->
+        val merging = current.merging ?: return@update current
+        if (merging.busy) current else current.copy(merging = merging.copy(plan = merging.plan.keeping(policy)))
+    }
+
+    /** The parts added to one of the recordings picked instead of a new file,
+     *  or - with null - a new file again. */
+    fun setMergingTarget(name: String?) = state.update { current ->
+        val merging = current.merging ?: return@update current
+        if (merging.busy) current else current.copy(merging = merging.copy(plan = merging.plan.onto(name)))
+    }
+
+    /**
+     * Every recording of the same conversation as the first part, in the merge:
+     * "Merge everything with this number", from inside the sheet.
+     *
+     * The same answer Auto Merge gives for one group ([MergeCandidates]): the
+     * number the call log gave, or the caller where it gave none, and the same
+     * direction. Parts left out stay left out, because the user said so.
+     */
+    fun mergeEverythingWithThisNumber() {
+        val current = state.value
+        val merging = current.merging ?: return
+        if (merging.busy) return
+        val byName = current.recordings.associateBy { it.name }
+        val from = merging.plan.order.firstNotNullOfOrNull { byName[it] } ?: return
+        val same = MergeCandidates.sameConversation(current.recordings, from).map { it.name }
+        if (same.size < 2) return
+        state.update { it.copy(merging = it.merging?.copy(plan = it.merging.plan.copy(order = same))) }
+    }
+
+    /** A part played inside the sheet, to hear it before joining it. The same
+     *  player as everywhere else: a second one would talk over this one. */
+    fun playMergingPart(recording: Recording) {
+        if (state.value.playingName == recording.name) playback.stopPlayback() else playback.play(recording)
     }
 
     /** The sheet closed without joining anything: the selection stays. */
@@ -205,18 +299,23 @@ internal class RecordingsList(
         val current = state.value
         val merging = current.merging ?: return
         if (merging.busy) return
+        val plan = merging.plan
         val byName = current.recordings.associateBy { it.name }
-        val order = merging.names.mapNotNull { byName[it] }
-        if (order.size < 2) {
+        val parts = plan.parts.mapNotNull { byName[it] }
+        val onto = plan.target?.let { byName[it] }
+        if (!plan.canMerge || parts.isEmpty()) {
             state.update { it.copy(merging = null) }
             return
         }
         state.update { it.copy(merging = merging.copy(busy = true)) }
         scope.launch {
-            when (val outcome = CallMerge.merge(app, order)) {
+            when (val outcome = CallMerge.merge(app, parts, plan.name, plan.originals, onto)) {
                 is CallMerge.Outcome.Merged -> {
                     state.update { it.copy(merging = null, selecting = false, selected = emptySet()) }
-                    log.tell(Strings.get(R.string.callmerge_merged))
+                    log.tell(
+                        if (outcome.absorbed > 0) Strings.get(R.string.callmerge_merged_and_moved, outcome.absorbed)
+                        else Strings.get(R.string.callmerge_merged),
+                    )
                     reading.refresh()
                 }
                 is CallMerge.Outcome.Failed -> {

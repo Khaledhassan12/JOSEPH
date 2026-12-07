@@ -28,6 +28,7 @@ import com.khaledhassan.joseph.recorder.BackgroundKill
 import com.khaledhassan.joseph.recorder.OffMode
 import com.khaledhassan.joseph.recorder.SelfTest
 import com.khaledhassan.joseph.recordings.FileNames
+import com.khaledhassan.joseph.recordings.MergePlan
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.RecordingQuality
 import com.khaledhassan.joseph.recordings.Trash
@@ -598,7 +599,14 @@ class MainViewModel @JvmOverloads constructor(
 
     /** The selection toolbar's merge, and the sheet that arranges it. */
     fun askMergeSelected() = list.askMergeSelected()
+    fun autoMerge() = list.autoMerge()
     fun moveMerging(from: Int, to: Int) = list.moveMerging(from, to)
+    fun nameMerging(text: String) = list.nameMerging(text)
+    fun toggleMergingPart(name: String) = list.toggleMergingPart(name)
+    fun setMergingOriginals(policy: MergePlan.Originals) = list.setMergingOriginals(policy)
+    fun setMergingTarget(name: String?) = list.setMergingTarget(name)
+    fun mergeEverythingWithThisNumber() = list.mergeEverythingWithThisNumber()
+    fun playMergingPart(recording: Recording) = list.playMergingPart(recording)
     fun cancelMerge() = list.cancelMerge()
     fun confirmMerge() = list.confirmMerge()
 

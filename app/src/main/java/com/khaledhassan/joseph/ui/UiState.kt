@@ -8,6 +8,8 @@ import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.playback.PlayThrough
 import com.khaledhassan.joseph.recorder.OffMode
 import com.khaledhassan.joseph.recordings.FileNames
+import com.khaledhassan.joseph.recordings.MergeCandidates
+import com.khaledhassan.joseph.recordings.MergePlan
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.RecordingQuality
 import com.khaledhassan.joseph.setup.Setup
@@ -48,10 +50,22 @@ enum class HomeTab { RECORDINGS, CALLS }
 
 /**
  * A merge, from the moment its recordings are picked to the moment the
- * joined file is written: [names] in the order they will play - the order the
- * sheet shows and the user moves - and [busy] while the join is running.
+ * joined file is written: [plan] is everything the sheet arranges - the
+ * order, the parts left out, the name, what happens to the originals and
+ * whether the parts are added to a recording already there - [busy] while the
+ * join is running. The part being played inside the sheet is the app's one
+ * player ([UiState.playingName]), so a second one cannot talk over it.
  */
-data class Merging(val names: List<String>, val busy: Boolean = false)
+data class Merging(
+    val plan: MergePlan,
+    val busy: Boolean = false,
+)
+
+/**
+ * Auto Merge while it runs: [done] groups of [total] joined, so the toolbar
+ * can say how far it has got instead of going quiet on a long call.
+ */
+data class AutoMerging(val done: Int, val total: Int)
 
 data class UiState(
     val step: SetupStep = SetupStep.CHECKING,
@@ -382,6 +396,12 @@ data class UiState(
     /** The merge being arranged or run: the recordings picked, in the order
      *  they will play, and whether the files are being joined now. */
     val merging: Merging? = null,
+    /** Recordings Auto Merge would join, read with the list itself
+     *  (MergeCandidates), so the toolbar's icon and the sheet cannot disagree
+     *  about which recordings are one call. */
+    val mergeGroups: List<MergeCandidates.Group> = emptyList(),
+    /** The Auto Merge that is running, if one is. */
+    val autoMerging: AutoMerging? = null,
     /** Recently deleted's Delete all for good, asked about before it is done. */
     val confirmingEmptyTrash: Boolean = false,
     /** The recording whose share format is being chosen, if the sheet is open. */
