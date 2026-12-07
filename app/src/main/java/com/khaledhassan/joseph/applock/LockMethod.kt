@@ -7,6 +7,7 @@ import android.content.ContextWrapper
 import android.content.pm.PackageManager
 import android.hardware.biometrics.BiometricManager
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.khaledhassan.joseph.R
 
@@ -53,6 +54,7 @@ internal enum class LockMethod(@StringRes val label: Int) {
  * both and wrong for a phone with a finger and an iris, and the row is what the
  * user reads.
  */
+@Immutable
 internal data class LockOffer(
     val method: LockMethod,
     @StringRes val title: Int,

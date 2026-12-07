@@ -15,6 +15,7 @@ import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.answering.Greeting
+import com.khaledhassan.joseph.applock.LockMethod
 import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.MissedCalls
 import com.khaledhassan.joseph.calls.VoipApps
@@ -606,6 +607,12 @@ class MainViewModel @JvmOverloads constructor(
     fun setQuality(quality: RecordingQuality) = settings.setQuality(quality)
     fun setMonoCalls(on: Boolean) = settings.setMonoCalls(on)
     fun setMergeCalls(on: Boolean) = settings.setMergeCalls(on)
+
+    /** The app lock, on with the method the sheet saw the phone accept, and
+     *  off again (SettingsActions, AppLock). */
+    fun lockJoseph(method: LockMethod) = settings.lockJoseph(method)
+
+    fun unlockJoseph() = settings.unlockJoseph()
 
     /** The selection toolbar's merge, and the sheet that arranges it. */
     fun askMergeSelected() = list.askMergeSelected()

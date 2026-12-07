@@ -150,8 +150,8 @@ internal fun MethodMark(
                 )
             }
         }
-        val glyph = size * 0.46f
-        Box(Modifier.size(glyph), contentAlignment = Alignment.Center) {
+        val inner = size * 0.46f
+        Box(Modifier.size(inner), contentAlignment = Alignment.Center) {
             Icon(
                 imageVector = glyph,
                 contentDescription = null,
