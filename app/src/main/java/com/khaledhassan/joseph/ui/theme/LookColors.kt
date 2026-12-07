@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.font.AndroidFont
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -259,7 +259,10 @@ fun pressedLayerColor(): Color =
 @ReadOnlyComposable
 fun pressedFace(face: Color, lift: Float): Color =
     if (LocalDark.current && lift > 0f) {
-        lerp(face, MaterialTheme.colorScheme.onSurface, PRESSED_LAYER * lift)
+        // composited, not mixed: the same arithmetic the layer's alpha gets,
+        // so a face worked out as a colour and a face drawn under a real layer
+        // come out identical.
+        MaterialTheme.colorScheme.onSurface.copy(alpha = PRESSED_LAYER * lift).compositeOver(face)
     } else {
         face
     }
