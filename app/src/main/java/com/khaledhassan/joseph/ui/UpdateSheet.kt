@@ -18,7 +18,6 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.material3.ModalBottomSheetDefaults
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.getValue
@@ -353,7 +352,7 @@ private fun ReleaseBody(release: Release, skipped: List<ReleaseLine>, notesMax: 
                         .height(24.dp)
                         .background(
                             Brush.verticalGradient(
-                                listOf(Color.Transparent, ModalBottomSheetDefaults.ContainerColor),
+                                listOf(Color.Transparent, MaterialTheme.colorScheme.surfaceContainerLow),
                             ),
                         ),
                 )
