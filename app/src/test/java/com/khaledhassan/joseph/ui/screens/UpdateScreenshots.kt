@@ -146,27 +146,37 @@ class UpdateScreenshots : ScreenTest() {
         snapWithDialog("update-allow-installs")
     }
 
-    /** A file that came down wrong has nothing to carry on from: its own
-     *  button is Download again, and there is no second one saying the same
-     *  thing. A failure that can be carried on from - the connection dropped
-     *  halfway - offers both: Try again from the bytes here, Download again
-     *  from nothing. */
+    /** One button, and only when there is one to take.
+     *
+     * Khaled, 2026-12-07: a wrong file is gone, so its single button says
+     * Download again; a failure that can be carried on from says Try again;
+     * a finished download says Install Joseph. Never two, and never one while
+     * the download is running. */
     @Test fun aWrongFileOffersOneDownloadAgain() {
         sheet(found(UpdateDownload.State(UpdateDownload.Status.FAILED, 0, 0, UpdateDownload.Failure.CORRUPT)))
         compose.onAllNodesWithText("Download again").assertCountEquals(1)
         compose.onAllNodesWithText("Try again").assertCountEquals(0)
     }
 
-    @Test fun aFailureThatCanBeCarriedOnOffersBoth() {
+    @Test fun aFailureThatCanBeCarriedOnOffersOneTryAgain() {
         sheet(found(UpdateDownload.State(UpdateDownload.Status.FAILED, 2_100_000, SIZE, UpdateDownload.Failure.NETWORK)))
         compose.onAllNodesWithText("Try again").assertCountEquals(1)
-        compose.onAllNodesWithText("Download again").assertCountEquals(1)
+        compose.onAllNodesWithText("Download again").assertCountEquals(0)
     }
 
-    @Test fun aFinishedDownloadOffersInstallAndOneDownloadAgain() {
+    @Test fun aFinishedDownloadOffersOneInstall() {
         sheet(found(UpdateDownload.State(UpdateDownload.Status.DONE, SIZE, SIZE)))
         compose.onNodeWithText("Install Joseph").assertIsDisplayed()
-        compose.onAllNodesWithText("Download again").assertCountEquals(1)
+        compose.onAllNodesWithText("Download again").assertCountEquals(0)
+    }
+
+    /** Nothing to tap while it goes: no button, so no second download and no
+     *  install of a file that is not whole yet. */
+    @Test fun nothingToTapWhileTheDownloadGoes() {
+        sheet(found(UpdateDownload.State(UpdateDownload.Status.RUNNING, 5_360_000, SIZE)))
+        compose.onAllNodesWithText("Install Joseph").assertCountEquals(0)
+        compose.onAllNodesWithText("Downloading 40%").assertCountEquals(0)
+        compose.onNodeWithText("Minimize").assertIsDisplayed()
     }
 
     @Config(qualifiers = "ar-rEG-w360dp-h800dp-hdpi")

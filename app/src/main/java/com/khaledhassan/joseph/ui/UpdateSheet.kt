@@ -22,7 +22,6 @@ import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
@@ -195,21 +194,24 @@ internal fun UpdateSheet(state: UiState, vm: MainViewModel) {
                 )
             }
 
-            Button(
-                onClick = {
-                    haptics.tap()
-                    if (release == null) vm.checkForUpdates() else vm.installUpdate()
-                },
-                // Off, and out of the focus order, from the tap that starts the
-                // download until it ends: no second tap, no second download.
-                enabled = if (release != null) !locked else !update.checking,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 20.dp)
-                    .height(52.dp)
-                    .focusProperties { canFocus = !locked },
-            ) {
-                Text(buttonWords(update, release))
+            // One action, and only when there is one to take: the button is
+            // not drawn while the download runs, so nothing on the sheet can
+            // be tapped into a second download, or into an install of a file
+            // that is not whole yet (Khaled, 2026-12-07).
+            if (update.phase != UpdatePhase.DOWNLOADING && update.phase != UpdatePhase.MINIMIZED) {
+                Button(
+                    onClick = {
+                        haptics.tap()
+                        if (release == null) vm.checkForUpdates() else vm.installUpdate()
+                    },
+                    enabled = if (release != null) true else !update.checking,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 20.dp)
+                        .height(52.dp),
+                ) {
+                    Text(buttonWords(update, release))
+                }
             }
 
             if (locked) {
@@ -223,34 +225,6 @@ internal fun UpdateSheet(state: UiState, vm: MainViewModel) {
                     Icon(SettingsIcons.Minimize, contentDescription = null, modifier = Modifier.size(18.dp))
                     Text(
                         stringResource(R.string.update_minimize),
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
-                }
-            }
-
-            // On a finished download, and on a failure that can be carried on
-            // from the bytes already here: the way to the file again without
-            // hunting for it (Khaled, 2026-12-07). A file that came down wrong
-            // is not one of those - it was deleted, so the button above says
-            // Download again itself, and a second one would be the same tap
-            // twice.
-            if (release != null && release.hasApk &&
-                (
-                    update.phase == UpdatePhase.DONE ||
-                        (update.phase == UpdatePhase.ERROR &&
-                            update.download?.failure != UpdateDownload.Failure.CORRUPT)
-                    )
-            ) {
-                TextButton(
-                    onClick = {
-                        haptics.tap()
-                        vm.downloadUpdateAgain()
-                    },
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                ) {
-                    Icon(SettingsIcons.Download, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text(
-                        stringResource(R.string.update_download_again),
                         modifier = Modifier.padding(start = 8.dp),
                     )
                 }
@@ -520,8 +494,6 @@ private fun buttonWords(update: UpdateUi, release: Release?): String {
         release == null && update.checking -> stringResource(R.string.update_checking)
         release == null && update.failed -> stringResource(R.string.update_try_again)
         release == null -> stringResource(R.string.settings_up_to_date)
-        update.phase == UpdatePhase.DOWNLOADING || update.phase == UpdatePhase.MINIMIZED ->
-            stringResource(R.string.update_downloading, percent(progress?.fraction ?: 0f))
         // A file that came down wrong is gone, so there is nothing to carry
         // on from: the failure's own words say Download again, and the button
         // says what the words say.
