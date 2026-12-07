@@ -489,7 +489,6 @@ private const val SHIMMER_PX = 320f
 /** The one button's words, which say what the next tap does. */
 @Composable
 private fun buttonWords(update: UpdateUi, release: Release?): String {
-    val progress = update.download
     return when {
         release == null && update.checking -> stringResource(R.string.update_checking)
         release == null && update.failed -> stringResource(R.string.update_try_again)

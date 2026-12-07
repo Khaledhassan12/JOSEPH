@@ -31,11 +31,14 @@ internal object UpdateProgressNotice {
     private const val NOTIFICATION_ID = 3601
     private const val REQUEST_OPEN = 3601
     private const val REQUEST_CANCEL = 3602
+    private const val REQUEST_RETRY = 3603
 
     /** How long a progress notice outlives the last refresh. */
     const val TIMEOUT_MS = 20_000L
 
     const val ACTION_CANCEL = "com.khaledhassan.joseph.update.CANCEL_DOWNLOAD"
+    /** The failure notice's tap: the retry the sheet's own button makes. */
+    const val ACTION_RETRY = "com.khaledhassan.joseph.update.RETRY_DOWNLOAD"
 
     /** Whether Android will show a notification of ours at all. When it
      *  will not, minimizing would hide the download with nothing in its
@@ -91,7 +94,10 @@ internal object UpdateProgressNotice {
         )
     }
 
-    /** The download stopped on its own: tap to see and try again. */
+    /** The download stopped on its own: tap to try again - the same retry the
+     *  sheet's one button makes, not a trip to the sheet to make it there
+     *  (Khaled, 2026-12-07: the retry lives in both places, and both do the
+     *  same thing). */
     fun failed(context: Context, release: Release) {
         post(
             context,
@@ -99,6 +105,7 @@ internal object UpdateProgressNotice {
                 .setSmallIcon(android.R.drawable.stat_notify_error)
                 .setContentTitle(Strings.get(R.string.update_progress_title, release.versionName))
                 .setContentText(Strings.get(R.string.update_failed_text))
+                .setContentIntent(retry(context))
                 .setAutoCancel(true),
         )
     }
@@ -131,6 +138,14 @@ internal object UpdateProgressNotice {
             context,
             REQUEST_OPEN,
             DeepLink.intent(context, DeepLink.Kind.UPDATE).setIdentifier("update-progress"),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+
+    private fun retry(context: Context): PendingIntent =
+        PendingIntent.getBroadcast(
+            context,
+            REQUEST_RETRY,
+            Intent(context, UpdateReceiver::class.java).setAction(ACTION_RETRY),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 
