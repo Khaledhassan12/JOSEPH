@@ -28,6 +28,18 @@ import java.util.Date
  *
  * WHAT IT IS CALLED
  *
+ * ONE THING THE JOINED FILE INHERITS, AND WHY IT IS LEFT ALONE
+ *
+ * The joined file's tags are the first part's (OggJoin keeps one stream's
+ * header, and the tags are what a reinstall reads back the caller, the
+ * direction and the call's start from - RecordingTags). So it also inherits
+ * the first part's "one of a call's recordings" note. In the app that changes
+ * nothing: whether a recording is a part is held by name in the preferences
+ * (RecordingMarks.Parts), and this file's name is new. After a reinstall the
+ * recovery would count the joined file as a part of the call it holds whole,
+ * which is wrong but harmless - it changes a label, not a file, and the
+ * alternative is rewriting the tags page in a second pass over a whole call.
+ *
  * The name the call itself would have been given, from the first part's start
  * and direction ([RecordingStore.nameFor]), so the joined recording lists at
  * the time of the call and not at the time of the merge - and reads like any
