@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.khaledhassan.joseph.ui.theme.pressedLayerColor
 import kotlinx.coroutines.delay
 
 /*
@@ -192,6 +193,21 @@ internal fun Modifier.rowLift(
     clip = false
     ambientShadowColor = LiftShadow
     spotShadowColor = LiftShadow
+}
+
+/**
+ * Material 3's pressed state layer, drawn over the element's own face in the
+ * shape the element is clipped to - for a face that is a colour at an alpha,
+ * where pressedFace's mixing would lighten the alpha as well as the tone.
+ *
+ * Nothing at all on a light look, where the shadow growing under the row is
+ * what answers the finger.
+ */
+@Composable
+internal fun Modifier.pressedLayer(lift: Float): Modifier {
+    val layer = pressedLayerColor()
+    if (layer.alpha <= 0f || lift <= 0f) return this
+    return drawBehind { drawRect(layer.copy(alpha = layer.alpha * lift)) }
 }
 
 /**

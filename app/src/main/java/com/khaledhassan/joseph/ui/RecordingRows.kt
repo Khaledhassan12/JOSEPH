@@ -98,7 +98,6 @@ import com.khaledhassan.joseph.ui.theme.deckColors
 import com.khaledhassan.joseph.ui.theme.memoColors
 import com.khaledhassan.joseph.ui.theme.multitrackColors
 import com.khaledhassan.joseph.ui.theme.pressedFace
-import com.khaledhassan.joseph.ui.theme.pressedTint
 
 /**
  * What a recording's row can ask for: playing it, seeking and stopping,
@@ -903,9 +902,9 @@ internal fun Modifier.memoHead(taps: Modifier = Modifier, bottom: Dp = 4.dp): Mo
  * at all and lights [press] as it does: one highlight, in the band's own shape,
  * which is the whole width because the band is.
  *
- * On a dark look [press] is lit a step brighter than the face a playing track
- * wears, because there no shadow is seen at all and a graphite band on black
- * would be a darker patch rather than a lit one (Khaled, 2026-12-07).
+ * On a dark look [press] carries Material 3's pressed state layer
+ * (pressedFace): a shadow cannot be seen on black, and a graphite band alone
+ * would read as a darker patch rather than a lit one (Khaled, 2026-12-07).
  */
 @Composable
 internal fun Modifier.deckTrack(
@@ -914,7 +913,10 @@ internal fun Modifier.deckTrack(
     lift: () -> Float = { 0f },
     press: Color = Color.Transparent,
 ): Modifier {
-    val lit = pressedFace(press, 1f, step = 0.16f)
+    // Material 3's pressed layer over the face, worked out once for the
+    // press and faded in below, so the lift's tick draws without recomposing
+    // the row.
+    val lit = pressedFace(press, 1f)
     return heightIn(min = 64.dp)
         // The band rises a little less than Memo's card: it is the whole width
         // of the list, and a card's lift across that reads as the list moving.
@@ -1249,10 +1251,11 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
                 // drawn round (Khaled, 2026-12-07).
                 .rowLift({ press.lift }, clip, rise = 2.dp, shadow = 8.dp, rest = 1.5.dp)
                 .clip(clip)
-                // On a dark look the shadow is not seen, so the clip's own
-                // tint brightens under the finger instead - the caller's
-                // colour, in the clip's own rounded shape.
-                .background(hue.copy(alpha = pressedTint(c.tint, press.lift)))
+                .background(hue.copy(alpha = c.tint))
+                // On a dark look the shadow is not seen, so Material 3's
+                // pressed state layer goes over the clip's own tint instead,
+                // inside the clip's own rounded shape (pressedLayer).
+                .pressedLayer(press.lift)
                 // The taps are the card's, not the lane's, so the highlight a
                 // press draws is inside the card's own radius. On the lane it
                 // was a full-width rectangle, straight edges and all, over a

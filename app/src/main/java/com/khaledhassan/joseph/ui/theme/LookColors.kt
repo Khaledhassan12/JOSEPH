@@ -2,6 +2,7 @@ package com.khaledhassan.joseph.ui.theme
 
 import android.content.Context
 import android.graphics.Typeface
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -224,27 +225,44 @@ val MultitrackDark = MultitrackColors(
 )
 
 /**
- * [face] as a finger finds it: the same colour on the light looks, where the
- * shadow growing under the row is what says it has been pressed, and a step
- * brighter on the dark ones, where a shadow cannot be seen on black. There the
- * face itself is the highlight - in the element's own shape and its own
- * colour, since a pale glow round a shape reads as an outline of it (Khaled,
- * 2026-12-07).
+ * Material 3's pressed state layer: onSurface at 12 per cent, over the
+ * element's own surface (m3.material.io, States - state layers: pressed 0.12,
+ * hovered 0.08, focused 0.12, dragged 0.16). The layer takes its colour from
+ * the palette, so it is the phone's own tone when the app follows the phone.
  */
-@Composable
-@ReadOnlyComposable
-fun pressedFace(face: Color, lift: Float, step: Float = 0.12f): Color =
-    if (LocalDark.current && lift > 0f) lerp(face, Color.White, step * lift) else face
+const val PRESSED_LAYER = 0.12f
 
 /**
- * [tint] as a finger finds it, for a face drawn as a colour at an alpha - a
- * Multitrack clip: the same on the light looks, a step stronger on the dark
- * ones, where nothing else says the clip was touched.
+ * That layer's colour: nothing on a light look, where the shadow growing
+ * under the row is what says it has been pressed, and onSurface at 12 per
+ * cent on a dark one, where a shadow cannot be seen on black.
+ *
+ * This is the whole of the dark press: not a glow (a pale shadow on black
+ * draws a shape's outline - Khaled, 2026-12-07, a halo round every avatar)
+ * and not a second colour of the app's own, but Material 3's state layer over
+ * the face the element already has, in the shape it already has.
  */
 @Composable
 @ReadOnlyComposable
-fun pressedTint(tint: Float, lift: Float, step: Float = 0.10f): Float =
-    if (LocalDark.current && lift > 0f) tint + step * lift else tint
+fun pressedLayerColor(): Color =
+    if (LocalDark.current) MaterialTheme.colorScheme.onSurface.copy(alpha = PRESSED_LAYER) else Color.Transparent
+
+/**
+ * [face] as a finger finds it, for a face that is opaque: the same colour on
+ * a light look, and on a dark one the face with [PRESSED_LAYER] of onSurface
+ * over it - which is exactly what the layer does, worked out as a colour so
+ * that the tick of a lift need not recompose the row that draws it. A face
+ * drawn as a colour at an alpha takes pressedLayer (Motion.kt) instead, which
+ * composites it rather than mixing it.
+ */
+@Composable
+@ReadOnlyComposable
+fun pressedFace(face: Color, lift: Float): Color =
+    if (LocalDark.current && lift > 0f) {
+        lerp(face, MaterialTheme.colorScheme.onSurface, PRESSED_LAYER * lift)
+    } else {
+        face
+    }
 
 @Composable
 @ReadOnlyComposable
