@@ -22,6 +22,7 @@ import com.khaledhassan.joseph.recorder.NetworkRevive
 import com.khaledhassan.joseph.recorder.RecorderHealth
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recorder.StartWithoutWifi
+import com.khaledhassan.joseph.recordings.Favourites
 import com.khaledhassan.joseph.recordings.FileNames
 import com.khaledhassan.joseph.recordings.MergeCandidates
 import com.khaledhassan.joseph.recordings.MergeCallsSetting
@@ -334,7 +335,15 @@ internal class Reading(
             // next reading reads the log; the other way round, the empty list
             // passed for it (review, 2026-11-18).
             val withLog = CallLogLookup.granted(app)
-            val calls = if (state.value.homeTab == HomeTab.CALLS) CallHistory.load(app, recordings, trashed) else null
+            // The star on a call: Joseph's own answer where the user gave one,
+            // else the address book's - the same rule a recording's row draws
+            // by, so the Favourites chip on both tabs narrows to the same
+            // calls.
+            val calls = if (state.value.homeTab == HomeTab.CALLS) {
+                CallHistory.load(app, recordings, trashed).let { Favourites.onto(app, it) }
+            } else {
+                null
+            }
             val callsRead = calls != null && withLog
             // Before the lists reach the screen, so no row shows a colour and
             // then changes it; and given only in Multitrack, the one look that

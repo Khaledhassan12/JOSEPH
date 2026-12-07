@@ -341,7 +341,7 @@
     <string name="calls_no_calls_in_the_call_log">No calls in the call log yet.</string>
     <string name="calls_no_calls_match_your_search">No calls match your search.</string>
     <string name="calls_no_calls_with_a_kept">No calls with a kept recording match.</string>
-    <string name="calls_no_calls_with_favourite_contacts">No calls with favourite contacts match.</string>
+    <string name="calls_no_calls_with_favourite_contacts">No favourite calls match.</string>
     <string name="calls_no_unrecorded_calls_match">No unrecorded calls match.</string>
     <string name="calls_see_every_call_here">See every call here</string>
     <string name="calls_this_tab_is_your_phone_s">This tab is your phone\'s call log, with each call\'s recording beside it - and, for a call that was not recorded, why. It needs permission to read your call log, and your contacts for names and photos. Nothing leaves the phone.</string>
@@ -511,7 +511,7 @@
     <string name="narrowing_only_calls">Only %1$s calls</string>
     <string name="narrowing_only_calls_not_recorded">Only calls not recorded</string>
     <string name="narrowing_only_calls_whose_recording_is">Only calls whose recording is kept</string>
-    <string name="narrowing_only_calls_with_favourite_contacts">Only calls with favourite contacts</string>
+    <string name="narrowing_only_calls_with_favourite_contacts">Only favourite calls</string>
     <string name="narrowing_only_messages">Only messages</string>
     <string name="narrowing_only_phone_calls">Only phone calls</string>
     <string name="narrowing_only_recordings_marked_to_keep">Only recordings marked to keep</string>
@@ -593,6 +593,8 @@
     <string name="recordingrows_collapse_player">Collapse player</string>
     <string name="recordingrows_deselect">Deselect</string>
     <string name="recordingrows_favourite_contact">Favourite contact</string>
+    <string name="recordingrows_add_to_favourites">Add to favourites</string>
+    <string name="recordingrows_remove_from_favourites">Remove from favourites</string>
     <string name="recordingrows_keep_never_auto_delete">Keep: never auto-delete</string>
     <string name="recordingrows_kept_tap_to_stop_keeping">Kept - tap to stop keeping</string>
     <string name="recordingrows_message">Message</string>

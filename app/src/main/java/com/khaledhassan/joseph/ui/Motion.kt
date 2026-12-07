@@ -107,8 +107,11 @@ internal fun Modifier.starBounce(on: Boolean, glow: Color): Modifier {
         if (first) {
             first = false
         } else if (on) {
-            pop.animateTo(1f, tween(durationMillis = 120))
-            pop.animateTo(0f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow))
+            // In and settled inside 120-250 ms, the band every other motion in
+            // the app lands in (Khaled, 2026-12-07). StiffnessLow took twice
+            // that to come to rest.
+            pop.animateTo(1f, tween(durationMillis = 80))
+            pop.animateTo(0f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessHigh))
         }
     }
     return graphicsLayer {

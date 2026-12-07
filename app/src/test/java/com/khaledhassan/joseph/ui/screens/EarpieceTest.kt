@@ -63,6 +63,8 @@ class EarpieceTest : ScreenTest() {
             asked += "keep"
         }
 
+        override fun toggleFavourite(recording: Recording) = Unit
+
         override fun share(recording: Recording) = Unit
         override fun startSelecting(recording: Recording) = Unit
         override fun toggleSelected(recording: Recording) = Unit

@@ -506,6 +506,8 @@ class MainViewModel @JvmOverloads constructor(
 
     override fun toggleKept(recording: Recording) = list.toggleKept(recording)
 
+    override fun toggleFavourite(recording: Recording) = list.toggleFavourite(recording)
+
     fun keepSelected() = list.keepSelected()
 
     fun showMore() = list.showMore()

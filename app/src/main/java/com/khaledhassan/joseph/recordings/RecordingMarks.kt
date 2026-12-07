@@ -384,6 +384,10 @@ internal object RecordingMarks {
     fun withCallers(context: Context, recordings: List<Recording>): List<Recording> {
         val callers = CallLogLookup.labelsFor(context, recordings)
         val noted = if (recordings.any { it.parsedName?.app != null }) Callers.all(context) else emptyMap()
+        // Joseph's own favourites, read once for the list: where the user has
+        // marked a number, that answer beats the address book's, both ways
+        // round (Favourites).
+        val favourites = Favourites.answers(context)
         val named = recordings.map { recording ->
             val caller = callers[recording.name]
             val fromName = recording.parsedName
@@ -391,11 +395,15 @@ internal object RecordingMarks {
             // from its name, or from what was noted when it was saved, or it
             // is simply that app's call.
             val messenger = recording.app?.let { app -> noted[recording.name] ?: Strings.get(R.string.playback_kind_app_call, app) }
+            val number = caller?.number ?: fromName?.number
             recording.copy(
                 caller = caller?.label ?: fromName?.caller ?: fromName?.number ?: messenger,
                 callerPhoto = caller?.photo,
-                number = caller?.number ?: fromName?.number,
-                callerFavorite = caller?.favorite ?: false,
+                number = number,
+                callerFavorite = Favourites.shown(
+                    favourites[Favourites.key(number, caller?.label ?: fromName?.caller)],
+                    caller?.favorite ?: false,
+                ),
                 sim = caller?.sim,
             )
         }

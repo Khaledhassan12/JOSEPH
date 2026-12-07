@@ -50,8 +50,9 @@ data class Recording(
      * contact's name instead.
      */
     val number: String? = null,
-    /** The call was with a contact starred as a favourite in the address book.
-     *  Shown as a small star and filtered by the Favourites chip. */
+    /** The star the row shows: Joseph's own favourite of this number where the
+     *  user has marked one (Favourites), else the contact's star in the address
+     *  book. Filtered by the Favourites chip. */
     val callerFavorite: Boolean = false,
     /** How long the call was, in milliseconds; 0 when it could not be read.
      *  [durationLabel] is what is shown; this is what auto-delete compares. */
@@ -112,6 +113,16 @@ data class Recording(
 
     /** The messenger a call was in - "Viber" - or null for a phone call. */
     val app: String? get() = parsedName?.app?.let(VoipApps::labelForTag)
+
+    /** What the star is kept by (Favourites): the number, or the caller's name
+     *  where the call log gave none. Null where nothing says who the call was
+     *  with - and a row with no star to tap. */
+    val favouriteKey: String? get() = Favourites.key(number, parsedName?.caller)
+
+    /** What the star is kept by (Favourites): the number, or the caller's name
+     *  where the call log gave none. Null where nothing says who the call was
+     *  with - and a row with no star to tap. */
+    val favouriteKey: String? get() = Favourites.key(number, parsedName?.caller)
 
     /** Whether [incoming] is known. A messenger call whose app did not say
      *  which way it went shows no arrow rather than a guessed one. */

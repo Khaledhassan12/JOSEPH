@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -58,6 +59,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -111,6 +113,9 @@ interface RowEvents {
     /** The player's button: the earpiece, or back to the speaker. */
     fun chooseOutput(output: Output)
     fun toggleKept(recording: Recording)
+
+    /** The star on a row tapped: this number a favourite, or not any more. */
+    fun toggleFavourite(recording: Recording)
     fun share(recording: Recording)
     fun startSelecting(recording: Recording)
     fun toggleSelected(recording: Recording)
@@ -122,6 +127,7 @@ interface RowEvents {
         override fun stopPlaying() = Unit
         override fun chooseOutput(output: Output) = Unit
         override fun toggleKept(recording: Recording) = Unit
+        override fun toggleFavourite(recording: Recording) = Unit
         override fun share(recording: Recording) = Unit
         override fun startSelecting(recording: Recording) = Unit
         override fun toggleSelected(recording: Recording) = Unit
@@ -252,15 +258,18 @@ internal fun RowAvatar(
     container: Color = MaterialTheme.colorScheme.secondary,
     content: Color = MaterialTheme.colorScheme.onSecondary,
     edge: Color? = null,
+    /** The round shadow under the photo. Off on a lane (Multitrack), where
+     *  the clip is the one thing that casts one. */
+    lifted: Boolean = true,
 ) {
     val haptics = LocalHapticFeedback.current
     val size = RowPhoto
     if (!LocalRowsSelectable.current) {
-        CallerAvatar(recording.caller, recording.callerPhoto, size, container, content, edge)
+        CallerAvatar(recording.caller, recording.callerPhoto, size, container, content, edge, lifted)
         return
     }
     val selected = recording.name in state.selected
-    SelectableAvatar(recording.caller, recording.callerPhoto, selected, size, container, content, edge) {
+    SelectableAvatar(recording.caller, recording.callerPhoto, selected, size, container, content, edge, lifted = lifted) {
         if (state.selecting) {
             haptics.toggle(!selected)
             events.toggleSelected(recording)
@@ -271,21 +280,37 @@ internal fun RowAvatar(
     }
 }
 
-/** The contact's name, or the number; the address book's favourite star -
- *  read-only, not something to toggle here. */
+/** The contact's name, or the number, and the favourite star - the user's to
+ *  tap where the call has a number or a name to keep it by. */
 @Composable
-internal fun RowName(recording: Recording, style: TextStyle) {
-    NameLine(recording.caller ?: recording.whenLabel, recording.callerFavorite, style)
+internal fun RowName(recording: Recording, style: TextStyle, events: RowEvents) {
+    NameLine(
+        recording.caller ?: recording.whenLabel,
+        recording.callerFavorite,
+        style,
+        onFavourite = recording.favouriteKey?.let { { events.toggleFavourite(recording) } },
+    )
 }
 
-/** A row's name line, with the favourite star: a recording's (RowName) and
- *  a call's on the Calls tab, so the two kinds, side by side there, are one
- *  line - the Calls tab's was a copy of it. */
+/**
+ * A row's name line, with the favourite star: a recording's (RowName) and a
+ * call's on the Calls tab, so the two kinds, side by side there, are one line -
+ * the Calls tab's was a copy of it.
+ *
+ * Where there is a star to tap ([onFavourite]) it is always drawn, gold when
+ * the call is a favourite and a faint one when it is not: a mark that appears
+ * only once it is a favourite is a mark nobody can find to make one (Khaled,
+ * 2026-12-07 - the star he could not see). The box is 24dp round the 16dp
+ * mark, so the mark sits 4dp after the name as it did, the name keeps its
+ * single line and its ellipsis, and the star neither moves nor shrinks with the
+ * text - one layout, whether the contact's own name holds a star or not.
+ */
 @Composable
-internal fun NameLine(label: String, favorite: Boolean, style: TextStyle) {
+internal fun NameLine(label: String, favourite: Boolean, style: TextStyle, onFavourite: (() -> Unit)? = null) {
+    val haptics = LocalHapticFeedback.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(0.dp),
     ) {
         Text(
             label,
@@ -294,13 +319,38 @@ internal fun NameLine(label: String, favorite: Boolean, style: TextStyle) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false),
         )
-        if (favorite) {
-            Icon(
-                Icons.Filled.Star,
-                contentDescription = Strings.get(R.string.recordingrows_favourite_contact),
-                tint = JemRecColors.favorite,
-                modifier = Modifier.size(16.dp),
-            )
+        if (onFavourite != null || favourite) {
+            val ink = style.color.takeIf { it.isSpecified } ?: LocalContentColor.current
+            Box(
+                modifier = Modifier
+                    .size(24.dp)
+                    .then(
+                        if (onFavourite != null) {
+                            Modifier
+                                .clip(CircleShape)
+                                .clickable(
+                                    role = Role.Button,
+                                    onClickLabel = Strings.get(
+                                        if (favourite) R.string.recordingrows_remove_from_favourites
+                                        else R.string.recordingrows_add_to_favourites,
+                                    ),
+                                ) {
+                                    haptics.tap()
+                                    onFavourite()
+                                }
+                        } else {
+                            Modifier
+                        },
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    Icons.Filled.Star,
+                    contentDescription = if (onFavourite == null) Strings.get(R.string.recordingrows_favourite_contact) else null,
+                    tint = if (favourite) JemRecColors.favorite else ink.copy(alpha = 0.35f),
+                    modifier = Modifier.size(16.dp).starBounce(favourite, JemRecColors.favorite),
+                )
+            }
         }
     }
 }
@@ -852,16 +902,21 @@ internal fun Modifier.multitrackLane(c: MultitrackColors, ground: Color = Color.
     // rounded card read as two overlapping rectangles (Khaled, 2026-12-07).
     background(ground, RoundedCornerShape(8.dp)).lineUnder(c.lane)
 
-/** A lane's row: the photo 12dp in, then its clip; [taps] as Deck's. */
+/**
+ * A lane's row: the photo 12dp in, then its clip; [taps] as Deck's.
+ *
+ * The lane itself never lifts and never casts a shadow. Only the clip on it
+ * does, in its own rounded shape: a full-width band rising under an inset card
+ * cast a rectangle with straight edges round a rounded shape, and that, with
+ * the photo's own shadow over it, is the scattering Khaled saw on a press
+ * (2026-12-07).
+ */
 internal fun Modifier.multitrackRow(
     c: MultitrackColors,
     ground: Color = Color.Transparent,
     taps: Modifier = Modifier,
-    lift: () -> Float = { 0f },
-    glow: Color = Color.Black,
 ): Modifier =
     heightIn(min = 64.dp)
-        .rowLift(lift, RectangleShape, glow, rise = 2.dp, shadow = 8.dp)
         .multitrackLane(c, ground).then(taps).padding(start = 12.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
 
 /** Inside a lane's clip, the name, details and third line, 9dp in. */
@@ -889,7 +944,7 @@ private fun MemoRow(recording: Recording, day: Day, state: UiState, events: RowE
             avatar = { RowAvatar(recording, state, events) },
             trailing = if (shows) earpieceSlot(state, events, tint = scheme.secondary, on = scheme.primary) else null,
         ) {
-            RowName(recording, MaterialTheme.typography.bodyLarge)
+            RowName(recording, MaterialTheme.typography.bodyLarge, events)
             RowMeta(recording, day, MaterialTheme.typography.bodySmall, scheme.onSurfaceVariant)
             if (!shows) {
                 WaveLine(recording, state, events, c.strip, tint = scheme.secondary, kept = scheme.primary) {
@@ -967,7 +1022,7 @@ private fun DeckRow(recording: Recording, day: Day, state: UiState, events: RowE
         ),
         avatar = { RowAvatar(recording, state, events) },
     ) {
-        RowName(recording, MaterialTheme.typography.bodyLarge)
+        RowName(recording, MaterialTheme.typography.bodyLarge, events)
         RowMeta(recording, day, mono, scheme.onSurfaceVariant)
         WaveLine(
             recording, state, events,
@@ -1039,7 +1094,7 @@ private fun DeckPlaying(recording: Recording, day: Day, state: UiState, events: 
             avatar = { RowAvatar(recording, state, events) },
             trailing = earpieceSlot(state, events, tint = scheme.secondary, on = scheme.onSurface),
         ) {
-            RowName(recording, MaterialTheme.typography.bodyLarge.copy(color = scheme.onSurface))
+            RowName(recording, MaterialTheme.typography.bodyLarge.copy(color = scheme.onSurface), events)
             RowMeta(recording, day, deckMono, c.label)
         }
         Column(
@@ -1126,22 +1181,15 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
     val clip = RoundedCornerShape(8.dp)
     val press = rememberRowPress()
     RowHead(
-        modifier = Modifier.multitrackRow(
-            c,
-            ground = if (current) c.lanePlaying else Color.Transparent,
-            taps = Modifier.rowTaps(recording, state, events, press.source),
-            // The lane does not rise: a full-width band lifting under an inset
-            // card cast a rectangle with straight edges round a rounded shape,
-            // which is what Khaled saw as two overlapping rectangles. The card
-            // itself lifts, below.
-            lift = { 0f },
-            glow = liftGlow(),
-        ),
+        modifier = Modifier.multitrackRow(c, ground = if (current) c.lanePlaying else Color.Transparent),
         avatar = {
             // No ring round the photo: a hairline there read as a stroke as
             // well (Khaled, 2026-12-07). The disc is filled in the caller's
-            // colour, which places it without an outline.
-            RowAvatar(recording, state, events, container = hue.copy(alpha = c.tint), content = hue, edge = null)
+            // colour, which places it without an outline - and it casts no
+            // shadow of its own: on a lane the clip is the one thing that
+            // does, so a press shows one clean shadow, not two (Khaled,
+            // 2026-12-07).
+            RowAvatar(recording, state, events, container = hue.copy(alpha = c.tint), content = hue, edge = null, lifted = false)
         },
         gap = 10.dp,
     ) {
@@ -1158,10 +1206,15 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
                 .rowLift({ press.lift }, clip, liftGlow(), rise = 2.dp, shadow = 8.dp, rest = 1.5.dp)
                 .clip(clip)
                 .background(hue.copy(alpha = c.tint))
+                // The taps are the card's, not the lane's, so the highlight a
+                // press draws is inside the card's own radius. On the lane it
+                // was a full-width rectangle, straight edges and all, over a
+                // rounded card (Khaled, 2026-12-07).
+                .then(Modifier.rowTaps(recording, state, events, press.source))
                 .padding(MultitrackClipPadding),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            RowName(recording, multitrackName.copy(color = c.text))
+            RowName(recording, multitrackName.copy(color = c.text), events)
             RowMeta(recording, day, multitrackMono, c.muted)
             WaveLine(
                 recording, state, events,
@@ -1206,17 +1259,17 @@ private fun MultitrackPlaying(recording: Recording, day: Day, state: UiState, ev
                 // No stroke here either: the open clip lifts off the lane
                 // with the same soft shadow the closed one does
                 // (Khaled, 2026-12-07).
-                .shadow(3.dp, clip)
+                .shadow(3.dp, clip, ambientColor = liftGlow(), spotColor = liftGlow())
                 // 8dp under the key to the clip's edge, as beside it.
                 .padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 4.dp),
         ) {
             RowHead(
                 modifier = Modifier.rowTaps(recording, state, events),
-                avatar = { RowAvatar(recording, state, events, container = c.panel, content = hue, edge = hue.copy(alpha = c.edge)) },
+                avatar = { RowAvatar(recording, state, events, container = c.panel, content = hue, edge = null, lifted = false) },
                 gap = 10.dp,
                 trailing = earpieceSlot(state, events, tint = c.control, on = MaterialTheme.colorScheme.primary),
             ) {
-                RowName(recording, multitrackName.copy(color = c.text))
+                RowName(recording, multitrackName.copy(color = c.text), events)
                 RowMeta(recording, day, multitrackMono, c.muted)
             }
             Seeker(

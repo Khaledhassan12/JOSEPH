@@ -340,7 +340,7 @@
     <string name="calls_no_calls_in_the_call_log">مفيش مكالمات في سجل المكالمات لحد دلوقتي.</string>
     <string name="calls_no_calls_match_your_search">مفيش مكالمات مطابقة للبحث.</string>
     <string name="calls_no_calls_with_a_kept">مفيش مكالمات بتسجيل محفوظ مطابقة.</string>
-    <string name="calls_no_calls_with_favourite_contacts">مفيش مكالمات مع جهات اتصال مفضّلة مطابقة.</string>
+    <string name="calls_no_calls_with_favourite_contacts">مفيش مكالمات مفضّلة مطابقة.</string>
     <string name="calls_no_unrecorded_calls_match">مفيش مكالمات غير مسجّلة مطابقة.</string>
     <string name="calls_see_every_call_here">شوف كل مكالمة هنا</string>
     <string name="calls_this_tab_is_your_phone_s">التبويب ده هو سجل مكالمات التليفون، وجنب كل مكالمة تسجيلها، ولو المكالمة متسجّلتش بيقولك ليه. محتاج إذن قراءة سجل المكالمات، وجهات الاتصال علشان الأسماء والصور. مفيش حاجة بتخرج من التليفون.</string>
@@ -512,7 +512,7 @@
     <string name="narrowing_only_calls">مكالمات %1$s بس</string>
     <string name="narrowing_only_calls_not_recorded">المكالمات غير المسجّلة بس</string>
     <string name="narrowing_only_calls_whose_recording_is">المكالمات اللي تسجيلها محفوظ بس</string>
-    <string name="narrowing_only_calls_with_favourite_contacts">المكالمات مع جهات الاتصال المفضّلة بس</string>
+    <string name="narrowing_only_calls_with_favourite_contacts">المكالمات المفضّلة بس</string>
     <string name="narrowing_only_messages">الرسائل بس</string>
     <string name="narrowing_only_phone_calls">المكالمات العادية بس</string>
     <string name="narrowing_only_recordings_marked_to_keep">التسجيلات المعلّمة للاحتفاظ بس</string>
@@ -594,6 +594,8 @@
     <string name="recordingrows_collapse_player">طيّ المشغّل</string>
     <string name="recordingrows_deselect">إلغاء التحديد</string>
     <string name="recordingrows_favourite_contact">جهة اتصال مفضّلة</string>
+    <string name="recordingrows_add_to_favourites">ضيف للمفضلة</string>
+    <string name="recordingrows_remove_from_favourites">شيل من المفضلة</string>
     <string name="recordingrows_keep_never_auto_delete">احتفاظ: ماتتحذفش تلقائيًا</string>
     <string name="recordingrows_kept_tap_to_stop_keeping">محفوظ، اضغط لإلغاء الاحتفاظ</string>
     <string name="recordingrows_message">رسالة</string>

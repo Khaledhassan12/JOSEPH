@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Delete
@@ -201,18 +202,22 @@ private fun MultitrackCallRow(call: CallHistory.Call, day: Day) {
     val c = multitrackColors()
     val hue = hueFor(call.label, c)
     val press = rememberRowPress()
+    val clip = RoundedCornerShape(8.dp)
     RowHead(
-        modifier = Modifier
-            .multitrackRow(c, lift = { press.lift }, glow = liftGlow())
-            .reportsPress(press.source),
+        modifier = Modifier.multitrackRow(c).reportsPress(press.source),
         avatar = {
-            CallerAvatar(call.label, call.photo, size = RowPhoto, container = hue.copy(alpha = c.tint), content = hue, edge = hue.copy(alpha = c.edge))
+            // No ring and no shadow of its own, as a recording's photo on a
+            // lane (Khaled, 2026-12-07).
+            CallerAvatar(call.label, call.photo, size = RowPhoto, container = hue.copy(alpha = c.tint), content = hue, edge = null, lifted = false)
         },
         gap = 10.dp,
     ) {
         Column(
             Modifier
                 .fillMaxWidth()
+                // The empty clip lifts in its own rounded shape, as a
+                // recording's does; the lane under it stays still.
+                .rowLift({ press.lift }, clip, liftGlow(), rise = 2.dp, shadow = 8.dp)
                 .drawBehind {
                     val line = 1.dp.toPx()
                     val dash = 4.dp.toPx()

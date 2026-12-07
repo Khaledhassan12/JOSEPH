@@ -5,6 +5,7 @@ import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.CallMerge
+import com.khaledhassan.joseph.recordings.Favourites
 import com.khaledhassan.joseph.recordings.MergeCandidates
 import com.khaledhassan.joseph.recordings.MergePlan
 import com.khaledhassan.joseph.recordings.RecordingMarks
@@ -69,6 +70,28 @@ internal class RecordingsList(
         RecordingMarks.Keep.set(app, listOf(recording.name), !recording.kept)
         reading.refresh()
         keepInFiles(listOf(recording))
+    }
+
+    /**
+     * The star on a row tapped: Joseph's own answer for that number - or that
+     * caller's name, where there is no number - and every row with it shows the
+     * same at once.
+     *
+     * The list is not read again. A star is not worth a scan of every file, and
+     * the reading would put the rows back under the finger that tapped it, so
+     * the row would lose the bounce the tap just started.
+     */
+    fun toggleFavourite(recording: Recording) {
+        val key = recording.favouriteKey ?: return
+        val marked = !recording.callerFavorite
+        Favourites.mark(app, key, marked)
+        state.update { current ->
+            current.copy(
+                recordings = current.recordings.map { if (it.favouriteKey == key) it.copy(callerFavorite = marked) else it },
+                trashed = current.trashed.map { if (it.favouriteKey == key) it.copy(callerFavorite = marked) else it },
+                calls = current.calls.map { if (Favourites.key(it.number, it.label) == key) it.copy(favorite = marked) else it },
+            )
+        }
     }
 
     /** The mark into the files too, so a reinstall finds it (RecordingTags):
