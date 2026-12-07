@@ -333,6 +333,12 @@ internal class UpdateController(
     /** The installer, once, however it was reached: the download finishing by
      *  itself, the button, or coming back from Android's screen. */
     private fun openInstaller(release: Release) {
+        // Opened, so nothing is waiting on the permission any more. Android's
+        // installer is the user's to dismiss: cancelling it leaves the APK
+        // where it is and the sheet offering Install again, and coming back
+        // must not open the installer a second time by itself (Khaled,
+        // 2026-12-07).
+        state.update { it.copy(update = it.update.copy(pendingInstall = false)) }
         val now = System.currentTimeMillis()
         if (now - lastInstallTap < INSTALL_TAP_MS) return
         lastInstallTap = now

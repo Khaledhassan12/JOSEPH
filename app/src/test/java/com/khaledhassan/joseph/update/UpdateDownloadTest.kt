@@ -96,14 +96,35 @@ class UpdateDownloadTest {
         assertNull(UpdateDownload.start(context, none))
     }
 
-    @Test fun cancelForgetsItAndRemovesTheFiles() {
+    /**
+     * A cancel that arrives after the download is whole must not take the APK
+     * with it: the user dismissed Android's installer by mistake, and Joseph
+     * has to offer Install again without downloading thirteen megabytes a
+     * second time (Khaled, 2026-12-07).
+     */
+    @Test fun cancelKeepsAFinishedApkAndItsReadyState() {
         val r = release("/ok")
         UpdateDownload.start(context, r)
         waitFor(r) { it?.finished == true }
         UpdateDownload.cancel(context)
-        assertNull(UpdateDownload.state(context, r))
-        assertFalse(UpdateDownload.file(context, 11400).exists())
+        val file = UpdateDownload.file(context, 11400)
+        assertTrue("the finished APK was deleted by a cancel", file.exists())
+        assertTrue(UpdateDownload.whole(context, r))
+        assertEquals(UpdateDownload.Status.DONE, UpdateDownload.state(context, r)?.status)
+        // What a cancel is for: the record of a download that is going.
         assertEquals(0L, UpdateStore.downloadId(context))
+    }
+
+    /** A cancel of a download that is not whole removes what was fetched and
+     *  forgets it, and never a finished APK beside it. */
+    @Test fun cancelRemovesThePartAndLeavesTheApkBesideIt() {
+        val r = release("/ok")
+        val file = UpdateDownload.file(context, 11400).also { it.parentFile!!.mkdirs(); it.writeBytes(bytes) }
+        val part = java.io.File(file.parentFile, "joseph-11400.apk.part").also { it.writeText("half") }
+        UpdateStore.download(context, 11400L, 11400)
+        UpdateDownload.cancel(context)
+        assertFalse("the part file was left behind", part.exists())
+        assertTrue("a cancel deleted a whole APK", file.exists())
     }
 
     @Test fun sweepRemovesOldApksAndTheirPartFiles() {
