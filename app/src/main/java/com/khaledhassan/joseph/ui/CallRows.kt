@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Delete
@@ -40,6 +39,7 @@ import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.minutesSeconds
 import com.khaledhassan.joseph.ui.theme.LocalLook
 import com.khaledhassan.joseph.ui.theme.Look
+import com.khaledhassan.joseph.ui.theme.deckColors
 import com.khaledhassan.joseph.ui.theme.memoColors
 import com.khaledhassan.joseph.ui.theme.multitrackColors
 
@@ -178,11 +178,12 @@ private fun MemoCallRow(call: CallHistory.Call, day: Day) {
 @Composable
 private fun DeckCallRow(call: CallHistory.Call, day: Day) {
     val scheme = MaterialTheme.colorScheme
+    val c = deckColors()
     val mono = deckMono
     val press = rememberRowPress()
     RowHead(
         modifier = Modifier
-            .deckTrack(lift = { press.lift }, glow = liftGlow())
+            .deckTrack(lift = { press.lift }, glow = liftGlow(), press = c.rowPlaying)
             .reportsPress(press.source),
         avatar = { CallerAvatar(call.label, call.photo, size = RowPhoto) },
     ) {
@@ -202,7 +203,6 @@ private fun MultitrackCallRow(call: CallHistory.Call, day: Day) {
     val c = multitrackColors()
     val hue = hueFor(call.label, c)
     val press = rememberRowPress()
-    val clip = RoundedCornerShape(8.dp)
     RowHead(
         modifier = Modifier.multitrackRow(c).reportsPress(press.source),
         avatar = {
@@ -215,10 +215,21 @@ private fun MultitrackCallRow(call: CallHistory.Call, day: Day) {
         Column(
             Modifier
                 .fillMaxWidth()
-                // The empty clip lifts in its own rounded shape, as a
-                // recording's does; the lane under it stays still.
-                .rowLift({ press.lift }, clip, liftGlow(), rise = 2.dp, shadow = 8.dp)
+                // No shadow: an empty region has no face to cast one, and a
+                // shadow behind it showed its whole rectangle through the lane
+                // (Khaled, 2026-12-07). Under a finger the region fills with
+                // the caller's own tint instead - one highlight, in the clip's
+                // rounded shape, and the lane under it stays still.
                 .drawBehind {
+                    val up = press.lift
+                    if (up > 0f) {
+                        drawRoundRect(
+                            color = hue.copy(alpha = c.tint * up),
+                            topLeft = Offset.Zero,
+                            size = Size(size.width, size.height),
+                            cornerRadius = CornerRadius(8.dp.toPx()),
+                        )
+                    }
                     val line = 1.dp.toPx()
                     val dash = 4.dp.toPx()
                     drawRoundRect(

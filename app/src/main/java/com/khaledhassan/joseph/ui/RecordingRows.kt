@@ -52,6 +52,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
@@ -205,10 +206,13 @@ internal fun Modifier.rowTaps(
     state: UiState,
     events: RowEvents,
     interactionSource: MutableInteractionSource? = null,
+    /** Whether a tap draws the ripple. A band that lights its own face under a
+     *  finger needs no wash of grey laid over it as well. */
+    ripple: Boolean = true,
 ): Modifier {
     val haptics = LocalHapticFeedback.current
     val source = interactionSource ?: remember { MutableInteractionSource() }
-    val indication = LocalIndication.current
+    val indication = if (ripple) LocalIndication.current else null
     if (!LocalRowsSelectable.current) {
         return clickable(interactionSource = source, indication = indication, onClickLabel = Strings.get(R.string.recordingrows_play)) { haptics.tap(); events.play(recording) }
     }
@@ -882,19 +886,34 @@ internal fun Modifier.memoCard(ground: Color, edge: Color, lift: () -> Float = {
 internal fun Modifier.memoHead(taps: Modifier = Modifier, bottom: Dp = 4.dp): Modifier =
     then(taps).padding(start = 12.dp, end = 6.dp, top = 8.dp, bottom = bottom)
 
-/** Deck's track, on [ground] - the playing one's tint - with [taps] inside
- *  the ground and outside the padding. */
+/**
+ * Deck's track, on [ground] - the playing one's tint - with [taps] inside the
+ * ground and outside the padding.
+ *
+ * A track has no face of its own at rest, and a shadow needs a face to be cast
+ * by: a transparent band lifting drew the shadow's whole rectangle through
+ * itself, a grey band across the row, reaching behind the photo - what Khaled
+ * saw on a press in every look (2026-12-07). So the track rises with no shadow
+ * at all and lights [press] as it does: one highlight, in the band's own shape,
+ * which is the whole width because the band is.
+ */
 internal fun Modifier.deckTrack(
     ground: Color = Color.Transparent,
     taps: Modifier = Modifier,
     lift: () -> Float = { 0f },
     glow: Color = Color.Black,
+    press: Color = Color.Transparent,
 ): Modifier =
     heightIn(min = 64.dp)
         // The band rises a little less than Memo's card: it is the whole width
         // of the list, and a card's lift across that reads as the list moving.
-        .rowLift(lift, RectangleShape, glow, rise = 2.dp, shadow = 8.dp)
-        .background(ground).then(taps).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)
+        .rowLift(lift, RectangleShape, glow, rise = 2.dp, shadow = 0.dp)
+        .background(ground)
+        .drawBehind {
+            val up = lift()
+            if (up > 0f && press.alpha > 0f) drawRect(press.copy(alpha = press.alpha * up))
+        }
+        .then(taps).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)
 
 /** Multitrack's lane: [ground] - the playing one's - on the line under it. */
 internal fun Modifier.multitrackLane(c: MultitrackColors, ground: Color = Color.Transparent): Modifier =
@@ -1016,9 +1035,10 @@ private fun DeckRow(recording: Recording, day: Day, state: UiState, events: RowE
     RowHead(
         modifier = Modifier.deckTrack(
             ground = if (current) c.rowPlaying else Color.Transparent,
-            taps = Modifier.rowTaps(recording, state, events, press.source),
+            taps = Modifier.rowTaps(recording, state, events, press.source, ripple = false),
             lift = { press.lift },
             glow = liftGlow(),
+            press = c.rowPlaying,
         ),
         avatar = { RowAvatar(recording, state, events) },
     ) {
