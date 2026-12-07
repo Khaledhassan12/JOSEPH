@@ -349,7 +349,7 @@ private fun ReleaseBody(release: Release, skipped: List<ReleaseLine>, notesMax: 
                     Modifier
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
-                        .height(24.dp)
+                        .height(12.dp)
                         .background(
                             Brush.verticalGradient(
                                 listOf(Color.Transparent, MaterialTheme.colorScheme.surfaceContainerLow),
