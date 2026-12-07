@@ -46,6 +46,13 @@ enum class Screen {
  */
 enum class HomeTab { RECORDINGS, CALLS }
 
+/**
+ * A merge, from the moment its recordings are picked to the moment the
+ * joined file is written: [names] in the order they will play - the order the
+ * sheet shows and the user moves - and [busy] while the join is running.
+ */
+data class Merging(val names: List<String>, val busy: Boolean = false)
+
 data class UiState(
     val step: SetupStep = SetupStep.CHECKING,
     val screen: Screen = Screen.HOME,
@@ -362,6 +369,12 @@ data class UiState(
     val selecting: Boolean = false,
     val selected: Set<String> = emptySet(),
     val confirmingDeleteSelected: Boolean = false,
+    /** Settings' "Merge split calls" (MergeCallsSetting): the list offers to
+     *  join the parts of one call into a single recording. */
+    val mergeCalls: Boolean = false,
+    /** The merge being arranged or run: the recordings picked, in the order
+     *  they will play, and whether the files are being joined now. */
+    val merging: Merging? = null,
     /** Recently deleted's Delete all for good, asked about before it is done. */
     val confirmingEmptyTrash: Boolean = false,
     /** The recording whose share format is being chosen, if the sheet is open. */

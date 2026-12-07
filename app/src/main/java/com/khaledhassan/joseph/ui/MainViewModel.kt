@@ -588,6 +588,13 @@ class MainViewModel @JvmOverloads constructor(
     fun setFileNames(format: FileNames.Format) = settings.setFileNames(format)
     fun setQuality(quality: RecordingQuality) = settings.setQuality(quality)
     fun setMonoCalls(on: Boolean) = settings.setMonoCalls(on)
+    fun setMergeCalls(on: Boolean) = settings.setMergeCalls(on)
+
+    /** The selection toolbar's merge, and the sheet that arranges it. */
+    fun askMergeSelected() = list.askMergeSelected()
+    fun moveMerging(from: Int, to: Int) = list.moveMerging(from, to)
+    fun cancelMerge() = list.cancelMerge()
+    fun confirmMerge() = list.confirmMerge()
 
     fun useDefaultFolder() = settings.useDefaultFolder()
 

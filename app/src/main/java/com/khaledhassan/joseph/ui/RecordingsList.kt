@@ -4,6 +4,7 @@ import android.app.Application
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recordings.Recording
+import com.khaledhassan.joseph.recordings.CallMerge
 import com.khaledhassan.joseph.recordings.RecordingMarks
 import com.khaledhassan.joseph.recordings.RecordingTags
 import com.khaledhassan.joseph.recordings.RecordingLibrary
@@ -160,6 +161,71 @@ internal class RecordingsList(
     /** Unpick everything but stay in selection mode: the user is still
      *  choosing, they have just changed their mind about all of it. */
     fun deselectAll() = state.update { it.copy(selected = emptySet()) }
+
+    /**
+     * The selection toolbar's merge: the picked recordings on the sheet that
+     * puts them in order (MergeSheets).
+     *
+     * Oldest first, because the order a call's parts were recorded in is the
+     * order they were said in, and it is the order wanted almost every time;
+     * the arrows are for the rest. A part whose start nothing knows goes last
+     * rather than at 1970.
+     */
+    fun askMergeSelected() {
+        val current = state.value
+        val picked = current.recordings.filter { it.name in current.selected }
+        if (picked.size < 2) return
+        val order = picked.sortedBy { it.matchedStart ?: it.startedAtMillis ?: Long.MAX_VALUE }
+        state.update { it.copy(merging = Merging(order.map { recording -> recording.name })) }
+    }
+
+    /** One part of the merge moved a place: an arrow beside it in the sheet. */
+    fun moveMerging(from: Int, to: Int) {
+        state.update { current ->
+            val merging = current.merging ?: return@update current
+            if (merging.busy || from !in merging.names.indices || to !in merging.names.indices) return@update current
+            val names = merging.names.toMutableList()
+            names.add(to, names.removeAt(from))
+            current.copy(merging = merging.copy(names = names))
+        }
+    }
+
+    /** The sheet closed without joining anything: the selection stays. */
+    fun cancelMerge() = state.update { it.copy(merging = null) }
+
+    /**
+     * Join what the sheet shows, in the order it shows it.
+     *
+     * The sheet stays up while it runs - a long call is a lot of bytes - and
+     * the selection stays picked, so a failure leaves the user where they were
+     * with the order they chose. It closes only when there is something to
+     * say, either way.
+     */
+    fun confirmMerge() {
+        val current = state.value
+        val merging = current.merging ?: return
+        if (merging.busy) return
+        val byName = current.recordings.associateBy { it.name }
+        val order = merging.names.mapNotNull { byName[it] }
+        if (order.size < 2) {
+            state.update { it.copy(merging = null) }
+            return
+        }
+        state.update { it.copy(merging = merging.copy(busy = true)) }
+        scope.launch {
+            when (val outcome = CallMerge.merge(app, order)) {
+                is CallMerge.Outcome.Merged -> {
+                    state.update { it.copy(merging = null, selecting = false, selected = emptySet()) }
+                    log.tell(Strings.get(R.string.callmerge_merged))
+                    reading.refresh()
+                }
+                is CallMerge.Outcome.Failed -> {
+                    log.tell(outcome.reason)
+                    state.update { it.copy(merging = it.merging?.copy(busy = false)) }
+                }
+            }
+        }
+    }
 
     fun askDeleteSelected() = state.update { it.copy(confirmingDeleteSelected = true) }
 

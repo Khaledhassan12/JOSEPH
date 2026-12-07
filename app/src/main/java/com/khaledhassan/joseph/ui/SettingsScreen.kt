@@ -626,6 +626,18 @@ Box(Modifier.bringIntoViewRequester(mono)) {
                     )
                 }
             }
+            // Off until it is wanted: most people never have a call in parts,
+            // and the merge lives in the selection toolbar, which is where
+            // deletes are. See MergeCallsSetting.
+            row {
+                SwitchRow(
+                    title = Strings.get(R.string.settings_merge_split_calls),
+                    summary = Strings.get(R.string.settings_merge_split_calls_what),
+                    icon = SettingsIcons.Join,
+                    checked = state.mergeCalls,
+                    onCheckedChange = vm::setMergeCalls,
+                )
+            }
             row {
                 SettingsRow(
                     title = stringResource(R.string.settings_diagnostics),

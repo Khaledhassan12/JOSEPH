@@ -23,6 +23,7 @@ import com.khaledhassan.joseph.recorder.RecorderHealth
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recorder.StartWithoutWifi
 import com.khaledhassan.joseph.recordings.FileNames
+import com.khaledhassan.joseph.recordings.MergeCallsSetting
 import com.khaledhassan.joseph.recordings.MonoCallsSetting
 import com.khaledhassan.joseph.recordings.QualitySetting
 import com.khaledhassan.joseph.recordings.Recording
@@ -104,6 +105,7 @@ internal fun asSaved(app: Application, state: UiState): UiState = state.copy(
     fileNames = FileNames.format(app),
     quality = QualitySetting.of(app),
     monoCalls = MonoCallsSetting.of(app),
+    mergeCalls = MergeCallsSetting.of(app),
     tileAdded = RecorderTile.isAdded(app),
     selectHintSeen = SelectHint.seen(app),
     canReadCallLog = CallLogLookup.granted(app),

@@ -407,6 +407,21 @@ fun HomeScreen(
                             // Its name, which a checkbox alone does not say.
                             modifier = Modifier.semantics { contentDescription = Strings.get(R.string.home_select_all) },
                         )
+                        // Join, where the setting turned it on and there are
+                        // two or more parts picked: the order is the user's to
+                        // choose on the sheet that opens (MergeSheets).
+                        if (state.mergeCalls && state.selected.size >= 2 && !state.listUnread) {
+                            IconButton(
+                                onClick = { haptics.tap(); vm.askMergeSelected() },
+                                modifier = Modifier.offset(x = 12.dp),
+                            ) {
+                                Icon(
+                                    SettingsIcons.Join,
+                                    contentDescription = Strings.get(R.string.home_merge_selected),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
                         // Hidden with nothing picked. A delete button that
                         // deletes nothing is a question mark on a toolbar whose
                         // whole job is to be unambiguous.

@@ -1199,6 +1199,21 @@
     <string name="settings_phone_calls_in_mono">مكالمات التليفون مونو</string>
     <string name="settings_phone_calls_in_mono_on">الصوتين في قناة واحدة. اقفله لو المكالمات بتطلع صامتة</string>
     <string name="settings_phone_calls_in_mono_off">شغّله لو مكالمات التليفون بتطلع بصوتك إنت بس</string>
+    <string name="settings_merge_split_calls">دمج المكالمات المقسّمة</string>
+    <string name="settings_merge_split_calls_what">اجمع أجزاء المكالمة في تسجيل واحد بالترتيب اللي تختاره. الصوت من غير إعادة ترميز.</string>
+    <string name="home_merge_selected">دمج التسجيلات المختارة</string>
+    <string name="mergesheets_merge_into_one">دمج في تسجيل واحد</string>
+    <string name="mergesheets_the_order_they_play">بالترتيب ده. حرّك أي جزء بالسهمين.</string>
+    <string name="mergesheets_all_of_them">كلهم: %1$s</string>
+    <string name="mergesheets_merge_n">دمج %1$d</string>
+    <string name="mergesheets_the_parts_stay">الأجزاء بتفضل زي ما هي، والتسجيل المدموج جديد.</string>
+    <string name="mergesheets_move_up">طلّع الجزء %1$d</string>
+    <string name="mergesheets_move_down">نزّل الجزء %1$d</string>
+    <string name="callmerge_needs_two">اختار تسجيلين أو أكتر علشان تدمجهم.</string>
+    <string name="callmerge_no_room">مفيش مساحة تحفظ التسجيل المدموج.</string>
+    <string name="callmerge_could_not_finish">التسجيل المدموج ما اكتملش، فما اتحفظش حاجة.</string>
+    <string name="callmerge_could_not_read">واحد من التسجيلات ما اتقراش، فما اتحفظش حاجة.</string>
+    <string name="callmerge_merged">اتدمجوا في تسجيل واحد</string>
     <string name="answercontroller_not_during_a_call">مينفعش وإنت في مكالمة: المكالمة ماسكة الميكروفون. سجّله بعد المكالمة.</string>
     <string name="answercontroller_the_recorder_thinks_a_call">المسجّل شايف إن في مكالمة لسه شغالة، ومفيش. شغّل «اختبار ذاتي» من التشخيص.</string>
 

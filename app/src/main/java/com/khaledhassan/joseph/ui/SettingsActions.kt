@@ -29,6 +29,7 @@ import com.khaledhassan.joseph.playback.PlayThroughSetting
 import com.khaledhassan.joseph.recorder.DaemonClient
 import com.khaledhassan.joseph.recorder.SettingsSync
 import com.khaledhassan.joseph.recordings.FileNames
+import com.khaledhassan.joseph.recordings.MergeCallsSetting
 import com.khaledhassan.joseph.recordings.MonoCallsSetting
 import com.khaledhassan.joseph.recordings.QualitySetting
 import com.khaledhassan.joseph.recordings.RecordingQuality
@@ -418,6 +419,14 @@ internal class SettingsActions(
                 log.say("the recorder will pick up mono or stereo ${SettingsSync.NEXT_CHECK}")
             }
         }
+    }
+
+    /** Whether the list offers to join a call's parts into one recording
+     *  (MergeCallsSetting). Nothing is joined here: the switch only makes the
+     *  toolbar's Merge appear, and every merge is a deliberate pick. */
+    fun setMergeCalls(on: Boolean) {
+        MergeCallsSetting.set(app, on)
+        state.update { it.copy(mergeCalls = on) }
     }
 
     /** How new recordings are named. Ones already saved keep their names. */
