@@ -1,5 +1,9 @@
 package com.khaledhassan.joseph.ui.screens
 
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
 import com.khaledhassan.joseph.update.Release
 import com.khaledhassan.joseph.update.UpdateDownload
 import com.khaledhassan.joseph.ui.AppScaffold
@@ -41,10 +45,15 @@ class UpdateScreenshots : ScreenTest() {
             versionName = "1.16.1",
             versionCode = 11601,
             title = "Joseph 1.16.1",
-            notes = "**What is new**\n\n" +
-                "- The sheet and the notification show the same download, and one Cancel stops both.\n" +
-                "- A finished download says Install ready, even after Android's installer is closed.\n" +
-                "- Download again, when a download came down wrong.\n",
+            // 1.16.1's own notes, as they will be published: the app takes
+            // the English part, drops the headings, and draws the rest.
+            notes = "## English\n\n" +
+                "\u2b50 Mark the calls that matter, and join the ones that belong together, " +
+                "without the app getting in your way.\n\n" +
+                "1. **Favourites are yours now.** Tap the star on a row to keep that person " +
+                "close, and tap it again to let it go.\n" +
+                "2. **Auto Merge.** When the list can see that two or more recordings are " +
+                "parts of one call, one press joins them all.\n",
             publishedAt = Fixtures.NOW,
             pageUrl = "https://github.com/Khaledhassan12/JOSEPH/releases/tag/1.16.1",
             apkUrl = "https://github.com/Khaledhassan12/JOSEPH/releases/download/1.16.1/joseph-1.16.1.apk",
@@ -57,7 +66,11 @@ class UpdateScreenshots : ScreenTest() {
     /** The sheet open over Settings, as the app draws it: [update] is what the
      *  controller has said so far. */
     private fun sheet(update: UpdateUi, look: LookChoice = LookChoice()) {
-        val state: UiState = Fixtures.ready().copy(screen = Screen.SETTINGS, update = update)
+        val state: UiState = Fixtures.ready().copy(
+            screen = Screen.SETTINGS,
+            appVersion = "1.16.0",
+            update = update,
+        )
         show(1f, look) { AppScaffold(state, viewModel(state)) }
         compose.waitForIdle()
     }
@@ -119,6 +132,29 @@ class UpdateScreenshots : ScreenTest() {
     @Test fun installsAreNotAllowedYet() {
         sheet(found(cannotInstall = true))
         snapWithDialog("update-allow-installs")
+    }
+
+    /** A file that came down wrong has nothing to carry on from: its own
+     *  button is Download again, and there is no second one saying the same
+     *  thing. A failure that can be carried on from - the connection dropped
+     *  halfway - offers both: Try again from the bytes here, Download again
+     *  from nothing. */
+    @Test fun aWrongFileOffersOneDownloadAgain() {
+        sheet(found(UpdateDownload.State(UpdateDownload.Status.FAILED, 0, 0, UpdateDownload.Failure.CORRUPT)))
+        compose.onAllNodesWithText("Download again").assertCountEquals(1)
+        compose.onAllNodesWithText("Try again").assertCountEquals(0)
+    }
+
+    @Test fun aFailureThatCanBeCarriedOnOffersBoth() {
+        sheet(found(UpdateDownload.State(UpdateDownload.Status.FAILED, 2_100_000, SIZE, UpdateDownload.Failure.NETWORK)))
+        compose.onAllNodesWithText("Try again").assertCountEquals(1)
+        compose.onAllNodesWithText("Download again").assertCountEquals(1)
+    }
+
+    @Test fun aFinishedDownloadOffersInstallAndOneDownloadAgain() {
+        sheet(found(UpdateDownload.State(UpdateDownload.Status.DONE, SIZE, SIZE)))
+        compose.onNodeWithText("Install Joseph").assertIsDisplayed()
+        compose.onAllNodesWithText("Download again").assertCountEquals(1)
     }
 
     @Config(qualifiers = "ar-rEG-w360dp-h800dp-hdpi")

@@ -227,11 +227,18 @@ internal fun UpdateSheet(state: UiState, vm: MainViewModel) {
                 }
             }
 
-            // On a finished download as well as on a failure: a file that
-            // came down wrong, or one the installer refused, is fetched again
-            // rather than argued with (Khaled, 2026-12-07).
+            // On a finished download, and on a failure that can be carried on
+            // from the bytes already here: the way to the file again without
+            // hunting for it (Khaled, 2026-12-07). A file that came down wrong
+            // is not one of those - it was deleted, so the button above says
+            // Download again itself, and a second one would be the same tap
+            // twice.
             if (release != null && release.hasApk &&
-                (update.phase == UpdatePhase.DONE || update.phase == UpdatePhase.ERROR)
+                (
+                    update.phase == UpdatePhase.DONE ||
+                        (update.phase == UpdatePhase.ERROR &&
+                            update.download?.failure != UpdateDownload.Failure.CORRUPT)
+                    )
             ) {
                 TextButton(
                     onClick = {
@@ -492,6 +499,11 @@ private fun buttonWords(update: UpdateUi, release: Release?): String {
         release == null -> stringResource(R.string.settings_up_to_date)
         update.phase == UpdatePhase.DOWNLOADING || update.phase == UpdatePhase.MINIMIZED ->
             stringResource(R.string.update_downloading, percent(progress?.fraction ?: 0f))
+        // A file that came down wrong is gone, so there is nothing to carry
+        // on from: the failure's own words say Download again, and the button
+        // says what the words say.
+        update.phase == UpdatePhase.ERROR && update.download?.failure == UpdateDownload.Failure.CORRUPT ->
+            stringResource(R.string.update_download_again)
         update.phase == UpdatePhase.ERROR -> stringResource(R.string.update_try_again)
         else -> stringResource(R.string.update_install)
     }
