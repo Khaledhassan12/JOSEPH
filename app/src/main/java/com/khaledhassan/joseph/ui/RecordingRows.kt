@@ -54,6 +54,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
@@ -911,7 +914,21 @@ internal fun Modifier.deckTrack(
         .background(ground)
         .drawBehind {
             val up = lift()
-            if (up > 0f && press.alpha > 0f) drawRect(press.copy(alpha = press.alpha * up))
+            if (up > 0f && press.alpha > 0f) {
+                // The face a playing track wears, in the shape and the place it
+                // wears it: inset 6dp and 4dp with 18dp corners, as DeckPlaying
+                // draws it. A full-width rectangle with square corners and a
+                // shadow sat on the page like a separate strip, not the row's
+                // own shape (Khaled, 2026-12-07).
+                val side = 6.dp.toPx()
+                val top = 4.dp.toPx()
+                drawRoundRect(
+                    color = press.copy(alpha = press.alpha * up),
+                    topLeft = Offset(side, top),
+                    size = Size(size.width - side * 2, size.height - top * 2),
+                    cornerRadius = CornerRadius(18.dp.toPx()),
+                )
+            }
         }
         .then(taps).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)
 
