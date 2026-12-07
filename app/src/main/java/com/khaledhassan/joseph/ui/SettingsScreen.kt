@@ -55,6 +55,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.applock.AppLockSheet
 import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.language.Language
@@ -103,6 +104,9 @@ fun SettingsScreen(
     val haptics = LocalHapticFeedback.current
     val context = LocalContext.current
     var dialog by rememberSaveable { mutableStateOf<SettingsDialog?>(null) }
+    // The app lock's sheet: opened by its switch, and the switch stays off
+    // until the sheet comes back having seen a real check (AppLockSheet).
+    var lockSheet by rememberSaveable { mutableStateOf(false) }
     // Read with the rest of the state, on IO (Reading): both mean resolving
     // a dozen activities through the package manager.
     val autoStart = state.autoStartLabel
@@ -139,6 +143,16 @@ fun SettingsScreen(
     // Check Updates' sheet, over Settings: the row opens it, and so does a
     // new version's notification (DeepLink.Kind.UPDATE).
     if (state.update.sheet) UpdateSheet(state, vm)
+
+    if (lockSheet) {
+        AppLockSheet(
+            onLocked = { method ->
+                lockSheet = false
+                vm.lockJoseph(method)
+            },
+            onDismiss = { lockSheet = false },
+        )
+    }
 
     if (state.confirmingReset) {
         AlertDialog(
@@ -489,6 +503,26 @@ fun SettingsScreen(
                     },
                     icon = Icons.Filled.Delete,
                     onClick = vm::showTrash,
+                )
+            }
+        }
+
+        // The lock is privacy, not playback or saving: it is about who may
+        // open Joseph at all. Off until a method is set, and the switch turns
+        // on only when the sheet has seen the phone check the user - the
+        // switch is the state, so a setup left half-way leaves it off
+        // (AppLock, AppLockSheet).
+        SettingsGroup(stringResource(R.string.settings_privacy)) {
+            row {
+                SwitchRow(
+                    title = stringResource(R.string.settings_lock_joseph),
+                    summary = state.appLock?.let { stringResource(it.label) }
+                        ?: stringResource(R.string.settings_lock_off),
+                    icon = SettingsIcons.Lock,
+                    checked = state.appLock != null,
+                    onCheckedChange = { on ->
+                        if (on) lockSheet = true else vm.unlockJoseph()
+                    },
                 )
             }
         }

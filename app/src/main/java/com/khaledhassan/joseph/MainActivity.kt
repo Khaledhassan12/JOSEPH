@@ -10,6 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import com.khaledhassan.joseph.applock.LockGate
 import com.khaledhassan.joseph.capture.DebugNotificationCleaner
 import com.khaledhassan.joseph.language.Language
 import com.khaledhassan.joseph.recorder.BackgroundKill
@@ -60,7 +61,11 @@ class MainActivity : ComponentActivity() {
             // the app there and then.
             val look by Looks.changes(this).collectAsState()
             JemRecTheme(look) {
-                MainScreen()
+                // The app lock, over everything Joseph draws and inside the
+                // theme, so the lock screen is painted in the look picked
+                // (LockGate). One window either way: nothing below it is torn
+                // down to lock or rebuilt to open.
+                LockGate { MainScreen() }
             }
         }
     }

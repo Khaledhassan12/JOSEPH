@@ -136,6 +136,15 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!--
+      The app lock, and nothing about the app's own recording: Android's
+      prompt checks the user, and this is what lets Joseph ask it. Normal, so
+      it is granted at install and there is no dialog; it opens no sensor by
+      itself, and no biometric data ever reaches this app - the phone's own
+      prompt says yes or no and nothing else crosses the boundary.
+    -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!--
       NOT here, deliberately: RECORD_AUDIO, and the microphone
       foreground-service type that would require it.
 

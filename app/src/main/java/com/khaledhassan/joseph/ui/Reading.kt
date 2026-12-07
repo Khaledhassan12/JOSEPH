@@ -2,6 +2,7 @@ package com.khaledhassan.joseph.ui
 
 import android.app.Application
 import com.khaledhassan.joseph.adb.AdbTransport
+import com.khaledhassan.joseph.applock.AppLock
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.CallHistory
 import com.khaledhassan.joseph.calls.CallLogLookup
@@ -110,6 +111,7 @@ internal fun asSaved(app: Application, state: UiState): UiState = state.copy(
     quality = QualitySetting.of(app),
     monoCalls = MonoCallsSetting.of(app),
     mergeCalls = MergeCallsSetting.of(app),
+    appLock = AppLock.method(app),
     tileAdded = RecorderTile.isAdded(app),
     selectHintSeen = SelectHint.seen(app),
     canReadCallLog = CallLogLookup.granted(app),

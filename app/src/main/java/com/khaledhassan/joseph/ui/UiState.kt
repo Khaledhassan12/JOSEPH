@@ -2,6 +2,7 @@ package com.khaledhassan.joseph.ui
 
 import android.content.IntentSender
 import com.khaledhassan.joseph.adb.AdbTransport
+import com.khaledhassan.joseph.applock.LockMethod
 import com.khaledhassan.joseph.calls.CallHistory
 import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.VoipApps
@@ -393,6 +394,9 @@ data class UiState(
     /** Settings' "Merge split calls" (MergeCallsSetting): the list offers to
      *  join the parts of one call into a single recording. */
     val mergeCalls: Boolean = false,
+    /** Settings' Lock Joseph (AppLock): the phone's own protection Joseph asks
+     *  for before it opens, or null when the lock is off. */
+    val appLock: LockMethod? = null,
     /** The merge being arranged or run: the recordings picked, in the order
      *  they will play, and whether the files are being joined now. */
     val merging: Merging? = null,

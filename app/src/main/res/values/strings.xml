@@ -1243,4 +1243,43 @@
     <string name="answerdiagnostics_problem_switch_if_spoke">%1$s. If the caller spoke, switch %2$s Phone calls in mono.</string>
     <string name="answerdiagnostics_mono_off">off</string>
     <string name="answerdiagnostics_mono_on">on</string>
+
+    <!-- app lock: the switch in Settings, the sheet that turns it on, and the
+         screen it puts over Joseph afterwards -->
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_lock_joseph">Lock Joseph</string>
+    <string name="settings_lock_off">Anyone who picks up the phone can open Joseph</string>
+    <string name="applock_choose_title">How should Joseph be locked?</string>
+    <string name="applock_none">This phone has no screen lock yet. Set a PIN, pattern or password in the phone\'s settings, then come back.</string>
+    <string name="applock_biometric">Fingerprint or face</string>
+    <string name="applock_biometric_fingerprint_face">Fingerprint or face</string>
+    <string name="applock_biometric_fingerprint_iris">Fingerprint or iris</string>
+    <string name="applock_biometric_face_iris">Face or iris</string>
+    <string name="applock_biometric_all">Fingerprint, face or iris</string>
+    <string name="applock_biometric_detail">Whichever one this phone asks for</string>
+    <string name="applock_hint_biometric">Touch the sensor or look at the phone</string>
+    <string name="applock_explained_biometric">Joseph will not open when you tap it until the phone recognises your fingerprint or face. It keeps recording calls in the background exactly as it does now.</string>
+    <string name="applock_fingerprint">Fingerprint</string>
+    <string name="applock_fingerprint_detail">The fingerprint you set up on this phone</string>
+    <string name="applock_face">Face</string>
+    <string name="applock_face_detail">The face you set up on this phone</string>
+    <string name="applock_iris">Iris</string>
+    <string name="applock_iris_detail">The iris you set up on this phone</string>
+    <string name="applock_credential">PIN, pattern or password</string>
+    <string name="applock_credential_detail">The screen lock this phone already has</string>
+    <string name="applock_hint_fingerprint">Touch the sensor</string>
+    <string name="applock_hint_face">Look at the phone</string>
+    <string name="applock_hint_iris">Look at the phone</string>
+    <string name="applock_hint_credential">Use the screen lock</string>
+    <string name="applock_try_again">That didn\'t match. Try again.</string>
+    <string name="applock_too_many">Too many tries. Wait a moment, then try again.</string>
+    <string name="applock_unavailable">The phone couldn\'t check that just now. Try again.</string>
+    <string name="applock_explained_fingerprint">Joseph will not open when you tap it until you use your fingerprint. It keeps recording calls in the background exactly as it does now.</string>
+    <string name="applock_explained_face">Joseph will not open when you tap it until you use your face. It keeps recording calls in the background exactly as it does now.</string>
+    <string name="applock_explained_iris">Joseph will not open when you tap it until you use your iris. It keeps recording calls in the background exactly as it does now.</string>
+    <string name="applock_explained_credential">Joseph will not open when you tap it until you put in your PIN, pattern or password. It keeps recording calls in the background exactly as it does now.</string>
+    <string name="applock_got_it">I got it</string>
+    <string name="applock_locked_title">Joseph is locked</string>
+    <string name="applock_locked_body">Unlock to open it. Recording carries on in the background.</string>
+    <string name="applock_unlock">Unlock</string>
 </resources>

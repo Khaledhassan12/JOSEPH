@@ -11,6 +11,8 @@ import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnsweringMachine
+import com.khaledhassan.joseph.applock.AppLock
+import com.khaledhassan.joseph.applock.LockMethod
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.CallButton
 import com.khaledhassan.joseph.calls.CallLogLookup
@@ -427,6 +429,21 @@ internal class SettingsActions(
     fun setMergeCalls(on: Boolean) {
         MergeCallsSetting.set(app, on)
         state.update { it.copy(mergeCalls = on) }
+    }
+
+    /** The app lock, on with the method the sheet saw the phone accept
+     *  (AppLock, AppLockSheet). Nothing else in the app hears about it: the
+     *  lock is a drawing over one window, and the recorder never asks. */
+    fun lockJoseph(method: LockMethod) {
+        AppLock.lock(app, method)
+        state.update { it.copy(appLock = method) }
+    }
+
+    /** Off. The user is inside Joseph already, which is the whole proof the
+     *  lock exists to ask for, so the switch does not ask again. */
+    fun unlockJoseph() {
+        AppLock.unlock(app)
+        state.update { it.copy(appLock = null) }
     }
 
     /** How new recordings are named. Ones already saved keep their names. */

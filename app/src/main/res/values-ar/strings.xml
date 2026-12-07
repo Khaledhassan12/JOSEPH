@@ -1283,4 +1283,43 @@
     <string name="answerdiagnostics_problem_switch_if_spoke">%1$s. لو المتصل اتكلم، غيّر «مكالمات التليفون بصوت واحد» %2$s.</string>
     <string name="answerdiagnostics_mono_off">على مقفول</string>
     <string name="answerdiagnostics_mono_on">على مفتوح</string>
+
+    <!-- app lock: the switch in Settings, the sheet that turns it on, and the
+         screen it puts over Joseph afterwards -->
+    <string name="settings_privacy">الخصوصية</string>
+    <string name="settings_lock_joseph">قفل چوزيف</string>
+    <string name="settings_lock_off">أي حد يمسك الموبايل يقدر يفتح چوزيف</string>
+    <string name="applock_choose_title">تقفل چوزيف إزاي؟</string>
+    <string name="applock_none">الموبايل ده لسه ملهوش قفل شاشة. اعمل رقم سري أو نمط من إعدادات الموبايل، وارجع تاني.</string>
+    <string name="applock_biometric">بصمة الإصبع أو الوجه</string>
+    <string name="applock_biometric_fingerprint_face">بصمة الإصبع أو الوجه</string>
+    <string name="applock_biometric_fingerprint_iris">بصمة الإصبع أو القزحية</string>
+    <string name="applock_biometric_face_iris">بصمة الوجه أو القزحية</string>
+    <string name="applock_biometric_all">بصمة الإصبع أو الوجه أو القزحية</string>
+    <string name="applock_biometric_detail">الموبايل هو اللي بيطلب اللي متسجل عنده</string>
+    <string name="applock_hint_biometric">المس الحساس أو بص في الموبايل</string>
+    <string name="applock_explained_biometric">چوزيف مش هيفتح لما تدوس عليه غير لما الموبايل يتعرف على بصمة إصبعك أو وشك. والتسجيل شغال في الخلفية زي ما هو بالظبط.</string>
+    <string name="applock_fingerprint">بصمة الإصبع</string>
+    <string name="applock_fingerprint_detail">البصمة اللي مسجلها على الموبايل ده</string>
+    <string name="applock_face">بصمة الوجه</string>
+    <string name="applock_face_detail">الوش اللي مسجله على الموبايل ده</string>
+    <string name="applock_iris">قزحية العين</string>
+    <string name="applock_iris_detail">القزحية اللي مسجلها على الموبايل ده</string>
+    <string name="applock_credential">الرقم السري أو النمط</string>
+    <string name="applock_credential_detail">قفل الشاشة اللي على الموبايل</string>
+    <string name="applock_hint_fingerprint">المس حساس البصمة</string>
+    <string name="applock_hint_face">بص في الموبايل</string>
+    <string name="applock_hint_iris">بص في الموبايل</string>
+    <string name="applock_hint_credential">اكتب قفل الشاشة</string>
+    <string name="applock_try_again">مطابقتش. جرّب تاني.</string>
+    <string name="applock_too_many">محاولات كتير. استنى شوية وجرّب تاني.</string>
+    <string name="applock_unavailable">الموبايل مقدرش يتأكد دلوقتي. جرّب تاني.</string>
+    <string name="applock_explained_fingerprint">چوزيف مش هيفتح لما تدوس عليه غير لما تستخدم بصمة إصبعك. والتسجيل شغال في الخلفية زي ما هو بالظبط.</string>
+    <string name="applock_explained_face">چوزيف مش هيفتح لما تدوس عليه غير لما تستخدم بصمة وشك. والتسجيل شغال في الخلفية زي ما هو بالظبط.</string>
+    <string name="applock_explained_iris">چوزيف مش هيفتح لما تدوس عليه غير لما تستخدم قزحية عينك. والتسجيل شغال في الخلفية زي ما هو بالظبط.</string>
+    <string name="applock_explained_credential">چوزيف مش هيفتح لما تدوس عليه غير لما تكتب الرقم السري أو النمط. والتسجيل شغال في الخلفية زي ما هو بالظبط.</string>
+    <string name="applock_got_it">فهمت</string>
+    <string name="applock_locked_title">چوزيف مقفول</string>
+    <string name="applock_locked_body">افتحه عشان تدخل. والتسجيل شغال في الخلفية زي ما هو.</string>
+    <string name="applock_unlock">افتح</string>
 </resources>
