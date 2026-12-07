@@ -1,0 +1,1 @@
+Joseph can now be locked behind the phone's own protection: the fingerprint or face it has set up, or the PIN, pattern or password it already uses. Turn it on in Settings and the phone asks for that protection before the switch turns on. Once locked, Joseph will not open until the phone recognises you, and calls keep recording in the background exactly as before.
