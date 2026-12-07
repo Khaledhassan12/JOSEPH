@@ -86,11 +86,16 @@ internal class RecordingsList(
         val marked = !recording.callerFavorite
         Favourites.mark(app, key, marked)
         state.update { current ->
-            current.copy(
+            val next = current.copy(
                 recordings = current.recordings.map { if (it.favouriteKey == key) it.copy(callerFavorite = marked) else it },
                 trashed = current.trashed.map { if (it.favouriteKey == key) it.copy(callerFavorite = marked) else it },
                 calls = current.calls.map { if (Favourites.key(it.number, it.label) == key) it.copy(favorite = marked) else it },
             )
+            // With the Favourites chip on, a star taken off takes its row out
+            // of the list: a picked row that is no longer shown must leave the
+            // selection with it, or a later delete would take a row the user
+            // can no longer see.
+            next.copy(selected = stillShown(next))
         }
     }
 

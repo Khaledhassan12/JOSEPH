@@ -119,11 +119,6 @@ data class Recording(
      *  with - and a row with no star to tap. */
     val favouriteKey: String? get() = Favourites.key(number, parsedName?.caller)
 
-    /** What the star is kept by (Favourites): the number, or the caller's name
-     *  where the call log gave none. Null where nothing says who the call was
-     *  with - and a row with no star to tap. */
-    val favouriteKey: String? get() = Favourites.key(number, parsedName?.caller)
-
     /** Whether [incoming] is known. A messenger call whose app did not say
      *  which way it went shows no arrow rather than a guessed one. */
     val directionKnown: Boolean get() = parsedName?.let { it.app == null || it.incoming != null } ?: true

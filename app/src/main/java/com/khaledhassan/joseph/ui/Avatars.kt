@@ -66,12 +66,12 @@ internal fun SelectableAvatar(
     container: Color,
     content: Color,
     edge: Color?,
-    onClick: () -> Unit,
     /** Whether it carries the round shadow that lifts it off its row. Not on
      *  a lane, where the clip is the one thing that casts a shadow: a photo's
      *  own on top of it read as shadows scattered over the lane (Khaled,
      *  2026-12-07). */
     lifted: Boolean = true,
+    onClick: () -> Unit,
 ) {
     val lift = if (lifted) Modifier.liftedShadow() else Modifier
     val rotation by animateFloatAsState(
