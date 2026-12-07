@@ -1167,7 +1167,7 @@
     <string name="settings_phone_calls_in_mono_on">Both sides in one channel. Turn off if calls come out silent</string>
     <string name="settings_phone_calls_in_mono_off">Turn on if phone calls come out with only your voice</string>
     <string name="settings_merge_split_calls">Merge split calls</string>
-    <string name="settings_merge_split_calls_what">Join the parts of one call into one recording, in the order you choose. Nothing is re-encoded.</string>
+    <string name="settings_merge_split_calls_what">Join the parts of one call into one recording. Nothing is re-encoded.</string>
     <string name="home_merge_selected">Merge the selected recordings</string>
     <string name="mergesheets_merge_into_one">Merge into one recording</string>
     <string name="mergesheets_the_order_they_play">In this order. Move any part with the arrows.</string>

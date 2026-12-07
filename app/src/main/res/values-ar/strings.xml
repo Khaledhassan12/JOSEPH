@@ -1200,7 +1200,7 @@
     <string name="settings_phone_calls_in_mono_on">الصوتين في قناة واحدة. اقفله لو المكالمات بتطلع صامتة</string>
     <string name="settings_phone_calls_in_mono_off">شغّله لو مكالمات التليفون بتطلع بصوتك إنت بس</string>
     <string name="settings_merge_split_calls">دمج المكالمات المقسّمة</string>
-    <string name="settings_merge_split_calls_what">اجمع أجزاء المكالمة في تسجيل واحد بالترتيب اللي تختاره. الصوت من غير إعادة ترميز.</string>
+    <string name="settings_merge_split_calls_what">اجمع أجزاء المكالمة في تسجيل واحد. الصوت من غير إعادة ترميز.</string>
     <string name="home_merge_selected">دمج التسجيلات المختارة</string>
     <string name="mergesheets_merge_into_one">دمج في تسجيل واحد</string>
     <string name="mergesheets_the_order_they_play">بالترتيب ده. حرّك أي جزء بالسهمين.</string>
