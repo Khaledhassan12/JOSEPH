@@ -8,6 +8,7 @@ import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
@@ -52,8 +53,29 @@ class UpdateFetchTest {
                 serve(ex, honourRange = false)
             }
         }
+        // /sha: the published hash, as sha256sum writes it - the hash, two
+        // spaces, the file name after it.
+        server.createContext("/sha") { ex ->
+            val body = "$hashOfBytes  joseph-1.16.1.apk\n".toByteArray()
+            ex.sendResponseHeaders(200, body.size.toLong())
+            ex.responseBody.write(body)
+            ex.close()
+        }
+        // /sha-bad: a page, not a hash.
+        server.createContext("/sha-bad") { ex ->
+            val body = "Not Found\n".toByteArray()
+            ex.sendResponseHeaders(200, body.size.toLong())
+            ex.responseBody.write(body)
+            ex.close()
+        }
         server.start()
     }
+
+    /** [bytes]'s SHA-256, lowercase hex, worked out here rather than by
+     *  the code under test. */
+    private val hashOfBytes: String =
+        java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+            .joinToString("") { "%02x".format(it) }
 
     @After fun stop() = server.stop(0)
 
@@ -181,4 +203,25 @@ class UpdateFetchTest {
         assertEquals(bytes.size.toLong(), total)
         assertArrayEquals(bytes, part.readBytes())
     }
+    /** The release's hash comes down as the workflow wrote it: the hash
+     *  first, the file name after it. */
+    @Test fun thePublishedHashIsRead() {
+        assertEquals(hashOfBytes, UpdateFetch.sha256("$base/sha"))
+    }
+
+    /** A body that is not a hash is no hash: the phone compares against the
+     *  release's, never against a page that came back instead of it. */
+    @Test fun aBodyThatIsNotAHashIsNoHash() {
+        assertNull(UpdateFetch.sha256("$base/sha-bad"))
+        assertNull(UpdateFetch.sha256("$base/missing"))
+    }
+
+    /** The APK on the disk, hashed the way the workflow hashed the one it
+     *  published: the two numbers a person would compare by hand. */
+    @Test fun theFileOnTheDiskHashesToTheSame() {
+        val file = folder.newFile("joseph-1.16.1.apk")
+        file.writeBytes(bytes)
+        assertEquals(hashOfBytes, UpdateFetch.sha256Of(file))
+    }
+
 }

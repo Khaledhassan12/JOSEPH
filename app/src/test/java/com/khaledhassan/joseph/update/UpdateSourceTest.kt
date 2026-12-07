@@ -39,6 +39,28 @@ class UpdateSourceTest {
         return parts.joinToString(",", prefix = "[", postfix = "]")
     }
 
+    /** The hash asset is found by its name beside the APK, so the phone has
+     *  the number before it downloads a byte. */
+    @Test
+    fun theHashAssetIsFoundBesideTheApk() {
+        val json = one("1.15.0").replace(
+            "\"assets\":[",
+            "\"assets\":[{\"name\":\"joseph-1.15.0.apk.sha256\",\"browser_download_url\":" +
+                "\"https://example.test/1.15.0.apk.sha256\",\"size\":96},",
+        )
+        val found = UpdateSource.parse(json, installedCode = 11200)
+        assertEquals("https://example.test/1.15.0.apk.sha256", found.newest?.apkShaUrl)
+    }
+
+    /** A release published before the workflow wrote a hash: none to find, and
+     *  the download goes as it always did. */
+    @Test
+    fun aReleaseWithoutAHashHasNone() {
+        val found = UpdateSource.parse(answer("1.15.0"), installedCode = 11200)
+        assertNull(found.newest?.apkShaUrl)
+        assertNull(found.newest?.apkSha256)
+    }
+
     /** A phone on 1.12.0 is offered 1.15.0, not 1.13.0 - and the versions in
      *  between are kept, so the sheet can say what it missed. */
     @Test

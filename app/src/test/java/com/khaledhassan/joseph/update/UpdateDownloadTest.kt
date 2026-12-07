@@ -137,4 +137,29 @@ class UpdateDownloadTest {
         assertFalse(oldPart.exists())
         assertTrue(newer.exists())
     }
+    /** The release's hash, as the workflow publishes it: a file that matches
+     *  it is the update, and one that does not is deleted before anyone is
+     *  offered Install (Khaled, 2026-12-07). */
+    @Test fun aFileThatMatchesTheReleaseHashIsKept() {
+        val r = release("/ok").copy(apkSha256 = hashOfBytes)
+        UpdateDownload.start(context, r)
+        val state = waitFor(r) { it?.finished == true }
+        assertEquals(UpdateDownload.Status.DONE, state?.status)
+        assertTrue(UpdateDownload.whole(context, r))
+    }
+
+    @Test fun aFileThatDoesNotMatchIsDeletedAndSaysSo() {
+        val r = release("/ok").copy(apkSha256 = "0".repeat(64))
+        UpdateDownload.start(context, r)
+        val state = waitFor(r) { it?.status == UpdateDownload.Status.FAILED }
+        assertEquals(UpdateDownload.Failure.CORRUPT, state?.failure)
+        assertFalse("the wrong file was left on the disk", UpdateDownload.file(context, 11400).exists())
+        assertFalse(UpdateDownload.whole(context, r))
+    }
+
+    /** [bytes]'s SHA-256, worked out here rather than by the code under test. */
+    private val hashOfBytes: String =
+        java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+            .joinToString("") { "%02x".format(it) }
+
 }

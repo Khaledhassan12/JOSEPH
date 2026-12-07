@@ -45,15 +45,27 @@ class UpdateScreenshots : ScreenTest() {
             versionName = "1.16.1",
             versionCode = 11601,
             title = "Joseph 1.16.1",
-            // 1.16.1's own notes, as they will be published: the app takes
-            // the English part, drops the headings, and draws the rest.
-            notes = "## English\n\n" +
-                "\u2b50 Mark the calls that matter, and join the ones that belong together, " +
-                "without the app getting in your way.\n\n" +
-                "1. **Favourites are yours now.** Tap the star on a row to keep that person " +
-                "close, and tap it again to let it go.\n" +
-                "2. **Auto Merge.** When the list can see that two or more recordings are " +
-                "parts of one call, one press joins them all.\n",
+            // 1.16.1's own notes, in the shape they will be published in - a
+            // title, then the two languages - so the sheet takes the English
+            // part here and the Arabic part in the Arabic picture, as it does
+            // for a real release.
+            notes = """
+                # Joseph 1.16.1
+
+                ## English
+
+                ⭐ Mark the calls that matter, and join the ones that belong together, without the app getting in your way.
+
+                1. **Favourites are yours now.** Tap the star on a row to keep that person close, and tap it again to let it go. Joseph remembers it by the number, not by the file, so it survives a rename, a new folder or an update.
+                2. **Auto Merge.** When the list can see that two or more recordings are parts of one call, one press joins them all and says how it went.
+
+                ## العربية
+
+                ⭐ علّم المكالمات اللي تهمّك، واجمع اللي بتاعة بعض، من غير ما التطبيق يقف في طريقك.
+
+                1. **المفضلة بقت بتاعتك.** دوس على النجمة جنب أي صف تخلّي الشخص ده قريب، ودوس تاني تسيبه.
+                2. **دمج تلقائي.** لما القايمة تلاقي إن تسجيلين أو أكتر أجزاء مكالمة واحدة، دوسة واحدة بتجمعهم كلهم.
+            """.trimIndent(),
             publishedAt = Fixtures.NOW,
             pageUrl = "https://github.com/Khaledhassan12/JOSEPH/releases/tag/1.16.1",
             apkUrl = "https://github.com/Khaledhassan12/JOSEPH/releases/download/1.16.1/joseph-1.16.1.apk",
