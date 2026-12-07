@@ -1113,6 +1113,8 @@
     <string name="update_install">Install Joseph</string>
     <string name="update_signature_differs">This version is signed with a different key than the one on your phone, so Android will not install it over the current one. Remove the current Joseph first (Settings, Apps, Joseph, Uninstall), then install the new version. Your recordings stay in the Recordings folder, but settings and pairing start again.</string>
     <string name="update_install_failed">The installer did not open. Try again.</string>
+    <string name="update_failed_corrupt">The file came down wrong, so it was not installed. Tap Download again.</string>
+    <string name="update_download_again">Download again</string>
     <string name="update_line">%1$s · %2$s</string>
     <string name="update_locked_note">Keep this open until it finishes, or tap Minimize.</string>
     <string name="update_minimize">Minimize</string>

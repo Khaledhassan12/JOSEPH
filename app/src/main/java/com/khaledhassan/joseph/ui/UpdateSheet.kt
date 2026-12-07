@@ -227,6 +227,27 @@ internal fun UpdateSheet(state: UiState, vm: MainViewModel) {
                 }
             }
 
+            // On a finished download as well as on a failure: a file that
+            // came down wrong, or one the installer refused, is fetched again
+            // rather than argued with (Khaled, 2026-12-07).
+            if (release != null && release.hasApk &&
+                (update.phase == UpdatePhase.DONE || update.phase == UpdatePhase.ERROR)
+            ) {
+                TextButton(
+                    onClick = {
+                        haptics.tap()
+                        vm.downloadUpdateAgain()
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                ) {
+                    Icon(SettingsIcons.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(
+                        stringResource(R.string.update_download_again),
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
+            }
+
             if (release != null && !release.hasApk) {
                 TextButton(
                     onClick = { vm.openUrl(release.pageUrl) },

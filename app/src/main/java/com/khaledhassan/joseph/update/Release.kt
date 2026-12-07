@@ -29,6 +29,12 @@ data class Release(
      *  one. */
     val apkUrl: String?,
     val apkSize: Long,
+    /** The `.apk.sha256` asset's download URL, or null for a release published
+     *  before the workflow wrote one. */
+    val apkShaUrl: String? = null,
+    /** The APK's SHA-256, lowercase hex, once it has been read - the check the
+     *  phone makes on the file it downloaded before handing it to Android. */
+    val apkSha256: String? = null,
 ) {
     val hasApk: Boolean get() = apkUrl != null
 

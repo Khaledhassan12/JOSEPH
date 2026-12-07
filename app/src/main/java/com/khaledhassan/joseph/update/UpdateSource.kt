@@ -105,6 +105,7 @@ internal object UpdateSource {
         val code = Versions.codeOf(tag) ?: return null
 
         val apk = asset(release.optJSONArray("assets"))
+        val sha = shaAsset(release.optJSONArray("assets"))
         return Release(
             versionName = tag.trim().removePrefix("v").removePrefix("V"),
             versionCode = code,
@@ -114,7 +115,20 @@ internal object UpdateSource {
             pageUrl = release.optString("html_url").ifBlank { PAGE },
             apkUrl = apk?.first,
             apkSize = apk?.second ?: 0L,
+            apkShaUrl = sha,
         )
+    }
+
+    /** The `.apk.sha256` beside the APK, or null when the release has none. */
+    private fun shaAsset(assets: JSONArray?): String? {
+        if (assets == null) return null
+        for (index in 0 until assets.length()) {
+            val asset = assets.optJSONObject(index) ?: continue
+            if (!asset.optString("name").endsWith(".apk.sha256", ignoreCase = true)) continue
+            val url = asset.optString("browser_download_url")
+            if (url.isNotEmpty()) return url
+        }
+        return null
     }
 
     /** The APK among a release's assets - its download URL and size - or null

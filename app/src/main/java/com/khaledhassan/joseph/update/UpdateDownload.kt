@@ -56,6 +56,9 @@ object UpdateDownload {
         STORAGE,
         /** The file ended before its full size. */
         INCOMPLETE,
+        /** The file came down the wrong bytes: its SHA-256 is not the one the
+         *  release published. It is deleted, so Download again starts clean. */
+        CORRUPT,
         /** Anything else. */
         UNKNOWN,
     }
@@ -218,6 +221,18 @@ object UpdateDownload {
                 finish(mine, Failure.STORAGE)
                 return
             }
+            // Checked before anyone is offered Install: a file that came down
+            // wrong is not an update (Khaled, 2026-12-07).
+            val expected = release.apkSha256
+            if (!expected.isNullOrBlank()) {
+                val actual = UpdateFetch.sha256Of(target)
+                if (!expected.equals(actual, ignoreCase = true)) {
+                    Log.w("JemRec", "update: the APK's hash is not the release's")
+                    runCatching { target.delete() }
+                    finish(mine, Failure.CORRUPT)
+                    return
+                }
+            }
             mine.done = target.length()
             mine.total = target.length()
             mine.status = Status.DONE
@@ -327,6 +342,16 @@ object UpdateDownload {
                 it.status = Status.FAILED
             }
         }
+    }
+
+    /** Throws this release's download away, whole or not, so Download again
+     *  starts from nothing. Nothing else on the disk is touched. */
+    fun discard(context: Context, release: Release) {
+        job?.cancelled = true
+        job = null
+        UpdateStore.forgetDownload(context)
+        runCatching { part(context, release.versionCode).delete() }
+        runCatching { file(context, release.versionCode).delete() }
     }
 
     /** Every APK (or part of one) here that is not newer than [installed]

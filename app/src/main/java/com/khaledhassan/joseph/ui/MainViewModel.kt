@@ -589,6 +589,10 @@ class MainViewModel @JvmOverloads constructor(
 
     fun installUpdate() = updates.install()
 
+    /** Download the same release again, on a finished download or after one
+     *  that failed (UpdateController.downloadAgain). */
+    fun downloadUpdateAgain() = updates.downloadAgain()
+
     /** The update sheet's Minimize: the download moves to a notification. */
     fun minimizeUpdate() = updates.minimize()
 

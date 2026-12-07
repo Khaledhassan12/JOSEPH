@@ -69,7 +69,10 @@ internal object UpdateCheck {
                 UpdateNotice.cancel(context)
                 UpdateNudge.stop(context)
             } else {
-                UpdateStore.save(context, release)
+                // The hash the release published, read once here so the phone
+                // can check the file it downloads without asking again.
+                val checked = release.copy(apkSha256 = release.apkShaUrl?.let { UpdateFetch.sha256(it) })
+                UpdateStore.save(context, checked)
                 // The versions this phone never ran, one line each, so the
                 // sheet can say what it missed without a page of notes.
                 UpdateStore.skipped(context, found.skipped.map { ReleaseLine.of(it) })

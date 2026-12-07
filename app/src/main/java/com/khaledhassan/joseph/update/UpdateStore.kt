@@ -37,6 +37,10 @@ internal object UpdateStore {
     private const val KEY_SIZE = "update_size"
     private const val KEY_PUBLISHED = "update_published"
 
+    /** The APK's SHA-256 as the release published it, kept with the release so
+     *  the check needs no second look at GitHub. */
+    private const val KEY_SHA = "update_sha"
+
     /** The versions a phone skipped on the way to the one offered, and the
      *  newest few releases whatever it runs - one line each, so the sheet can
      *  say what changed without the whole changelog. */
@@ -93,6 +97,7 @@ internal object UpdateStore {
             pageUrl = prefs.getString(KEY_PAGE, null) ?: UpdateSource.PAGE,
             apkUrl = prefs.getString(KEY_APK, null),
             apkSize = prefs.getLong(KEY_SIZE, 0L),
+            apkSha256 = prefs.getString(KEY_SHA, null)?.takeIf { it.isNotBlank() },
         )
     }
 
@@ -105,6 +110,7 @@ internal object UpdateStore {
         putString(KEY_APK, release.apkUrl)
         putLong(KEY_SIZE, release.apkSize)
         putLong(KEY_PUBLISHED, release.publishedAt)
+        putString(KEY_SHA, release.apkSha256)
     }
 
     /** Nothing newer to offer any more: the version was installed, or GitHub
@@ -121,6 +127,7 @@ internal object UpdateStore {
         remove(KEY_APK)
         remove(KEY_SIZE)
         remove(KEY_PUBLISHED)
+        remove(KEY_SHA)
         remove(KEY_SKIPPED)
     }
 

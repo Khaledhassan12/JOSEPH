@@ -169,7 +169,7 @@ class PreferencesInventoryTest {
             "keep_paired_asked", "keep_paired_refused", "keep_paired_wish", "kept_recordings", "language", "light_dark", "link_token", "look", "lost_messages", "merge_split_calls", "message_recordings", "missed_seen_until",
             "name_callers", "name_directions", "name_starts", "names", "not_recorded_for", "notifications_off_dismissed", "off_mode", "old_pages_done_in", "own_port", "own_port_armed_boot", "pairing_code", "port_close_failed_boot",
             "part_recordings", "phone_calls_mono", "port_failed_boot", "port_opened_boot", "prompt_ticket", "play_through", "qs_tile_added", "recorder_down_alerted",
-            "recorder_down_cause", "recorder_down_since", "recorder_enabled", "recording_mode", "recording_quality",
+            "recorder_down_cause", "recorder_down_since", "recorder_enabled", "recording_mode", "recording_quality", "update_sha",
             "recordings_tree_uri", "rules_chosen", "rules_contacts", "rules_other_numbers", "save_failing", "save_journal", "save_kept_told", "save_write_failed",
             "select_hint_seen", "setup_background_asked", "setup_battery_asked", "setup_complete", "setup_dev_options_confirmed", "setup_paired",
             "sim_names", "start_without_wifi", "tracked_calls",

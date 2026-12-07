@@ -1,5 +1,6 @@
 package com.khaledhassan.joseph.update
 
+import com.khaledhassan.joseph.hex
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -188,4 +189,35 @@ internal object UpdateFetch {
         }
         throw Failed(UpdateDownload.Failure.SERVER)
     }
+
+    /** The SHA-256 written beside the APK, as lowercase hex - or null when the
+     *  page could not be read. [url] is the `.apk.sha256` asset. */
+    fun sha256(url: String): String? = runCatching {
+        val connection = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+        connection.connectTimeout = 10_000
+        connection.readTimeout = 10_000
+        connection.setRequestProperty("Accept", "text/plain")
+        try {
+            if (connection.responseCode !in 200..299) return null
+            val body = connection.inputStream.bufferedReader().use { it.readText() }
+            // "a1b2...  joseph-1.16.1.apk": the hash is the first word.
+            body.trim().split(Regex("\\s+")).firstOrNull()?.lowercase()?.takeIf { it.matches(Regex("[0-9a-f]{64}")) }
+        } finally {
+            connection.disconnect()
+        }
+    }.getOrNull()
+
+    /** The SHA-256 of a file on the disk, lowercase hex. */
+    fun sha256Of(file: java.io.File): String? = runCatching {
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { stream ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val read = stream.read(buffer)
+                if (read <= 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        hex(digest.digest())
+    }.getOrNull()
 }

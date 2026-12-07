@@ -109,6 +109,7 @@ internal object UpdateWords {
         UpdateDownload.Failure.SERVER -> R.string.update_failed_server
         UpdateDownload.Failure.STORAGE -> R.string.update_failed_storage
         UpdateDownload.Failure.INCOMPLETE -> R.string.update_failed_incomplete
+        UpdateDownload.Failure.CORRUPT -> R.string.update_failed_corrupt
         UpdateDownload.Failure.UNKNOWN, null -> R.string.update_failed_unknown
     }
 
@@ -328,6 +329,32 @@ internal class UpdateController(
         if (!UpdateInstall.allowed(app)) return
         state.update { it.copy(update = it.update.copy(pendingInstall = false, cannotInstall = false)) }
         openInstaller(release)
+    }
+
+    /**
+     * Download again, on a finished download as well as on a failure: what is
+     * on the disk goes and the same release comes down afresh. The hash check
+     * is why it exists - a file that came down wrong cannot be fixed by
+     * asking the installer to try it again (Khaled, 2026-12-07).
+     */
+    fun downloadAgain() {
+        val release = state.value.update.release ?: return
+        autoInstalled = 0
+        lastNoticeEnding = ENDING_NONE
+        state.update {
+            it.copy(
+                update = it.update.copy(
+                    download = null,
+                    downloadFailed = false,
+                    cancelled = false,
+                    signatureDiffers = false,
+                    pendingInstall = false,
+                ),
+            )
+        }
+        UpdateProgressNotice.cancel(app)
+        UpdateDownload.discard(app, release)
+        download(release)
     }
 
     /** The installer, once, however it was reached: the download finishing by
