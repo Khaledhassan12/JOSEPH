@@ -176,10 +176,14 @@ internal fun Modifier.rowLift(
     glow: Color,
     rise: Dp = 2.dp,
     shadow: Dp = 8.dp,
+    /** The shadow it carries with nothing pressed. A card that is separated
+     *  from its ground only by a drawn line needs no stroke if it is lifted a
+     *  little all the time (Khaled, 2026-12-07). */
+    rest: Dp = 0.dp,
 ): Modifier = graphicsLayer {
     val up = lift()
     translationY = -rise.toPx() * up
-    shadowElevation = shadow.toPx() * up
+    shadowElevation = rest.toPx() + shadow.toPx() * up
     this.shape = shape
     clip = false
     ambientShadowColor = glow

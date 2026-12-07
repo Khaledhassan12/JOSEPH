@@ -1130,7 +1130,11 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
             c,
             ground = if (current) c.lanePlaying else Color.Transparent,
             taps = Modifier.rowTaps(recording, state, events, press.source),
-            lift = { press.lift },
+            // The lane does not rise: a full-width band lifting under an inset
+            // card cast a rectangle with straight edges round a rounded shape,
+            // which is what Khaled saw as two overlapping rectangles. The card
+            // itself lifts, below.
+            lift = { 0f },
             glow = liftGlow(),
         ),
         avatar = {
@@ -1147,10 +1151,11 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
                 .fillMaxWidth()
                 // No stroke: a 1 dp line in the caller's colour read as an
                 // outline on a card, and an outline is the one thing he asked
-                // not to have. A soft shadow does the separating instead, so the
-                // card lifts off the lane rather than being drawn round
-                // (Khaled, 2026-12-07).
-                .shadow(2.dp, clip)
+                // not to have. A soft shadow does the separating instead, in
+                // the card's own rounded shape: 1.5 dp at rest, 8 dp under a
+                // finger, so the card lifts off the lane rather than being
+                // drawn round (Khaled, 2026-12-07).
+                .rowLift({ press.lift }, clip, liftGlow(), rise = 2.dp, shadow = 8.dp, rest = 1.5.dp)
                 .clip(clip)
                 .background(hue.copy(alpha = c.tint))
                 .padding(MultitrackClipPadding),
