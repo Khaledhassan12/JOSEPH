@@ -83,7 +83,15 @@ internal fun DeckHeader(state: UiState, vm: MainViewModel, answering: Boolean, p
                     .recordToggle(state, vm)
                     .padding(4.dp),
             ) {
-                Box(Modifier.fillMaxSize().domed(if (state.enabled) LitRed else c.keyIdle))
+                // A call being recorded right now beats, as the Memo look's
+                // dot does: the same mark saying the same thing in the same
+                // way (Motion.pulsing), so the answer is not one look's.
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .then(if (state.enabled && state.recordingNow) Modifier.pulsing() else Modifier)
+                        .domed(if (state.enabled) LitRed else c.keyIdle),
+                )
             }
             DeckLcd(state, vm, marks(state, answering), c, Modifier.weight(1f))
             SettingsGear(vm, c.icon)

@@ -92,6 +92,9 @@ internal fun MultitrackHeader(state: UiState, vm: MainViewModel, answering: Bool
                 Box(
                     Modifier
                         .size(24.dp)
+                        // The same beat as Memo's dot and Deck's key while a
+                        // call is being recorded (Motion.pulsing).
+                        .then(if (state.enabled && state.recordingNow) Modifier.pulsing() else Modifier)
                         .drawBehind {
                             if (state.enabled) {
                                 drawCircle(

@@ -820,8 +820,10 @@ private val MemoCard = RoundedCornerShape(20.dp)
 /** Memo's card, [ground] on its [edge]. */
 internal fun Modifier.memoCard(ground: Color, edge: Color, lift: () -> Float = { 0f }, glow: Color = Color.Black): Modifier =
     padding(horizontal = 16.dp, vertical = 4.dp)
-        // Pressed, the card rises 2 dp and its shadow grows ([lift], 0 to 1).
-        .rowLift(lift, MemoCard, glow)
+        // Pressed, the card rises 3 dp and its shadow grows to 12 dp ([lift],
+        // 0 to 1). 2 dp and 8 dp shipped in 1.16.0 and were too slight to
+        // notice on a phone (Khaled, 2026-12-07), so it is a step clearer.
+        .rowLift(lift, MemoCard, glow, rise = 3.dp, shadow = 12.dp)
         .fillMaxWidth().clip(MemoCard).background(ground).border(1.dp, edge, MemoCard)
 
 /** Where the photo and lines sit in Memo's card - [bottom] more over a
@@ -840,7 +842,7 @@ internal fun Modifier.deckTrack(
     heightIn(min = 64.dp)
         // The band rises a little less than Memo's card: it is the whole width
         // of the list, and a card's lift across that reads as the list moving.
-        .rowLift(lift, RectangleShape, glow, rise = 1.dp, shadow = 4.dp)
+        .rowLift(lift, RectangleShape, glow, rise = 2.dp, shadow = 8.dp)
         .background(ground).then(taps).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)
 
 /** Multitrack's lane: [ground] - the playing one's - on the line under it. */
@@ -856,7 +858,7 @@ internal fun Modifier.multitrackRow(
     glow: Color = Color.Black,
 ): Modifier =
     heightIn(min = 64.dp)
-        .rowLift(lift, RectangleShape, glow, rise = 1.dp, shadow = 4.dp)
+        .rowLift(lift, RectangleShape, glow, rise = 2.dp, shadow = 8.dp)
         .multitrackLane(c, ground).then(taps).padding(start = 12.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
 
 /** Inside a lane's clip, the name, details and third line, 9dp in. */
