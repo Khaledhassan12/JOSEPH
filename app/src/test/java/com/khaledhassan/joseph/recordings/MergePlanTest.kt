@@ -44,9 +44,12 @@ class MergePlanTest {
     /** One part onto a recording already there is a join of two streams, and
      *  the sheet says so rather than refusing. */
     @Test fun onePartOntoARecordingIsAJoin() {
-        val one = plan.without("b", out = true).without("c", out = true).onto("a")
+        val two = MergePlan(listOf("a", "b"))
+        val one = two.onto("a")
         assertTrue(one.canMerge)
-        assertEquals(MergePlan.Block.NOTHING_TO_ADD, plan.without("b", out = true).without("c", out = true).onto("a").without("a", out = true).onto("a").blockedBy)
+        assertEquals(listOf("b"), one.parts)
+        // Take the part out and there is only the recording left: nothing to add.
+        assertEquals(MergePlan.Block.NOTHING_TO_ADD, two.onto("a").without("b", out = true).blockedBy)
     }
 
     /** Taking out the recording the parts were added to takes the target with

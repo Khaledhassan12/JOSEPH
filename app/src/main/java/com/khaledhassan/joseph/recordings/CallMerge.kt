@@ -143,6 +143,10 @@ internal object CallMerge {
     fun fileName(startedAt: Date, incoming: Boolean, typed: String): String {
         val plain = RecordingStore.nameFor(startedAt, incoming)
         val words = typed
+            // Trimmed first: a name pasted with a space after ".ogg" kept the
+            // extension, and the joined file came out "... .ogg.ogg"
+            // (found by MergePlanTest.anImpossibleNameIsCleaned, 2026-12-07).
+            .trim()
             .removeSuffix(".ogg")
             .replace(UNSAFE, " ")
             .replace(Regex("\\s+"), " ")
