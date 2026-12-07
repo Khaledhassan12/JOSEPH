@@ -95,6 +95,9 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
     // strategy.
     LifecycleResumeEffect(Unit) {
         vm.refreshSetup()
+        // Back from Android's "install unknown apps" screen: an update that
+        // was waiting for that permission installs now (UpdateController).
+        vm.updateResumed()
         // JemRec seen: an alert said silently in a call is not said again
         // with its sound after it (RecorderHealth.seen; review round 14).
         vm.alertSeen()

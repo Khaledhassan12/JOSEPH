@@ -592,6 +592,10 @@ class MainViewModel @JvmOverloads constructor(
     /** The update sheet's Minimize: the download moves to a notification. */
     fun minimizeUpdate() = updates.minimize()
 
+    /** Joseph came back to the front: an install waiting on Android's
+     *  permission carries on (UpdateController.resumed). */
+    fun updateResumed() = updates.resumed()
+
     fun setUpdateChecks(on: Boolean) = updates.setAutomatic(on)
 
     fun setFileNames(format: FileNames.Format) = settings.setFileNames(format)

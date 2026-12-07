@@ -1123,7 +1123,7 @@
         <item quantity="other">%1$s جهة اتصال</item>
     </plurals>
     <!-- Check Updates: the sheet, its download and the notification. -->
-    <string name="update_allow_installs">أندرويد محتاج إذنك قبل ما Joseph يثبّت تحديث. فعّل «السماح من هذا المصدر»، وبعدين اضغط ثبّت Joseph تاني.</string>
+    <string name="update_allow_installs">أندرويد محتاج إذنك قبل ما Joseph يثبّت تحديث. فعّل «السماح من هذا المصدر» وارجع لچوزيف: هو هيكمّل لوحده.</string>
     <string name="update_also_new">جديد كمان بعد آخر تحديث عندك</string>
     <string name="update_cancel">إلغاء</string>
     <string name="update_cancelled_note">التحميل اتلغى. اضغط ثبّت Joseph عشان تبدأ من جديد.</string>

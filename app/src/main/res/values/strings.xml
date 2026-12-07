@@ -1090,7 +1090,7 @@
         <item quantity="other">%1$s contacts</item>
     </plurals>
     <!-- Check Updates: the sheet, its download and the notification. -->
-    <string name="update_allow_installs">Android needs your OK before Joseph can install an update. Turn on \u201cAllow from this source\u201d, then tap Install Joseph again.</string>
+    <string name="update_allow_installs">Android needs your OK before Joseph can install an update. Turn on \u201cAllow from this source\u201d and come back: Joseph carries on by itself.</string>
     <string name="update_also_new">Also new since you last updated</string>
     <string name="update_cancel">Cancel</string>
     <string name="update_cancelled_note">The download was cancelled. Tap Install Joseph to start again.</string>

@@ -75,6 +75,10 @@ data class UpdateUi(
      *  Android will not install it over this one: the sheet says to remove
      *  the current version first. */
     val signatureDiffers: Boolean = false,
+    /** The download is whole and the installer is waiting on Android's own
+     *  permission: coming back to Joseph carries the install on by itself, so
+     *  nothing has to be tapped twice (Khaled, 2026-12-07). */
+    val pendingInstall: Boolean = false,
 ) {
     /** Which of the six states of the download this is. */
     val phase: UpdatePhase
@@ -170,6 +174,10 @@ internal class UpdateController(
 
     /** When the installer was last opened, against a double tap. */
     private var lastInstallTap = 0L
+
+    /** The version whose download has already opened the installer by itself,
+     *  so a progress loop that sees it whole again does not open it again. */
+    private var autoInstalled = 0
 
     /** Settings' Check Updates row: the sheet, filled with what is saved
      *  before anything is asked, and a fresh look. */
@@ -289,13 +297,46 @@ internal class UpdateController(
         if (now - lastInstallTap < INSTALL_TAP_MS) return
         lastInstallTap = now
         if (!UpdateInstall.allowed(app)) {
-            state.update { it.copy(update = it.update.copy(cannotInstall = true)) }
-            UpdateInstall.askToAllow(app)
+            askForPermission()
             return
         }
+        openInstaller(release)
+    }
+
+    /**
+     * Joseph came back to the front. Android's permission for installing is
+     * granted on Android's own screen, so this is the moment a waiting
+     * install carries on: he turned it on and came back, and there is nothing
+     * left to tap inside Joseph (Khaled, 2026-12-07).
+     */
+    fun resumed() {
+        val current = state.value.update
+        if (!current.pendingInstall) return
+        val release = current.release ?: return
+        if (current.download?.finished != true) return
+        if (!UpdateInstall.allowed(app)) return
+        state.update { it.copy(update = it.update.copy(pendingInstall = false, cannotInstall = false)) }
+        openInstaller(release)
+    }
+
+    /** The installer, once, however it was reached: the download finishing by
+     *  itself, the button, or coming back from Android's screen. */
+    private fun openInstaller(release: Release) {
+        val now = System.currentTimeMillis()
+        if (now - lastInstallTap < INSTALL_TAP_MS) return
+        lastInstallTap = now
         UpdateInstall.install(app, release).onFailure {
             log.tell(Strings.get(R.string.update_install_failed))
         }
+    }
+
+    /** Android has not been told it may install from Joseph: the sheet says
+     *  why, Android's own screen opens, and the install waits for the answer
+     *  (resumed). */
+    private fun askForPermission() {
+        state.update { it.copy(update = it.update.copy(cannotInstall = true, pendingInstall = true)) }
+        log.tell(Strings.get(R.string.update_allow_installs))
+        UpdateInstall.askToAllow(app)
     }
 
     private fun download(release: Release) {
@@ -348,7 +389,13 @@ internal class UpdateController(
                         ),
                     )
                 }
-                if (progress?.finished == true) checkSignature(release)
+                if (progress?.finished == true && autoInstalled != release.versionCode) {
+                    autoInstalled = release.versionCode
+                    // The signing answer comes first: an APK signed with
+                    // another key would only be refused by Android, and the
+                    // sheet already says what to do about it.
+                    checkSignature(release) { installWhenWhole(release) }
+                }
                 if (wasMinimized) noticeFor(release, progress, gone)
                 if (progress == null || !progress.running) break
                 delay(PROGRESS_MS)
@@ -356,15 +403,38 @@ internal class UpdateController(
         }
     }
 
-    /** Reads the finished APK's signing certificate once and puts the answer
-     *  in the state. Unknown counts as the same. */
-    private fun checkSignature(release: Release) {
+    /**
+     * Reads the finished APK's signing certificate once and puts the answer
+     * in the state. Unknown counts as the same. [then] runs when the answer is
+     * in and the key is not a different one - the moment the installer may
+     * open by itself.
+     */
+    private fun checkSignature(release: Release, then: () -> Unit = {}) {
         if (state.value.update.signatureDiffers) return
         val file = UpdateDownload.apk(app, release) ?: return
         scope.launch {
             val differs = withContext(Dispatchers.IO) { UpdateSignature.differs(app, file) } == true
-            if (differs) state.update { it.copy(update = it.update.copy(signatureDiffers = true)) }
+            if (differs) {
+                state.update { it.copy(update = it.update.copy(signatureDiffers = true)) }
+            } else {
+                then()
+            }
         }
+    }
+
+    /**
+     * The download is whole: the installer opens by itself, so the one tap
+     * left is Android's own confirmation. When Android has not been allowed
+     * to install from Joseph, the sheet says why and sends him to that one
+     * screen instead - the install waits for him to come back (resumed).
+     */
+    private fun installWhenWhole(release: Release) {
+        if (state.value.update.signatureDiffers) return
+        if (!UpdateInstall.allowed(app)) {
+            askForPermission()
+            return
+        }
+        openInstaller(release)
     }
 
     /** The notification follows the download while the sheet is away: a
