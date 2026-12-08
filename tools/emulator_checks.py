@@ -9072,19 +9072,24 @@ def row_after_opening(name, seconds):
         return found()
 
 
-def prefs_said(text=None):
+def prefs_said(contents=None):
     """What the app's preferences file holds, in words a failure's message can
     carry: the keys it has, and the stars kept in favourite_keys - which a
     dump of the file says neither of. The file carries the changelog it last
     read (update_recent), a thousand characters of it, and a message that
     printed the file printed that and never the star it was about
     (2026-12-08: 1200 characters of a changelog, and the entry the check
-    wanted was never in the message)."""
-    if text is None:
-        text = su(f"cat {APP_DIR}/{PREFS}")
-    names = sorted(set(re.findall(r'<(?:string|set|boolean|int|long|float) name="([^"]+)"', text)))
+    wanted was never in the message).
+
+    [contents] is the file as `cat` gave it, read here where it is not given.
+    The name is neither `text` nor any other the app's LogLinesTest reads as
+    its own log - it took this file's XML for a log line and asked Joseph's
+    sources for it (2026-12-08) - so it is `contents`."""
+    if contents is None:
+        contents = su(f"cat {APP_DIR}/{PREFS}")
+    names = sorted(set(re.findall(r'<(?:string|set|boolean|int|long|float) name="([^"]+)"', contents)))
     said = ", ".join(names) or "no keys at all"
-    stars = re.search(r'<set name="favourite_keys">(.*?)</set>', text, re.S)
+    stars = re.search(r'<set name="favourite_keys">(.*?)</set>', contents, re.S)
     if stars is None:
         return f"its keys are {said}, and there is no favourite_keys in it"
     entries = re.findall(r"<string>(.*?)</string>", stars.group(1))
@@ -9163,6 +9168,13 @@ def favourite_survives_a_restart():
     no_battery_question()
     dial(STRANGER_OUT, ring_s=2, talk_s=4)
     _, seconds, name = saved()
+    # A second call, unstarred: a chip is drawn only where it would narrow the
+    # list to some of it (ListChips), so one starred recording is a list with
+    # no Favourites chip on it at all - which this check called a missing chip
+    # (2026-12-08, the runners, both versions).
+    dial(STRANGER_IN, ring_s=2, talk_s=3)
+    _, other_seconds, other_name = saved()
+    assert other_name and other_name != name, f"the second call was not saved: {other_name}"
     sh(f"am start -n {PKG}/.MainActivity")
     row = row_after_opening(name, seconds)
     star_on(row, f"n:{STRANGER_OUT}")
@@ -9182,6 +9194,9 @@ def favourite_survives_a_restart():
         wait_for(lambda: STRANGER_OUT in digits(ui()), 10, "")
     except TimeoutError:
         raise AssertionError(f"the call with {STRANGER_OUT} is not under Favourites; on screen then: {_screen_words()}")
+    assert STRANGER_IN not in digits(ui()), \
+        f"the call with {STRANGER_IN}, which is not starred, is still listed under Favourites; " \
+        f"on screen then: {_screen_words()}"
     return "starred, closed and opened again: the star is in the file and Favourites finds the call"
 
 
@@ -9245,11 +9260,19 @@ def app_lock_covers_the_app():
         if on_screen("I got it"):
             tap("I got it")
         answer_phone_prompt("the phone's own prompt for turning the lock on")
-        # The cover is what a person meets, and the proof the lock took: the
-        # app's own file is read by nothing here - on both versions it held
-        # nothing at this point, though the lock had been asked for
-        # (2026-12-08), and a check of the file would be a check of how the
-        # app keeps its settings, not of the lock.
+        # The app writes the method only once the phone has checked the user
+        # (AppLock: "the method is only written when the sheet has actually
+        # seen the phone check the user"), so the write is waited for before
+        # the app is closed: force-stopped a moment after the PIN was typed,
+        # the write went with the process and the app came up open - which
+        # this check then called a missing cover (2026-12-08, the runners,
+        # both versions).
+        try:
+            wait_for(lambda: "app_lock_method" in su(f"cat {APP_DIR}/{PREFS}"), 20, "")
+        except TimeoutError:
+            raise AssertionError("Joseph did not record the lock after the phone checked the PIN; "
+                                 f"{prefs_said()}")
+        # The cover is what a person meets, and the proof the lock took.
         sh(f"am force-stop {PKG}")
         time.sleep(1)
         unlock_the_phone()
