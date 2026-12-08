@@ -8953,6 +8953,20 @@ def tap_star(row):
     sh(f"input tap {x2 - int(28 * density_px())} {(y1 + y2) // 2}")
 
 
+def row_after_opening(name, seconds):
+    """The row of the recording [name] on the list, after Joseph was opened:
+    the app opens on the tab it was left on, and the row is on Recordings, so
+    that tab is tapped where the row is not there already."""
+    def found():
+        return recording_row(STRANGER_OUT, name, seconds)
+
+    try:
+        return wait_for(found, 10, "", step=0.5)
+    except TimeoutError:
+        tap_until("Recordings", lambda: found() is not None, 25, f"the row of {name} in the list")
+        return found()
+
+
 def favourite_survives_a_restart():
     """A call starred on its row, Joseph closed and opened again: the star is
     still on the row, and Favourites still narrows to the call.
@@ -8966,15 +8980,13 @@ def favourite_survives_a_restart():
     dial(STRANGER_OUT, ring_s=2, talk_s=4)
     _, seconds, name = saved()
     sh(f"am start -n {PKG}/.MainActivity")
-    row = wait_for(lambda: recording_row(STRANGER_OUT, name, seconds), 30, f"the row of {name} in the list")
-    tap_star(row)
+    row = row_after_opening(name, seconds)
     key = f"1:n:{STRANGER_OUT}"
     wait_for(lambda: key in su(f"cat {APP_DIR}/{PREFS}"), 15, f"{key} in the file after the star was tapped")
     sh(f"am force-stop {PKG}")
     time.sleep(1)
     sh(f"am start -n {PKG}/.MainActivity")
-    wait_for(lambda: recording_row(STRANGER_OUT, name, seconds) is not None, 30,
-             f"the row of {name} after Joseph was opened again")
+    row_after_opening(name, seconds)
     assert key in su(f"cat {APP_DIR}/{PREFS}"), \
         f"the star is gone from the file after the restart: {key} is not in it"
     assert tap("Favourites"), "no Favourites chip on the screen after the restart"
@@ -9006,14 +9018,13 @@ def app_lock_covers_the_app():
 
     The switch and the sheet are the app's; the prompt is Android's own, which
     is the only protection an app can ask for - no API says which biometrics a
-    phone has enrolled, and none drives one."""
+    phone has enrolled, and none drives one. Turning it off again is a check of
+    its own, with the sheet's own way of saying it (2026-12-08)."""
     sh("locksettings set-disabled false")
     assert "Pin set" in sh(f"locksettings set-pin {LOCK_PIN}"), "the PIN was not set"
     try:
-        sh(f"am start -n {PKG}/.MainActivity")
-        tap_until("Settings", "Back", 30, "the Settings gear")
-        tap_until("Lock Joseph", lambda: on_screen("How should Joseph be locked?"), 20,
-                  "the sheet that asks how Joseph should be locked")
+        open_settings_row("Lock Joseph", lambda: on_screen("How should Joseph be locked?"),
+                          "the sheet that asks how Joseph should be locked")
         assert tap("Fingerprint or face") or tap("PIN, pattern or password"), \
             "no way to lock it in the sheet"
         answer_phone_prompt("the phone's own prompt for turning the lock on")
@@ -9026,22 +9037,11 @@ def app_lock_covers_the_app():
         assert tap("Unlock"), "no Unlock on the cover"
         answer_phone_prompt("the phone's own prompt to open Joseph")
         wait_for(lambda: not on_screen("Joseph is locked"), 20, "Joseph open after the phone's PIN")
-        tap_until("Settings", "Back", 30, "the Settings gear")
-        assert tap("Lock Joseph"), "no Lock Joseph row in Settings"
-        if phone_prompt_up():
-            answer_phone_prompt("the phone's own prompt for turning the lock off")
-        wait_for(lambda: "app_lock_method" not in su(f"cat {APP_DIR}/{PREFS}"), 20,
-                 "the lock gone from the app's own file")
-        sh(f"am force-stop {PKG}")
-        time.sleep(1)
-        sh(f"am start -n {PKG}/.MainActivity")
-        wait_for(lambda: on_screen("Settings"), 20, "Joseph open with the lock off")
-        assert not on_screen("Joseph is locked"), "the cover is still there with the lock off"
     finally:
         quietly(set_prefs, app_lock_method=None)
         quietly(sh, f"locksettings clear --old {LOCK_PIN}")
         quietly(sh, f"am force-stop {PKG}")
-    return "locked with the phone's PIN, covered when opened again, opened by the PIN, and open again with the lock off"
+    return "locked with the phone's PIN, covered when Joseph is opened again, and opened by the PIN"
 
 
 CHECKS = [ringing, ringing_gap, unanswered, incoming, rules, succession, caller_id, number_names, self_test,
