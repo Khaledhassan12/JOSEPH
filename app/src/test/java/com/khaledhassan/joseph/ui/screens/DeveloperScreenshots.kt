@@ -2,6 +2,7 @@ package com.khaledhassan.joseph.ui.screens
 
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
+import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.ui.AppScaffold
 import com.khaledhassan.joseph.ui.Screen
 import com.khaledhassan.joseph.ui.UiState
@@ -13,12 +14,14 @@ import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The Developer, as drawn: the row in Settings that opens it, and the page -
- * his name and the version, what the app has recorded, the two charts, the
- * stack, the three links, the version history and the credit line.
+ * The Developer, as drawn: the row in Settings that opens it, the page's head
+ * and numbers, the two charts, and the bottom of it - the links, the version
+ * history and the credit line.
  *
  * The numbers on it are the fixtures' own recordings, counted the way the
- * screen counts them: nothing is typed in for the picture.
+ * screen counts them: nothing is typed in for the picture. Each fixture
+ * carries the length its label already says, since the page adds up
+ * milliseconds and a list that carried only the label would draw "--:--".
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -31,8 +34,21 @@ class DeveloperScreenshots : ScreenTest() {
         show { AppScaffold(state, vm) }
     }
 
-    private fun developer(version: String = "1.17.3") =
-        Fixtures.ready().copy(screen = Screen.DEVELOPER, appVersion = version)
+    /** [Fixtures.recordings] with the milliseconds their labels describe. */
+    private fun withLengths(): List<Recording> = Fixtures.recordings().map {
+        it.copy(durationMillis = millisOf(it.durationLabel))
+    }
+
+    private fun millisOf(label: String): Long {
+        val parts = label.split(":")
+        if (parts.size != 2) return 0L
+        val minutes = parts[0].trim().toLongOrNull() ?: return 0L
+        val seconds = parts[1].trim().toLongOrNull() ?: return 0L
+        return (minutes * 60L + seconds) * 1000L
+    }
+
+    private fun developer(version: String = "1.17.3", recordings: List<Recording> = withLengths()) =
+        Fixtures.ready().copy(screen = Screen.DEVELOPER, appVersion = version, recordings = recordings)
 
     /** The row, at the bottom of Settings where it lives: under About, after
      *  the version. */
@@ -54,17 +70,36 @@ class DeveloperScreenshots : ScreenTest() {
         snap("developer")
     }
 
-    /** Arabic, where the page reads from the right. */
+    /** Arabic, where the page reads from the right - the first recording's
+     *  date in the words an Arabic phone writes it in, as the app formats it
+     *  there. */
     @Config(qualifiers = "ar-rEG-w360dp-h800dp-night-hdpi")
     @Test fun thePageArabic() {
-        page(developer())
+        page(developer(recordings = withLengths().map {
+            if (it.durationLabel == "0:15") it.copy(whenLabel = "28 سبتمبر، 09:16") else it
+        }))
         snap("developer-arabic")
     }
 
     /** A phone with nothing recorded yet: the page says so rather than
      *  drawing empty charts. */
     @Test fun nothingRecordedYet() {
-        page(developer().copy(recordings = emptyList()))
+        page(developer(recordings = emptyList()))
         snap("developer-nothing-yet")
+    }
+
+    /** The two charts, drawn from those recordings. */
+    @Test fun theCharts() {
+        page(developer())
+        compose.onNodeWithText("Talk time, week by week").performScrollTo()
+        snap("developer-charts")
+    }
+
+    /** The bottom: what it is built with, the three links, the newest
+     *  versions' notes, and the credit line. */
+    @Test fun theBottom() {
+        page(developer())
+        compose.onNodeWithText("Thankfully The Developers").performScrollTo()
+        snap("developer-bottom")
     }
 }
