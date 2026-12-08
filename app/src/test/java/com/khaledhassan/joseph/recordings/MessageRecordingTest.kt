@@ -11,8 +11,15 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
-/** A message from the recorder's file to the saved recording and the Calls tab. */
+/** A message from the recorder's file to the saved recording and the Calls tab.
+ *  Under Robolectric since 1.17.1: the Calls tab's words come from the app's
+ *  resources (Strings), which need a context. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class MessageRecordingTest {
 
     @Test fun theRecordersNameSaysWhereTheMessageStarts() {

@@ -64,7 +64,7 @@ internal object UpdateProgressNotice {
     fun running(context: Context, release: Release, progress: UpdateDownload.State?) {
         val known = progress != null && progress.total > 0
         val builder = base(context)
-            .setSmallIcon(android.R.drawable.stat_sys_download)
+            .setSmallIcon(R.drawable.ic_notify_download)
             .setContentTitle(Strings.get(R.string.update_progress_title, release.versionName))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -73,7 +73,7 @@ internal object UpdateProgressNotice {
             .setProgress(PERCENT, if (known) percent(progress) else 0, !known)
             .addAction(
                 Notification.Action.Builder(
-                    Icon.createWithResource(context, android.R.drawable.ic_menu_close_clear_cancel),
+                    actionIcon(R.drawable.ic_notify_close),
                     Strings.get(R.string.update_cancel),
                     cancelIntent(context),
                 ).build(),
@@ -87,7 +87,7 @@ internal object UpdateProgressNotice {
         post(
             context,
             base(context)
-                .setSmallIcon(android.R.drawable.stat_sys_download_done)
+                .setSmallIcon(R.drawable.ic_notify_download_done)
                 .setContentTitle(Strings.get(R.string.update_done_title, release.versionName))
                 .setContentText(Strings.get(R.string.update_done_text))
                 .setAutoCancel(true),
@@ -102,7 +102,7 @@ internal object UpdateProgressNotice {
         post(
             context,
             base(context)
-                .setSmallIcon(android.R.drawable.stat_notify_error)
+                .setSmallIcon(R.drawable.ic_notify_warning)
                 .setContentTitle(Strings.get(R.string.update_progress_title, release.versionName))
                 .setContentText(Strings.get(R.string.update_failed_text))
                 .setContentIntent(retry(context))
@@ -113,6 +113,10 @@ internal object UpdateProgressNotice {
     fun cancel(context: Context) {
         runCatching { context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID) }
     }
+
+    /** An action's icon, one of the app's own: Android 7 and later do not draw
+     *  it, Wear OS does (see AfterCall.actionIcon, the calls' own). */
+    private fun actionIcon(id: Int): Icon = Icon.createWithResource("", id)
 
     /** The whole number, 0 to 100, as the bar draws it. */
     fun percent(progress: UpdateDownload.State?): Int =

@@ -999,12 +999,6 @@ internal object AfterCall {
             ?.let { manager.createNotificationChannel(it) }
         if (old != null) retireOldMessages(context, manager, old)
         manager.createNotificationChannel(
-            NotificationChannel(MESSAGE_CHANNEL_ID, Strings.get(R.string.listchips_messages), NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = Strings.get(R.string.aftercall_a_message_the_answering_machine)
-                enableLights(true)
-            },
-        )
-        manager.createNotificationChannel(
             NotificationChannel(MISSED_CHANNEL_ID, Strings.get(R.string.aftercall_missed_calls), NotificationManager.IMPORTANCE_DEFAULT).apply {
                 description = Strings.get(R.string.aftercall_missed_calls_description)
                 enableLights(true)

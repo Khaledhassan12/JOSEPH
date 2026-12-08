@@ -49,7 +49,7 @@ internal object UpdateNotice {
         val title = Strings.get(R.string.update_notification_title, release.versionName)
         val text = release.noticeText(Strings.isArabic()).ifBlank { Strings.get(R.string.update_notification_text) }
         val builder = Notification.Builder(context, CHANNEL)
-            .setSmallIcon(android.R.drawable.stat_sys_download_done)
+            .setSmallIcon(R.drawable.ic_notify_download_done)
             // The app's own icon, as the feature asks: the picture in the shade
             // is Joseph's.
             .setLargeIcon(Icon.createWithResource(context, R.mipmap.ic_launcher))
@@ -64,7 +64,7 @@ internal object UpdateNotice {
             .setVisibility(Notification.VISIBILITY_PRIVATE)
             .setPublicVersion(
                 Notification.Builder(context, CHANNEL)
-                    .setSmallIcon(android.R.drawable.stat_sys_download_done)
+                    .setSmallIcon(R.drawable.ic_notify_download_done)
                     .setContentTitle(title)
                     .setContentText(Strings.get(R.string.update_notification_public))
                     .build(),
@@ -95,7 +95,7 @@ internal object UpdateNotice {
         val title = Strings.get(R.string.update_notification_title, release.versionName)
         val text = nextLine(context)
         val builder = Notification.Builder(context, CHANNEL)
-            .setSmallIcon(android.R.drawable.stat_sys_download_done)
+            .setSmallIcon(R.drawable.ic_notify_download_done)
             .setLargeIcon(Icon.createWithResource(context, R.mipmap.ic_launcher))
             .setContentTitle(title)
             .setContentText(text)
@@ -106,7 +106,7 @@ internal object UpdateNotice {
             .setVisibility(Notification.VISIBILITY_PRIVATE)
             .setPublicVersion(
                 Notification.Builder(context, CHANNEL)
-                    .setSmallIcon(android.R.drawable.stat_sys_download_done)
+                    .setSmallIcon(R.drawable.ic_notify_download_done)
                     .setContentTitle(title)
                     .setContentText(Strings.get(R.string.update_notification_public))
                     .build(),

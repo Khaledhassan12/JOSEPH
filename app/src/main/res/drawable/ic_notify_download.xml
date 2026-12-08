@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A notification icon: an update downloading. Material Icons' "file_download",
+  filled, from google/material-design-icons,
+  src/file/file_download/materialicons/24px.svg (Apache-2.0, NOTICE.md). White
+  and one shape, so the status bar and the shade can tint it; the update
+  notices used Android's own download bitmap until 1.17.1, which blurs on
+  today's screens as the calls' did (2026-12-06).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+</vector>
