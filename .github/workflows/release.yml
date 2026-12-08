@@ -165,10 +165,14 @@ jobs:
       # The push's emulator run on this commit, when it has one. A run is
       # given five minutes to appear: this workflow starts with the same push,
       # and GitHub creates that run a few seconds after. It is waited for up to
-      # ninety minutes - three times the quarter of an hour a change with no
-      # platform tag takes, and past the fifty a platform change takes - and a
-      # run that is still going after that fails the release loudly rather
-      # than publishing beside a check nobody has seen finish.
+      # three hours - a build-config change takes every check on every version,
+      # which is hours, and failing a release because a green run was still
+      # going would cost a version for nothing.
+      #
+      # Two failures, said apart: the check ran and failed, and the FAIL lines
+      # above name the check and the phone it broke on; or nothing failed and
+      # nothing was seen finish either, which is not the same thing and does
+      # not read like it.
       #
       # Only the push's run: a workflow_dispatch run on the same commit is a
       # person's own extra look, not the check that commit had to pass.
@@ -180,7 +184,7 @@ jobs:
           waited=0
           while :; do
             runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=push&per_page=100" \
-              --jq '[.workflow_runs[] | {status: .status, conclusion: .conclusion}]' 2>/dev/null || echo '[]')
+              --jq '[.workflow_runs[] | {id: .id, status: .status, conclusion: .conclusion, url: .html_url}]' 2>/dev/null || echo '[]')
             count=$(printf '%s' "$runs" | jq 'length')
             if [ "$count" -eq 0 ]; then
               if [ "$waited" -ge 300 ]; then
@@ -190,9 +194,17 @@ jobs:
             else
               said=$(printf '%s' "$runs" | jq -r 'map(.status + "/" + .conclusion) | join(", ")')
               echo "emulator on $SHA: $said"
-              bad=$(printf '%s' "$runs" | jq -r 'map(select(.status == "completed" and .conclusion != "success") | .conclusion) | join(", ")')
-              if [ -n "$bad" ]; then
-                echo "::error::an emulator run on $SHA ended $bad: not released."
+              failed=$(printf '%s' "$runs" | jq -r '.[] | select(.status == "completed" and .conclusion != "success") | "\(.id) \(.conclusion) \(.url)"')
+              if [ -n "$failed" ]; then
+                printf '%s\n' "$failed" | while read -r id why url; do
+                  echo "run $id ended $why: $url"
+                  gh run view "$id" --repo "$GITHUB_REPOSITORY" --log-failed 2>/dev/null \
+                    | grep -E 'FAIL ' \
+                    | awk -F'\t' 'NF >= 3 {print $3}' \
+                    | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[^ ]+ //' \
+                    | head -20 || true
+                done
+                echo "::error::the emulator check on $SHA ran and failed, the FAIL lines above: not released."
                 exit 1
               fi
               running=$(printf '%s' "$runs" | jq 'map(select(.status != "completed")) | length')
@@ -201,8 +213,8 @@ jobs:
                 exit 0
               fi
             fi
-            if [ "$waited" -ge 5400 ]; then
-              echo "::error::the emulator run on $SHA did not finish within ninety minutes: not released."
+            if [ "$waited" -ge 10800 ]; then
+              echo "::error::nothing failed, but the emulator run on $SHA was still going after three hours, so nothing was seen finish: not released. Cut the release again when it lands."
               exit 1
             fi
             sleep 30
