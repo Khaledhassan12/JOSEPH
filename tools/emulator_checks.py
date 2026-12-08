@@ -9003,6 +9003,18 @@ def tap_star(row):
     sh(f"input tap {x2 + int(12 * density_px())} {(y1 + y2) // 2}")
 
 
+def answer_ask_once():
+    """Android's battery card answered where it is up - "Allow Joseph to run
+    in the background" - as a person answers it. A runner's phone is a fresh
+    one: the card stands in front of the list after Joseph is started, so a
+    check that restarts the app meets it again (2026-12-08, the runners: the
+    Favourites chip was not on the screen because the card was)."""
+    if on_screen("Allow Joseph to run in the background"):
+        tap("Allow")
+        wait_for(lambda: not on_screen("Allow Joseph to run in the background"), 10,
+                 "the battery card to go")
+
+
 def row_after_opening(name, seconds):
     """The row of the recording [name] on the list, after Joseph was opened:
     the app opens on the tab it was left on, and the row is on Recordings, so
@@ -9039,8 +9051,12 @@ def favourite_survives_a_restart():
     except TimeoutError:
         raise AssertionError(f"the star was not kept: {key} is not in the app's file after the star was "
                              f"tapped; the file holds: {kept()[:1200]}")
+    # Closed and opened again: the force-stop is the closing, and without it
+    # `am start` only brings the running app forward (2026-12-08).
+    sh(f"am force-stop {PKG}")
     time.sleep(1)
     sh(f"am start -n {PKG}/.MainActivity")
+    answer_ask_once()
     row_after_opening(name, seconds)
     assert key in su(f"cat {APP_DIR}/{PREFS}"), \
         f"the star is gone from the file after the restart: {key} is not in it; it holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}"
@@ -9116,7 +9132,12 @@ def app_lock_covers_the_app():
         sh(f"am force-stop {PKG}")
         time.sleep(1)
         sh(f"am start -n {PKG}/.MainActivity")
-        wait_for(lambda: on_screen("Joseph is locked"), 20, "the cover when Joseph is opened again")
+        answer_ask_once()
+        try:
+            wait_for(lambda: on_screen("Joseph is locked"), 20, "")
+        except TimeoutError:
+            raise AssertionError("the cover is not over Joseph when it is opened again; "
+                                 f"on screen then: {_screen_words()}")
         assert tap("Unlock"), "no Unlock on the cover"
         answer_phone_prompt("the phone's own prompt to open Joseph")
         wait_for(lambda: not on_screen("Joseph is locked"), 20, "Joseph open after the phone's PIN")
@@ -9157,11 +9178,19 @@ def a_person_uses_the_whole_app():
     # have just recorded in.
     tap_until("Settings", "Back", 30, "the Settings gear")
     assert tap("Back"), "no way back from Settings"
+    # Still starred after a look around Settings: the mark is read from the
+    # app's file, so this is where a setting that rewrites them from an older
+    # copy would lose the star.
+    assert key in su(f"cat {APP_DIR}/{PREFS}"), \
+        f"the star is gone after Settings was opened and left: {key} is not in the file; " \
+        f"it holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}"
     sh(f"am force-stop {PKG}")
     time.sleep(1)
     sh(f"am start -n {PKG}/.MainActivity")
+    answer_ask_once()
     row_after_opening(name, seconds)
-    assert key in su(f"cat {APP_DIR}/{PREFS}"), f"the star is gone after the restart: {key} is not in the file"
+    assert key in su(f"cat {APP_DIR}/{PREFS}"), \
+        f"the star is gone after the restart: {key} is not in the file; it holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}"
     assert files_named(name, RECORDINGS) == [name], f"the recording is gone after the restart: {files_named(name, RECORDINGS)}"
     assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it after the restart"
     return "recorded, played, starred, Settings opened and left, closed and opened again: there, starred, playing"
