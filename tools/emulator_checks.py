@@ -8973,16 +8973,20 @@ def star_node(row, dump=None):
     wide as the list. None where Compose merged the star into the row's own
     node, and tap_star taps the place it is drawn instead."""
     x1, y1, x2, y2 = row_box(row)
-    wide = 40 * density_px()
+    # The star is a 24 dp box with no name of its own: it is clickable, it is
+    # inside the row, and it is that size - not simply the rightmost small
+    # thing in the row, which was a sheet's opener on both versions
+    # (2026-12-08, the runners).
+    star = 24 * density_px()
     found = []
     for node in re.findall(r"<node [^>]*>", dump if dump is not None else ui()):
         if 'clickable="true"' not in node:
             continue
         a, b, c, d = bounds(node)
-        if b < y1 or d > y2 or c <= a or c - a >= wide:
+        if b < y1 or d > y2 or c <= a:
             continue
-        found.append((c, node))
-    return max(found)[1] if found else None
+        found.append((abs((c - a) - star), -c, node))
+    return min(found)[2] if found else None
 
 
 def tap_star(row):
@@ -9086,14 +9090,22 @@ def app_lock_covers_the_app():
         tap_until("Settings", "Back", 30, "the Settings gear")
         scroll_to("Lock Joseph")
         assert tap("Lock Joseph"), "no Lock Joseph row in Settings"
+        # The switch opens the sheet, and on a phone whose only protection is
+        # its screen lock the sheet has one thing to offer and asks for it at
+        # once - the cover and the phone's own prompt were on screen where
+        # this waited for a sheet that had already gone (2026-12-08, both
+        # versions, neither with a fingerprint enrolled).
         try:
-            wait_for(lambda: on_screen("How should Joseph be locked?"), 15,
-                     "the sheet that asks how Joseph should be locked")
+            wait_for(lambda: on_screen("How should Joseph be locked?") or phone_prompt_up(), 20,
+                     "the sheet that asks how Joseph should be locked, or the phone's own prompt")
         except TimeoutError:
-            raise AssertionError("the sheet that asks how Joseph should be locked did not come; "
-                                 f"on screen then: {_screen_words()}")
-        assert tap("Fingerprint or face") or tap("PIN, pattern or password"), \
-            "no way to lock it in the sheet"
+            raise AssertionError("neither the sheet that asks how Joseph should be locked nor the phone's "
+                                 f"own prompt came; on screen then: {_screen_words()}")
+        if on_screen("How should Joseph be locked?"):
+            assert tap("PIN, pattern or password") or tap("Fingerprint or face"), \
+                "no way to lock it in the sheet"
+        if on_screen("I got it"):
+            tap("I got it")
         answer_phone_prompt("the phone's own prompt for turning the lock on")
         wait_for(lambda: "app_lock_method" in su(f"cat {APP_DIR}/{PREFS}"), 20,
                  "the lock kept in the app's own file")
