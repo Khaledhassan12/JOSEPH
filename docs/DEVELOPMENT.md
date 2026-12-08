@@ -330,8 +330,11 @@ before.
 The gate runs that pick without a person typing it
 (`.github/workflows/emulator.yml`): on every push to main and every pull
 request, on the Android 12 and 17 AVDs; every check on all six weekly and by
-hand. It reports on its runs and blocks once it has run green there
-(2026-12-08). **Every new feature or change goes through it before a
+hand. It ran green on its first runs and it blocks: `changed` is a required
+check on main since 2026-12-08, so a pull request cannot merge until it is
+green on it. A direct push to main still lands - GitHub says the rule was
+bypassed - so the check gates merges and records what a commit ran, not the
+branch itself. **Every new feature or change goes through it before a
 release.** A new screen comes with an entry in `FILE_TAGS` naming the checks
 that open it, and `tools/tests/test_emulator_coverage.py` fails until it has
 one: the catch-all `ui/*` takes the screens' checks, which open the list and
