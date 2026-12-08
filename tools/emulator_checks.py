@@ -9009,14 +9009,20 @@ def answer_ask_once():
     one: the card stands in front of the list after Joseph is started, so a
     check that restarts the app meets it again (2026-12-08, the runners: the
     Favourites chip was not on the screen because the card was)."""
-    # Two wordings, one card: Android 12 says "Allow Joseph to run in the
-    # background" and Android 13 and later "Let app always run in the
-    # background?" (2026-12-08, the runners).
+    # Two cards, three wordings: Joseph's own says "Allow Joseph to run in
+    # the background", and Android's dialog under it says "Let app always run
+    # in the background?" with Deny and Allow (2026-12-08, the runners). It
+    # comes a moment after Joseph starts, so it is waited for - and it can
+    # come twice, so it is answered until none is up.
     card = lambda: (on_screen("Allow Joseph to run in the background")
                     or on_screen("Let app always run in the background?"))
-    if card():
+    for _ in range(3):
+        try:
+            wait_for(card, 8, "")
+        except TimeoutError:
+            return
         tap("Allow")
-        wait_for(lambda: not card(), 10, "the battery card to go")
+        time.sleep(1)
 
 
 def row_after_opening(name, seconds):
@@ -9186,6 +9192,15 @@ def a_person_uses_the_whole_app():
     # it goes is said here rather than at the end.
     assert key in su(f"cat {APP_DIR}/{PREFS}"), \
         f"the star is gone as Settings opens: {key} is not in the file; it holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}"
+    # And it stays while the list sits there: the app writes its settings as
+    # it works, and a write from a copy older than the tap takes the star with
+    # it. The file held nothing at all ten seconds later on both versions
+    # (2026-12-08), so this says how long the mark survived.
+    for waited in range(2, 21, 2):
+        time.sleep(2)
+        if key not in su(f"cat {APP_DIR}/{PREFS}"):
+            raise AssertionError(f"the star was gone {waited} s after it was tapped, with Joseph open on the list; "
+                                 f"the file holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}")
     assert tap("Back"), "no way back from Settings"
     # Still starred after a look around Settings: the mark is read from the
     # app's file, so this is where a setting that rewrites them from an older
