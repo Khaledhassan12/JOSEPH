@@ -8967,46 +8967,40 @@ def row_box(row):
 
 
 def star_node(row, dump=None):
-    """The favourite star's own node inside the row [row] belongs to: the
-    clickable node in that row's band nearest its right end, and narrower than
-    40 dp - the row itself is clickable (a tap on it plays the call) and as
-    wide as the list. None where Compose merged the star into the row's own
-    node, and tap_star taps the place it is drawn instead."""
-    x1, y1, x2, y2 = row_box(row)
-    # The star is a 24 dp box with no name of its own: it is clickable, it is
-    # inside the row, and it is that size - not simply the rightmost small
-    # thing in the row, which was a sheet's opener on both versions
-    # (2026-12-08, the runners).
+    """The star's own node: the 24 dp clickable box on the name's line, just
+    after the name. NameLine puts it there, and the row's end carries Keep and
+    Share - which is what a tap by position hit, opening the share sheet on
+    both versions (2026-12-08, the runners).
+
+    None where the dump does not have it, and tap_star taps just past the
+    name instead."""
+    x1, y1, x2, y2 = bounds(row)
     star = 24 * density_px()
     found = []
     for node in re.findall(r"<node [^>]*>", dump if dump is not None else ui()):
         if 'clickable="true"' not in node:
             continue
         a, b, c, d = bounds(node)
-        if b < y1 or d > y2 or c <= a:
+        if d < y1 or b > y2:              # not on the name's own line
             continue
-        found.append((abs((c - a) - star), -c, node))
-    return min(found)[2] if found else None
+        if c - a > star * 1.6 or c <= a:  # not a 24 dp box
+            continue
+        if a < x2 - star * 0.5:           # not right after the name
+            continue
+        found.append((a, node))
+    return min(found)[1] if found else None
 
 
 def tap_star(row):
-    """Tap the star on [row]: by the name the app gives it - "Add to
-    favourites" or "Remove from favourites", which is what TalkBack says
-    (RecordingRows) - then its own node where the dump has one, then the place
-    it is drawn: the row's trailing end, 28 dp in from its right edge.
-
-    Found by where it sits alone, the tap opened a sheet instead of starring
-    the call on both versions (2026-12-08, the runners): the rightmost small
-    clickable thing in the row is not always the star."""
-    if tap("Add to favourites") or tap("Remove from favourites"):
-        return
+    """Tap the star on [row]: its own node where the dump has one, else the
+    place it is drawn - just past the name, on the name's line."""
     node = star_node(row)
     if node is not None:
         x1, y1, x2, y2 = bounds(node)
         sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
         return
-    x1, y1, x2, y2 = row_box(row)
-    sh(f"input tap {x2 - int(28 * density_px())} {(y1 + y2) // 2}")
+    x1, y1, x2, y2 = bounds(row)
+    sh(f"input tap {x2 + int(12 * density_px())} {(y1 + y2) // 2}")
 
 
 def row_after_opening(name, seconds):
