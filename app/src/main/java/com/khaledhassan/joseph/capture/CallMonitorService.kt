@@ -20,7 +20,6 @@ import android.util.Log
 import android.media.AudioManager
 import androidx.annotation.VisibleForTesting
 import com.khaledhassan.joseph.DeepLink
-import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.AskButton
 import com.khaledhassan.joseph.calls.CallButton
