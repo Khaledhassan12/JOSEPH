@@ -888,8 +888,16 @@ def set_up(apk):
     send_diag("--es", "op", "selftest")
     diag.token = wait_log(r"diag token: (\S+)", 20, "the diag token").group(1)
     # Setup's keep-paired question answered (keep_paired_asked), or it would
-    # stand in front of home for every check: a check of its own sets it.
+    # stand in front of home for every check: a check of its own sets it. And
+    # the two cards that ask once after setup - the background start and the
+    # battery one ("One question") - answered too: on an AVD that has been
+    # used they were answered long ago, and on a fresh one, which every run on
+    # a runner is, the battery card stood in front of home and looks,
+    # process_death and recently_deleted found it instead of the app
+    # (2026-12-08, the first run on GitHub's runners). What they ask for is
+    # granted by the checks that need it, not here.
     set_prefs(setup_complete=True, hide_debug_notification=False, keep_paired_asked=True, file_names="DATE_AND_CALLER",
+              setup_battery_asked=True, setup_background_asked=True,
               rules_other_numbers=True, call_tracking=True, recorder_enabled=True, recording_mode="AUTOMATIC")
     # Off until a check of its own turns it on: an emulator keeps its data
     # between boots, and a run that ended on an answering check left it on for
