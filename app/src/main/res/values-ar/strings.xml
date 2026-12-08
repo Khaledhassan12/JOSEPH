@@ -1374,6 +1374,4 @@
     <string name="developer_history_note">كل إصدار جاب إيه، الأحدث الأول.</string>
     <string name="developer_credits_label">شكرًا للمطورين</string>
     <string name="developer_credits_names">Kha Led Hassan\nTAJ AI ASSISTANT</string>
-    <string name="developer_weeks_ago">من %1$d أسابيع</string>
-    <string name="developer_this_week">الأسبوع ده</string>
 </resources>
