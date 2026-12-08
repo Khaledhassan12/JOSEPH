@@ -140,6 +140,13 @@ jobs:
           git fetch --quiet --shallow-since=2026-11-15 origin main
           python3 -m unittest discover -s tools/tests
 
+      # Two of the same import do not compile: a merge that keeps both sides
+      # of an import block stops every job, as it did on main on 2026-12-08
+      # (CallMonitorService.kt, `import com.khaledhassan.joseph.R` twice).
+      # Standard library only, no dates written.
+      - name: No file imports the same thing twice
+        run: python3 tools/check_imports.py
+
       # Error Prone over all of the daemon's Java, an analysis only: the jar in
       # the APK is still built by shellserver/build.sh (shellserver/tests).
       - name: Error Prone on the daemon
