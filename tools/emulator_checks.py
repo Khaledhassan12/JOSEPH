@@ -9003,26 +9003,58 @@ def tap_star(row):
     sh(f"input tap {x2 + int(12 * density_px())} {(y1 + y2) // 2}")
 
 
+def ask_card_up():
+    """Joseph's own battery card, or Android's dialog under it, on screen:
+    "Allow Joseph to run in the background" and "Let app always run in the
+    background?"."""
+    return (on_screen("Allow Joseph to run in the background")
+            or on_screen("Let app always run in the background?"))
+
+
 def answer_ask_once():
-    """Android's battery card answered where it is up - "Allow Joseph to run
-    in the background" - as a person answers it. A runner's phone is a fresh
-    one: the card stands in front of the list after Joseph is started, so a
-    check that restarts the app meets it again (2026-12-08, the runners: the
-    Favourites chip was not on the screen because the card was)."""
-    # Two cards, three wordings: Joseph's own says "Allow Joseph to run in
-    # the background", and Android's dialog under it says "Let app always run
-    # in the background?" with Deny and Allow (2026-12-08, the runners). It
-    # comes a moment after Joseph starts, so it is waited for - and it can
-    # come twice, so it is answered until none is up.
-    card = lambda: (on_screen("Allow Joseph to run in the background")
-                    or on_screen("Let app always run in the background?"))
+    """Android's battery cards answered where they are up, as a person answers
+    them. A runner's phone is a fresh one: the cards stand in front of the
+    list after Joseph is started, so a check that restarts the app meets them
+    again (2026-12-08, the runners: the Favourites chip was not on the screen
+    because a card was).
+
+    Two cards, three wordings: Joseph's own says "Allow Joseph to run in the
+    background", and Android's dialog under it says "Let app always run in the
+    background?" with Deny and Allow (2026-12-08, the runners). The first is
+    waited 12 s for: at 8 s the wait was over before the dialog came, and the
+    list was looked for with the dialog still over it (2026-12-08, the
+    runners). It can come twice, so it is answered until none is up."""
+    answered = 0
     for _ in range(3):
         try:
-            wait_for(card, 8, "")
+            wait_for(ask_card_up, 12 if answered == 0 else 5, "")
         except TimeoutError:
-            return
+            return answered
         tap("Allow")
+        answered += 1
         time.sleep(1)
+    return answered
+
+
+def answering_cards(shown):
+    """[shown], with Android's own battery dialog answered where it stands.
+
+    The dialog is Android's, not Joseph's, and it comes a moment after Joseph
+    is started - sometimes after a check has begun waiting for the list, which
+    then never appears under it: the row of the recording and the app lock's
+    cover were both looked for under this dialog until the wait ran out
+    (2026-12-08, the runners, both versions).
+
+    Joseph's own card is not answered here: the checks that watch it
+    (ask_button, battery_restricted) watch it themselves, and it is the app's
+    to show."""
+    def looked():
+        if on_screen("Let app always run in the background?"):
+            tap("Allow")
+            time.sleep(1)
+            return None
+        return shown()
+    return looked
 
 
 def row_after_opening(name, seconds):
@@ -9033,10 +9065,37 @@ def row_after_opening(name, seconds):
         return recording_row(STRANGER_OUT, name, seconds)
 
     try:
-        return wait_for(found, 10, "", step=0.5)
+        return wait_for(answering_cards(found), 10, "", step=0.5)
     except TimeoutError:
-        tap_until("Recordings", lambda: found() is not None, 25, f"the row of {name} in the list")
+        tap_until("Recordings", answering_cards(lambda: found() is not None), 25,
+                  f"the row of {name} in the list")
         return found()
+
+
+def prefs_said(text=None):
+    """What the app's preferences file holds, in words a failure's message can
+    carry: the keys it has, and the stars kept in favourite_keys - which a
+    dump of the file says neither of. The file carries the changelog it last
+    read (update_recent), a thousand characters of it, and a message that
+    printed the file printed that and never the star it was about
+    (2026-12-08: 1200 characters of a changelog, and the entry the check
+    wanted was never in the message)."""
+    if text is None:
+        text = su(f"cat {APP_DIR}/{PREFS}")
+    names = sorted(set(re.findall(r'<(?:string|set|boolean|int|long|float) name="([^"]+)"', text)))
+    said = ", ".join(names) or "no keys at all"
+    stars = re.search(r'<set name="favourite_keys">(.*?)</set>', text, re.S)
+    if stars is None:
+        return f"its keys are {said}, and there is no favourite_keys in it"
+    entries = re.findall(r"<string>(.*?)</string>", stars.group(1))
+    return (f"its keys are {said}, and favourite_keys holds "
+            f"{', '.join(entries) if entries else 'nothing'}")
+
+
+def prefs_stamp():
+    """When the app last wrote its file, and how big it is: the time and size
+    `ls -l` gives, so a write that took the star says when it did."""
+    return su(f"ls -l {APP_DIR}/{PREFS}").strip()
 
 
 def favourite_survives_a_restart():
@@ -9060,7 +9119,7 @@ def favourite_survives_a_restart():
         wait_for(lambda: key in kept(), 15, "")
     except TimeoutError:
         raise AssertionError(f"the star was not kept: {key} is not in the app's file after the star was "
-                             f"tapped; the file holds: {kept()[:1200]}")
+                             f"tapped; {prefs_said(kept())}")
     # Closed and opened again: the force-stop is the closing, and without it
     # `am start` only brings the running app forward (2026-12-08).
     sh(f"am force-stop {PKG}")
@@ -9069,7 +9128,8 @@ def favourite_survives_a_restart():
     answer_ask_once()
     row_after_opening(name, seconds)
     assert key in su(f"cat {APP_DIR}/{PREFS}"), \
-        f"the star is gone from the file after the restart: {key} is not in it; it holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}"
+        f"the star is gone from the file after the restart: {key} is not in it; {prefs_said()}; " \
+        f"written {prefs_stamp()}"
     assert tap("Favourites"), f"no Favourites chip on the screen after the restart; on screen then: {_screen_words()}"
     try:
         wait_for(lambda: STRANGER_OUT in digits(ui()), 10, "")
@@ -9183,38 +9243,43 @@ def a_person_uses_the_whole_app():
         wait_for(lambda: key in kept(), 15, "")
     except TimeoutError:
         raise AssertionError(f"the star was not kept: {key} is not in the app's file after the star was "
-                             f"tapped; the file holds: {kept()[:1200]}")
+                             f"tapped; {prefs_said(kept())}")
     # A look around Settings, then back: what a person does with an app they
     # have just recorded in.
     tap_until("Settings", "Back", 30, "the Settings gear")
-    # The mark as Settings opens, and as it is left: the app's file held
-    # nothing at all after this visit on both versions (2026-12-08), so where
-    # it goes is said here rather than at the end.
+    # The mark as Settings opens, and as it is left. By the time Settings was
+    # up, the app's file held the two keys Settings had written
+    # (setup_background_asked, update_recent) and not the star (2026-12-08,
+    # both versions) - so the app wrote its file on the way in, and what that
+    # write left is said here rather than at the end.
     assert key in su(f"cat {APP_DIR}/{PREFS}"), \
-        f"the star is gone as Settings opens: {key} is not in the file; it holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}"
+        f"the star is gone as Settings opens: {key} is not in the file; {prefs_said()}; " \
+        f"written {prefs_stamp()}"
     # And it stays while the list sits there: the app writes its settings as
     # it works, and a write from a copy older than the tap takes the star with
-    # it. The file held nothing at all ten seconds later on both versions
-    # (2026-12-08), so this says how long the mark survived.
+    # it. The star was gone by the time Settings opened on both versions
+    # (2026-12-08), so this says how long the mark survives where it is still
+    # there when the list is left alone.
     for waited in range(2, 21, 2):
         time.sleep(2)
         if key not in su(f"cat {APP_DIR}/{PREFS}"):
             raise AssertionError(f"the star was gone {waited} s after it was tapped, with Joseph open on the list; "
-                                 f"the file holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}")
+                                 f"{prefs_said()}; written {prefs_stamp()}")
     assert tap("Back"), "no way back from Settings"
     # Still starred after a look around Settings: the mark is read from the
     # app's file, so this is where a setting that rewrites them from an older
     # copy would lose the star.
     assert key in su(f"cat {APP_DIR}/{PREFS}"), \
         f"the star is gone after Settings was opened and left: {key} is not in the file; " \
-        f"it holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}"
+        f"{prefs_said()}; written {prefs_stamp()}"
     sh(f"am force-stop {PKG}")
     time.sleep(1)
     sh(f"am start -n {PKG}/.MainActivity")
     answer_ask_once()
     row_after_opening(name, seconds)
     assert key in su(f"cat {APP_DIR}/{PREFS}"), \
-        f"the star is gone after the restart: {key} is not in the file; it holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}"
+        f"the star is gone after the restart: {key} is not in the file; {prefs_said()}; " \
+        f"written {prefs_stamp()}"
     assert files_named(name, RECORDINGS) == [name], f"the recording is gone after the restart: {files_named(name, RECORDINGS)}"
     assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it after the restart"
     return "recorded, played, starred, Settings opened and left, closed and opened again: there, starred, playing"

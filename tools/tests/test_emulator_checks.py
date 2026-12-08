@@ -1843,5 +1843,149 @@ class Versioned(unittest.TestCase):
             self.assertTrue(levels and all(32 <= level <= 37 for level in levels), name)
 
 
+class TheAppFileSaid(unittest.TestCase):
+    """prefs_said: what a failure's message says the app's file holds - the
+    keys it has, and the stars kept in favourite_keys.
+
+    It was written for 2026-12-08's run: the journey check failed with 1200
+    characters of the changelog the app had cached (update_recent), and the
+    star the check was about was never in the message, so nothing said
+    whether it had been taken off or never written."""
+
+    FILE = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="setup_background_asked" value="true" />
+    <set name="favourite_keys">
+        <string>1:n:5551234</string>
+        <string>0:n:5559999</string>
+    </set>
+    <string name="update_recent">[{&quot;v&quot;:&quot;1.17.1&quot;}]</string>
+</map>"""
+
+    def test_the_keys_and_the_stars_in_it(self):
+        said = ec.prefs_said(self.FILE)
+        self.assertIn("setup_background_asked", said)
+        self.assertIn("update_recent", said)
+        self.assertIn("1:n:5551234", said)
+        self.assertIn("0:n:5559999", said)
+
+    def test_a_star_taken_off_is_shown_as_0(self):
+        # A second tap writes "0:" in place of "1:", and the message has to
+        # say which of the two the file holds: they are two different faults.
+        said = ec.prefs_said(self.FILE.replace("<string>1:n:5551234</string>", "<string>0:n:5551234</string>"))
+        self.assertIn("0:n:5551234", said)
+        self.assertNotIn("1:n:5551234", said)
+
+    def test_a_file_without_the_stars_says_so(self):
+        said = ec.prefs_said(self.FILE.replace('name="favourite_keys"', 'name="something_else"'))
+        self.assertIn("no favourite_keys", said)
+        self.assertIn("setup_background_asked", said)
+
+    def test_a_file_with_no_keys_says_that(self):
+        self.assertIn("no keys at all", ec.prefs_said("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n</map>"))
+
+    def test_the_changelog_is_not_the_message(self):
+        said = ec.prefs_said(self.FILE)
+        self.assertLess(len(said), 400)
+        self.assertNotIn("1.17.1", said)
+
+
+class AndroidCardAnswered(unittest.TestCase):
+    """answering_cards: Android's own battery dialog answered while a check
+    waits for the list. It comes a moment after Joseph is started, and it came
+    after the wait had begun on both versions (2026-12-08, the runners): the
+    row of the recording and the app lock's cover were looked for under it
+    until the wait ran out."""
+
+    DIALOG = "Let app always run in the background?"
+
+    def guard_over(self, screens, shown=lambda: "the row"):
+        """answering_cards(shown) looked at once a screen: what it gave each
+        time, and every tap it made."""
+        left, tapped = list(screens), []
+
+        def screen():
+            return left.pop(0) if left else "(nothing)"
+
+        def tap(label):
+            tapped.append(label)
+            return True
+
+        with unittest.mock.patch.object(ec, "on_screen", lambda label, dump=None: label in screen()), \
+                unittest.mock.patch.object(ec, "tap", tap), \
+                unittest.mock.patch.object(ec.time, "sleep", lambda seconds: None):
+            guard = ec.answering_cards(shown)
+            values = [guard() for _ in screens]
+        return values, tapped
+
+    def test_the_dialog_is_answered_and_the_wait_goes_on(self):
+        values, tapped = self.guard_over([self.DIALOG, "the list"])
+        self.assertEqual(["Allow"], tapped)
+        self.assertEqual([None, "the row"], values)
+
+    def test_a_dialog_that_comes_twice_is_answered_twice(self):
+        values, tapped = self.guard_over([self.DIALOG, self.DIALOG, "the list"])
+        self.assertEqual(["Allow", "Allow"], tapped)
+        self.assertEqual([None, None, "the row"], values)
+
+    def test_josephs_own_card_is_left_to_the_checks_that_watch_it(self):
+        # ask_button and battery_restricted watch the app's card; answering it
+        # here would take the screen they are testing.
+        values, tapped = self.guard_over(["Allow Joseph to run in the background", "the list"])
+        self.assertEqual([], tapped)
+        self.assertEqual(["the row", "the row"], values)
+
+    def test_nothing_on_screen_is_just_the_predicate(self):
+        values, tapped = self.guard_over(["the list"])
+        self.assertEqual([], tapped)
+        self.assertEqual(["the row"], values)
+
+
+class AskCardOnce(unittest.TestCase):
+    """answer_ask_once: the card waited for 12 s, because at 8 s the wait was
+    over before Android's dialog came (2026-12-08, the runners)."""
+
+    def run_with(self, up_after, twice=False):
+        clock, state = [0.0], {"answered": 0}
+
+        def on_screen(label, dump=None):
+            if label != AskCardOnce.DIALOG:
+                return False
+            if clock[0] < up_after:
+                return False
+            return state["answered"] < (2 if twice else 1)
+
+        def tap(label):
+            state["answered"] += 1
+            return True
+
+        def sleep(seconds):
+            clock[0] += seconds
+
+        with unittest.mock.patch.object(ec, "on_screen", on_screen), \
+                unittest.mock.patch.object(ec, "tap", tap), \
+                unittest.mock.patch.object(ec.time, "monotonic", lambda: clock[0]), \
+                unittest.mock.patch.object(ec.time, "sleep", sleep):
+            return ec.answer_ask_once(), state["answered"]
+
+    DIALOG = AndroidCardAnswered.DIALOG
+
+    def test_a_card_that_comes_at_ten_seconds_is_answered(self):
+        answered, taps = self.run_with(up_after=10)
+        self.assertEqual(1, answered)
+        self.assertEqual(1, taps)
+
+    def test_no_card_answers_nothing_and_does_not_hold_the_check(self):
+        answered, taps = self.run_with(up_after=10_000)
+        self.assertEqual(0, answered)
+        self.assertEqual(0, taps)
+
+    def test_a_card_that_comes_twice_is_answered_twice(self):
+        answered, taps = self.run_with(up_after=0, twice=True)
+        self.assertEqual(2, answered)
+        self.assertEqual(2, taps)
+
+
+
 if __name__ == "__main__":
     unittest.main()
