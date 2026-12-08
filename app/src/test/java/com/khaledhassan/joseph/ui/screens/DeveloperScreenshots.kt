@@ -1,5 +1,6 @@
 package com.khaledhassan.joseph.ui.screens
 
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import com.khaledhassan.joseph.recordings.Recording
@@ -88,18 +89,25 @@ class DeveloperScreenshots : ScreenTest() {
         snap("developer-nothing-yet")
     }
 
-    /** The two charts, drawn from those recordings. */
+    /** The two charts, drawn from those recordings: the talk time's line
+     *  runs up into the card below it. */
     @Test fun theCharts() {
         page(developer())
-        compose.onNodeWithText("Talk time, week by week").performScrollTo()
+        compose.onNodeWithText("What it is built with").performScrollTo()
         snap("developer-charts")
     }
 
     /** The bottom: what it is built with, the three links, the newest
-     *  versions' notes, and the credit line. */
+     *  versions' notes out of the assets, and the credit line.
+     *
+     *  The notes are read off the disk, so the picture waits for them: the
+     *  section is not drawn until they are back. */
     @Test fun theBottom() {
         page(developer())
-        compose.onNodeWithText("Thankfully The Developers").performScrollTo()
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText("Version history").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("TAJ AI ASSISTANT").performScrollTo()
         snap("developer-bottom")
     }
 }
