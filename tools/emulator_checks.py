@@ -9227,8 +9227,11 @@ def favourite_survives_a_restart():
     assert key in su(f"cat {APP_DIR}/{PREFS}"), \
         f"the star is gone from the file after the restart: {key} is not in it; {prefs_said()}; " \
         f"written {prefs_stamp()}"
-    assert tap_chip("Favourites"), \
-        f"no Favourites chip on the screen after the restart; on screen then: {_screen_words()}"
+    # The chip is an icon with its meaning in words for a screen reader
+    # (Narrowing: "Only favourite calls"), not the word Favourites: tapped by
+    # the name it is read by, it was never on screen (2026-12-08).
+    assert tap_chip("Only favourite calls"), \
+        f"no chip for the favourites on the screen after the restart; on screen then: {_screen_words()}"
     try:
         wait_for(lambda: STRANGER_OUT in digits(ui()), 10, "")
     except TimeoutError:
