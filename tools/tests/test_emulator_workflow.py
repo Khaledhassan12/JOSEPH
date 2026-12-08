@@ -64,17 +64,21 @@ class TheAvdsItMakes(unittest.TestCase):
             self.assertTrue(image == f"android-{sdk}" or image.startswith(f"android-{sdk}."),
                             f"{name} is Android {sdk} to the script, made from {image}")
 
-    def test_the_changed_run_takes_the_two_versions_the_script_picks(self):
-        # TWO_SDKS: the oldest and the newest, what --changed takes for a
-        # change with no platform tag. A different pair would leave a change
-        # checked on phones the script did not choose for it.
+    def test_the_changed_run_is_what_the_script_picks(self):
+        # Which versions a change takes is the script's decision (spread,
+        # pick), read from the change itself: the workflow asks for --changed
+        # with the commit main moved from, and does not name versions of its
+        # own. A change the script takes every check for - itself, the build,
+        # a manifest - is capped to the core here, because every check on
+        # every version is the weekly run's job and hours of a merge's time.
         text = workflow()
         changed = text.split("\n  changed:")[1].split("\n  full:")[0]
-        self.assertIn("--changed", changed)
-        named = {name for name, _ in made_avds(changed)}
-        self.assertTrue(named, "the changed job makes no AVD")
-        self.assertEqual(sorted(ec.TWO_SDKS), sorted({ec.SDK_OF[name] for name in named}),
-                         f"the changed job runs {sorted(named)}, not the two versions {ec.TWO_SDKS}")
+        self.assertIn('--changed "$BASE"', changed)
+        self.assertIn("python3 tools/emulator_checks.py --core", changed)
+        # The base a push is read against is the commit main moved from: read
+        # against main's tip it is the commit itself, and every change would
+        # fall back to the core checks.
+        self.assertIn("github.event.before", changed)
 
     def test_the_full_run_covers_every_version_once(self):
         # --full is every check on all six: a matrix that leaves one out is a
