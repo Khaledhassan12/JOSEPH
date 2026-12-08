@@ -1344,4 +1344,36 @@
     <string name="applock_locked_title">چوزيف مقفول</string>
     <string name="applock_locked_body">افتحه عشان تدخل. والتسجيل شغال في الخلفية زي ما هو.</string>
     <string name="applock_unlock">افتح</string>
+
+    <!-- شاشة المطور -->
+    <string name="settings_developer">المطور</string>
+    <string name="developer_role">مطوّر چوزيف</string>
+    <string name="developer_version">الإصدار %1$s</string>
+    <string name="developer_bio">منتج وملحّن مزيكا في مصر. بيعمل چوزيف بنفسه - التطبيق، والمسجّل اللي جواه، وكل إصدار - وبيوزّعه مجانًا على جيت هب.</string>
+    <string name="developer_stats">اللي چوزيف سجّله</string>
+    <string name="developer_stat_recordings">تسجيلات</string>
+    <string name="developer_stat_time">مدة التسجيل</string>
+    <string name="developer_stat_longest">أطول تسجيل</string>
+    <string name="developer_stat_average">المتوسط</string>
+    <string name="developer_stat_first">أول تسجيل</string>
+    <string name="developer_nothing_yet">لسه مفيش تسجيلات. الأرقام دي بتتملى مع المكالمات.</string>
+    <string name="developer_week_chart">التسجيلات أسبوع بأسبوع</string>
+    <string name="developer_week_chart_note">آخر تمن أسابيع، والأسبوع ده معاهم.</string>
+    <string name="developer_talk_chart">وقت الكلام أسبوع بأسبوع</string>
+    <string name="developer_talk_chart_note">دقايق التسجيل في كل أسبوع من دول.</string>
+    <string name="developer_built">مبني بإيه</string>
+    <string name="developer_built_language">Kotlin و Jetpack Compose</string>
+    <string name="developer_built_design">Material 3، بألوان الموبايل نفسها</string>
+    <string name="developer_built_capture">مسجّل صغير أصلي بيقرا صوت المكالمة من أندرويد</string>
+    <string name="developer_built_offline">مفيش حساب، ومفيش سيرفر خاص بيه</string>
+    <string name="developer_find_him">تلاقيه فين</string>
+    <string name="developer_github_what">الكود، وكل إصدار</string>
+    <string name="developer_youtube_what">Kha Led Benzema، مزيكته</string>
+    <string name="developer_facebook_what">الصفحة، واللي بيشتغل عليه</string>
+    <string name="developer_history">تاريخ الإصدارات</string>
+    <string name="developer_history_note">كل إصدار جاب إيه، الأحدث الأول.</string>
+    <string name="developer_credits_label">شكرًا للمطورين</string>
+    <string name="developer_credits_names">Kha Led Hassan\nTAJ AI ASSISTANT</string>
+    <string name="developer_weeks_ago">من %1$d أسابيع</string>
+    <string name="developer_this_week">الأسبوع ده</string>
 </resources>

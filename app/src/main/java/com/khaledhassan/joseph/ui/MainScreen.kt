@@ -467,6 +467,7 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
                             Screen.DIAGNOSTICS -> DiagnosticsScreen(state, vm)
                             Screen.ANSWERING_MACHINE -> AnsweringMachineScreen(state, vm)
                             Screen.WHEN_OFF -> WhenOffScreen(state, vm)
+                            Screen.DEVELOPER -> DeveloperScreen(state, vm)
                             else -> SettingsScreen(state, vm, askForCallLog, pickFolder)
                         }
                     }
@@ -536,6 +537,7 @@ internal fun AppHeader(state: UiState, vm: MainViewModel, panel: (@Composable ()
             Screen.ANSWERING_MACHINE -> Strings.get(R.string.settings_answering_machine)
             Screen.TRASH -> Strings.get(R.string.settings_recently_deleted)
             Screen.THEME -> Strings.get(R.string.settings_theme)
+            Screen.DEVELOPER -> Strings.get(R.string.settings_developer)
             Screen.WHEN_OFF -> Strings.get(R.string.settings_when_joseph_is_off)
             else -> Strings.get(R.string.main_settings)
         },

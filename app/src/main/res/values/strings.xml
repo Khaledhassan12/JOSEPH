@@ -1308,4 +1308,37 @@
     <string name="applock_locked_title">Joseph is locked</string>
     <string name="applock_locked_body">Unlock to open it. Recording carries on in the background.</string>
     <string name="applock_unlock">Unlock</string>
+
+    <!-- The Developer screen: the man who makes Joseph, his links, and what
+         the app can honestly say about itself. -->
+    <string name="settings_developer">The Developer</string>
+    <string name="developer_role">The developer of Joseph</string>
+    <string name="developer_version">Version %1$s</string>
+    <string name="developer_bio">Music producer and composer in Egypt. He makes Joseph himself - the app, the recorder inside it, and every release - and gives it away on GitHub.</string>
+    <string name="developer_stats">What Joseph has recorded</string>
+    <string name="developer_stat_recordings">Recordings</string>
+    <string name="developer_stat_time">Time recorded</string>
+    <string name="developer_stat_longest">Longest</string>
+    <string name="developer_stat_average">Average</string>
+    <string name="developer_stat_first">First recording</string>
+    <string name="developer_nothing_yet">Nothing recorded yet. These numbers fill in as calls come in.</string>
+    <string name="developer_week_chart">Recordings, week by week</string>
+    <string name="developer_week_chart_note">The last eight weeks, this one included.</string>
+    <string name="developer_talk_chart">Talk time, week by week</string>
+    <string name="developer_talk_chart_note">Minutes recorded in each of those weeks.</string>
+    <string name="developer_built">What it is built with</string>
+    <string name="developer_built_language">Kotlin and Jetpack Compose</string>
+    <string name="developer_built_design">Material 3, in the phone\'s own colours</string>
+    <string name="developer_built_capture">A small native recorder that reads Android\'s call audio</string>
+    <string name="developer_built_offline">No account, and no server of its own</string>
+    <string name="developer_find_him">Find him</string>
+    <string name="developer_github_what">The code, and every release</string>
+    <string name="developer_youtube_what">Kha Led Benzema, his music</string>
+    <string name="developer_facebook_what">The page, and what he is working on</string>
+    <string name="developer_history">Version history</string>
+    <string name="developer_history_note">What each version brought, newest first.</string>
+    <string name="developer_credits_label">Thankfully The Developers</string>
+    <string name="developer_credits_names">Kha Led Hassan\nTAJ AI ASSISTANT</string>
+    <string name="developer_weeks_ago">%1$d weeks ago</string>
+    <string name="developer_this_week">This week</string>
 </resources>

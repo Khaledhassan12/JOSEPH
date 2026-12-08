@@ -739,6 +739,16 @@ Box(Modifier.bringIntoViewRequester(mono)) {
                     icon = Icons.Filled.Info,
                 )
             }
+            // Who makes it, and where to find him: a page of its own, reached
+            // from here rather than a row that opens a browser.
+            row {
+                SettingsRow(
+                    title = stringResource(R.string.settings_developer),
+                    summary = stringResource(R.string.developer_role),
+                    icon = Icons.Filled.Person,
+                    onClick = { vm.showScreen(Screen.DEVELOPER) },
+                )
+            }
         }
     }
 }
