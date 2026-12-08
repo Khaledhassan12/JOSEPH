@@ -3806,11 +3806,39 @@ that lets them be joined: off by default, in Settings → Recording, under
 *Exact call tracking*.
 
 With it on, selecting two or more recordings in the list puts a merge button in
-the toolbar. It opens a sheet that lists the parts in the order they will play,
-the first at the top, a number against each, an arrow either side of every part
-to move it; the total time of the joined recording is at the bottom, with one
-button that joins them. Nothing is joined until that button is pressed, and
-closing the sheet puts the user back where they were with nothing changed.
+the toolbar. The sheet it opens has a head, the parts, and one section folded
+away.
+
+**The head is the call.** The caller's photo, the call's name, and the green
+*Merged* badge the joined recording will wear - the same badge its row shows in
+the list once it exists. Seeing it before anything is joined is the point: the
+name a merge would give itself is on screen, not discovered afterwards.
+
+**The parts**, in the order they will play, the first at the top, a number
+against each, an arrow either side of every part to move it. Each part draws its
+own waveform, the same drawing its row uses in the list and from the same cached
+levels, with a play/pause key beside it: two parts of one call that read alike
+are told apart by how they sound, and a part plays alone while it is picked. The
+total time of the joined recording is at the bottom.
+
+**A name before anything is joined.** The button that joins them does nothing
+while the name box is empty. It opens a dialog that says the joined recording
+needs a name, shows the automatic name as it will look - the call's name with
+the badge - and offers to type one instead or to keep that. Nothing is joined
+until the user answers, and closing the dialog joins nothing.
+
+**Advanced settings, in the same sheet.** What happens to the parts (kept, or
+moved to Recently deleted), adding the join to a recording already in the list,
+and the "everything with this number" action sit in one collapsible section at
+the bottom of the sheet, never a second screen. It starts shut and empty, and
+its one-line summary while shut says what is set inside it: *Nothing changed
+here*, *The parts move to Recently deleted*, or *Added to: <name>*.
+
+Closing the sheet puts the user back where they were with nothing changed.
+
+**The badge is kept.** A joined recording is marked in a store of its own, by
+file name, and both its row and the sheet's head draw the badge from it; a
+rename carries the mark.
 
 **The parts stay.** The joined recording is a new file beside them, named for
 the call it came from, so a merge that comes out wrong costs nothing: delete

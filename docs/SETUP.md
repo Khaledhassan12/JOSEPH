@@ -521,10 +521,18 @@ hear it as one file, turn on **Merge split calls** in Settings → Recording,
 under *Exact call tracking*. It is off until you turn it on.
 
 Then select two or more recordings in the list: a merge button appears in the
-toolbar at the top. The sheet lists the parts in the order they will play, the
-first at the top, with an arrow either side of every part to move it and the
-total time at the bottom. Tap **Merge** when the order is right: the joined
-recording is saved beside the parts, named for the call it came from.
+toolbar at the top. The sheet opens with the caller's photo, the call's name,
+and the green **Merged** badge the joined recording will wear in the list.
+Below it the parts are listed in the order they will play, the first at the
+top, with an arrow either side of every part to move it. Each part draws its
+own sound shape with a play key beside it, so you pick the exact part by ear,
+and the total time is at the bottom.
+
+Tap **Merge** and Joseph asks for a name before anything is joined: it shows
+the automatic one, the call's name with the badge, and you either type your own
+or keep that. What happens to the parts, and adding the join to a recording
+already in the list, sit under **Advanced settings** at the bottom of the same
+sheet, shut until you open it and saying on one line what is set inside.
 
 The parts are not touched, so a merge you do not like costs you nothing: delete
 the joined file. Nothing is re-encoded either: the joined recording is the same
