@@ -1,0 +1,1 @@
+The keep-the-call-name button now joins the parts instead of doing nothing at all. A part's waveform in the merge sheet fills in and moves while it plays, with a line where it is up to. And a joined recording's own name now ends with the word Merged, so it never reads the same as the part it was made from.

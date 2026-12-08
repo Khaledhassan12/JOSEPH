@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.khaledhassan.joseph.R
@@ -69,6 +70,9 @@ internal fun WaveformScrubber(
     playing: Boolean,
     modifier: Modifier = Modifier,
     positionNow: () -> Int? = { null },
+    // The row's player is 44dp; the merge sheet's part is shorter, and draws
+    // the same strip at its own height.
+    height: Dp = 44.dp,
 ) {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val duration by rememberUpdatedState(durationMs)
@@ -132,7 +136,7 @@ internal fun WaveformScrubber(
     Canvas(
         modifier
             .fillMaxWidth()
-            .height(44.dp)
+            .height(height)
             .onSizeChanged { widthPx.intValue = it.width }
             // Its own layer: drawn again as the head moves, it records itself
             // again and not the card or LCD round it.

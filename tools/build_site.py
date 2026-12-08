@@ -2109,10 +2109,12 @@ SETUP = [
           "so you pick the exact part by ear, and the total time is at the bottom."),
     ("p", "Tap **Merge** and Joseph asks for a name before anything is joined: it "
           "shows the automatic one, the call's name with the badge, and you either "
-          "type your own or keep that. What happens to the parts, and adding the "
-          "join to a recording already in the list, sit under **Advanced settings** "
-          "at the bottom of the same sheet, shut until you open it and saying on "
-          "one line what is set inside."),
+          "type your own or keep that - kept, the joined file's own name ends with "
+          "the word **Merged**, so it never reads the same as the part it was made "
+          "from. What happens to the parts, and adding the join to a recording "
+          "already in the list, sit under **Advanced settings** at the bottom of the "
+          "same sheet, shut until you open it and saying on one line what is set "
+          "inside."),
     ("p", "The parts are not touched, so a merge you do not like costs you nothing: "
           "delete the joined file. Nothing is re-encoded either: the joined "
           "recording is the same audio as its parts, with 20 ms of silence where "

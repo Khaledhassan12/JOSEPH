@@ -218,6 +218,43 @@ class MergeScreenshots : ScreenTest() {
         snapWithDialog("home-merge-sheet-advanced-shut-dark")
     }
 
+    /** The sheet as he sees it, in Arabic and with a part being heard: the
+     *  strip fills to where the sound is, with a line on it, instead of the
+     *  still picture 1.17.2 drew (found on the phone, 2026-12-08). */
+    @Config(qualifiers = "ar-rEG-w360dp-h800dp-night-hdpi")
+    @Test fun mergeSheetArabicWhileAPartPlays() {
+        homeWithWaves(
+            Fixtures.ready().copy(
+                recordings = listed,
+                mergeCalls = true,
+                selecting = true,
+                selected = parts.map { it.name }.toSet(),
+                merging = Merging(MergePlan(parts.map { it.name })),
+                playingName = parts[0].name,
+                playing = true,
+                positionMs = 176_400,
+                durationMs = parts[0].durationMillis.toInt(),
+            ),
+        )
+        snapWithDialog("home-merge-sheet-arabic-playing")
+    }
+
+    /** The name question in Arabic, where he pressed the button that did
+     *  nothing: the automatic name and the two answers. */
+    @Config(qualifiers = "ar-rEG-w360dp-h800dp-night-hdpi")
+    @Test fun theNameQuestionArabic() {
+        homeWithWaves(
+            Fixtures.ready().copy(
+                recordings = listed,
+                mergeCalls = true,
+                selecting = true,
+                selected = parts.map { it.name }.toSet(),
+                merging = Merging(MergePlan(parts.map { it.name }), askingName = true),
+            ),
+        )
+        snapWithDialog("home-merge-sheet-name-question-arabic")
+    }
+
     /** The row a joined recording wears in the list: the green badge, beside
      *  the name of the call it holds whole. */
     @Test fun mergedRow() {

@@ -1246,6 +1246,7 @@
     <string name="mergesheets_need_a_part">سيب جزء واحد على الأقل تضيفه.</string>
     <string name="mergesheets_nothing_to_add">مفيش حاجة باقية تضيفها.</string>
     <string name="mergesheets_merged_badge">مدموج</string>
+    <string name="mergesheets_merged_name">مدموج</string>
     <string name="mergesheets_advanced">إعدادات متقدمة</string>
     <string name="mergesheets_advanced_none">مفيش حاجة متغيّرة هنا</string>
     <string name="mergesheets_advanced_parts_move">الأجزاء تتنقل لـ«المحذوف قريبًا»</string>

@@ -97,7 +97,7 @@ internal object CallMerge {
         if (sources.size < 2) return@withContext Outcome.Failed(Strings.get(R.string.callmerge_needs_two))
         val first = sources.first()
         val startedAt = Date(first.matchedStart ?: first.startedAtMillis ?: System.currentTimeMillis())
-        val target = RecordingStore.open(context, fileName(startedAt, first.incoming, name))
+        val target = RecordingStore.open(context, joinedName(startedAt, first.incoming, name))
             ?: return@withContext Outcome.Failed(Strings.get(R.string.callmerge_no_room))
         val opened = ArrayList<InputStream>(sources.size)
         try {
@@ -134,6 +134,19 @@ internal object CallMerge {
             for (stream in opened) runCatching { stream.close() }
         }
     }
+
+    /**
+     * What this join is called: [typed] where the user gave it a name, and
+     * otherwise the call's own name with [R.string.mergesheets_merged_name]
+     * after it.
+     *
+     * Never the bare call name. A part of the same call already carries that,
+     * and two rows reading alike is the one thing this sheet exists to
+     * prevent - so the word is fixed, the same every time the name is left to
+     * the app, and in the app's own language (his words, 2026-12-08).
+     */
+    fun joinedName(startedAt: Date, incoming: Boolean, typed: String): String =
+        fileName(startedAt, incoming, typed.ifBlank { Strings.get(R.string.mergesheets_merged_name) })
 
     /**
      * What the joined file is called: the app's own name for the call, with

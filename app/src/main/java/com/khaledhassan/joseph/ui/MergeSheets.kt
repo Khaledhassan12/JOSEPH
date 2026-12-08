@@ -70,6 +70,11 @@ import com.khaledhassan.joseph.recordings.MergePlan
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.Recordings
 
+/** How tall a part's waveform is in the sheet: shorter than the 44dp player a
+ *  row opens, so the parts stay a list, and tall enough that the played part's
+ *  bars and its line can be read. */
+private val PartWaveHeight = 24.dp
+
 /**
  * The merge, while it is being arranged: which call it is, the recordings
  * picked, in the order they will play, each one heard or moved or left out on
@@ -96,7 +101,9 @@ import com.khaledhassan.joseph.recordings.Recordings
  * Every part carries its own waveform under its name, the same strip its row
  * in the list carries (RowWaves), with a play/pause key beside it: a part is
  * heard before it is joined, and two parts of one call that read alike are
- * told apart by their shape rather than by their length alone.
+ * told apart by their shape rather than by their length alone. The part being
+ * heard carries the list's player strip instead (WaveformScrubber), so what has
+ * played is filled in and a line moves with the sound.
  *
  * SIMPLE FIRST, THE REST FOLDED AWAY
  *
@@ -199,6 +206,11 @@ internal fun MergeSheets(state: UiState, vm: MainViewModel) {
                         last = index == rows.lastIndex,
                         excluded = plan.isExcluded(recording.name),
                         playing = state.playingName == recording.name,
+                        running = state.playing,
+                        positionMs = state.positionMs,
+                        durationMs = state.durationMs,
+                        positionNow = vm::positionNow,
+                        onSeek = { vm.seekTo(it) },
                         enabled = !busy,
                         onUp = { haptics.tap(); vm.moveMerging(index, index - 1) },
                         onDown = { haptics.tap(); vm.moveMerging(index, index + 1) },
@@ -410,6 +422,10 @@ private fun MergeNameQuestion(
  * The waveform is the list's own strip (MiniWave over the recording's cached
  * levels), drawn at the same height so the two screens read alike; a part
  * whose levels are not worked out yet draws none rather than a made-up shape.
+ * The part being heard draws the list's player instead, with what has played
+ * in the accent and a line where it is up to, so it moves as the part plays
+ * rather than standing still while the sound goes on (found on 1.17.2,
+ * 2026-12-08).
  *
  * Left out, the row fades and its name is struck through rather than
  * disappearing: the part is still there to be put back, and a row that
@@ -424,6 +440,11 @@ private fun MergePartRow(
     last: Boolean,
     excluded: Boolean,
     playing: Boolean,
+    running: Boolean,
+    positionMs: Int,
+    durationMs: Int,
+    positionNow: () -> Int?,
+    onSeek: (Int) -> Unit,
     enabled: Boolean,
     onUp: () -> Unit,
     onDown: () -> Unit,
@@ -525,8 +546,31 @@ private fun MergePartRow(
                 }
             }
             val levels = rememberRowLevels(recording)
-            Box(Modifier.weight(1f).height(20.dp)) {
-                if (levels != null) MiniWave(levels, wave, Modifier.fillMaxSize())
+            Box(Modifier.weight(1f).height(PartWaveHeight)) {
+                if (levels != null) {
+                    if (playing) {
+                        // The list's own player strip, at the sheet's height:
+                        // played in the accent, the rest faded, a line where
+                        // it is up to - so a part being heard moves with the
+                        // sound, and a tap goes to that place.
+                        WaveformScrubber(
+                            levels = levels,
+                            positionMs = positionMs,
+                            durationMs = durationMs,
+                            onDrag = {},
+                            onSeek = onSeek,
+                            played = wave,
+                            rest = wave.copy(alpha = 0.22f),
+                            head = wave,
+                            playing = running,
+                            positionNow = positionNow,
+                            height = PartWaveHeight,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    } else {
+                        MiniWave(levels, wave, Modifier.fillMaxSize())
+                    }
+                }
             }
             Text(
                 if (excluded) Strings.get(R.string.mergesheets_left_out) else recording.durationLabel,

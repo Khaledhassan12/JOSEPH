@@ -333,13 +333,18 @@ internal class RecordingsList(
         if (!merging.nameFocused) current else current.copy(merging = merging.copy(nameFocused = false))
     }
 
-    /** "Keep the call's name" in the dialog: the merge it was holding back. */
+    /** "Keep the call's name" in the dialog: the merge it was holding back.
+     *
+     * The question is answered here, not by clearing the flag and asking
+     * [confirmMerge] again: that read the empty name box as a fresh press of
+     * Merge and put the question straight back, so the button did nothing at
+     * all (found on 1.17.2, 2026-12-08). */
     fun useAutomaticName() {
         state.update { current ->
             val merging = current.merging ?: return@update current
             current.copy(merging = merging.copy(askingName = false))
         }
-        confirmMerge()
+        confirmMerge(named = true)
     }
 
     /** "Advanced settings" opened or shut: it holds what the merge does to the
@@ -352,12 +357,16 @@ internal class RecordingsList(
     /**
      * Join what the sheet shows, in the order it shows it.
      *
+     * [named] says the name question has been answered - the dialog's "keep
+     * the call's name" - so an empty box is the app's own name for the call
+     * rather than a merge to ask about again.
+     *
      * The sheet stays up while it runs - a long call is a lot of bytes - and
      * the selection stays picked, so a failure leaves the user where they were
      * with the order they chose. It closes only when there is something to
      * say, either way.
      */
-    fun confirmMerge() {
+    fun confirmMerge(named: Boolean = false) {
         val current = state.value
         val merging = current.merging ?: return
         if (merging.busy) return
@@ -366,7 +375,7 @@ internal class RecordingsList(
         // automatic name takes - rather than joining a call the user meant to
         // name; nothing is written and no part moves while that question
         // stands (MergeSheets.MergeNameQuestion, useAutomaticName).
-        if (plan.name.isBlank() && !merging.askingName) {
+        if (plan.name.isBlank() && !named) {
             state.update { it.copy(merging = merging.copy(askingName = true)) }
             return
         }

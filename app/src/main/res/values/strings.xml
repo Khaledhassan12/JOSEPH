@@ -1214,6 +1214,11 @@
     <string name="mergesheets_need_a_part">Leave at least one part to add.</string>
     <string name="mergesheets_nothing_to_add">There is nothing left to add.</string>
     <string name="mergesheets_merged_badge">Merged</string>
+    <!-- The word a joined recording carries in its own name when the user left
+         the name to the app: a part already carries the call's name, and two
+         rows reading the same would be the confusion this sheet exists to
+         prevent. Fixed, and never empty. -->
+    <string name="mergesheets_merged_name">Merged</string>
     <string name="mergesheets_advanced">Advanced settings</string>
     <string name="mergesheets_advanced_none">Nothing changed here</string>
     <string name="mergesheets_advanced_parts_move">The parts move to Recently deleted</string>

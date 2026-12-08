@@ -631,7 +631,7 @@ class MainViewModel @JvmOverloads constructor(
     fun mergeEverythingWithThisNumber() = list.mergeEverythingWithThisNumber()
     fun playMergingPart(recording: Recording) = list.playMergingPart(recording)
     fun cancelMerge() = list.cancelMerge()
-    fun confirmMerge() = list.confirmMerge()
+    fun confirmMerge(named: Boolean = false) = list.confirmMerge(named)
     fun dismissMergeName() = list.dismissMergeName()
     fun writeMergeName() = list.writeMergeName()
     fun useAutomaticName() = list.useAutomaticName()
