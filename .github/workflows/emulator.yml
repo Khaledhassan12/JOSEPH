@@ -26,9 +26,12 @@
 #             versions to a job, so each ends well inside the six hours a job
 #             has.
 #
-# IT REPORTS. Nothing here blocks a merge or a release yet: it earns that by
-# running green, and then it becomes a required check in branch protection -
-# a setting, not a change to this file (main, 2026-12-08).
+# IT BLOCKS A MERGE. Since 2026-12-08 main requires `changed`: a pull request
+# cannot merge until this job is green on it. A direct push to main is still
+# allowed, and a release cut from main is the sync worker's job, not this
+# file's - so the check is a merge gate and the record of what a commit ran,
+# not a lock on the branch. The rule lives in the repository's settings
+# (Branches, main, required status checks), not here (main, 2026-12-08).
 name: emulator
 
 on:
