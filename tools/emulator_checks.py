@@ -8891,6 +8891,74 @@ def self_test():
     return next(l.split("] ", 1)[1] for l in report.splitlines() if "PASS" in l)
 
 
+def density_px():
+    """The phone's density, pixels to the dp: `wm density` says 420 on the
+    AVDs, 2.625."""
+    m = re.search(r"(\d+)", sh("wm density"))
+    return int(m.group(1)) / 160 if m else 1.0
+
+
+def star_node(row, dump=None):
+    """The favourite star's own node inside [row], a recording row: the
+    clickable node in the row's band nearest its right end, and narrower than
+    40 dp - the row itself is clickable (a tap on it plays the call) and as
+    wide as the list. None where Compose merged the star into the row's own
+    node, and tap_star taps the place it is drawn instead."""
+    x1, y1, x2, y2 = bounds(row)
+    wide = 40 * density_px()
+    found = []
+    for node in re.findall(r"<node [^>]*>", dump if dump is not None else ui()):
+        if 'clickable="true"' not in node:
+            continue
+        a, b, c, d = bounds(node)
+        if b < y1 or d > y2 or c <= a or c - a >= wide:
+            continue
+        found.append((c, node))
+    return max(found)[1] if found else None
+
+
+def tap_star(row):
+    """Tap the star on [row]: its own node where the dump has one, else the
+    place it is drawn - the row's trailing end, 28 dp in from its right edge
+    and the row's middle."""
+    node = star_node(row)
+    if node is not None:
+        x1, y1, x2, y2 = bounds(node)
+        sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+        return
+    x1, y1, x2, y2 = bounds(row)
+    sh(f"input tap {x2 - int(28 * density_px())} {(y1 + y2) // 2}")
+
+
+def favourite_survives_a_restart():
+    """A call starred on its row, Joseph closed and opened again: the star is
+    still on the row, and Favourites still narrows to the call.
+
+    The defect this holds shut (the user, 2026-12-08): the tap wrote the mark
+    and the number to the file as two entries - "1:" and the number, never
+    joined - so the star showed until the app was opened again, and was gone.
+    The file is read here, not the row alone: a row redrawn from what the app
+    held in memory shows the star either way (FavouritesPrefsTest holds the
+    shape it is written in)."""
+    dial(STRANGER_OUT, ring_s=2, talk_s=4)
+    _, seconds, name = saved()
+    sh(f"am start -n {PKG}/.MainActivity")
+    row = wait_for(lambda: recording_row(STRANGER_OUT, name, seconds), 30, f"the row of {name} in the list")
+    tap_star(row)
+    key = f"1:n:{STRANGER_OUT}"
+    wait_for(lambda: key in su(f"cat {APP_DIR}/{PREFS}"), 15, f"{key} in the file after the star was tapped")
+    sh(f"am force-stop {PKG}")
+    time.sleep(1)
+    sh(f"am start -n {PKG}/.MainActivity")
+    wait_for(lambda: recording_row(STRANGER_OUT, name, seconds) is not None, 30,
+             f"the row of {name} after Joseph was opened again")
+    assert key in su(f"cat {APP_DIR}/{PREFS}"), \
+        f"the star is gone from the file after the restart: {key} is not in it"
+    assert tap("Favourites"), "no Favourites chip on the screen after the restart"
+    wait_for(lambda: STRANGER_OUT in digits(ui()), 10, f"the call with {STRANGER_OUT} under Favourites")
+    return "starred, closed and opened again: the star is in the file and Favourites finds the call"
+
+
 CHECKS = [ringing, ringing_gap, unanswered, incoming, rules, succession, caller_id, number_names, self_test,
           answering, greeting_hangup, greeting_hangup_by_user, call_back, message_recorder_lost, answer_rules,
           answer_during_voip,
@@ -8928,7 +8996,10 @@ CHECKS = [ringing, ringing_gap, unanswered, incoming, rules, succession, caller_
           battery_restricted,
           # The audio server ended mid-call: last, as the server it brings
           # back is a new one for every check after it - and held down.
-          audio_server_restart, stall_told]
+          audio_server_restart, stall_told,
+          # Late too, and the app's own list: a star tapped, and the app opened
+          # again (the user's defect, 2026-12-08).
+          favourite_survives_a_restart]
 
 
 # --- which checks a run takes --------------------------------------------------------
@@ -8992,6 +9063,7 @@ TAGS = {
                   "hide_developer_options"),
     "ask": ("answer_takeover_ask_first", "ask_button", "notifications_off", "usb_default_lock", "battery_restricted"),
     "save": ("caller_id", "number_names", "audio_server_restart", "opus_valid", "recently_deleted",
+             "favourite_survives_a_restart",
              "recently_deleted_folder", "folder_lost", "killed_mid_save", "reinstall", "early_end", "power_cut"),
     "screens": ("looks", "one_window", "search_field", "process_death", "notifications_off", "newest_version",
                 "new_messengers", "pairing_card"),
