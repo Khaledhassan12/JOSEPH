@@ -9273,16 +9273,29 @@ def favourite_survives_a_restart():
     return "starred, closed and opened again: the star is in the file and Favourites finds the call"
 
 
+# Android's own prompt for the phone's screen lock, by the views system UI
+# draws it with: 12's lock password field, and 13 and later's credential PIN
+# pad. Named by id, not by the words it says - the words are Android's, and
+# ScreenWordsTest holds every word a check waits for to the app's own strings,
+# which it failed on when this asked for "Tap to cancel authentication"
+# (2026-12-08, the app's unit tests on 5a36b8c).
+LOCK_PROMPT_VIEWS = ("com.android.systemui:id/lockPassword",
+                     "cred_pin_pad",
+                     "com.android.systemui:id/biometric_prompt_constraint_layout")
+
+
 def phone_prompt_up():
     """Whether Android's own prompt for the phone's screen lock is up:
     BiometricPrompt is a system window, and its title names the app that
     asked for it - but the cover's own ask is the system's confirm-credential
-    screen on some versions, whose window is not BiometricPrompt and whose
-    pad says Enter (2026-12-08: the PIN pad on 17, where a check that waited
-    for the window's name waited out its twenty seconds)."""
+    screen on some versions, whose window is not BiometricPrompt and which
+    draws a PIN pad instead (2026-12-08: the PIN pad on 17, the lock password
+    field on 12, where a check that waited for the window's name waited out
+    its twenty seconds)."""
     if "BiometricPrompt" in sh("dumpsys window windows"):
         return True
-    return on_screen("Tap to cancel authentication") or on_screen("Enter")
+    dump = ui()
+    return any(view in dump for view in LOCK_PROMPT_VIEWS)
 
 
 def answer_phone_prompt(what):
@@ -9371,10 +9384,10 @@ def app_lock_covers_the_app():
             raise AssertionError("the cover is not over Joseph when it is opened again; "
                                  f"on screen then: {_screen_words()}")
         # The cover asks the phone by itself: the prompt is up before any
-        # button is tapped ("Tap to cancel authentication" on 12, the PIN pad
-        # on 17, 2026-12-08), and taps aimed at Unlock under it land on the
-        # prompt. Answered where it is; Unlock tapped only on a cover that is
-        # showing its button and has not asked yet.
+        # button is tapped (the lock password field on 12, the PIN pad on 17,
+        # 2026-12-08), and taps aimed at Unlock under it land on the prompt.
+        # Answered where it is; Unlock tapped only on a cover that is showing
+        # its button and has not asked yet.
         if not phone_prompt_up():
             tap_until("Unlock", phone_prompt_up, 20, "the Unlock button on the cover")
         answer_phone_prompt("the phone's own prompt to open Joseph")
