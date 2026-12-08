@@ -9000,6 +9000,7 @@ def favourite_survives_a_restart():
     _, seconds, name = saved()
     sh(f"am start -n {PKG}/.MainActivity")
     row = row_after_opening(name, seconds)
+    tap_star(row)
     key = f"1:n:{STRANGER_OUT}"
     wait_for(lambda: key in su(f"cat {APP_DIR}/{PREFS}"), 15, f"{key} in the file after the star was tapped")
     sh(f"am force-stop {PKG}")
@@ -9042,13 +9043,18 @@ def app_lock_covers_the_app():
     sh("locksettings set-disabled false")
     assert "Pin set" in sh(f"locksettings set-pin {LOCK_PIN}"), "the PIN was not set"
     try:
-        # The sheet is read by any of its words: tapped again while its title
-        # was not read, tap_until's next tap fell on the sheet's first row and
-        # turned the lock on with the app in front of it, which then covered
-        # itself and asked for the PIN (2026-12-08, the runners).
-        open_settings_row("Lock Joseph", lambda: on_screen("How should Joseph be locked?")
-                          or on_screen("Fingerprint or face") or on_screen("PIN, pattern or password"),
-                          "the sheet that asks how Joseph should be locked")
+        # One tap on the row, then the sheet waited for - not tapped until it
+        # comes. Tapped again while its title went unread, the next tap fell on
+        # the sheet's first row and turned the lock on with the app in front of
+        # it, which covered itself and asked for the phone's PIN (2026-12-08,
+        # the runners, both versions).
+        sh(f"am force-stop {PKG}")
+        sh(f"am start -n {PKG}/.MainActivity")
+        tap_until("Settings", "Back", 30, "the Settings gear")
+        scroll_to("Lock Joseph")
+        assert tap("Lock Joseph"), "no Lock Joseph row in Settings"
+        wait_for(lambda: on_screen("How should Joseph be locked?"), 15,
+                 "the sheet that asks how Joseph should be locked")
         assert tap("Fingerprint or face") or tap("PIN, pattern or password"), \
             "no way to lock it in the sheet"
         answer_phone_prompt("the phone's own prompt for turning the lock on")
