@@ -42,7 +42,15 @@ class MergeScreenshots : ScreenTest() {
     }
 
     private val parts = Fixtures.recordings().take(3)
-        .map { it.copy(durationMillis = lengthOf(it.durationLabel)) }
+        .mapIndexed { index, recording ->
+            // A time of the call's own: the fixture carries none until one is
+            // given it, and a part's line should say when it was rather than
+            // repeat the length its waveform line already ends with.
+            recording.copy(
+                durationMillis = lengthOf(recording.durationLabel),
+                whenLabel = "21 Oct, 1${6 - index}:0${index + 2}",
+            )
+        }
 
     /** The list the screen reads, with those three parts in it: the sheet finds
      *  its rows by name in the list, so their lengths have to be there and not
@@ -131,9 +139,10 @@ class MergeScreenshots : ScreenTest() {
                 mergeCalls = true,
                 selecting = true,
                 selected = parts.map { it.name }.toSet(),
-                merging = Merging(MergePlan(parts.map { it.name }, target = parts[0].name)),
+                merging = Merging(MergePlan(parts.map { it.name }, target = parts[0].name), advanced = true),
             ),
         )
+        compose.onNodeWithText("Advanced settings").performScrollTo()
         snapWithDialog("home-merge-sheet-onto-dark")
     }
 
@@ -188,6 +197,7 @@ class MergeScreenshots : ScreenTest() {
                 merging = Merging(MergePlan(parts.map { it.name }), advanced = true),
             ),
         )
+        compose.onNodeWithText("What happens to the parts").performScrollTo()
         snapWithDialog("home-merge-sheet-advanced-dark")
     }
 
@@ -204,6 +214,7 @@ class MergeScreenshots : ScreenTest() {
                 merging = Merging(MergePlan(parts.map { it.name }, originals = MergePlan.Originals.REMOVE)),
             ),
         )
+        compose.onNodeWithText("Advanced settings").performScrollTo()
         snapWithDialog("home-merge-sheet-advanced-shut-dark")
     }
 
