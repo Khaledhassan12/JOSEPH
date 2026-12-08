@@ -1339,6 +1339,4 @@
     <string name="developer_history_note">What each version brought, newest first.</string>
     <string name="developer_credits_label">Thankfully The Developers</string>
     <string name="developer_credits_names">Kha Led Hassan\nTAJ AI ASSISTANT</string>
-    <string name="developer_weeks_ago">%1$d weeks ago</string>
-    <string name="developer_this_week">This week</string>
 </resources>
