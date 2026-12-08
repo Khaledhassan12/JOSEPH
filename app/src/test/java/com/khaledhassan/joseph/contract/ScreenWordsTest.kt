@@ -29,6 +29,9 @@ class ScreenWordsTest {
         // Android's own battery dialog, posted under Joseph's card on a
         // phone that has not answered it (2026-12-08).
         "Let app always run in the background?",
+        // The hint on Android's confirm-credential screen, which the cover's
+        // own ask opens on some versions (phone_prompt_up, 2026-12-08).
+        "Tap to cancel authentication",
     )
 
     /** How the checks find words whole: a node of a screen's dump, its text
