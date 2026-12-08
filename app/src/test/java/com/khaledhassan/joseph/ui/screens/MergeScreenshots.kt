@@ -1,9 +1,12 @@
 package com.khaledhassan.joseph.ui.screens
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
+import com.khaledhassan.joseph.recordings.Waveforms
 import com.khaledhassan.joseph.ui.AnswerUi
 import com.khaledhassan.joseph.ui.AppScaffold
+import com.khaledhassan.joseph.ui.LocalInventedLevels
 import com.khaledhassan.joseph.recordings.MergeCandidates
 import com.khaledhassan.joseph.recordings.MergePlan
 import com.khaledhassan.joseph.ui.Merging
@@ -53,9 +56,24 @@ class MergeScreenshots : ScreenTest() {
         show { AppScaffold(state, vm) }
     }
 
+    /** The same, with a waveform on every part: the rows read their levels
+     *  from the cache, which holds nothing in a test, so the sheet's own strip
+     *  would be drawn empty and the picture would say nothing about it. The
+     *  levels are invented from the name, as the Theme screen's are. */
+    private fun homeWithWaves(state: UiState) {
+        val vm = viewModel(state, AnswerUi(enabled = true))
+        show {
+            CompositionLocalProvider(
+                LocalInventedLevels provides { name -> Waveforms.invented(name.hashCode().toLong()) },
+            ) {
+                AppScaffold(state, vm)
+            }
+        }
+    }
+
     @Config(qualifiers = "+night")
     @Test fun mergeSheet() {
-        home(
+        homeWithWaves(
             Fixtures.ready().copy(
                 recordings = listed,
                 mergeCalls = true,
@@ -91,7 +109,7 @@ class MergeScreenshots : ScreenTest() {
      *  and the button counting what is left. */
     @Config(qualifiers = "+night")
     @Test fun mergeSheetWithAPartLeftOut() {
-        home(
+        homeWithWaves(
             Fixtures.ready().copy(
                 recordings = listed,
                 mergeCalls = true,
@@ -107,7 +125,7 @@ class MergeScreenshots : ScreenTest() {
      *  one, and the sheet says what happens to it. */
     @Config(qualifiers = "+night")
     @Test fun mergeSheetAddingToARecording() {
-        home(
+        homeWithWaves(
             Fixtures.ready().copy(
                 recordings = listed,
                 mergeCalls = true,
@@ -138,5 +156,66 @@ class MergeScreenshots : ScreenTest() {
     @Test fun noAutoMergeIcon() {
         home(Fixtures.ready().copy(recordings = listed, mergeCalls = true, mergeGroups = emptyList()))
         snap("home-auto-merge-none")
+    }
+
+    /** Merge pressed with the name box empty: the M3 question, with the shape
+     *  the automatic name takes - the call's name and the green badge - rather
+     *  than joining a call the user meant to name. */
+    @Config(qualifiers = "+night")
+    @Test fun theNameQuestion() {
+        homeWithWaves(
+            Fixtures.ready().copy(
+                recordings = listed,
+                mergeCalls = true,
+                selecting = true,
+                selected = parts.map { it.name }.toSet(),
+                merging = Merging(MergePlan(parts.map { it.name }), askingName = true),
+            ),
+        )
+        snapWithDialog("home-merge-sheet-name-question-dark")
+    }
+
+    /** Advanced settings, open in the sheet itself: what happens to the parts
+     *  and adding them to a recording already there. */
+    @Config(qualifiers = "+night")
+    @Test fun advancedOpen() {
+        homeWithWaves(
+            Fixtures.ready().copy(
+                recordings = listed,
+                mergeCalls = true,
+                selecting = true,
+                selected = parts.map { it.name }.toSet(),
+                merging = Merging(MergePlan(parts.map { it.name }), advanced = true),
+            ),
+        )
+        snapWithDialog("home-merge-sheet-advanced-dark")
+    }
+
+    /** Shut, and saying what was set inside it: a switch moved in a folded
+     *  section must not be invisible at the moment Merge is pressed. */
+    @Config(qualifiers = "+night")
+    @Test fun advancedShutSaysWhatIsSet() {
+        homeWithWaves(
+            Fixtures.ready().copy(
+                recordings = listed,
+                mergeCalls = true,
+                selecting = true,
+                selected = parts.map { it.name }.toSet(),
+                merging = Merging(MergePlan(parts.map { it.name }, originals = MergePlan.Originals.REMOVE)),
+            ),
+        )
+        snapWithDialog("home-merge-sheet-advanced-shut-dark")
+    }
+
+    /** The row a joined recording wears in the list: the green badge, beside
+     *  the name of the call it holds whole. */
+    @Test fun mergedRow() {
+        home(
+            Fixtures.ready().copy(
+                recordings = listed.map { if (it.name == parts[0].name) it.copy(merged = true) else it },
+                mergeCalls = true,
+            ),
+        )
+        snap("home-merged-row")
     }
 }

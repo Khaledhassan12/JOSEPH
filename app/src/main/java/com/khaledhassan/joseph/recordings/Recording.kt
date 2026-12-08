@@ -80,6 +80,9 @@ data class Recording(
     /** One of a call's recordings, not the whole call: see
      *  RecordingMarks.Parts. */
     val part: Boolean = false,
+    /** Written by a merge rather than recorded: its row wears the green
+     *  "Merged" badge. See RecordingMarks.Merged. */
+    val merged: Boolean = false,
     /** Where a part stands among its call's parts in the list ("Part 1 of
      *  2"), where it has two or more: see PartNumbers. */
     val partOf: PartOf? = null,

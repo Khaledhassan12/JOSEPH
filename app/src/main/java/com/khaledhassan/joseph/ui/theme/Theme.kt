@@ -278,6 +278,22 @@ object JemRecColors {
         @Composable @ReadOnlyComposable get() = if (LocalDark.current) Color(0xFF7A5900) else Color(0xFFF9A825)
 
     /**
+     * The green of a joined recording's badge.
+     *
+     * The user asked for a green badge by name (2026-12-08), and it has to
+     * read as green under every theme - a Material You wallpaper can turn
+     * primary into anything - because it says what a file IS, not what the
+     * theme happens to be. Filled and dark-inked on light, lit and dark-inked
+     * on dark, so the word stays legible at 200% text.
+     */
+    val merged: Color
+        @Composable @ReadOnlyComposable get() = if (LocalDark.current) Color(0xFF6FDF9B) else Color(0xFF1F8A50)
+
+    /** The word on [merged]: near-black on both, where the fill is a green. */
+    val onMerged: Color
+        @Composable @ReadOnlyComposable get() = if (LocalDark.current) Color(0xFF06280F) else Color(0xFFFFFFFF)
+
+    /**
      * Deletes a recording - to Recently deleted, since the trash; still the
      * destructive colour.
      *

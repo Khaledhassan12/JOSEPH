@@ -48,6 +48,10 @@ data class MergePlan(
     /** Two streams make a join; one does not, however it got there. */
     val canMerge: Boolean get() = sources >= 2
 
+    /** Nothing is joined under the app's own name until the user says so: the
+     *  sheet asks for a name first (RecordingsList.confirmMerge). */
+    val nameNeeded: Boolean get() = name.isBlank()
+
     /** Why the button cannot be pressed, in the sheet's own words. */
     val blockedBy: Block? get() = when {
         canMerge -> null

@@ -314,6 +314,41 @@ internal class RecordingsList(
     /** The sheet closed without joining anything: the selection stays. */
     fun cancelMerge() = state.update { it.copy(merging = null) }
 
+    /** The name dialog closed without an answer: the sheet stays, nothing is
+     *  joined. */
+    fun dismissMergeName() = state.update { current ->
+        val merging = current.merging ?: return@update current
+        if (merging.busy) current else current.copy(merging = merging.copy(askingName = false))
+    }
+
+    /** "Type a name" in the dialog: it closes, and the box takes the focus. */
+    fun writeMergeName() = state.update { current ->
+        val merging = current.merging ?: return@update current
+        current.copy(merging = merging.copy(askingName = false, nameFocused = true))
+    }
+
+    /** The box has the focus it was asked for: the sheet says so, once. */
+    fun mergeNameFocusTaken() = state.update { current ->
+        val merging = current.merging ?: return@update current
+        if (!merging.nameFocused) current else current.copy(merging = merging.copy(nameFocused = false))
+    }
+
+    /** "Keep the call's name" in the dialog: the merge it was holding back. */
+    fun useAutomaticName() {
+        state.update { current ->
+            val merging = current.merging ?: return@update current
+            current.copy(merging = merging.copy(askingName = false))
+        }
+        confirmMerge()
+    }
+
+    /** "Advanced settings" opened or shut: it holds what the merge does to the
+     *  user's other files, and the ordinary merge never needs it. */
+    fun toggleMergeAdvanced() = state.update { current ->
+        val merging = current.merging ?: return@update current
+        if (merging.busy) current else current.copy(merging = merging.copy(advanced = !merging.advanced))
+    }
+
     /**
      * Join what the sheet shows, in the order it shows it.
      *
@@ -327,6 +362,14 @@ internal class RecordingsList(
         val merging = current.merging ?: return
         if (merging.busy) return
         val plan = merging.plan
+        // No name, no merge. The sheet asks first - with the shape the
+        // automatic name takes - rather than joining a call the user meant to
+        // name; nothing is written and no part moves while that question
+        // stands (MergeSheets.MergeNameQuestion, useAutomaticName).
+        if (plan.name.isBlank() && !merging.askingName) {
+            state.update { it.copy(merging = merging.copy(askingName = true)) }
+            return
+        }
         val byName = current.recordings.associateBy { it.name }
         val parts = plan.parts.mapNotNull { byName[it] }
         val onto = plan.target?.let { byName[it] }

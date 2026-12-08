@@ -297,6 +297,7 @@ internal fun RowName(recording: Recording, style: TextStyle, events: RowEvents) 
         recording.callerFavorite,
         style,
         onFavourite = recording.favouriteKey?.let { { events.toggleFavourite(recording) } },
+        merged = recording.merged,
     )
 }
 
@@ -314,7 +315,7 @@ internal fun RowName(recording: Recording, style: TextStyle, events: RowEvents) 
  * text - one layout, whether the contact's own name holds a star or not.
  */
 @Composable
-internal fun NameLine(label: String, favourite: Boolean, style: TextStyle, onFavourite: (() -> Unit)? = null) {
+internal fun NameLine(label: String, favourite: Boolean, style: TextStyle, onFavourite: (() -> Unit)? = null, merged: Boolean = false) {
     val haptics = LocalHapticFeedback.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -327,6 +328,10 @@ internal fun NameLine(label: String, favourite: Boolean, style: TextStyle, onFav
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false),
         )
+        // A file a merge wrote says so, beside its name and before the star:
+        // the joined recording and the parts it was made of are otherwise the
+        // same row, and this is what tells them apart (RecordingMarks.Merged).
+        if (merged) MergedBadge(Modifier.padding(start = 6.dp))
         if (onFavourite != null || favourite) {
             val ink = style.color.takeIf { it.isSpecified } ?: LocalContentColor.current
             Box(

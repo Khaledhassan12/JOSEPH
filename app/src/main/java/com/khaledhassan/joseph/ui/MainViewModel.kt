@@ -632,6 +632,11 @@ class MainViewModel @JvmOverloads constructor(
     fun playMergingPart(recording: Recording) = list.playMergingPart(recording)
     fun cancelMerge() = list.cancelMerge()
     fun confirmMerge() = list.confirmMerge()
+    fun dismissMergeName() = list.dismissMergeName()
+    fun writeMergeName() = list.writeMergeName()
+    fun useAutomaticName() = list.useAutomaticName()
+    fun mergeNameFocusTaken() = list.mergeNameFocusTaken()
+    fun toggleMergeAdvanced() = list.toggleMergeAdvanced()
 
     fun useDefaultFolder() = settings.useDefaultFolder()
 

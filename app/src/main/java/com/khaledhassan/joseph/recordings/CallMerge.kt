@@ -113,6 +113,10 @@ internal object CallMerge {
             if (!target.publish()) return@withContext Outcome.Failed(Strings.get(R.string.callmerge_could_not_finish))
             // Any list open reads it again, as for a call saved.
             RecordingLibrary.announce(target.name)
+            // A joined file, not a recorded one: its row wears the badge from
+            // here on (RecordingMarks.Merged). Noted before the parts move,
+            // so the list that reads it back knows which row is the whole.
+            RecordingMarks.Merged.mark(context, target.name)
             // What leaves the list, and only now that the joined file is
             // whole: the recording the parts were added to, and the parts
             // themselves where the user asked for that. Both go to Recently

@@ -60,6 +60,17 @@ enum class HomeTab { RECORDINGS, CALLS }
 data class Merging(
     val plan: MergePlan,
     val busy: Boolean = false,
+    /**
+     * Merge was pressed with the name box empty: the dialog asking for a name,
+     * with the shape the automatic one takes. Nothing is joined while it is up.
+     */
+    val askingName: Boolean = false,
+    /** The dialog's "type a name" was chosen: the box takes the focus once. */
+    val nameFocused: Boolean = false,
+    /** Whether "Advanced settings" is open. Shut every time the sheet opens:
+     *  what it holds is what the merge does to the user's other files, and the
+     *  ordinary merge never needs it. */
+    val advanced: Boolean = false,
 )
 
 /**

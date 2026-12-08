@@ -156,6 +156,41 @@ internal object RecordingMarks {
     }
 
     /**
+     * The recordings a merge wrote, rather than a call recorded: the rows that
+     * wear the green "Merged" badge (CallMerge marks the joined file the
+     * moment it is published).
+     *
+     * By name, like the marks above, and here rather than in the file's tags:
+     * the badge is how a joined recording is told from the parts it was made
+     * of, and a part of a call and the whole of it are otherwise the same row
+     * twice. Losing the mark on a reinstall costs the badge and nothing else -
+     * the file plays, shares and deletes as any other - which is why it is not
+     * worth a second page of tags.
+     */
+    object Merged {
+        private const val KEY_MERGED = "merged_recordings"
+
+        fun all(context: Context): Set<String> =
+            Prefs.of(context).getStringSet(KEY_MERGED, emptySet())?.toSet() ?: emptySet()
+
+        @Synchronized
+        fun mark(context: Context, name: String) = mark(context, listOf(name))
+
+        @Synchronized
+        fun mark(context: Context, names: Collection<String>, listed: Set<String> = emptySet()) {
+            if (names.isEmpty()) return
+            val kept = bounded(context, all(context) + names, listed) { it }
+            Prefs.of(context).edit { putStringSet(KEY_MERGED, kept) }
+        }
+
+        @Synchronized
+        internal fun renamed(context: Context, from: String, to: String) {
+            val now = all(context)
+            if (from in now) Prefs.of(context).edit { putStringSet(KEY_MERGED, now - from + to) }
+        }
+    }
+
+    /**
      * Which way a call went, for the names that do not say: Honor's format.
      * The saver notes it here as it saves, and the list falls back to the
      * call log, matched on the number the name does carry.
@@ -302,6 +337,7 @@ internal object RecordingMarks {
         Directions.renamed(context, from, to)
         Starts.renamed(context, from, to)
         Parts.renamed(context, from, to)
+        Merged.renamed(context, from, to)
         val read = readNames(context)
         if (from in read) {
             context.getSharedPreferences(READ_FILE, Context.MODE_PRIVATE).edit { putStringSet(KEY_READ, read - from + to) }
@@ -364,15 +400,18 @@ internal object RecordingMarks {
 
     // --- what a row shows ------------------------------------------------------
 
-    /** [recordings] with what the stores say of each: kept, and a message. */
+    /** [recordings] with what the stores say of each: kept, a message, a part,
+     *  and a file a merge wrote. */
     fun onto(context: Context, recordings: List<Recording>): List<Recording> {
         val kept = Keep.all(context)
         val messages = Messages.all(context)
         val parts = Parts.all(context)
+        val merged = Merged.all(context)
         return recordings
             .map { if (it.name in kept) it.copy(kept = true) else it }
             .map { if (it.name in messages) it.copy(message = true) else it }
             .map { if (it.name in parts) it.copy(part = true) else it }
+            .map { if (it.name in merged) it.copy(merged = true) else it }
     }
 
     /**
