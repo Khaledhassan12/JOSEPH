@@ -64,10 +64,20 @@ internal object Favourites {
      *  preferences, and the answer kept either way it went. */
     @Synchronized
     fun mark(context: Context, key: String, marked: Boolean) {
+        // THE ENTRY IS ONE STRING BEFORE THE SET SEES IT. A set handed "1:" and
+        // the key one at a time keeps two elements - "1:" alone, which
+        // answers() reads as the key "", and the bare key, which it skips - so
+        // the star drew from the tap but was never in the file that the next
+        // start reads. That is what 1.16.1 shipped and 1.17.0 carried.
+        val entry = (if (marked) MARKED else CLEARED) + key
+        // And what that write left behind - a bare key, a bare "1:" - is an
+        // answer for nobody (answers() skips it), so it goes now rather than
+        // being carried forward for ever.
         val entries = (Prefs.of(context).getStringSet(KEY, emptySet()) ?: emptySet())
-            .filterNot { it.length > 2 && it.substring(2) == key }
+            .filter { it.length > 2 && (it.startsWith(MARKED) || it.startsWith(CLEARED)) }
+            .filterNot { it.substring(2) == key }
             .toSet()
-        Prefs.of(context).edit { putStringSet(KEY, entries + (if (marked) MARKED else CLEARED) + key) }
+        Prefs.of(context).edit { putStringSet(KEY, entries + entry) }
     }
 
     /** [calls] with the star each shows: Joseph's own answer, else the address
