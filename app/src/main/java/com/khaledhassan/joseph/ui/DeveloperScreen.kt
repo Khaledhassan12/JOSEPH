@@ -1,0 +1,458 @@
+package com.khaledhassan.joseph.ui
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Face
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathMeasure
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.language.Strings
+import com.khaledhassan.joseph.recordings.Recording
+import com.khaledhassan.joseph.recordings.Recordings
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlin.math.max
+import kotlin.math.roundToInt
+
+/** The weeks both charts draw: this one, and the seven before it. */
+private const val WEEKS = 8
+private const val DAY_MS = 24 * 60 * 60 * 1000L
+
+/**
+ * What the app can honestly say about itself, from the list it already holds:
+ * how many recordings, how long they run, and the last eight weeks of both.
+ * Nothing here is measured specially for the screen - a number it cannot work
+ * out from the recordings is a number it does not show.
+ */
+internal data class DeveloperFacts(
+    val count: Int = 0,
+    val totalMillis: Long = 0,
+    val longestMillis: Long = 0,
+    val averageMillis: Long = 0,
+    /** When the oldest recording was, in the list's own words. */
+    val firstWhen: String? = null,
+    /** Recordings in each of the last [WEEKS] weeks, oldest first. */
+    val weeks: List<Int> = List(WEEKS) { 0 },
+    /** Minutes recorded in each of those weeks, oldest first. */
+    val minutes: List<Int> = List(WEEKS) { 0 },
+) {
+    val empty: Boolean get() = count == 0
+
+    companion object {
+        /** [recordings] as the screen's numbers, [now] the phone's clock. */
+        fun of(recordings: List<Recording>, now: Long): DeveloperFacts {
+            if (recordings.isEmpty()) return DeveloperFacts()
+            val total = recordings.sumOf { it.durationMillis }
+            val longest = recordings.maxOf { it.durationMillis }
+            val oldest = recordings.filter { it.startedAtMillis != null }.minByOrNull { it.startedAtMillis!! }
+            val counts = IntArray(WEEKS)
+            val seconds = LongArray(WEEKS)
+            for (recording in recordings) {
+                val at = recording.startedAtMillis ?: continue
+                val days = (now - at) / DAY_MS
+                // A recording from the future (a clock set wrong) is left out
+                // rather than drawn in this week.
+                if (days < 0) continue
+                val week = (days / 7).toInt()
+                if (week !in 0 until WEEKS) continue
+                val index = WEEKS - 1 - week
+                counts[index]++
+                seconds[index] += recording.durationMillis / 1000L
+            }
+            return DeveloperFacts(
+                count = recordings.size,
+                totalMillis = total,
+                longestMillis = longest,
+                averageMillis = total / recordings.size,
+                firstWhen = oldest?.whenLabel,
+                weeks = counts.toList(),
+                minutes = seconds.map { (it / 60.0).roundToInt() },
+            )
+        }
+    }
+}
+
+/**
+ * The Developer: who makes Joseph, what the app has recorded, what it is built
+ * with, where to find him, and what each version brought.
+ *
+ * A page of its own rather than a sheet, because it is a place to look around
+ * in, not an action on the list behind it. Every number on it is worked out
+ * from the recordings on the phone ([DeveloperFacts]); the version history is
+ * the releases' own notes, shipped as assets; nothing is typed in here that
+ * the app cannot stand behind.
+ */
+@Composable
+internal fun DeveloperScreen(state: UiState, vm: MainViewModel) {
+    val now = LocalNow.current()
+    val facts = remember(state.recordings, now) { DeveloperFacts.of(state.recordings, now) }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        DeveloperHead(state.appVersion)
+        Text(
+            stringResource(R.string.developer_bio),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Stats(facts)
+        if (!facts.empty) {
+            ChartCard(
+                title = stringResource(R.string.developer_week_chart),
+                note = stringResource(R.string.developer_week_chart_note),
+            ) { WeekBars(facts.weeks) }
+            ChartCard(
+                title = stringResource(R.string.developer_talk_chart),
+                note = stringResource(R.string.developer_talk_chart_note),
+            ) { TalkLine(facts.minutes) }
+        }
+        BuiltWith()
+        FindHim(onOpen = vm::openUrl)
+        VersionHistory()
+        Credits()
+    }
+}
+
+/** The photo, the name, and the version on the phone: a monogram while the
+ *  portrait is not in the app's own files. */
+@Composable
+private fun DeveloperHead(version: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Box(
+            Modifier
+                .size(64.dp)
+                .clip(RoundedCornerShape(32.dp))
+                .background(MaterialTheme.colorScheme.primaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                "KH",
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("Kha Led Hassan", style = MaterialTheme.typography.headlineSmall)
+            Text(
+                stringResource(R.string.developer_role),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (version.isNotBlank()) {
+                Text(
+                    stringResource(R.string.developer_version, version),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+    }
+}
+
+/** The numbers, as tiles: three across, then the two that are dates and
+ *  averages. */
+@Composable
+private fun Stats(facts: DeveloperFacts) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            stringResource(R.string.developer_stats),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        if (facts.empty) {
+            Text(
+                stringResource(R.string.developer_nothing_yet),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            return@Column
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Tile(stringResource(R.string.developer_stat_recordings), facts.count.toString(), Modifier.weight(1f))
+            Tile(stringResource(R.string.developer_stat_time), Recordings.duration(facts.totalMillis), Modifier.weight(1f))
+            Tile(stringResource(R.string.developer_stat_longest), Recordings.duration(facts.longestMillis), Modifier.weight(1f))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Tile(stringResource(R.string.developer_stat_average), Recordings.duration(facts.averageMillis), Modifier.weight(1f))
+            facts.firstWhen?.let { whenItWas ->
+                Tile(stringResource(R.string.developer_stat_first), whenItWas, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Tile(label: String, value: String, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+    ) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(value, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+            Text(
+                label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+            )
+        }
+    }
+}
+
+/** A chart's card: its name, what it counts, and the drawing itself. */
+@Composable
+private fun ChartCard(title: String, note: String, chart: @Composable () -> Unit) {
+    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(
+                note,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            chart()
+        }
+    }
+}
+
+/**
+ * A bar for each week, grown from the floor when the screen opens - the
+ * animation is the only thing that moves, so a chart read twice reads the
+ * same.
+ */
+@Composable
+private fun WeekBars(counts: List<Int>) {
+    val growth = remember { Animatable(0f) }
+    LaunchedEffect(counts) {
+        growth.snapTo(0f)
+        growth.animateTo(1f, tween(durationMillis = 900, easing = FastOutSlowInEasing))
+    }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val bar = MaterialTheme.colorScheme.primary
+    val track = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+    val tallest = max(1, counts.maxOrNull() ?: 1)
+    Canvas(Modifier.fillMaxWidth().height(120.dp)) {
+        val n = counts.size
+        if (n == 0) return@Canvas
+        val gap = 8.dp.toPx()
+        val width = ((size.width - gap * (n - 1)) / n).coerceAtLeast(1f)
+        val radius = CornerRadius(width / 2, width / 2)
+        counts.forEachIndexed { index, value ->
+            val slot = if (rtl) n - 1 - index else index
+            val x = slot * (width + gap)
+            drawRoundRect(color = track, topLeft = Offset(x, 0f), size = Size(width, size.height), cornerRadius = radius)
+            val tall = size.height * (value.toFloat() / tallest) * growth.value
+            if (tall > 0f) {
+                drawRoundRect(
+                    color = bar,
+                    topLeft = Offset(x, size.height - tall),
+                    size = Size(width, tall.coerceAtLeast(width)),
+                    cornerRadius = radius,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The week's talk time as a line, drawn from the first point to the last as
+ * the screen opens (PathMeasure, so the line grows rather than fading in).
+ */
+@Composable
+private fun TalkLine(minutes: List<Int>) {
+    val growth = remember { Animatable(0f) }
+    LaunchedEffect(minutes) {
+        growth.snapTo(0f)
+        growth.animateTo(1f, tween(durationMillis = 1100, easing = FastOutSlowInEasing))
+    }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val ink = MaterialTheme.colorScheme.primary
+    val dot = MaterialTheme.colorScheme.secondary
+    val tallest = max(1, minutes.maxOrNull() ?: 1)
+    Canvas(Modifier.fillMaxWidth().height(120.dp)) {
+        val n = minutes.size
+        if (n < 2) return@Canvas
+        val step = size.width / (n - 1)
+        fun at(index: Int): Offset {
+            val along = index * step
+            val x = if (rtl) size.width - along else along
+            val y = size.height - size.height * (minutes[index].toFloat() / tallest)
+            return Offset(x, y)
+        }
+        val line = Path()
+        for (index in minutes.indices) {
+            val point = at(index)
+            if (index == 0) line.moveTo(point.x, point.y) else line.lineTo(point.x, point.y)
+        }
+        val measure = PathMeasure()
+        measure.setPath(line, false)
+        val drawn = Path()
+        measure.getSegment(0f, measure.length * growth.value, drawn, true)
+        drawPath(
+            drawn,
+            color = ink,
+            style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
+        )
+        // The weeks themselves, so the line has something to sit on.
+        minutes.forEachIndexed { index, value ->
+            if (value <= 0) return@forEachIndexed
+            val point = at(index)
+            if (point.x <= (if (rtl) size.width else 0f) || point.x >= (if (rtl) 0f else size.width)) return@forEachIndexed
+            drawCircle(color = dot, radius = 3.dp.toPx(), center = point)
+        }
+    }
+}
+
+/** The stack, in the app's own terms: no library names beyond the two a person
+ *  would recognise, and nothing it does not use. */
+@Composable
+private fun BuiltWith() {
+    SettingsGroup(stringResource(R.string.developer_built)) {
+        row { SettingsRow(title = stringResource(R.string.developer_built_language), icon = Icons.Filled.Star) }
+        row { SettingsRow(title = stringResource(R.string.developer_built_design), icon = Icons.Filled.Face) }
+        row { SettingsRow(title = stringResource(R.string.developer_built_capture), icon = Icons.Filled.Build) }
+        row { SettingsRow(title = stringResource(R.string.developer_built_offline), icon = Icons.Filled.Info) }
+    }
+}
+
+/** Where to find him: each row opens the page in whatever app the phone has. */
+@Composable
+private fun FindHim(onOpen: (String) -> Unit) {
+    SettingsGroup(stringResource(R.string.developer_find_him)) {
+        row {
+            SettingsRow(
+                title = "GitHub",
+                summary = stringResource(R.string.developer_github_what),
+                icon = Icons.Filled.Share,
+                onClick = { onOpen(GITHUB) },
+            )
+        }
+        row {
+            SettingsRow(
+                title = "YouTube",
+                summary = stringResource(R.string.developer_youtube_what),
+                icon = Icons.Filled.PlayArrow,
+                onClick = { onOpen(YOUTUBE) },
+            )
+        }
+        row {
+            SettingsRow(
+                title = "Facebook",
+                summary = stringResource(R.string.developer_facebook_what),
+                icon = Icons.Filled.ThumbUp,
+                onClick = { onOpen(FACEBOOK) },
+            )
+        }
+    }
+}
+
+/**
+ * What each version brought, newest first: the releases' own notes, read from
+ * the assets the build ships, in the app's language.
+ */
+@Composable
+private fun VersionHistory() {
+    val context = LocalContext.current
+    val arabic = Strings.isArabic()
+    val history by produceState(emptyList<Pair<String, String>>(), arabic) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                context.assets.list("").orEmpty()
+                    .filter { it.matches(VERSION_FILE) }
+                    .map { file ->
+                        val notes = context.assets.open(file).bufferedReader().use { it.readText() }
+                        val version = file.removeSuffix(".md")
+                        val line = ReleaseNotesText.forLanguage(notes, arabic)
+                            .lines()
+                            .firstOrNull { it.isNotBlank() && !it.trim().startsWith("#") }
+                            .orEmpty()
+                            .trim()
+                            .replace("**", "")
+                        version to line
+                    }
+                    .sortedByDescending { (version, _) ->
+                        version.split('.').map { it.toIntOrNull() ?: 0 }
+                            .let { parts -> parts.getOrElse(0) { 0 } * 10000 + parts.getOrElse(1) { 0 } * 100 + parts.getOrElse(2) { 0 } }
+                    }
+                    .take(6)
+            }.getOrDefault(emptyList())
+        }
+    }
+    if (history.isEmpty()) return
+    SettingsGroup(stringResource(R.string.developer_history), note = stringResource(R.string.developer_history_note)) {
+        history.forEach { (version, line) ->
+            row(key = version) {
+                SettingsRow(title = version, summary = line.ifBlank { null }, icon = Icons.Filled.Info)
+            }
+        }
+    }
+}
+
+/** The sign-off the releases carry, in the same form. */
+@Composable
+private fun Credits() {
+    Column(
+        Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            stringResource(R.string.developer_credits_label),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(R.string.developer_credits_names),
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+private val VERSION_FILE = Regex("""\d+\.\d+\.\d+\.md""")
+private const val GITHUB = "https://github.com/Khaledhassan12"
+private const val YOUTUBE = "https://www.youtube.com/@spyhuman9273"
+private const val FACEBOOK = "https://www.facebook.com/Khaledbanzema"

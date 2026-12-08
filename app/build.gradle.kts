@@ -134,6 +134,11 @@ android {
     // gone missing the same way.
     sourceSets.named("shrunk") { setRoot("src/debug") }
 
+    // The Developer screen's version history is the releases' own notes - the
+    // same files the site and the store read - shipped as assets from where
+    // they live, so there is one copy of them and no step to forget.
+    sourceSets.getByName("main").assets.srcDir(rootDir.resolve("release-notes"))
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
