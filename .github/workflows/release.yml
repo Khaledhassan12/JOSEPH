@@ -129,6 +129,14 @@ jobs:
   # release used to be signed and published beside it, waiting for none of
   # them: a red commit could be released. Now it waits for that run, an hour
   # at most, and goes on only if it passed.
+  #
+  # AND FOR THE EMULATOR'S RUN ON THE COMMIT. Its `changed` job is a required
+  # check on a pull request and none at all on a direct push to main, which is
+  # how 1.17.0 was released with the emulator red. The push's own emulator run
+  # is read here: a release refuses to publish when it ended other than green,
+  # and goes on when the commit has none at all - a check that never ran
+  # proves nothing, and waiting for one that will never come would hold a
+  # release for nothing.
   checked:
     needs: decide
     if: needs.decide.outputs.tag != ''
@@ -153,6 +161,50 @@ jobs:
           done
           echo "::error::build.yml on $SHA did not finish within an hour: not released."
           exit 1
+
+      # The push's emulator run on this commit, when it has one. A run is
+      # given five minutes to appear: this workflow starts with the same push,
+      # and GitHub creates that run a few seconds after. It is waited for up to
+      # ninety minutes - three times the quarter of an hour a change with no
+      # platform tag takes, and past the fifty a platform change takes - and a
+      # run that is still going after that fails the release loudly rather
+      # than publishing beside a check nobody has seen finish.
+      #
+      # Only the push's run: a workflow_dispatch run on the same commit is a
+      # person's own extra look, not the check that commit had to pass.
+      - name: The emulator run on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.decide.outputs.sha }}
+        run: |
+          waited=0
+          while :; do
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=push&per_page=100" \
+              --jq '[.workflow_runs[] | {status: .status, conclusion: .conclusion}]' 2>/dev/null || echo '[]')
+            count=$(echo "$runs" | jq 'length')
+            if [ "$count" -eq 0 ]; then
+              if [ "$waited" -ge 300 ]; then
+                echo "No emulator run on $SHA: nothing ran, and a check that never ran blocks no release."
+                exit 0
+              fi
+            else
+              echo "emulator on $SHA: $(echo "$runs" | jq -r '[.[] | "\(.status)/\(.conclusion)"] | join(", ")')"
+              if [ "$(echo "$runs" | jq '[.[] | select(.status == "completed" and .conclusion != "success")] | length')" -ne 0 ]; then
+                echo "::error::an emulator run on $SHA ended $(echo "$runs" | jq -r '[.[] | select(.status == "completed" and .conclusion != "success") | .conclusion] | join(", ")): not released."
+                exit 1
+              fi
+              if [ "$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')" -eq 0 ]; then
+                echo "The emulator run on $SHA passed."
+                exit 0
+              fi
+            fi
+            if [ "$waited" -ge 5400 ]; then
+              echo "::error::the emulator run on $SHA did not finish within ninety minutes: not released."
+              exit 1
+            fi
+            sleep 30
+            waited=$((waited + 30))
+          done
 
   release:
     needs: [decide, checked]
