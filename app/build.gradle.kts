@@ -460,6 +460,12 @@ val robolectricJars = tasks.register<Sync>("robolectricJars") {
 // test --dry-run`). Here, not in unitTests.all above, because that comes
 // before the jars are declared.
 tasks.withType<Test>().configureEach {
+    // Gradle's default is 512 MB, and the 3000-odd tests draw every screen
+    // through Robolectric in one JVM: near the end of a run it ran out of
+    // heap, and twelve screenshot tests failed with OutOfMemoryError rather
+    // than on a difference (2026-12-09). Roborazzi holds whole screens as
+    // images while it compares them, so the headroom has to be there.
+    maxHeapSize = "2g"
     // A failure's own words - the text expected against the text drawn - are
     // in the log then, and not only in the report artifact.
     testLogging {
