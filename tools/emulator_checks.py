@@ -9039,8 +9039,12 @@ def favourite_survives_a_restart():
     row = row_after_opening(name, seconds)
     tap_star(row)
     key = f"1:n:{STRANGER_OUT}"
-    wait_for(lambda: key in su(f"cat {APP_DIR}/{PREFS}"), 15, f"{key} in the file after the star was tapped")
-    sh(f"am force-stop {PKG}")
+    kept = lambda: su(f"cat {APP_DIR}/{PREFS}")
+    try:
+        wait_for(lambda: key in kept(), 15, "")
+    except TimeoutError:
+        raise AssertionError(f"the star was not kept: {key} is not in the app's file after the star was "
+                             f"tapped; the file holds: {kept()[:1200]}")
     time.sleep(1)
     sh(f"am start -n {PKG}/.MainActivity")
     row_after_opening(name, seconds)
@@ -9107,8 +9111,11 @@ def app_lock_covers_the_app():
         if on_screen("I got it"):
             tap("I got it")
         answer_phone_prompt("the phone's own prompt for turning the lock on")
-        wait_for(lambda: "app_lock_method" in su(f"cat {APP_DIR}/{PREFS}"), 20,
-                 "the lock kept in the app's own file")
+        try:
+            wait_for(lambda: "app_lock_method" in su(f"cat {APP_DIR}/{PREFS}"), 20, "")
+        except TimeoutError:
+            raise AssertionError("the lock was not kept in the app's own file after the phone's prompt; "
+                                 f"the file holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}")
         sh(f"am force-stop {PKG}")
         time.sleep(1)
         sh(f"am start -n {PKG}/.MainActivity")
@@ -9143,7 +9150,12 @@ def a_person_uses_the_whole_app():
     assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it"
     tap_star(row)
     key = f"1:n:{STRANGER_OUT}"
-    wait_for(lambda: key in su(f"cat {APP_DIR}/{PREFS}"), 15, f"{key} in the file after the star was tapped")
+    kept = lambda: su(f"cat {APP_DIR}/{PREFS}")
+    try:
+        wait_for(lambda: key in kept(), 15, "")
+    except TimeoutError:
+        raise AssertionError(f"the star was not kept: {key} is not in the app's file after the star was "
+                             f"tapped; the file holds: {kept()[:1200]}")
     # A look around Settings, then back: what a person does with an app they
     # have just recorded in.
     tap_until("Settings", "Back", 30, "the Settings gear")
