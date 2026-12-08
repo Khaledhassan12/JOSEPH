@@ -9334,7 +9334,10 @@ def app_lock_covers_the_app():
         except TimeoutError:
             raise AssertionError("the cover is not over Joseph when it is opened again; "
                                  f"on screen then: {_screen_words()}")
-        assert tap("Unlock"), "no Unlock on the cover"
+        # Tapped until the phone's prompt is up: a single tap on a cover that
+        # had only just been read came back with no button, a dump that
+        # failed reading as a missing one (2026-12-08, both versions).
+        tap_until("Unlock", phone_prompt_up, 20, "the Unlock button on the cover")
         answer_phone_prompt("the phone's own prompt to open Joseph")
         wait_for(lambda: not on_screen("Joseph is locked"), 20, "Joseph open after the phone's PIN")
     finally:
