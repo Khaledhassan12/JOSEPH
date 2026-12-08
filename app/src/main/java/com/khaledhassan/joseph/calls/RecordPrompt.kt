@@ -85,7 +85,7 @@ object RecordPrompt {
      *  checked (NotificationHealth). */
     fun ensureChannel(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
-        runCatching { manager.deleteNotificationChannel(LEGACY_CHANNEL_ID) }
+        manager.deleteChannelWhenSafe(LEGACY_CHANNEL_ID)
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_ID,
@@ -135,7 +135,7 @@ object RecordPrompt {
         val builder = Notification.Builder(context, CHANNEL_ID)
             .setContentTitle(Strings.get(R.string.recordthiscalldialog_record_this_call))
             .setContentText(callText(incoming, app))
-            .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+            .setSmallIcon(R.drawable.ic_notify_mic)
             .setCategory(Notification.CATEGORY_EVENT)
             // The banner otherwise vanishes after five seconds (SystemUI's
             // heads_up_notification_decay), not long enough to notice
@@ -154,8 +154,9 @@ object RecordPrompt {
                     setFullScreenIntent(fullScreen(context, incoming, ticket, app), true)
                 }
             }
-            .addAction(action(context, Strings.get(R.string.callbuttonpill_record), CallMonitorService.ACTION_RECORD_NOW, incoming, ticket))
-            .addAction(action(context, Strings.get(R.string.recordthiscalldialog_not_now), CallMonitorService.ACTION_DECLINE, incoming, ticket))
+            .addAction(action(context, Strings.get(R.string.callbuttonpill_record), R.drawable.ic_notify_mic, CallMonitorService.ACTION_RECORD_NOW, incoming, ticket))
+            // The close mark, as the app's own Not now (CallButtonPill).
+            .addAction(action(context, Strings.get(R.string.recordthiscalldialog_not_now), R.drawable.ic_notify_close, CallMonitorService.ACTION_DECLINE, incoming, ticket))
             // A tap anywhere else on it opens the question's window - which a
             // tap did by the full-screen intent alone, SystemUI's way where a
             // notification has no other (StatusBarNotificationActivityStarter),
@@ -295,7 +296,7 @@ object RecordPrompt {
 
     /** The call's own notification's Record (CallMonitorService). */
     fun keptRecord(context: Context, ticket: String): Notification.Action =
-        action(context, Strings.get(R.string.callbuttonpill_record), CallMonitorService.ACTION_RECORD_NOW, incoming = false, ticket, KEPT_RECORD_REQUEST)
+        action(context, Strings.get(R.string.callbuttonpill_record), R.drawable.ic_notify_mic, CallMonitorService.ACTION_RECORD_NOW, incoming = false, ticket, KEPT_RECORD_REQUEST)
 
     private fun mintTicket(context: Context): String = synchronized(this) {
         val ticket = hex(ByteArray(16).also { random.nextBytes(it) })
@@ -315,6 +316,7 @@ object RecordPrompt {
     private fun action(
         context: Context,
         label: String,
+        icon: Int,
         action: String,
         incoming: Boolean,
         ticket: String,
@@ -330,9 +332,6 @@ object RecordPrompt {
             intent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        // The icon as the deprecated int form made it (AOSP Notification.java).
-        return Notification.Action.Builder(
-            android.graphics.drawable.Icon.createWithResource("", android.R.drawable.ic_btn_speak_now), label, pending,
-        ).build()
+        return Notification.Action.Builder(AfterCall.actionIcon(icon), label, pending).build()
     }
 }

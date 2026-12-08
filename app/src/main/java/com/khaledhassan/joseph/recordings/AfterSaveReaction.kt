@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.CallLedger
+import com.khaledhassan.joseph.calls.MissedCallNotice
 import com.khaledhassan.joseph.calls.MissedCalls
 import com.khaledhassan.joseph.recordings.RecordingSaver.Outcome
 import com.khaledhassan.joseph.rethrowingCancellation
@@ -59,6 +60,12 @@ internal suspend fun AfterSave.react(
         null -> Unit
     }
     if (row.noteEmpty) RecordingSaver.startMillis(recfile)?.let { CallLedger.noteRecording(context, it, incoming, 0) }
+    if (row.missedCall) {
+        // Just ended at the hang-up: its call-log entry may not be written yet.
+        val tries = if (by == AfterSave.Collector.HANG_UP) RecordingSaver.IDENTIFY_TRIES else 1
+        runCatching { MissedCallNotice.post(context, recfile, tries) }.rethrowingCancellation()
+            .onFailure { Log.w(TAG, "${by.tag}: missed-call notice failed", it) }
+    }
     if (row.failing == AfterSave.Failing.COUNT) RecordingSaver.failedAgain(context, recfile, outcome as Outcome.Failed)
     return row.tell != null
 }

@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.content.pm.PackageManager
 import androidx.core.net.toUri
 import com.khaledhassan.joseph.capture.AudioCheck
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.recordings.FakeStorage
 import com.khaledhassan.joseph.recordings.RecordingStore
 import com.khaledhassan.joseph.recordings.Recordings
@@ -112,7 +113,7 @@ class NoticeOfAGoneRecordingTest {
     @Test fun aMessagesNotificationFromBeforeTheySaidWhoseGoesByItsId() {
         val name = "20261020_101010_in.ogg"
         val id = 3400 + (name.hashCode() and 0xffff)
-        val old = Notification.Builder(app, "x").setSmallIcon(android.R.drawable.ic_btn_speak_now).build()
+        val old = Notification.Builder(app, "x").setSmallIcon(R.drawable.ic_notify_mic).build()
         manager.createNotificationChannel(NotificationChannel("x", "x", NotificationManager.IMPORTANCE_LOW))
         manager.notify(id, old)
         assertEquals(1, shown())

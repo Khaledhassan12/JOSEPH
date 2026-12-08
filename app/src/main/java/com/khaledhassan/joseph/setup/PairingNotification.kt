@@ -10,6 +10,7 @@ import android.content.Intent
 import android.provider.Settings
 import android.util.Log
 import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.calls.deleteChannelWhenSafe
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.ui.PairingService
 
@@ -62,7 +63,7 @@ object PairingNotification {
      */
     fun build(context: Context, text: String? = null, withReply: Boolean = true): Notification {
         val manager = context.getSystemService(NotificationManager::class.java)
-        runCatching { manager.deleteNotificationChannel(LEGACY_CHANNEL_ID) }
+        manager.deleteChannelWhenSafe(LEGACY_CHANNEL_ID)
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_ID,
@@ -86,7 +87,7 @@ object PairingNotification {
                     text ?: Strings.get(R.string.pairingnotification_in_settings_open_wireless_debugging)
                 )
             )
-            .setSmallIcon(android.R.drawable.ic_menu_send)
+            .setSmallIcon(R.drawable.ic_notify_send)
             // The words change as the service watches the switches. Each change
             // must not re-alert, or the shade would buzz on every update.
             .setOnlyAlertOnce(true)
@@ -111,9 +112,8 @@ object PairingNotification {
             )
 
             builder.addAction(
-                // The icon as the deprecated int form made it (AOSP Notification.java).
                 Notification.Action.Builder(
-                    android.graphics.drawable.Icon.createWithResource("", android.R.drawable.ic_menu_send), Strings.get(R.string.pairingnotification_enter_code), pending,
+                    com.khaledhassan.joseph.calls.AfterCall.actionIcon(R.drawable.ic_notify_send), Strings.get(R.string.pairingnotification_enter_code), pending,
                 ).addRemoteInput(remoteInput).build()
             )
         }

@@ -28,10 +28,12 @@ import com.khaledhassan.joseph.diag.ops.ExecOp
 import com.khaledhassan.joseph.diag.ops.FinishOp
 import com.khaledhassan.joseph.diag.ops.ForgetKicksOp
 import com.khaledhassan.joseph.diag.ops.GrantListenerOp
+import com.khaledhassan.joseph.diag.ops.HangUpOp
 import com.khaledhassan.joseph.diag.ops.HideSettingsOp
 import com.khaledhassan.joseph.diag.ops.HoldSaveOp
 import com.khaledhassan.joseph.diag.ops.KeepPairedOp
 import com.khaledhassan.joseph.diag.ops.M4aHashOp
+import com.khaledhassan.joseph.diag.ops.MissedNoticeOp
 import com.khaledhassan.joseph.diag.ops.MonitorOp
 import com.khaledhassan.joseph.diag.ops.MonitorStopOp
 import com.khaledhassan.joseph.diag.ops.OldPagesOp
@@ -133,6 +135,7 @@ class SpikeReceiver : BroadcastReceiver() {
                     "exec" -> ExecOp.run(appContext, intent)
                     "answer" -> AnswerOp.run(appContext, intent)
                     "talk" -> TalkOp.run(appContext, intent)
+                    "hangup" -> HangUpOp.run(appContext, intent)
                     "selftest" -> SelfTestOp.run(appContext, intent)
                     "callreport" -> CallReportOp.run(appContext, intent)
                     "voipanswer" -> VoipAnswerOp.run(appContext, intent)
@@ -183,6 +186,7 @@ class SpikeReceiver : BroadcastReceiver() {
                     "decoderpause" -> DecoderPauseOp.run(appContext, intent)
                     "codecroom" -> CodecRoomOp.run(appContext, intent)
                     "m4ahash" -> M4aHashOp.run(appContext, intent)
+                    "missednotice" -> MissedNoticeOp.run(appContext, intent)
                     else -> report(appContext, "?", "unknown op '$op'")
                 }
             } catch (t: Throwable) {

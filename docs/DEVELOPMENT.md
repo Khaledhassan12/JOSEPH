@@ -97,9 +97,12 @@ downloads - taken from dl.google.com and checked against the `.sha256` files
 published beside them - so CI and F-Droid's builder, on Linux, find theirs. A
 new AGP brings a new aapt2: its three jars are added the same way. Javadoc
 and source jars are trusted as they are, as Gradle advises, for the IDEs that
-fetch them. Dependabot's Gradle pull requests fail their build until this is
-done on their branch: Dependabot does not write the file (dependabot-core
-issue 1996).
+fetch them. Dependabot does not write the file (dependabot-core issue 1996),
+so its Gradle pull requests cannot pass, and CI runs nothing on them
+(`build.yml`, `codeql.yml`): their versions come to main in a release of our
+own, with the file written as above, and Dependabot closes them once main
+has them. Skipped, their checks count as passed: one is never merged as it
+is.
 
 The actions in `.github/workflows`, and in `.github/actions/android-sdk`, the
 JDK and SDK setup the build, CodeQL and release workflows share, are pinned to
@@ -109,7 +112,7 @@ both.
 
 ## Tests
 
-3355 JVM tests, no device needed - 2782 for the app, 563 for the daemon and
+3416 JVM tests, no device needed - 2812 for the app, 594 for the daemon and
 10 for the ADB client:
 
     ./gradlew test
@@ -618,8 +621,15 @@ fetched after), a caller-ID name, a contact dialled without the
 country code named by the number with it (the number format, issue #71)
 and a call that the call log says was made in Ukraine named with
 Ukraine's code, the self-test, and the answering machine: a message
-taken and marked with the microphone given back, a caller who hangs
-up during the greeting, the recorder killed mid-message and the message's
+taken and marked with the microphone given back, its call missed in the
+call log with its length kept (1.16), a caller who hangs up during the
+greeting - missed in the call log too, and where nothing is kept, JemRec's
+own missed-call notification posted - its Call back, tapped in the shade,
+opening the phone app with the number, nothing dialled (`call_back`, the
+notice posted by the debug build: on 13 and later no emulator call posts
+one) - one you hang up during the greeting
+yourself, left answered with no missed-call notification
+(`greeting_hangup_by_user`), the recorder killed mid-message and the message's
 call hung up by the call's own service, its file saved as a message and the
 mute given back by the recorder started again (`message_recorder_lost`), a caller
 the rules leave out left to ring, a phone
@@ -627,7 +637,8 @@ call ringing over a messenger call left to ring (a stand-in call from
 `shellserver/probe`, built by the script if need be), a caller left to ring
 in the day after an emergency call (the pause set as the call tracker sets it;
 no emergency number is dialled), in Ask first a call taken over: the
-message kept and the rest asked about, and a test call, with the machine
+message kept, the rest asked about and the call left answered in the call
+log, and a test call, left answered there too, with the machine
 itself off, answered with its greeting on the call's voice path - not the
 mixer's, whose route is the call-screening one - and its call read in
 Telecom's list as not on Wi-Fi (the mark that names a test over Wi-Fi

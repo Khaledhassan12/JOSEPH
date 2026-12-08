@@ -14,6 +14,7 @@ import com.khaledhassan.joseph.capture.HeldWork.Companion.NOW
 import com.khaledhassan.joseph.capture.HeldWork.Companion.PERIODIC
 import com.khaledhassan.joseph.capture.HeldWork.Companion.USB_WATCH
 import com.khaledhassan.joseph.capture.RecorderKeepAlive
+import com.khaledhassan.joseph.capture.ServiceWork
 import com.khaledhassan.joseph.capture.TestPhone
 import com.khaledhassan.joseph.ui.RecorderTile
 import kotlinx.coroutines.delay
@@ -57,14 +58,27 @@ class RecorderSwitchTest {
         TestPhone.clearReviveLog(context)
         shadowOf(context).clearStartedServices()
         work = HeldWork(context)
+        serviceWork = ServiceWork.install()
     }
+
+    /** What the call services this test made still run: ended before the
+     *  next. */
+    private lateinit var serviceWork: ServiceWork
 
     /** turnInBackground's turn runs in the process's scope: done before
      *  the next test. */
     @After fun closeWorkManager() {
-        runBlocking { RecorderSwitch.turnsDone() }
-        service?.destroy()
-        work.close()
+        try {
+            serviceWork.end {
+                try {
+                    runBlocking { RecorderSwitch.turnsDone() }
+                } finally {
+                    service?.destroy()
+                }
+            }
+        } finally {
+            work.close()
+        }
     }
 
     private var service: org.robolectric.android.controller.ServiceController<CallMonitorService>? = null

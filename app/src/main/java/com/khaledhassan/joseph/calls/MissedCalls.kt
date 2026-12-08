@@ -12,6 +12,9 @@ import com.khaledhassan.joseph.capture.AfterCallReceiver
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.stampAt
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 
 /**
@@ -166,7 +169,7 @@ internal object MissedCalls {
             .setVisibility(Notification.VISIBILITY_PRIVATE)
             .setPublicVersion(
                 Notification.Builder(context, AfterCall.PROBLEM_CHANNEL_ID)
-                    .setSmallIcon(android.R.drawable.stat_notify_error)
+                    .setSmallIcon(R.drawable.ic_notify_warning)
                     .setContentTitle(title)
                     .build(),
             )

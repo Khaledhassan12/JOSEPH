@@ -17,6 +17,7 @@ import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.answering.Greeting
 import com.khaledhassan.joseph.applock.LockMethod
 import com.khaledhassan.joseph.calls.CallRules
+import com.khaledhassan.joseph.calls.MissedCallNotice
 import com.khaledhassan.joseph.calls.MissedCalls
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.capture.CaptureDaemon
@@ -375,10 +376,15 @@ class MainViewModel @JvmOverloads constructor(
                 // where it knows. Its own narrowing, the Recordings tab's left
                 // as it was: a Kept or a search there hid the very calls the
                 // notification named (review round 9).
+                // "Missed call"'s tap (MissedCallNotice): the Calls tab, not
+                // narrowed, the calls not recorded left up, unread - its call
+                // was the answering machine's, not one of them (1.16's
+                // review).
                 DeepLink.Kind.CALLS -> {
-                    MissedCalls.dismiss(app)
+                    val notRecorded = link.name != MissedCallNotice.LINK
+                    if (notRecorded) MissedCalls.dismiss(app)
                     _state.update {
-                        it.copy(screen = Screen.HOME, selecting = false, selected = emptySet(), callsNarrowing = CallsNarrowing(notRecorded = true))
+                        it.copy(screen = Screen.HOME, selecting = false, selected = emptySet(), callsNarrowing = CallsNarrowing(notRecorded = notRecorded))
                     }
                     showTab(HomeTab.CALLS)
                 }

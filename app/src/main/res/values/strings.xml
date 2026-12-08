@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyDashes,TypographyEllipsis,TypographyQuotes">
+    <string name="aftercall_earlier_messages">Earlier messages</string>
+    <string name="aftercall_messages_from_before">Messages from before this version, until they are dismissed</string>
+    <string name="aftercall_missed_calls">Missed calls</string>
+    <string name="aftercall_missed_calls_description">A call the answering machine took, where the caller hung up during the greeting</string>
     <string name="app_name">Joseph</string>
     <!-- The notification channel of a recording playing in the background. -->
+    <string name="missedcallnotice_call_back">Call back</string>
+    <string name="missedcallnotice_text">Hung up during the greeting. No message.</string>
+    <string name="missedcallnotice_title">Missed call</string>
+    <string name="missedcallnotice_title_from">Missed call from %1$s</string>
     <string name="playback_channel">Playing a recording</string>
 
     <!-- actions -->
@@ -333,6 +341,7 @@
     <string name="callrows_recording_was_off">Recording was off</string>
     <string name="callrows_too_short">Too short</string>
     <string name="callrows_voicemail">Voicemail</string>
+    <string name="callrows_you_hung_up_at_the_greeting">You hung up at the greeting</string>
 
     <!-- callrules -->
     <string name="callrules_unnamed_contact">Unnamed contact</string>

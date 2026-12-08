@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.provider.Settings
 import com.khaledhassan.joseph.setup.PairingNotification
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.startCommand
 import com.khaledhassan.joseph.system.GlobalSettings
 import kotlinx.coroutines.CompletableDeferred
@@ -164,7 +165,7 @@ class PairingServiceTest {
     @Test fun theCodeFieldKeepsItsIcon() {
         PairingNotification.show(app)
         val field = card()!!.actions.single { it.remoteInputs.orEmpty().isNotEmpty() }
-        assertEquals(android.R.drawable.ic_menu_send, field.getIcon().resId)
+        assertEquals(R.drawable.ic_notify_send, field.getIcon().resId)
         assertEquals("", field.getIcon().resPackage)
     }
 

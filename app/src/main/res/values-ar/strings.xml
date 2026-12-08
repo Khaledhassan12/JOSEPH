@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyDashes,TypographyEllipsis,TypographyQuotes">
+    <string name="aftercall_earlier_messages">رسايل أقدم</string>
+    <string name="aftercall_messages_from_before">رسايل من قبل التحديث ده، لحد ما تتقفل</string>
+    <string name="aftercall_missed_calls">مكالمات فائتة</string>
+    <string name="aftercall_missed_calls_description">مكالمة رد عليها الرد الآلي والمتصل قفل أثناء الترحيب</string>
     <string name="app_name">Joseph</string>
+    <string name="missedcallnotice_call_back">اتصل تاني</string>
+    <string name="missedcallnotice_text">قفل أثناء الترحيب. مفيش رسالة.</string>
+    <string name="missedcallnotice_title">مكالمة فائتة</string>
+    <string name="missedcallnotice_title_from">مكالمة فائتة من %1$s</string>
     <string name="playback_channel">تشغيل تسجيل</string>
 
     <!-- actions -->
@@ -332,6 +340,7 @@
     <string name="callrows_recording_was_off">التسجيل كان مقفول</string>
     <string name="callrows_too_short">قصيرة أوي</string>
     <string name="callrows_voicemail">بريد صوتي</string>
+    <string name="callrows_you_hung_up_at_the_greeting">أنت قفلت عند الترحيب</string>
 
     <!-- callrules -->
     <string name="callrules_unnamed_contact">جهة اتصال من غير اسم</string>

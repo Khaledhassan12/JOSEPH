@@ -82,8 +82,17 @@ internal object AfterCall {
     private const val LEGACY_CHANNEL_ID = "jemrec.aftercall.v1"
     const val PROBLEM_CHANNEL_ID = "jemrec.problem.v1"
     /** Messages the answering machine took: news, so a sound, and one
-     *  notification each - two left while away must not replace each other. */
-    private const val MESSAGE_CHANNEL_ID = "jemrec.messages.v1"
+     *  notification each - two left while away must not replace each other.
+     *  v2 (1.16): the light on, which Android sets only as a channel is made
+     *  (NotificationChannel.enableLights); v1 kept while a message is left on
+     *  it (retireOldMessages). */
+    private const val MESSAGE_CHANNEL_ID = "jemrec.messages.v2"
+    private const val OLD_MESSAGE_CHANNEL_ID = "jemrec.messages.v1"
+
+    /** A call the answering machine took, the caller gone during the
+     *  greeting (MissedCallNotice): as a dialer's missed calls, a sound and
+     *  the light. */
+    const val MISSED_CHANNEL_ID = "jemrec.missedcalls.v1"
     private const val NOTIFICATION_ID = 33
     private const val MESSAGE_ID_BASE = 3400
 
@@ -433,7 +442,7 @@ internal object AfterCall {
         val inParts = if (call.parts.size > 1) Strings.get(R.string.aftercall_in_parts, call.parts.size) else ""
         val channel = channelFor(call)
         val builder = Notification.Builder(context, channel)
-            .setSmallIcon(if (problem) android.R.drawable.stat_notify_error else android.R.drawable.ic_btn_speak_now)
+            .setSmallIcon(if (problem) R.drawable.ic_notify_warning else R.drawable.ic_notify_mic)
             .setWhen(call.startMillis)
             .setShowWhen(true)
             .setContentIntent(open(context, DeepLink.Kind.PLAY, call.name, request = 0))
@@ -448,7 +457,7 @@ internal object AfterCall {
             .setVisibility(Notification.VISIBILITY_PRIVATE)
             .setPublicVersion(
                 Notification.Builder(context, channel)
-                    .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+                    .setSmallIcon(R.drawable.ic_notify_mic)
                     .setContentTitle(
                         when {
                             problem -> Strings.get(R.string.aftercall_a_call_recording_needs_a)
@@ -474,9 +483,9 @@ internal object AfterCall {
                 builder.setContentTitle(call.caller?.let { Strings.get(R.string.aftercall_message_from, it) } ?: Strings.get(R.string.aftercall_new_message))
                     .setContentText(text)
                     .setStyle(Notification.BigTextStyle().bigText(text))
-                    .addAction(action(Strings.get(R.string.recordingrows_play), open(context, DeepLink.Kind.PLAY, call.name, request = 1)))
-                    .addAction(action(Strings.get(R.string.recordingrows_share), open(context, DeepLink.Kind.SHARE, call.name, request = 2)))
-                    .addAction(action(Strings.get(R.string.home_delete), receiver(context, ACTION_DELETE_ASK, call), unlocked = true))
+                    .addAction(action(Strings.get(R.string.recordingrows_play), R.drawable.ic_notify_play, open(context, DeepLink.Kind.PLAY, call.name, request = 1)))
+                    .addAction(action(Strings.get(R.string.recordingrows_share), R.drawable.ic_notify_share, open(context, DeepLink.Kind.SHARE, call.name, request = 2)))
+                    .addAction(action(Strings.get(R.string.home_delete), R.drawable.ic_notify_delete, receiver(context, ACTION_DELETE_ASK, call), unlocked = true))
             }
             // The early end first: what went wrong, and the one to act on -
             // a short remnant's silence is no sign of a muted phone.
@@ -492,9 +501,9 @@ internal object AfterCall {
                     // review round 1, #6; "Update a notification",
                     // developer.android.com).
                     .silenced(EARLY_GROUP)
-                    .addAction(action(Strings.get(R.string.recordingrows_play), open(context, DeepLink.Kind.PLAY, call.name, request = 1)))
-                if (call.parts.isEmpty()) builder.addAction(action(Strings.get(R.string.recordingrows_share), open(context, DeepLink.Kind.SHARE, call.name, request = 2)))
-                builder.addAction(action(Strings.get(R.string.home_delete), receiver(context, ACTION_DELETE_ASK, call), unlocked = true))
+                    .addAction(action(Strings.get(R.string.recordingrows_play), R.drawable.ic_notify_play, open(context, DeepLink.Kind.PLAY, call.name, request = 1)))
+                if (call.parts.isEmpty()) builder.addAction(action(Strings.get(R.string.recordingrows_share), R.drawable.ic_notify_share, open(context, DeepLink.Kind.SHARE, call.name, request = 2)))
+                builder.addAction(action(Strings.get(R.string.home_delete), R.drawable.ic_notify_delete, receiver(context, ACTION_DELETE_ASK, call), unlocked = true))
             }
             problem -> {
                 // What brought the sound back on some phones (#145; BCR #214
@@ -517,9 +526,9 @@ internal object AfterCall {
                 builder.setContentTitle(Strings.get(R.string.aftercall_last_call_recorded_but_silent))
                     .setContentText(text)
                     .setStyle(Notification.BigTextStyle().bigText(text))
-                    .addAction(action(Strings.get(R.string.recordingrows_play), open(context, DeepLink.Kind.PLAY, call.name, request = 1)))
-                    .addAction(action(Strings.get(R.string.settings_self_test), open(context, DeepLink.Kind.SELF_TEST, null, request = 3)))
-                    .addAction(action(Strings.get(R.string.home_delete), receiver(context, ACTION_DELETE_ASK, call), unlocked = true))
+                    .addAction(action(Strings.get(R.string.recordingrows_play), R.drawable.ic_notify_play, open(context, DeepLink.Kind.PLAY, call.name, request = 1)))
+                    .addAction(action(Strings.get(R.string.settings_self_test), R.drawable.ic_notify_build, open(context, DeepLink.Kind.SELF_TEST, null, request = 3)))
+                    .addAction(action(Strings.get(R.string.home_delete), R.drawable.ic_notify_delete, receiver(context, ACTION_DELETE_ASK, call), unlocked = true))
             }
             else -> {
                 val gap = Math.round(call.between)
@@ -532,9 +541,9 @@ internal object AfterCall {
                 // Whole when expanded: Android cuts the text to one line, and
                 // the parts' clause was past it (review round 2 of 1.4).
                 if (call.parts.isNotEmpty()) builder.setStyle(Notification.BigTextStyle().bigText(text))
-                builder.addAction(action(Strings.get(R.string.recordingrows_play), open(context, DeepLink.Kind.PLAY, call.name, request = 1)))
-                if (call.parts.isEmpty()) builder.addAction(action(Strings.get(R.string.recordingrows_share), open(context, DeepLink.Kind.SHARE, call.name, request = 2)))
-                builder.addAction(action(Strings.get(R.string.home_delete), receiver(context, ACTION_DELETE_ASK, call), unlocked = true))
+                builder.addAction(action(Strings.get(R.string.recordingrows_play), R.drawable.ic_notify_play, open(context, DeepLink.Kind.PLAY, call.name, request = 1)))
+                if (call.parts.isEmpty()) builder.addAction(action(Strings.get(R.string.recordingrows_share), R.drawable.ic_notify_share, open(context, DeepLink.Kind.SHARE, call.name, request = 2)))
+                builder.addAction(action(Strings.get(R.string.home_delete), R.drawable.ic_notify_delete, receiver(context, ACTION_DELETE_ASK, call), unlocked = true))
             }
         }
         post(context, builder.build(), idFor(call))
@@ -584,7 +593,7 @@ internal object AfterCall {
 
     /** When the call a notice is about began, on the clock since boot
      *  ([sinceBoot]): see [newerShown]. */
-    private const val EXTRA_CALL_AT = "com.jemcik.jemrec.aftercall.CALL_SINCE_BOOT"
+    private const val EXTRA_CALL_AT = "com.khaledhassan.joseph.aftercall.CALL_SINCE_BOOT"
 
     private fun recordingOf(call: Call) = recordingTag(call.name, call.startMillis)
 
@@ -643,7 +652,7 @@ internal object AfterCall {
             else -> Strings.get(R.string.aftercall_delete_all_parts_of_this, call.parts.size, Trash.DAYS)
         }
         val notification = Notification.Builder(context, channelFor(call))
-            .setSmallIcon(android.R.drawable.ic_menu_delete)
+            .setSmallIcon(R.drawable.ic_notify_delete)
             .setContentTitle(call.caller ?: if (call.incoming) Strings.get(R.string.aftercall_incoming_call) else Strings.get(R.string.aftercall_outgoing_call))
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
@@ -658,8 +667,8 @@ internal object AfterCall {
             // setAuthenticationRequired, Android 12): a broadcast runs from the
             // lock screen otherwise, and two taps there - by whoever holds the
             // locked phone - put the call in the trash.
-            .addAction(action(Strings.get(R.string.home_delete), receiver(context, ACTION_DELETE_CONFIRM, call), unlocked = true))
-            .addAction(action(Strings.get(R.string.aftercall_keep), receiver(context, ACTION_DELETE_CANCEL, call)))
+            .addAction(action(Strings.get(R.string.home_delete), R.drawable.ic_notify_delete, receiver(context, ACTION_DELETE_CONFIRM, call), unlocked = true))
+            .addAction(action(Strings.get(R.string.aftercall_keep), R.drawable.ic_notify_close, receiver(context, ACTION_DELETE_CANCEL, call)))
             .build()
         post(context, notification, idFor(call))
     }
@@ -715,7 +724,7 @@ internal object AfterCall {
         post(
             context,
             Notification.Builder(context, channelFor(call))
-                .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+                .setSmallIcon(R.drawable.ic_notify_mic)
                 .setContentTitle(Strings.get(R.string.settings_joseph))
                 .setContentText(text)
                 .addExtras(recordingOf(call))
@@ -745,8 +754,18 @@ internal object AfterCall {
         return if (total < 60) Strings.get(R.string.aftercall_short_seconds, total) else minutesSeconds(total)
     }
 
-    private fun action(label: String, intent: PendingIntent, unlocked: Boolean = false): Notification.Action =
-        Notification.Action.Builder(null as Icon?, label, intent).setAuthenticationRequired(unlocked).build()
+    /**
+     * A notification action's icon, as the deprecated int form of
+     * Notification.Action.Builder made it (AOSP Notification.java): the
+     * posting app's own drawable. Android 7 and later show actions without
+     * their icons, but Wear OS draws them, so every action of JemRec's carries
+     * one ("your app must still provide an icon": developer.android.com, the
+     * notifications design guide, read 2026-12-06).
+     */
+    internal fun actionIcon(id: Int): Icon = Icon.createWithResource("", id)
+
+    private fun action(label: String, icon: Int, intent: PendingIntent, unlocked: Boolean = false): Notification.Action =
+        Notification.Action.Builder(actionIcon(icon), label, intent).setAuthenticationRequired(unlocked).build()
 
     /**
      * A notification on the "Recording problems" channel, in the shape every
@@ -783,13 +802,14 @@ internal object AfterCall {
             // What it is, for Do Not Disturb and the shade's order: "an error
             // in background operation" (Notification.CATEGORY_ERROR).
             .setCategory(Notification.CATEGORY_ERROR)
-            .setSmallIcon(android.R.drawable.stat_notify_error)
+            .setSmallIcon(R.drawable.ic_notify_warning)
             .setContentTitle(title)
             .setContentText(collapsed)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(open)
             .setAutoCancel(true)
-        if (button != null) builder.addAction(action(button.first, button.second))
+        // The wrench, as the app's Diagnostics: whatever the fix offered.
+        if (button != null) builder.addAction(action(button.first, R.drawable.ic_notify_build, button.second))
         return builder
     }
 
@@ -957,9 +977,13 @@ internal object AfterCall {
 
     private const val REQUEST_BASE = 3300
 
+    /** Synchronized: the app's start and the recorder's service both make
+     *  them, and one deleting the old Messages channel between the other's
+     *  look and its rename would bring it back (1.16's review). */
+    @Synchronized
     fun ensureChannels(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
-        runCatching { manager.deleteNotificationChannel(LEGACY_CHANNEL_ID) }
+        manager.deleteChannelWhenSafe(LEGACY_CHANNEL_ID)
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_ID, Strings.get(R.string.aftercall_after_a_call), NotificationManager.IMPORTANCE_DEFAULT).apply {
                 description = Strings.get(R.string.aftercall_the_recording_of_the_call)
@@ -970,9 +994,20 @@ internal object AfterCall {
                 setShowBadge(false)
             },
         )
+        val old = runCatching { manager.getNotificationChannel(OLD_MESSAGE_CHANNEL_ID) }.getOrNull()
+        messageChannelToMake(runCatching { manager.getNotificationChannel(MESSAGE_CHANNEL_ID) }.getOrNull(), old)
+            ?.let { manager.createNotificationChannel(it) }
+        if (old != null) retireOldMessages(context, manager, old)
         manager.createNotificationChannel(
             NotificationChannel(MESSAGE_CHANNEL_ID, Strings.get(R.string.listchips_messages), NotificationManager.IMPORTANCE_DEFAULT).apply {
                 description = Strings.get(R.string.aftercall_a_message_the_answering_machine)
+                enableLights(true)
+            },
+        )
+        manager.createNotificationChannel(
+            NotificationChannel(MISSED_CHANNEL_ID, Strings.get(R.string.aftercall_missed_calls), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = Strings.get(R.string.aftercall_missed_calls_description)
+                enableLights(true)
             },
         )
         // The same channel CallMonitorService creates for "Call not recorded":
@@ -983,4 +1018,66 @@ internal object AfterCall {
             },
         )
     }
+
+    /**
+     * The Messages channel to make: none while [existing] is there. Made
+     * again, its importance would be the default's, and Android lowers an
+     * app's channel to what it asks while the user has changed nothing on it
+     * (AOSP PreferencesHelper.createNotificationChannel: userLockedFields 0)
+     * - one taken over from the old channel as urgent, back to default.
+     * Tested here, as well as through ensureChannels.
+     */
+    internal fun messageChannelToMake(existing: NotificationChannel?, old: NotificationChannel?): NotificationChannel? =
+        if (existing != null) null else messageChannel(old)
+
+    /** The Messages channel, with the light on - and, from [old], what the
+     *  user chose for it: how it alerts, its sound, vibration and badge.
+     *  Not its lock screen or Do Not Disturb override: only the system sets
+     *  those (NotificationChannel.setLockscreenVisibility, setBypassDnd),
+     *  and a new channel starts from Android's. Only a channel not made yet
+     *  takes any of it. */
+    private fun messageChannel(old: NotificationChannel?): NotificationChannel =
+        NotificationChannel(MESSAGE_CHANNEL_ID, Strings.get(R.string.listchips_messages), old?.importance ?: NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = Strings.get(R.string.aftercall_a_message_the_answering_machine)
+            enableLights(true)
+            if (old != null) {
+                setSound(old.sound, old.audioAttributes)
+                enableVibration(old.shouldVibrate())
+                old.vibrationPattern?.let { vibrationPattern = it }
+                setShowBadge(old.canShowBadge())
+            }
+        }
+
+    /**
+     * The old Messages channel, deleted at a quiet moment: no message left on
+     * it, up or snoozed, and nothing else of JemRec's that could be snoozed
+     * (deleteChannelWhenSafe), as deleting a channel cancels its
+     * notifications and every snoozed one of the app's (AOSP
+     * NotificationManagerService.deleteNotificationChannel ->
+     * cancelAllNotificationsInt). Its messages are not moved over to the new
+     * one: posted again there, each would alert a second time - an update
+     * alerts again, and the delete, which does not wait the 200 ms a post
+     * waits where a notification assistant runs and cancels by channel, can
+     * take the old one down first, so that the new post is a new
+     * notification (DELAY_FOR_ASSISTANT_TIME, cancelAllNotificationsByListLocked;
+     * read 2026-12-06, 1.16's reviews). Until then it stands beside the new
+     * one in Android's settings, named apart (review round 2: two named
+     * "Messages").
+     */
+    private fun retireOldMessages(context: Context, manager: NotificationManager, old: NotificationChannel) {
+        val name = Strings.get(R.string.aftercall_earlier_messages)
+        manager.deleteChannelWhenSafe(OLD_MESSAGE_CHANNEL_ID)
+        if (runCatching { manager.getNotificationChannel(OLD_MESSAGE_CHANNEL_ID) }.getOrNull() == null) return
+        // Its own importance: asked lower, Android would lower it.
+        if (old.name != name) {
+            runCatching {
+                manager.createNotificationChannel(
+                    NotificationChannel(OLD_MESSAGE_CHANNEL_ID, name, old.importance).apply {
+                        description = Strings.get(R.string.aftercall_messages_from_before)
+                    },
+                )
+            }
+        }
+    }
+
 }

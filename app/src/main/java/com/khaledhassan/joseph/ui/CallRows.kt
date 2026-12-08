@@ -111,7 +111,7 @@ private fun Outcome(call: CallHistory.Call, style: TextStyle, tint: Color) {
 private fun outcomeMark(call: CallHistory.Call): ImageVector? = when (call.status) {
     Status.NOT_RECORDED, Status.GREETING_FAILED -> Icons.Filled.Warning
     Status.SKIPPED, Status.TOO_SHORT, Status.RECORDING_OFF, Status.ASK_FIRST, Status.NO_RECORDING -> CallIcons.NotRecorded
-    Status.GREETING_HANGUP, Status.TEST_CALL -> messageIcon
+    Status.GREETING_HANGUP, Status.HUNG_UP_BY_YOU, Status.TEST_CALL -> messageIcon
     Status.IN_TRASH, Status.DELETED -> Icons.Filled.Delete
     Status.RECORDED, Status.PENDING, Status.NOT_CONNECTED -> null
 }
@@ -126,6 +126,12 @@ internal fun outcomeWords(call: CallHistory.Call): String =
 private fun statusWords(call: CallHistory.Call): String = when (call.status) {
     Status.RECORDED -> ""
     Status.GREETING_HANGUP -> Strings.get(R.string.callrows_hung_up_during_the_greeting)
+    // The caller's, beside it, is missed in the call log and drawn so: the
+    // words say who, or two rows read the same with two arrows (the Honor,
+    // 2026-12-06). As long as the caller's: "You hung up during the
+    // greeting" was cut short in Deck and Multitrack on the Honor's 359 dp
+    // (the user chose these words, 2026-12-06).
+    Status.HUNG_UP_BY_YOU -> Strings.get(R.string.callrows_you_hung_up_at_the_greeting)
     Status.GREETING_FAILED -> Strings.get(R.string.callrows_greeting_could_not_play)
     Status.TEST_CALL -> Strings.get(R.string.callrows_answering_machine_test)
     Status.IN_TRASH -> Strings.get(R.string.callrows_in_recently_deleted)
