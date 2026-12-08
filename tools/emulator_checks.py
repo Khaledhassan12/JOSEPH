@@ -9178,6 +9178,12 @@ TAGS = {
              "recently_deleted_folder", "folder_lost", "killed_mid_save", "reinstall", "early_end", "power_cut"),
     "screens": ("looks", "one_window", "search_field", "process_death", "notifications_off", "newest_version",
                 "new_messengers", "pairing_card", "app_lock_covers_the_app"),
+    # The Settings screen alone: the checks that open it (open_settings_row, or
+    # a tap on its row), not every check that looks at a screen. A change to
+    # it ran the screens' checks before, which open the list and the deck and
+    # pass with Settings broken.
+    "settings": ("one_window", "process_death", "new_messengers", "newest_version", "port_opened_elsewhere",
+                 "app_lock_covers_the_app"),
 }
 # Where Android's versions differ under the code: a change to it is checked
 # in depth and in breadth.
@@ -9399,6 +9405,21 @@ FILE_TAGS = [
     # Joseph's own: the language choice and the in-app update.
     (_A + "language/*", ("screens",)),
     (_A + "update/*", ("screens", "revive")),
+    # The screens a person opens, one entry each, naming the checks that reach
+    # it: a screen with no entry of its own took the catch-all below - the
+    # screens' checks, which open the list and the deck - and a new screen
+    # could ship with nothing that ever opened it.
+    # tools/tests/test_emulator_coverage.py holds every *Screen.kt, sheet and
+    # dialog to an entry here that is not the catch-all.
+    (_A + "ui/SettingsScreen.kt", ("settings",)),
+    (_A + "ui/CallsScreen.kt", ("screens",)),
+    (_A + "ui/HomeScreen.kt", ("screens", "play")),
+    (_A + "ui/MainScreen.kt", ("screens",)),
+    (_A + "ui/ThemeScreen.kt", ("screens",)),
+    (_A + "ui/LanguageSheet.kt", ("screens",)),
+    (_A + "ui/MergeSheets.kt", ("save", "screens")),
+    (_A + "ui/ShareSheets.kt", ("save", "screens")),
+    (_A + "ui/UpdateSheet.kt", ("screens",)),
     (_A + "ui/*", ("screens",)),
     # The app lock: the switch in Settings, the sheet that takes the phone's
     # own protection, and the cover over the app. What the user sees, and what

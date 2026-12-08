@@ -327,6 +327,26 @@ together: for a 1.13.1-sized call-path change, about 49 minutes in all,
 worked out from the run of 2026-11-30's times; about 62 under the rule
 before.
 
+The gate runs that pick without a person typing it
+(`.github/workflows/emulator.yml`): on every push to main and every pull
+request, on the Android 12 and 17 AVDs; every check on all six weekly and by
+hand. It reports on its runs and blocks once it has run green there
+(2026-12-08). **Every new feature or change goes through it before a
+release.** A new screen comes with an entry in `FILE_TAGS` naming the checks
+that open it, and `tools/tests/test_emulator_coverage.py` fails until it has
+one: the catch-all `ui/*` takes the screens' checks, which open the list and
+the deck, and a new screen would otherwise ship with nothing that ever opened
+it. A check that fails says so in its own words - the feature and the screen,
+not a check id.
+
+What a run leaves: each AVD's record (`<avd>.json`) and the run's
+(`summary.json`), which name every failed check with its version and its own
+first line, and every check that needed a second try; a failed try's screen as
+a picture and as words beside its logcat and radio lines; and every check
+under its own clock - twenty minutes, then it fails by name, where before a
+hung check held the run until the AVD's timer killed it and nothing of it
+reached the summary or the history.
+
 `--core` runs the core checks alone, `--full` every check on all six - the
 weekly run, started by the session whose summary says it is due (7 days, or
 5 releases, since the last on every version), once that session's own checks
@@ -344,7 +364,7 @@ The script's own decisions are tested off any emulator, in CI too:
 
     python3 -m unittest discover -s tools/tests
 
-Those 151 tests cover the picks it would have made for releases on main (1.10
+Those 211 tests cover the picks it would have made for releases on main (1.10
 on two AVDs, 1.13.1 in depth and breadth, 1.3 and 1.12 everything), what
 each Android version runs, the version-specific checks against the checks'
 own code, each covered check's coverers reaching what it calls, every

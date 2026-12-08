@@ -145,13 +145,15 @@ def release(sha):
 class Picks(unittest.TestCase):
     """What the tiers would have taken for releases that are on main."""
 
-    def test_a_settings_line_takes_the_screens_on_two_avds(self):
+    def test_a_settings_change_takes_the_settings_checks_on_two_avds(self):
         files, version_only, script = release("5935f07")  # 1.10: Settings, and its new check
         names, four, _ = ec.pick(files, version_only, script)
         self.assertFalse(four)
         self.assertIn("port_opened_elsewhere", script)
-        # Checks of that release since cut or merged are no checks now.
-        self.assertEqual(set(names), set(ec.CORE) | set(ec.TAGS["screens"]) | script & set(NAMES))
+        # The Settings screen has its own tag now (2026-12-08): the checks that
+        # open it, not the screens' checks, which open the list and the deck
+        # and pass with Settings broken.
+        self.assertEqual(set(names), set(ec.CORE) | set(ec.TAGS["settings"]) | script & set(NAMES))
 
     def test_a_new_check_and_a_changed_one_are_taken_with_what_uses_them(self):
         files, _, script = release("46acb30")  # 1.13.1: side_capture changed
