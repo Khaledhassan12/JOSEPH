@@ -181,19 +181,22 @@ jobs:
           while :; do
             runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=push&per_page=100" \
               --jq '[.workflow_runs[] | {status: .status, conclusion: .conclusion}]' 2>/dev/null || echo '[]')
-            count=$(echo "$runs" | jq 'length')
+            count=$(printf '%s' "$runs" | jq 'length')
             if [ "$count" -eq 0 ]; then
               if [ "$waited" -ge 300 ]; then
                 echo "No emulator run on $SHA: nothing ran, and a check that never ran blocks no release."
                 exit 0
               fi
             else
-              echo "emulator on $SHA: $(echo "$runs" | jq -r '[.[] | "\(.status)/\(.conclusion)"] | join(", ")')"
-              if [ "$(echo "$runs" | jq '[.[] | select(.status == "completed" and .conclusion != "success")] | length')" -ne 0 ]; then
-                echo "::error::an emulator run on $SHA ended $(echo "$runs" | jq -r '[.[] | select(.status == "completed" and .conclusion != "success") | .conclusion] | join(", ")): not released."
+              said=$(printf '%s' "$runs" | jq -r 'map(.status + "/" + .conclusion) | join(", ")')
+              echo "emulator on $SHA: $said"
+              bad=$(printf '%s' "$runs" | jq -r 'map(select(.status == "completed" and .conclusion != "success") | .conclusion) | join(", ")')
+              if [ -n "$bad" ]; then
+                echo "::error::an emulator run on $SHA ended $bad: not released."
                 exit 1
               fi
-              if [ "$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')" -eq 0 ]; then
+              running=$(printf '%s' "$runs" | jq 'map(select(.status != "completed")) | length')
+              if [ "$running" -eq 0 ]; then
                 echo "The emulator run on $SHA passed."
                 exit 0
               fi
