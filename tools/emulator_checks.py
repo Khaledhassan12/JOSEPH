@@ -5649,6 +5649,37 @@ def newest_version():
     return f"JemRec version {version}; the Check Updates sheet answered"
 
 
+def the_developer():
+    """Settings' The Developer row, and the page behind it: his name and the
+    version on the phone at the top, the numbers Joseph works out from the
+    recordings it holds (or that it has none yet), the two week charts when
+    there are numbers to draw, what it is built with, where to find him, the
+    newest versions' own notes read out of the assets the build ships, and
+    the credit line - read from the top to the bottom, then left by Back.
+
+    Nothing on the page is typed in twice: the version is the package's, and
+    the notes are the release notes themselves, so a note that failed to ship
+    leaves the section empty and this check says so."""
+    version = re.search(r"versionName=(\S+)", sh(f"dumpsys package {PKG}")).group(1)
+    open_settings_row("The Developer", lambda: "Kha Led Hassan" in ui(), "The Developer page")
+    assert f"Version {version}" in ui(), f"the version on the phone, {version}, is not on the page"
+    scroll_to("What Joseph has recorded")
+    assert on_screen("Nothing recorded yet") or on_screen("Recordings"), \
+        "the numbers Joseph counts about itself are not on the page"
+    if not on_screen("Nothing recorded yet"):
+        # The charts are drawn from those numbers, and a phone with none has
+        # the sentence above instead of an empty drawing.
+        scroll_to("Talk time, week by week")
+    scroll_to("What it is built with")
+    scroll_to("Find him")
+    scroll_to("Version history")
+    scroll_to("Thankfully The Developers")
+    assert "TAJ AI ASSISTANT" in ui(), "the credit line is not complete"
+    sh("input keyevent KEYCODE_BACK")
+    wait_for(lambda: on_screen("The Developer"), 10, "Settings behind the page")
+    return f"The Developer page at {version}, from Settings to the credit line"
+
+
 def allow_this_wifi():
     """The header's Tap to allow this Wi-Fi, end to end, as 0.25.1 rewrote it:
     on a Wi-Fi Android has not allowed, with the recorder down and port 5555
@@ -9392,7 +9423,7 @@ CHECKS = [ringing, ringing_gap, unanswered, incoming, rules, succession, caller_
           usb_default_lock, ask_button,
           refused_grant,
           listener_grant, keep_paired, pairing_card,
-          new_messengers, newest_version, opus_valid, notifications_off, folder_lost,
+          new_messengers, newest_version, the_developer, opus_valid, notifications_off, folder_lost,
           killed_mid_save, power_cut, early_end, doze,
           # Late, these three: they turn the emulator's Wi-Fi off and on, and
           # a simulated Wi-Fi that does not come back would fail every check
@@ -9497,7 +9528,7 @@ TAGS = {
     # it ran the screens' checks before, which open the list and the deck and
     # pass with Settings broken.
     "settings": ("one_window", "process_death", "new_messengers", "newest_version", "port_opened_elsewhere",
-                 "app_lock_covers_the_app"),
+                 "app_lock_covers_the_app", "the_developer"),
 }
 # Where Android's versions differ under the code: a change to it is checked
 # in depth and in breadth.
@@ -9726,6 +9757,9 @@ FILE_TAGS = [
     # tools/tests/test_emulator_coverage.py holds every *Screen.kt, sheet and
     # dialog to an entry here that is not the catch-all.
     (_A + "ui/SettingsScreen.kt", ("settings",)),
+    # The page the row above opens: the settings checks are the ones that open
+    # it, the_developer through that row.
+    (_A + "ui/DeveloperScreen.kt", ("settings",)),
     (_A + "ui/CallsScreen.kt", ("screens",)),
     (_A + "ui/HomeScreen.kt", ("screens", "play")),
     (_A + "ui/MainScreen.kt", ("screens",)),
