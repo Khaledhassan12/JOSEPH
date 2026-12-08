@@ -339,6 +339,7 @@ import fnmatch
 import gzip
 import hashlib
 import html
+import json
 import os
 import random
 import re
@@ -10420,6 +10421,23 @@ def keep_evidence(name, attempt, error):
         # failed read's message (DumpFailed) says only that it failed (review
         # round 24).
         out.write("\n== where it failed\n" + "".join(traceback.format_exception(type(error), error, error.__traceback__)))
+        out.write("\n== the screen, as words\n")
+        try:
+            out.write(ui() + "\n")
+        except Exception as e:  # noqa: BLE001 - the picture below still there
+            out.write(f"(not read: {e})\n")
+        out.write("\n== the screen, as a picture\n")
+        shot = os.path.join(RUN_DIR, f"{avd or home_serial}-{name}-{attempt}.png")
+        try:
+            png = adb("exec-out", "screencap -p", text=False, timeout=30)
+            if png[:4] == b"\x89PNG":
+                with open(shot, "wb") as image:
+                    image.write(png)
+                out.write(os.path.relpath(shot, ROOT) + "\n")
+            else:
+                out.write(f"(not a picture: {png[:40]!r})\n")
+        except Exception as e:  # noqa: BLE001 - adb gone: the words above stand
+            out.write(f"(not taken: {e})\n")
         out.write("\n== logcat and radio since it began\n")
         out.write("\n".join(merged) + "\n")
         if adb_answers():
@@ -11012,8 +11030,55 @@ def check_avds(runs, apk, wipe=False):
         print(f"{name:20} {summary or f'no count (exit {code})'}   {minutes:.0f} min"
               + (f"   ({parts[name]})" if parts[name] else ""))
     print(f"logs: {os.path.relpath(folder, ROOT)}/")
+    keep_the_summary(folder, names)
     say_if_full_run_due()
     return 0 if all(results.get(n, (1,))[0] == 0 for n in names) else 1
+
+
+def keep_the_summary(folder, names):
+    """Every AVD's own record (keep_run_record) joined into the run's
+    (summary.json), and said as a table at the end: which check failed on
+    which version and why, in one place - a run of two versions printed its
+    failures an AVD's log apart, and a check that failed on both read as two
+    separate lines of two logs. And which checks needed a second try: a check
+    that passes its rerun says nothing of one that fails its first try run
+    after run (remember)."""
+    records = []
+    for name in names:
+        try:
+            with open(os.path.join(folder, f"{name}.json")) as kept:
+                records.append(json.load(kept))
+        except (OSError, ValueError):
+            continue
+    failed, again = [], []
+    for record in records:
+        for check in record.get("checks", []):
+            tries = check.get("tries") or []
+            if not tries:
+                continue
+            said = (tries[-1].get("message") or "").strip().splitlines()
+            if tries[-1].get("status") in ("FAIL", "LOST"):
+                failed.append(dict(check=check["name"], avd=record.get("avd"), sdk=record.get("sdk"),
+                                   why=said[0] if said else tries[-1].get("status")))
+            elif len(tries) > 1:
+                again.append(dict(check=check["name"], avd=record.get("avd"), sdk=record.get("sdk"),
+                                  tries=len(tries), fault=tries[-1].get("fault")))
+    print("\n== what it found")
+    for entry in failed:
+        print(f"     FAILED  {entry['check']}  on Android {entry['sdk']}: {entry['why']}")
+    for entry in again:
+        print(f"     passed on try {entry['tries']}  {entry['check']}  on Android {entry['sdk']}"
+              + (f" ({entry['fault']}, the emulator's own)" if entry["fault"] else ""))
+    if not failed:
+        print("     every check passed on every version it ran on"
+              + ("; the second tries above were the emulator's faults, put right" if again else ""))
+    path = os.path.join(folder, "summary.json")
+    try:
+        with open(path, "w") as out:
+            json.dump(dict(avds=records, failed=failed, second_tries=again), out, indent=1)
+        print(f"     the run as data: {os.path.relpath(path, ROOT)}")
+    except OSError as e:
+        print(f"     (the run as data not written: {e})")
 
 
 # How many times one check is run again on its boot after an emulator fault
@@ -11021,6 +11086,32 @@ def check_avds(runs, apk, wipe=False):
 # next fault boots it afresh for one try more, and one after that fails it,
 # naming the fault.
 SAME_BOOT_RERUNS = 2
+
+# How long one check may take before it is stopped and failed by name. The
+# slowest check takes a few minutes (a call recorded and played back on two
+# phones, a battery run); the whole AVD's run has its own timer
+# (RUN_TIMEOUT_S), and a check that hung under it took the run's end with
+# nothing said of which one it was - the run's timer kills the process, so
+# the failure never reaches a summary, an evidence file or the history.
+CHECK_TIMEOUT_S = 20 * 60
+
+
+@contextlib.contextmanager
+def check_clock(name):
+    """[name]'s check stopped after CHECK_TIMEOUT_S, as its own failure: the
+    alarm raised inside it, so its traceback is where it hung and its
+    cleanup runs as for any failure (its try's except). Not read from the
+    phone in the handler: that is a read that may itself hang."""
+    def ring(signum, frame):
+        raise TimeoutError(f"{name} ran longer than {CHECK_TIMEOUT_S // 60} minutes and was stopped: "
+                           f"the step it was at is the last line of its traceback")
+    was = signal.signal(signal.SIGALRM, ring)
+    signal.setitimer(signal.ITIMER_REAL, CHECK_TIMEOUT_S)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, was)
 
 
 def order_prep(check, previous):
@@ -11185,7 +11276,8 @@ def _tries(check, tries, previous, seen, no_rerun):
             order_prep(check, previous)
             nothing_pending()
             crashes = seen if seen is not None else app_crashes()
-            result = check()
+            with check_clock(name):
+                result = check()
             after = app_crashes()
             seen = after
             assert crashes is None or after is None or not (after - crashes), \
@@ -11461,7 +11553,28 @@ def check_here(args, only, tier):
     if not args.no_retry:
         remember(sdk, [(n, t) for n, t in results if n not in quarantined_run], tier)
     failed = summary(sdk, results, quarantined_run, [] if args.with_quarantined else left)
+    keep_run_record(sdk, results, quarantined_run, [] if args.with_quarantined else left, failed)
     return 1 if failed else 0
+
+
+def keep_run_record(sdk, results, quarantined_run, quarantined_left, failed):
+    """This AVD's run as data beside its logs (<avd>.json): which checks ran,
+    how each try ended, how long it took and what it said - so what a run
+    found is read by a program (the workflow's table, a later flake count)
+    and not only by a person reading the log. Written before the exit status,
+    for a run that failed too."""
+    record = dict(avd=avd or home_serial, sdk=sdk, when=time.strftime("%Y-%m-%d %H:%M"),
+                  apk=os.path.basename(APK or ""), passed=not failed,
+                  checks=[dict(name=name, tries=tries) for name, tries in results],
+                  quarantined_run=sorted(quarantined_run),
+                  quarantined=[name for name, _ in quarantined_left])
+    path = os.path.join(RUN_DIR, f"{avd or home_serial}.json")
+    try:
+        with open(path, "w") as out:
+            json.dump(record, out, indent=1)
+        print(f"       the run as data: {os.path.relpath(path, ROOT)}")
+    except OSError as e:
+        print(f"       (the run as data not written: {e})")
 
 
 if __name__ == "__main__":
