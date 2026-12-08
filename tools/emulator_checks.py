@@ -9299,9 +9299,18 @@ def app_lock_covers_the_app():
         if on_screen("How should Joseph be locked?"):
             assert tap("PIN, pattern or password") or tap("Fingerprint or face"), \
                 "no way to lock it in the sheet"
-        if on_screen("I got it"):
-            tap("I got it")
         answer_phone_prompt("the phone's own prompt for turning the lock on")
+        # The phone checked the user, and the sheet comes back with the one
+        # button that finishes the job: "I got it" is the tap that writes the
+        # lock (AppLockSheet: onGotIt -> onLocked). Tapped before the prompt,
+        # where it was never on screen, the sheet was left waiting with the
+        # PIN verified and nothing written (2026-12-08, both versions).
+        try:
+            wait_for(lambda: on_screen("I got it"), 20, "")
+        except TimeoutError:
+            raise AssertionError("the sheet did not come back with its I got it after the phone's PIN; "
+                                 f"on screen then: {_screen_words()}")
+        assert tap("I got it"), "no I got it on the sheet after the phone's PIN"
         # The app writes the method only once the phone has checked the user
         # (AppLock: "the method is only written when the sheet has actually
         # seen the phone check the user"), so the write is waited for before
@@ -9313,7 +9322,7 @@ def app_lock_covers_the_app():
             wait_for(lambda: "app_lock_method" in su(f"cat {APP_DIR}/{PREFS}"), 20, "")
         except TimeoutError:
             raise AssertionError("Joseph did not record the lock after the phone checked the PIN; "
-                                 f"{prefs_said()}")
+                                 f"{prefs_said()}; on screen then: {_screen_words()}")
         # The cover is what a person meets, and the proof the lock took.
         sh(f"am force-stop {PKG}")
         time.sleep(1)
