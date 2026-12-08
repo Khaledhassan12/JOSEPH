@@ -1,0 +1,1 @@
+A call the answering machine took that left nothing now shows as a missed call in the phone's own call log, with what came of it in the Calls tab: Hung up during the greeting, or Greeting could not play. A call that left a message stays as its message, and one you took over or hung up yourself is left as it is. A recording you starred is still starred after a restart.
