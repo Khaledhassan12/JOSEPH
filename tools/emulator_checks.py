@@ -8921,13 +8921,31 @@ def density_px():
     return int(m.group(1)) / 160 if m else 1.0
 
 
+def row_box(row):
+    """The box of the row [row] belongs to: recording_row hands back the node
+    the number is written on, and its box is the number's own - the star is at
+    the row's right end, well past it. The smallest clickable node holding
+    that text's box is the row (a tap on it plays the call)."""
+    x1, y1, x2, y2 = bounds(row)
+    best = None
+    for node in re.findall(r"<node [^>]*>", ui()):
+        if 'clickable="true"' not in node:
+            continue
+        a, b, c, d = bounds(node)
+        if a <= x1 and b <= y1 and c >= x2 and d >= y2 and c - a > x2 - x1:
+            area = (c - a) * (d - b)
+            if best is None or area < best[0]:
+                best = (area, (a, b, c, d))
+    return best[1] if best else (x1, y1, x2, y2)
+
+
 def star_node(row, dump=None):
-    """The favourite star's own node inside [row], a recording row: the
-    clickable node in the row's band nearest its right end, and narrower than
+    """The favourite star's own node inside the row [row] belongs to: the
+    clickable node in that row's band nearest its right end, and narrower than
     40 dp - the row itself is clickable (a tap on it plays the call) and as
     wide as the list. None where Compose merged the star into the row's own
     node, and tap_star taps the place it is drawn instead."""
-    x1, y1, x2, y2 = bounds(row)
+    x1, y1, x2, y2 = row_box(row)
     wide = 40 * density_px()
     found = []
     for node in re.findall(r"<node [^>]*>", dump if dump is not None else ui()):
@@ -8949,7 +8967,7 @@ def tap_star(row):
         x1, y1, x2, y2 = bounds(node)
         sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
         return
-    x1, y1, x2, y2 = bounds(row)
+    x1, y1, x2, y2 = row_box(row)
     sh(f"input tap {x2 - int(28 * density_px())} {(y1 + y2) // 2}")
 
 
@@ -9023,7 +9041,12 @@ def app_lock_covers_the_app():
     sh("locksettings set-disabled false")
     assert "Pin set" in sh(f"locksettings set-pin {LOCK_PIN}"), "the PIN was not set"
     try:
-        open_settings_row("Lock Joseph", lambda: on_screen("How should Joseph be locked?"),
+        # The sheet is read by any of its words: tapped again while its title
+        # was not read, tap_until's next tap fell on the sheet's first row and
+        # turned the lock on with the app in front of it, which then covered
+        # itself and asked for the PIN (2026-12-08, the runners).
+        open_settings_row("Lock Joseph", lambda: on_screen("How should Joseph be locked?")
+                          or on_screen("Fingerprint or face") or on_screen("PIN, pattern or password"),
                           "the sheet that asks how Joseph should be locked")
         assert tap("Fingerprint or face") or tap("PIN, pattern or password"), \
             "no way to lock it in the sheet"
