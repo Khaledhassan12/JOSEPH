@@ -4110,13 +4110,39 @@ def tap_until(label, shown, timeout, what):
     raise TimeoutError(f"{what}; on screen then: {_screen_words()}")
 
 
+# The screen as the check last saw it when it said why it failed, and a
+# picture of it: kept for the evidence. A check's cleanup (a force-stop) has
+# moved the screen on by the time the failure is written, and the picture
+# taken then showed the launcher where the check failed on Joseph's own
+# Settings screen (2026-12-08, the runners).
+LAST_SCREEN = {"words": None}
+
+
+def keep_last_screen(dump):
+    """[dump] kept for the evidence, and the screen as a picture beside it."""
+    LAST_SCREEN["words"] = dump
+    if not (KEEPER and RUN_DIR):
+        return
+    try:
+        png = adb("exec-out", "screencap -p", text=False, timeout=30)
+        if png[:4] == b"\x89PNG":
+            with open(os.path.join(RUN_DIR, "last-screen.png"), "wb") as image:
+                image.write(png)
+    except Exception:  # noqa: BLE001 - the words above are the evidence
+        pass
+
+
 def _screen_words(limit=300):
     """The screen's words in one line, for a failure's message: one line, so
-    run() still adds the call lines after it (what_happened)."""
+    run() still adds the call lines after it (what_happened). Kept with the
+    screen as a picture too (keep_last_screen): this is called where a check
+    fails, before its cleanup moves the screen on."""
     try:
-        words = [w for n in re.findall(r"<node [^>]*>", ui()) for w in labels(n) if w.strip()]
+        dump = ui()
+        words = [w for n in re.findall(r"<node [^>]*>", dump) for w in labels(n) if w.strip()]
     except Exception as e:  # what failed is the tap, not this
         return f"(not read: {e})"
+    keep_last_screen(dump)
     said = " | ".join(" ".join(html.unescape(w).split()) for w in words) or "(nothing)"
     return said if len(said) <= limit else said[:limit] + " ..."
 
@@ -8960,9 +8986,16 @@ def star_node(row, dump=None):
 
 
 def tap_star(row):
-    """Tap the star on [row]: its own node where the dump has one, else the
-    place it is drawn - the row's trailing end, 28 dp in from its right edge
-    and the row's middle."""
+    """Tap the star on [row]: by the name the app gives it - "Add to
+    favourites" or "Remove from favourites", which is what TalkBack says
+    (RecordingRows) - then its own node where the dump has one, then the place
+    it is drawn: the row's trailing end, 28 dp in from its right edge.
+
+    Found by where it sits alone, the tap opened a sheet instead of starring
+    the call on both versions (2026-12-08, the runners): the rightmost small
+    clickable thing in the row is not always the star."""
+    if tap("Add to favourites") or tap("Remove from favourites"):
+        return
     node = star_node(row)
     if node is not None:
         x1, y1, x2, y2 = bounds(node)
@@ -9053,8 +9086,12 @@ def app_lock_covers_the_app():
         tap_until("Settings", "Back", 30, "the Settings gear")
         scroll_to("Lock Joseph")
         assert tap("Lock Joseph"), "no Lock Joseph row in Settings"
-        wait_for(lambda: on_screen("How should Joseph be locked?"), 15,
-                 "the sheet that asks how Joseph should be locked")
+        try:
+            wait_for(lambda: on_screen("How should Joseph be locked?"), 15,
+                     "the sheet that asks how Joseph should be locked")
+        except TimeoutError:
+            raise AssertionError("the sheet that asks how Joseph should be locked did not come; "
+                                 f"on screen then: {_screen_words()}")
         assert tap("Fingerprint or face") or tap("PIN, pattern or password"), \
             "no way to lock it in the sheet"
         answer_phone_prompt("the phone's own prompt for turning the lock on")
@@ -9072,6 +9109,41 @@ def app_lock_covers_the_app():
         quietly(sh, f"locksettings clear --old {LOCK_PIN}")
         quietly(sh, f"am force-stop {PKG}")
     return "locked with the phone's PIN, covered when Joseph is opened again, and opened by the PIN"
+
+
+def a_person_uses_the_whole_app():
+    """One call, then the app used the way a person uses it, in one go: the
+    call made and saved, the list opened on its row, the row played, the star
+    set, Settings opened and left, and Joseph closed and opened again - the
+    row still there, still starred, the file still on the phone, and it plays
+    again.
+
+    Every other check holds one thing still and sets the rest up itself; this
+    one holds the way between them, which is where the user's own defects
+    have come from - the star that showed until the app was opened again
+    (2026-12-08). It runs last, on an app that has just been used, which is
+    the state a person's phone is in."""
+    dial(STRANGER_OUT, ring_s=2, talk_s=5)
+    _, seconds, name = saved()
+    assert name, "no file in the recordings folder after the call"
+    sh(f"am start -n {PKG}/.MainActivity")
+    row = row_after_opening(name, seconds)
+    assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it"
+    tap_star(row)
+    key = f"1:n:{STRANGER_OUT}"
+    wait_for(lambda: key in su(f"cat {APP_DIR}/{PREFS}"), 15, f"{key} in the file after the star was tapped")
+    # A look around Settings, then back: what a person does with an app they
+    # have just recorded in.
+    tap_until("Settings", "Back", 30, "the Settings gear")
+    assert tap("Back"), "no way back from Settings"
+    sh(f"am force-stop {PKG}")
+    time.sleep(1)
+    sh(f"am start -n {PKG}/.MainActivity")
+    row_after_opening(name, seconds)
+    assert key in su(f"cat {APP_DIR}/{PREFS}"), f"the star is gone after the restart: {key} is not in the file"
+    assert files_named(name, RECORDINGS) == [name], f"the recording is gone after the restart: {files_named(name, RECORDINGS)}"
+    assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it after the restart"
+    return "recorded, played, starred, Settings opened and left, closed and opened again: there, starred, playing"
 
 
 CHECKS = [ringing, ringing_gap, unanswered, incoming, rules, succession, caller_id, number_names, self_test,
@@ -9116,7 +9188,10 @@ CHECKS = [ringing, ringing_gap, unanswered, incoming, rules, succession, caller_
           # again (the user's defect, 2026-12-08).
           favourite_survives_a_restart,
           # The lock: the switch, the cover, and the phone's own PIN.
-          app_lock_covers_the_app]
+          app_lock_covers_the_app,
+          # Last, and on the app just used: one person's way through it, from
+          # the call to the recording played again after a restart.
+          a_person_uses_the_whole_app]
 
 
 # --- which checks a run takes --------------------------------------------------------
@@ -9183,7 +9258,7 @@ TAGS = {
              "favourite_survives_a_restart",
              "recently_deleted_folder", "folder_lost", "killed_mid_save", "reinstall", "early_end", "power_cut"),
     "screens": ("looks", "one_window", "search_field", "process_death", "notifications_off", "newest_version",
-                "new_messengers", "pairing_card", "app_lock_covers_the_app"),
+                "new_messengers", "pairing_card", "app_lock_covers_the_app", "a_person_uses_the_whole_app"),
     # The Settings screen alone: the checks that open it (open_settings_row, or
     # a tap on its row), not every check that looks at a screen. A change to
     # it ran the screens' checks before, which open the list and the deck and
@@ -10448,23 +10523,28 @@ def keep_evidence(name, attempt, error):
         # failed read's message (DumpFailed) says only that it failed (review
         # round 24).
         out.write("\n== where it failed\n" + "".join(traceback.format_exception(type(error), error, error.__traceback__)))
-        out.write("\n== the screen, as words\n")
-        try:
-            out.write(ui() + "\n")
-        except Exception as e:  # noqa: BLE001 - the picture below still there
-            out.write(f"(not read: {e})\n")
-        out.write("\n== the screen, as a picture\n")
+        out.write("\n== the screen where it failed, as words\n")
+        kept = LAST_SCREEN.get("words")
+        if kept:
+            out.write(kept + "\n")
+        else:
+            out.write("(not kept: the check failed where it had not read the screen)\n")
+        out.write("\n== the screen where it failed, as a picture\n")
         shot = os.path.join(RUN_DIR, f"{avd or home_serial}-{name}-{attempt}.png")
+        was = os.path.join(RUN_DIR, "last-screen.png")
         try:
-            png = adb("exec-out", "screencap -p", text=False, timeout=30)
-            if png[:4] == b"\x89PNG":
+            if os.path.exists(was):
+                shutil.copyfile(was, shot)
+            else:
+                png = adb("exec-out", "screencap -p", text=False, timeout=30)
+                if png[:4] != b"\x89PNG":
+                    raise ValueError(f"not a picture: {png[:40]!r}")
                 with open(shot, "wb") as image:
                     image.write(png)
-                out.write(os.path.relpath(shot, ROOT) + "\n")
-            else:
-                out.write(f"(not a picture: {png[:40]!r})\n")
+            out.write(os.path.relpath(shot, ROOT) + "\n")
         except Exception as e:  # noqa: BLE001 - adb gone: the words above stand
             out.write(f"(not taken: {e})\n")
+        LAST_SCREEN["words"] = None
         out.write("\n== logcat and radio since it began\n")
         out.write("\n".join(merged) + "\n")
         if adb_answers():
