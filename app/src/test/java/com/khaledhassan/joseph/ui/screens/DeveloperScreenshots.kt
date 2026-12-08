@@ -97,17 +97,27 @@ class DeveloperScreenshots : ScreenTest() {
         snap("developer-charts")
     }
 
-    /** The bottom: what it is built with, the three links, the newest
-     *  versions' notes out of the assets, and the credit line.
-     *
-     *  The notes are read off the disk, so the picture waits for them: the
-     *  section is not drawn until they are back. */
+    /** The versions' own notes, read out of the assets the build ships: the
+     *  section is not drawn until they are back, so the picture waits. */
+    @Test fun theHistory() {
+        page(developer())
+        waitForHistory()
+        compose.onNodeWithText("Version history").performScrollTo()
+        snap("developer-history")
+    }
+
+    /** The bottom of the page, down to the credit line the releases carry -
+     *  one text, its two names on two lines. */
     @Test fun theBottom() {
         page(developer())
+        waitForHistory()
+        compose.onNodeWithText("TAJ AI ASSISTANT", substring = true).performScrollTo()
+        snap("developer-bottom")
+    }
+
+    private fun waitForHistory() {
         compose.waitUntil(10_000) {
             compose.onAllNodesWithText("Version history").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithText("TAJ AI ASSISTANT").performScrollTo()
-        snap("developer-bottom")
     }
 }
