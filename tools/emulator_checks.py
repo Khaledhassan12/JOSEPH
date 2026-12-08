@@ -9098,6 +9098,58 @@ def prefs_stamp():
     return su(f"ls -l {APP_DIR}/{PREFS}").strip()
 
 
+def no_battery_question():
+    """Android's own battery question never asked: Joseph on the phone's own
+    allow list, so the dialog that asks it - "Let app always run in the
+    background?" - cannot come up in front of the list a check is looking at.
+
+    A fresh phone asks it when Joseph starts, and the dialog came after a
+    check had begun waiting for the row and for the app lock's cover, on both
+    versions (2026-12-08). Answering it works - answering_cards does - and
+    not being asked is surer: the app's own request is already answered when
+    the phone has it allowed."""
+    sh(f"cmd deviceidle whitelist +{PKG}")
+
+
+def unlock_the_phone():
+    """The phone's screen on and its lock out of the way, before a check taps
+    at the app.
+
+    `locksettings set-pin` locks the phone, and a tap meant for Joseph's
+    Settings gear found the shade's own Settings tile instead, which opened
+    the shade over the app (2026-12-08, the 12 AVD: "the cover is not over
+    Joseph", with the shade on screen)."""
+    sh("input keyevent KEYCODE_WAKEUP")
+    sh("wm dismiss-keyguard")
+
+
+def star_on(row, key):
+    """The star on [row] on, whichever way it was before the tap.
+
+    A star already marked is a star a tap takes off, and the journey met one:
+    the tap wrote "0:" where the check wanted "1:", and the wait after it
+    passed on the "1:" that was already in the file (2026-12-08, the
+    runners). Two taps at most, the file read between them."""
+    want, off = f"1:{key}", f"0:{key}"
+    kept = lambda: su(f"cat {APP_DIR}/{PREFS}")
+
+    def said():
+        text = kept()
+        return "1" if want in text else ("0" if off in text else None)
+
+    for _ in range(2):
+        was = said()
+        tap_star(row)
+        try:
+            wait_for(lambda: said() not in (was, None), 8, "")
+        except TimeoutError:
+            continue
+        if said() == "1":
+            return
+    raise AssertionError(f"the star would not stay on: {want} is not in the app's file after two taps; "
+                         f"{prefs_said()}")
+
+
 def favourite_survives_a_restart():
     """A call starred on its row, Joseph closed and opened again: the star is
     still on the row, and Favourites still narrows to the call.
@@ -9108,18 +9160,13 @@ def favourite_survives_a_restart():
     The file is read here, not the row alone: a row redrawn from what the app
     held in memory shows the star either way (FavouritesPrefsTest holds the
     shape it is written in)."""
+    no_battery_question()
     dial(STRANGER_OUT, ring_s=2, talk_s=4)
     _, seconds, name = saved()
     sh(f"am start -n {PKG}/.MainActivity")
     row = row_after_opening(name, seconds)
-    tap_star(row)
+    star_on(row, f"n:{STRANGER_OUT}")
     key = f"1:n:{STRANGER_OUT}"
-    kept = lambda: su(f"cat {APP_DIR}/{PREFS}")
-    try:
-        wait_for(lambda: key in kept(), 15, "")
-    except TimeoutError:
-        raise AssertionError(f"the star was not kept: {key} is not in the app's file after the star was "
-                             f"tapped; {prefs_said(kept())}")
     # Closed and opened again: the force-stop is the closing, and without it
     # `am start` only brings the running app forward (2026-12-08).
     sh(f"am force-stop {PKG}")
@@ -9166,6 +9213,10 @@ def app_lock_covers_the_app():
     its own, with the sheet's own way of saying it (2026-12-08)."""
     sh("locksettings set-disabled false")
     assert "Pin set" in sh(f"locksettings set-pin {LOCK_PIN}"), "the PIN was not set"
+    # The PIN locks the phone as it is set: woken and its lock out of the way
+    # before a tap is aimed at the app (2026-12-08, the 12 AVD).
+    unlock_the_phone()
+    no_battery_question()
     try:
         # One tap on the row, then the sheet waited for - not tapped until it
         # comes. Tapped again while its title went unread, the next tap fell on
@@ -9201,10 +9252,11 @@ def app_lock_covers_the_app():
         # app keeps its settings, not of the lock.
         sh(f"am force-stop {PKG}")
         time.sleep(1)
+        unlock_the_phone()
         sh(f"am start -n {PKG}/.MainActivity")
         answer_ask_once()
         try:
-            wait_for(lambda: on_screen("Joseph is locked"), 20, "")
+            wait_for(answering_cards(lambda: on_screen("Joseph is locked")), 20, "")
         except TimeoutError:
             raise AssertionError("the cover is not over Joseph when it is opened again; "
                                  f"on screen then: {_screen_words()}")
@@ -9230,20 +9282,24 @@ def a_person_uses_the_whole_app():
     have come from - the star that showed until the app was opened again
     (2026-12-08). It runs last, on an app that has just been used, which is
     the state a person's phone is in."""
+    no_battery_question()
     dial(STRANGER_OUT, ring_s=2, talk_s=5)
     _, seconds, name = saved()
     assert name, "no file in the recordings folder after the call"
     sh(f"am start -n {PKG}/.MainActivity")
     row = row_after_opening(name, seconds)
     assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it"
-    tap_star(row)
+    star_on(row, f"n:{STRANGER_OUT}")
     key = f"1:n:{STRANGER_OUT}"
-    kept = lambda: su(f"cat {APP_DIR}/{PREFS}")
-    try:
-        wait_for(lambda: key in kept(), 15, "")
-    except TimeoutError:
-        raise AssertionError(f"the star was not kept: {key} is not in the app's file after the star was "
-                             f"tapped; {prefs_said(kept())}")
+    # The star watched for five seconds before anything else is touched: by
+    # the time Settings opened the app's file held "0:" for this number on
+    # both versions (2026-12-08), and this says whether the mark goes on its
+    # own - and how long after the tap - or only with the Settings tap.
+    for tenth in range(1, 21):
+        time.sleep(0.25)
+        if key not in su(f"cat {APP_DIR}/{PREFS}"):
+            raise AssertionError(f"the star was taken off {tenth * 0.25:.2f} s after it was set, with "
+                                 f"nothing else tapped; {prefs_said()}")
     # A look around Settings, then back: what a person does with an app they
     # have just recorded in.
     tap_until("Settings", "Back", 30, "the Settings gear")

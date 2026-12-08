@@ -1986,6 +1986,76 @@ class AskCardOnce(unittest.TestCase):
         self.assertEqual(2, taps)
 
 
+class TheStarSet(unittest.TestCase):
+    """star_on: the star left on whichever way it was.
+
+    A star already marked is a star a tap takes off: the journey's one tap
+    wrote "0:" where the check wanted "1:", and the wait after it passed on
+    the "1:" that was already in the file (2026-12-08, the runners)."""
+
+    def run_with(self, before, after_taps):
+        clock, tapped, file = [0.0], [], {"text": before}
+        left = list(after_taps)
+
+        def su(command):
+            return file["text"]
+
+        def tap_star(row):
+            tapped.append(row)
+            if left:
+                file["text"] = left.pop(0)
+
+        def sleep(seconds):
+            clock[0] += seconds
+
+        with unittest.mock.patch.object(ec, "su", su), \
+                unittest.mock.patch.object(ec, "tap_star", tap_star), \
+                unittest.mock.patch.object(ec, "prefs_said", lambda text=None: "the file"), \
+                unittest.mock.patch.object(ec.time, "monotonic", lambda: clock[0]), \
+                unittest.mock.patch.object(ec.time, "sleep", sleep):
+            try:
+                ec.star_on("the row", "n:5551234")
+                return None, tapped
+            except AssertionError as e:
+                return e, tapped
+
+    def test_a_star_off_is_on_after_one_tap(self):
+        problem, tapped = self.run_with("<map></map>", ['<set name="favourite_keys"><string>1:n:5551234</string></set>'])
+        self.assertIsNone(problem)
+        self.assertEqual(1, len(tapped))
+
+    def test_a_star_already_on_takes_a_second_tap(self):
+        before = '<set name="favourite_keys"><string>1:n:5551234</string></set>'
+        problem, tapped = self.run_with(before, ['<set name="favourite_keys"><string>0:n:5551234</string></set>',
+                                                 '<set name="favourite_keys"><string>1:n:5551234</string></set>'])
+        self.assertIsNone(problem)
+        self.assertEqual(2, len(tapped))
+
+    def test_a_star_that_never_goes_on_says_so(self):
+        problem, tapped = self.run_with("<map></map>", ["<map></map>"])
+        self.assertIn("would not stay on", str(problem))
+        self.assertEqual(2, len(tapped))
+
+
+class ThePhonePrepared(unittest.TestCase):
+    """The phone made ready before a check taps at the app: the battery
+    question taken off it, and its lock out of the way (2026-12-08, the
+    runners: the dialog and the shade over the list and the cover)."""
+
+    def ran(self, call):
+        commands = []
+        with unittest.mock.patch.object(ec, "sh", lambda command: commands.append(command) or ""):
+            call()
+        return commands
+
+    def test_the_battery_question_is_taken_off_the_phone(self):
+        self.assertEqual([f"cmd deviceidle whitelist +{ec.PKG}"], self.ran(ec.no_battery_question))
+
+    def test_the_phone_is_woken_and_its_lock_dismissed(self):
+        self.assertEqual(["input keyevent KEYCODE_WAKEUP", "wm dismiss-keyguard"],
+                         self.ran(ec.unlock_the_phone))
+
+
 
 if __name__ == "__main__":
     unittest.main()

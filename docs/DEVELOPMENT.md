@@ -364,7 +364,7 @@ The script's own decisions are tested off any emulator, in CI too:
 
     python3 -m unittest discover -s tools/tests
 
-Those 211 tests cover the picks it would have made for releases on main (1.10
+Those 228 tests cover the picks it would have made for releases on main (1.10
 on two AVDs, 1.13.1 in depth and breadth, 1.3 and 1.12 everything), what
 each Android version runs, the version-specific checks against the checks'
 own code, each covered check's coverers reaching what it calls, every
@@ -372,7 +372,10 @@ tracked file held to a pattern (the vendored ADB client's code to every
 check), the diffs read from where the branch left main, the readers of the emulator's faults on real lines kept from the 17
 and 16 AVDs (`tools/tests/fixtures`), Android 14's refusal of the question's
 window on its own lines, every version's job line for wifi_back's retry,
-which of JemRec's jobs the held-back check runs before its stop, and when
+which of JemRec's jobs the held-back check runs before its stop, what a
+failure's message says the app's file holds (its keys, and the stars in it,
+not a changelog), Android's own battery dialog answered while a check waits,
+the star left on whichever way it was, and when
 (each version's line, the USB debugging watch left, one past the window
 left, each run waited out, one still due named), a diag broadcast Android
 never took, the history's rows - a check that left a call up failed in its
