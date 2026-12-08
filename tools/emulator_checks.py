@@ -9009,10 +9009,14 @@ def answer_ask_once():
     one: the card stands in front of the list after Joseph is started, so a
     check that restarts the app meets it again (2026-12-08, the runners: the
     Favourites chip was not on the screen because the card was)."""
-    if on_screen("Allow Joseph to run in the background"):
+    # Two wordings, one card: Android 12 says "Allow Joseph to run in the
+    # background" and Android 13 and later "Let app always run in the
+    # background?" (2026-12-08, the runners).
+    card = lambda: (on_screen("Allow Joseph to run in the background")
+                    or on_screen("Let app always run in the background?"))
+    if card():
         tap("Allow")
-        wait_for(lambda: not on_screen("Allow Joseph to run in the background"), 10,
-                 "the battery card to go")
+        wait_for(lambda: not card(), 10, "the battery card to go")
 
 
 def row_after_opening(name, seconds):
@@ -9177,6 +9181,11 @@ def a_person_uses_the_whole_app():
     # A look around Settings, then back: what a person does with an app they
     # have just recorded in.
     tap_until("Settings", "Back", 30, "the Settings gear")
+    # The mark as Settings opens, and as it is left: the app's file held
+    # nothing at all after this visit on both versions (2026-12-08), so where
+    # it goes is said here rather than at the end.
+    assert key in su(f"cat {APP_DIR}/{PREFS}"), \
+        f"the star is gone as Settings opens: {key} is not in the file; it holds: {su(f'cat {APP_DIR}/{PREFS}')[:1200]}"
     assert tap("Back"), "no way back from Settings"
     # Still starred after a look around Settings: the mark is read from the
     # app's file, so this is where a setting that rewrites them from an older
