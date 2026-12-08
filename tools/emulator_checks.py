@@ -8967,6 +8967,68 @@ def favourite_survives_a_restart():
     return "starred, closed and opened again: the star is in the file and Favourites finds the call"
 
 
+def phone_prompt_up():
+    """Whether Android's own prompt for the phone's screen lock is up:
+    BiometricPrompt is a system window, and its title names the app that
+    asked for it."""
+    return "BiometricPrompt" in sh("dumpsys window windows")
+
+
+def answer_phone_prompt(what):
+    """The phone's own prompt answered with the AVD's PIN, typed as a person
+    types it - the digits, then Enter. The prompt is Android's: the app can
+    only ask for it, and the AVD has a PIN and no fingerprint enrolled, which
+    is a phone whose screen lock is the answer."""
+    wait_for(phone_prompt_up, 20, what)
+    sh(f"input text {LOCK_PIN}")
+    sh("input keyevent KEYCODE_ENTER")
+
+
+def app_lock_covers_the_app():
+    """Settings' Lock Joseph switch turned on with the phone's own protection:
+    Joseph closed and opened again is behind its cover, the phone's PIN opens
+    it, and with the lock off it opens as it always did.
+
+    The switch and the sheet are the app's; the prompt is Android's own, which
+    is the only protection an app can ask for - no API says which biometrics a
+    phone has enrolled, and none drives one."""
+    sh("locksettings set-disabled false")
+    assert "Pin set" in sh(f"locksettings set-pin {LOCK_PIN}"), "the PIN was not set"
+    try:
+        sh(f"am start -n {PKG}/.MainActivity")
+        tap_until("Settings", "Back", 30, "the Settings gear")
+        tap_until("Lock Joseph", lambda: on_screen("How should Joseph be locked?"), 20,
+                  "the sheet that asks how Joseph should be locked")
+        assert tap("Fingerprint or face") or tap("PIN, pattern or password"), \
+            "no way to lock it in the sheet"
+        answer_phone_prompt("the phone's own prompt for turning the lock on")
+        wait_for(lambda: "app_lock_method" in su(f"cat {APP_DIR}/{PREFS}"), 20,
+                 "the lock kept in the app's own file")
+        sh(f"am force-stop {PKG}")
+        time.sleep(1)
+        sh(f"am start -n {PKG}/.MainActivity")
+        wait_for(lambda: on_screen("Joseph is locked"), 20, "the cover when Joseph is opened again")
+        assert tap("Unlock"), "no Unlock on the cover"
+        answer_phone_prompt("the phone's own prompt to open Joseph")
+        wait_for(lambda: not on_screen("Joseph is locked"), 20, "Joseph open after the phone's PIN")
+        tap_until("Settings", "Back", 30, "the Settings gear")
+        assert tap("Lock Joseph"), "no Lock Joseph row in Settings"
+        if phone_prompt_up():
+            answer_phone_prompt("the phone's own prompt for turning the lock off")
+        wait_for(lambda: "app_lock_method" not in su(f"cat {APP_DIR}/{PREFS}"), 20,
+                 "the lock gone from the app's own file")
+        sh(f"am force-stop {PKG}")
+        time.sleep(1)
+        sh(f"am start -n {PKG}/.MainActivity")
+        wait_for(lambda: on_screen("Settings"), 20, "Joseph open with the lock off")
+        assert not on_screen("Joseph is locked"), "the cover is still there with the lock off"
+    finally:
+        quietly(set_prefs, app_lock_method=None)
+        quietly(sh, f"locksettings clear --old {LOCK_PIN}")
+        quietly(sh, f"am force-stop {PKG}")
+    return "locked with the phone's PIN, covered when opened again, opened by the PIN, and open again with the lock off"
+
+
 CHECKS = [ringing, ringing_gap, unanswered, incoming, rules, succession, caller_id, number_names, self_test,
           answering, greeting_hangup, greeting_hangup_by_user, call_back, message_recorder_lost, answer_rules,
           answer_during_voip,
@@ -9007,7 +9069,9 @@ CHECKS = [ringing, ringing_gap, unanswered, incoming, rules, succession, caller_
           audio_server_restart, stall_told,
           # Late too, and the app's own list: a star tapped, and the app opened
           # again (the user's defect, 2026-12-08).
-          favourite_survives_a_restart]
+          favourite_survives_a_restart,
+          # The lock: the switch, the cover, and the phone's own PIN.
+          app_lock_covers_the_app]
 
 
 # --- which checks a run takes --------------------------------------------------------
@@ -9074,7 +9138,7 @@ TAGS = {
              "favourite_survives_a_restart",
              "recently_deleted_folder", "folder_lost", "killed_mid_save", "reinstall", "early_end", "power_cut"),
     "screens": ("looks", "one_window", "search_field", "process_death", "notifications_off", "newest_version",
-                "new_messengers", "pairing_card"),
+                "new_messengers", "pairing_card", "app_lock_covers_the_app"),
 }
 # Where Android's versions differ under the code: a change to it is checked
 # in depth and in breadth.
