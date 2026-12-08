@@ -1,0 +1,96 @@
+"""Holds .github/workflows/emulator.yml to the script it runs.
+
+The workflow is the only place the checks run without a person typing the
+command, so what it names has to be what the script knows: the AVDs it makes
+are read by name for their Android version (AVDS, SDK_OF), and a name that
+drifts - or an image whose version is not the one that name means - would run
+the checks on a phone they were not picked for, or fail on a name the script
+has never heard of. Standard library only, like the rest of tools/tests.
+"""
+import importlib.util
+import os
+import re
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+WORKFLOW = os.path.join(ROOT, ".github", "workflows", "emulator.yml")
+
+spec = importlib.util.spec_from_file_location("emulator_checks", os.path.join(ROOT, "tools", "emulator_checks.py"))
+ec = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ec)
+
+
+def workflow():
+    with open(WORKFLOW) as f:
+        return f.read()
+
+
+def made_avds(text):
+    """Every AVD the workflow makes, as (name, image): the pairs it names to
+    the loop that creates them, `jemrec-api31-0.14:android-31`."""
+    return re.findall(r"(jemrec-[a-z0-9.\-]+):(android-[0-9.]+)", text)
+
+
+class TheWorkflowItself(unittest.TestCase):
+    def test_it_runs_the_checks_and_not_only_their_decisions(self):
+        # The gap this workflow closes (2026-12-08): CI ran the script's own
+        # tests, which boot nothing, and no job ever ran the checks.
+        self.assertIn("python3 tools/emulator_checks.py", workflow())
+
+    def test_the_emulator_is_hardware_accelerated(self):
+        # Without the udev rule the emulator falls back to software emulation
+        # and says nothing: every check then times out, and the run proves
+        # nothing about the phone (GitHub's changelog, 2024-04-02).
+        text = workflow()
+        self.assertIn('KERNEL=="kvm"', text)
+        self.assertIn("/dev/kvm", text)
+
+
+class TheAvdsItMakes(unittest.TestCase):
+    def setUp(self):
+        self.avds = made_avds(workflow())
+
+    def test_every_avd_is_one_the_script_knows(self):
+        known = set(ec.AVDS.values())
+        named = {name for name, _ in self.avds}
+        self.assertTrue(named, "the workflow makes no AVD")
+        self.assertEqual(set(), named - known,
+                         f"AVDs the script does not know: {sorted(named - known)}; it knows {sorted(known)}")
+
+    def test_each_image_is_the_android_version_that_name_means(self):
+        for name, image in self.avds:
+            sdk = ec.SDK_OF[name]
+            self.assertTrue(image == f"android-{sdk}" or image.startswith(f"android-{sdk}."),
+                            f"{name} is Android {sdk} to the script, made from {image}")
+
+    def test_the_changed_run_takes_the_two_versions_the_script_picks(self):
+        # TWO_SDKS: the oldest and the newest, what --changed takes for a
+        # change with no platform tag. A different pair would leave a change
+        # checked on phones the script did not choose for it.
+        text = workflow()
+        changed = text.split("\n  changed:")[1].split("\n  full:")[0]
+        self.assertIn("--changed", changed)
+        named = {name for name, _ in made_avds(changed)}
+        self.assertTrue(named, "the changed job makes no AVD")
+        self.assertEqual(sorted(ec.TWO_SDKS), sorted({ec.SDK_OF[name] for name in named}),
+                         f"the changed job runs {sorted(named)}, not the two versions {ec.TWO_SDKS}")
+
+    def test_the_full_run_covers_every_version_once(self):
+        # --full is every check on all six: a matrix that leaves one out is a
+        # full run that is not one, and a version named twice is a job wasted.
+        matrix = re.search(r"matrix:\s*\n(.*?)\n\s{4}steps:", workflow(), re.S)
+        self.assertIsNotNone(matrix, "no matrix in the workflow")
+        text = matrix.group(1)
+        sdk_lists = re.findall(r'"([^"]*jemrec[^"]*)"', text)
+        self.assertTrue(sdk_lists, "the matrix names no AVDs")
+        sdks = []
+        for line in sdk_lists:
+            for name, _ in made_avds(line):
+                sdks.append(ec.SDK_OF[name])
+        self.assertEqual(sorted(ec.SDKS), sorted(sdks),
+                         f"the full matrix covers {sorted(sdks)}, not {sorted(ec.SDKS)}")
+
+
+if __name__ == "__main__":
+    unittest.main()
