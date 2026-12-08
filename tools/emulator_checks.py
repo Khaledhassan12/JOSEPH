@@ -1317,7 +1317,11 @@ def unanswered():
     Android 13 AVD just after a cold boot, the hang-up came 20 ms after Telecom
     said ACTIVE, and the app was right to keep the call."""
     sh("logcat -c")
-    dial("5559876", ring_s=0.3, talk_s=0)
+    # Hung up the moment the dial goes off-hook: the AVD's modem answers by
+    # itself a moment later, and on the runners' Android 37 image it answered
+    # inside the 0.3 s this used to wait (2026-12-08), so the call was up and
+    # the app right to record it.
+    dial("5559876", ring_s=0, talk_s=0)
     wait_log(r"never answered", 30, "the unanswered call to be dropped")
     assert not re.search(SAVE_SAID, log()), "it was saved"
     return "not saved"
@@ -4000,7 +4004,18 @@ def process_death():
         # would test nothing.
         time.sleep(2)
         sh(f"am kill {PKG}")
-        wait_for(lambda: sh(f"pidof {PKG}").strip() != process, 15, "the process to end")
+        try:
+            wait_for(lambda: sh(f"pidof {PKG}").strip() != process, 15, "the process to end")
+            ended = "ended by Android"
+        except TimeoutError:
+            # Android ends a process with `am kill` only where it takes it for
+            # cached, and on the runners' fresh AVDs it did not, on both
+            # versions (2026-12-08). The signal Android itself sends is sent
+            # here instead: the app sees the same death, and the window's
+            # saved state - what this checks - is the same.
+            quietly(su, f"kill -9 {process}")
+            wait_for(lambda: sh(f"pidof {PKG}").strip() != process, 15, "the process to end")
+            ended = "ended by the signal Android sends, which Android would not send here"
         assert windows() == 1, f"{windows()} main screens held after the kill, where Android keeps one"
         sh(launcher)
         wait_for(lambda: in_front() and on_screen("Back"), 20, "JemRec back on Settings")
@@ -4008,7 +4023,7 @@ def process_death():
         tap_until("Back", lambda: tab_picked("Calls"), 20, "home on the Calls tab")
     finally:
         sh(f"am force-stop {PKG}")
-    return "ended in the background: back on Settings, and Back to the Calls tab"
+    return f"{ended}: back on Settings, and Back to the Calls tab"
 
 
 def tap_node(found):
