@@ -1124,6 +1124,20 @@ def saved(folder=RECORDINGS):
     return int(m.group(1)), float(m.group(2)), (newest[0].strip() if newest else "")
 
 
+def saved_more(saves_before, folder=RECORDINGS):
+    """The call just over, where this check has made one already:
+    [saves_before] save lines were in logcat when this call began, so the line
+    the last call left is not read as this one's.
+
+    saved() alone read it so: a check that makes two calls got the first
+    call's name for the second, and its assertion called the second call
+    unsaved (2026-12-08, both versions)."""
+    wait_more(r"save: wrote ", saves_before, 30, "the recording to be saved")
+    line = re.findall(r"save: wrote (\d+) packets, ([\d.]+)s from \S+", log())[-1]
+    newest = sh(f"ls -t {folder}/").splitlines()
+    return int(line[0]), float(line[1]), (newest[0].strip() if newest else "")
+
+
 def undelivered():
     """What the capture never delivered inside the recording just saved, in
     seconds, as the app counts it (RecordingSaver): 0 for one that ran through."""
@@ -9172,8 +9186,9 @@ def favourite_survives_a_restart():
     # list to some of it (ListChips), so one starred recording is a list with
     # no Favourites chip on it at all - which this check called a missing chip
     # (2026-12-08, the runners, both versions).
+    saves = count(r"save: wrote ")
     dial(STRANGER_IN, ring_s=2, talk_s=3)
-    _, other_seconds, other_name = saved()
+    _, other_seconds, other_name = saved_more(saves)
     assert other_name and other_name != name, f"the second call was not saved: {other_name}"
     sh(f"am start -n {PKG}/.MainActivity")
     row = row_after_opening(name, seconds)
