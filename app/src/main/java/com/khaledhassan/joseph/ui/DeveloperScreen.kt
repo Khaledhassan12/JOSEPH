@@ -288,7 +288,8 @@ private fun WeekBars(counts: List<Int>) {
                 drawRoundRect(
                     color = bar,
                     topLeft = Offset(x, size.height - tall),
-                    size = Size(width, tall.coerceAtLeast(width)),
+                    // A week with one recording is a short bar, not a dot.
+                    size = Size(width, tall.coerceAtLeast(6.dp.toPx())),
                     cornerRadius = radius,
                 )
             }
