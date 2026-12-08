@@ -26,6 +26,9 @@ class ScreenWordsTest {
         "Always allow on this network",
         "Show roots",
         "Wait",
+        // Android's own battery dialog, posted under Joseph's card on a
+        // phone that has not answered it (2026-12-08).
+        "Let app always run in the background?",
     )
 
     /** How the checks find words whole: a node of a screen's dump, its text
