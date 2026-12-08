@@ -364,7 +364,7 @@ The script's own decisions are tested off any emulator, in CI too:
 
     python3 -m unittest discover -s tools/tests
 
-Those 228 tests cover the picks it would have made for releases on main (1.10
+Those 231 tests cover the picks it would have made for releases on main (1.10
 on two AVDs, 1.13.1 in depth and breadth, 1.3 and 1.12 everything), what
 each Android version runs, the version-specific checks against the checks'
 own code, each covered check's coverers reaching what it calls, every

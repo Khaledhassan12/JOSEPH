@@ -2056,6 +2056,59 @@ class ThePhonePrepared(unittest.TestCase):
                          self.ran(ec.unlock_the_phone))
 
 
+class TheChipsRow(unittest.TestCase):
+    """tap_chip: a chip swiped into view where Compose has not made it.
+
+    The header's row scrolls sideways and Compose makes only what is in view,
+    so a chip past the screen's edge is in no dump at all - with two calls and
+    one of them starred, the Favourites chip was not there to tap (2026-12-08,
+    both versions)."""
+
+    SEARCH = '<node text="Search recordings" bounds="[40,300][700,400]" />'
+    FAVOURITES = '<node text="Favourites" bounds="[720,300][1000,400]" />'
+
+    def run_with(self, dumps):
+        screens, commands = list(dumps), []
+        state = {"screen": screens.pop(0), "taps": []}
+
+        def ui():
+            return state["screen"]
+
+        def sh(command):
+            commands.append(command)
+            if command.startswith("input swipe") and screens:
+                state["screen"] = screens.pop(0)
+            return ""
+
+        def tap(label):
+            state["taps"].append(label)
+            return f'text="{label}"' in state["screen"]
+
+        with unittest.mock.patch.object(ec, "ui", ui), \
+                unittest.mock.patch.object(ec, "sh", sh), \
+                unittest.mock.patch.object(ec, "tap", tap), \
+                unittest.mock.patch.object(ec.time, "sleep", lambda seconds: None):
+            return ec.tap_chip("Favourites"), commands, state["taps"]
+
+    def test_a_chip_in_view_is_tapped_where_it_stands(self):
+        found, commands, taps = self.run_with([self.SEARCH + self.FAVOURITES])
+        self.assertTrue(found)
+        self.assertEqual(["Favourites"], taps)
+        self.assertEqual([], commands)
+
+    def test_a_chip_past_the_edge_is_swiped_into_view_first(self):
+        found, commands, taps = self.run_with([self.SEARCH, self.SEARCH + self.FAVOURITES])
+        self.assertTrue(found)
+        self.assertEqual(["input swipe 1000 350 150 350 300"], commands)
+        self.assertEqual(["Favourites", "Favourites"], taps)
+
+    def test_no_search_chip_is_no_row_to_swipe(self):
+        found, commands, taps = self.run_with(['<node text="Nothing" bounds="[0,0][10,10]" />'])
+        self.assertFalse(found)
+        self.assertEqual([], commands)
+        self.assertEqual(["Favourites"], taps)
+
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9086,6 +9086,29 @@ def row_after_opening(name, seconds):
         return found()
 
 
+def tap_chip(label):
+    """A chip in the header's row tapped, swiped into view first where it is
+    not on screen.
+
+    The row scrolls sideways and Compose makes only what is in view, so a
+    chip past the screen's edge is in no dump at all: with two calls and one
+    of them starred, the Favourites chip was not there to tap (2026-12-08,
+    both versions). Swiped from the right edge towards the left along the
+    search chip's own line, which is the row's."""
+    for _ in range(3):
+        if tap(label):
+            return True
+        search = next((node for node in re.findall(r"<node [^>]*>", ui())
+                       if any("Search" in said for said in labels(node))), None)
+        if search is None:
+            return False
+        _, top, _, bottom = bounds(search)
+        middle = (top + bottom) // 2
+        sh(f"input swipe 1000 {middle} 150 {middle} 300")
+        time.sleep(1)
+    return tap(label)
+
+
 def prefs_said(contents=None):
     """What the app's preferences file holds, in words a failure's message can
     carry: the keys it has, and the stars kept in favourite_keys - which a
@@ -9204,7 +9227,8 @@ def favourite_survives_a_restart():
     assert key in su(f"cat {APP_DIR}/{PREFS}"), \
         f"the star is gone from the file after the restart: {key} is not in it; {prefs_said()}; " \
         f"written {prefs_stamp()}"
-    assert tap("Favourites"), f"no Favourites chip on the screen after the restart; on screen then: {_screen_words()}"
+    assert tap_chip("Favourites"), \
+        f"no Favourites chip on the screen after the restart; on screen then: {_screen_words()}"
     try:
         wait_for(lambda: STRANGER_OUT in digits(ui()), 10, "")
     except TimeoutError:
