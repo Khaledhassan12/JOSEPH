@@ -352,6 +352,8 @@ jobs:
       # those notes, the signed APK is attached and checked, and only then
       # is it published.
       - name: Publish the release
+        # bash, for the target array below.
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -361,7 +363,18 @@ jobs:
             exit 1
           fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --draft --target "$SHA" --title "Joseph $VERSION" --notes-file "$NOTES"
+            # --target belongs to making the tag, not to the release. With a tag
+            # that already exists the API ignores it but still compares it with
+            # the default branch, and when a workflow file changed in between,
+            # creating the release needs the "workflows" permission - which a
+            # GITHUB_TOKEN cannot be given, the permissions key rejects it - so
+            # it answers 403 Resource not accessible by integration. That is
+            # what stopped 1.17.4: its tag is on 697f3b7, and main has changed
+            # this file since.
+            # https://github.blog/changelog/2023-11-02-github-actions-enforcing-workflow-scope-when-creating-a-release/
+            target=()
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1 || target=(--target "$SHA")
+            gh release create "$TAG" --draft "${target[@]}" --title "Joseph $VERSION" --notes-file "$NOTES"
           else
             gh release edit "$TAG" --title "Joseph $VERSION" --notes-file "$NOTES"
           fi
