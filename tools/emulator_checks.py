@@ -8523,8 +8523,8 @@ def port_opened_elsewhere():
     """1.10: Start without Wi-Fi off, and port 5555 opened by someone else - a
     computer's `adb tcpip 5555`, the way Tasker's ADB Wifi guide sets it up.
     JemRec leaves that port alone, since it is not JemRec's to close
-    (StartWithoutWifi.portStep), and Settings' line under the switch says it
-    is open. Before 1.10 the line said the plain off text, as if the port were
+    (StartWithoutWifi.portStep), and Settings' line under the switch says a
+    computer or another app opened it, and that it is open. Before 1.10 the line said the plain off text, as if the port were
     shut, while When JemRec is off said "Back on: anywhere" (the Honor,
     2026-11-26). Then the computer's `adb usb` closes it, and the plain line
     comes back. The property is what is read, as in start_without_wifi: an
@@ -8536,10 +8536,14 @@ def port_opened_elsewhere():
     the screens read again on every resume, and that is what the second,
     reopened read covers."""
     port = lambda: sh("getprop service.adb.tcp.port").strip()
-    # "not JemRec" without its "'s": the raw dump may write the apostrophe
-    # as an entity.
-    theirs = "not JemRec"
-    plain = "Turn JemRec on with no Wi-Fi"
+    # The app's own words (SettingsScreen.startWithoutWifiSummary): a port
+    # JemRec did not open is "A computer or another app opened it"
+    # (settings_debugging_port_5555_is_open_2), not "not JemRec's"; and off
+    # with no port set, "Turn Joseph back on with no Wi-Fi"
+    # (settings_turn_joseph_back_on_with). Both read here because the check
+    # waited on the words it was written against, and the app renamed them.
+    theirs = "A computer or another app opened it"
+    plain = "Turn Joseph back on with no Wi-Fi"
 
     def close_port(what):
         adb("usb", timeout=30)
@@ -8671,10 +8675,13 @@ def port_number_own():
     `adb tcpip 5555`, back to back. 1.10 kept a note per boot instead, took
     that 5555 for its own, said so, and closed it at the next revive on Wi-Fi
     (its review round 1). Now, back on Wi-Fi, JemRec leaves 5555, and
-    Settings says it is not JemRec's. The number is set by
+    Settings says a computer or another app opened it. The number is set by
     the check (own_port_for_check), adb following adbd to it (follow_port)."""
     own = own_port_for_check()
-    theirs = "not JemRec's"
+    # The app's words for a port it did not open, since it renamed them
+    # (settings_debugging_port_5555_is_open_2): "A computer or another app
+    # opened it", not "not JemRec's".
+    theirs = "A computer or another app opened it"
 
     def port():
         wait_for(adb_ready, 30, "adb to the emulator, by either way")
@@ -8726,7 +8733,8 @@ def port_number_own():
         said = _start_without_wifi_line()
         assert theirs in said and "port 5555" in said, f"Settings did not say whose port 5555 is: {said[:300]}"
         return (f"JemRec's port {own} opened; away from Wi-Fi, switched off, a computer's adb usb and adb tcpip 5555 "
-                "back to back; on Wi-Fi again JemRec left 5555, and Settings said it was not JemRec's")
+                "back to back; on Wi-Fi again JemRec left 5555, and Settings said a computer or "
+                "another app opened it")
     finally:
         _port_put_back(port)
 
@@ -8769,8 +8777,9 @@ def port_other_used():
         assert port() == str(other), "JemRec moved a port someone else opened"
         assert "opening port" not in revive_since(log_before), "JemRec asked adbd for its own port over another's"
         said = _start_without_wifi_line()
-        assert f"Port {other} is not JemRec's: open" in said, \
-            f"Settings did not name the port in use: {said[:300]}"
+        assert f"port {other} is open to any network the phone joins" in said and \
+            "A computer or another app opened it" in said, \
+            f"Settings did not name the port in use, and whose it is: {said[:300]}"
         # Away from Wi-Fi, the recorder lost: back over P.
         wifi_on(False)
         wait_wifi_off()
