@@ -1350,45 +1350,6 @@ def ringing_gap():
         raise AssertionError(f"{e}; {stopped}") from e
 
 
-UNANSWERED_SH_PATH = "/data/local/tmp/jemrec-unanswered-dial.sh"
-
-# The dial and the hang-up in one command on the phone, because the window
-# between the call screen coming up and the emulator's modem answering it by
-# itself is shorter than a round trip. The modem made every outgoing call that
-# went active 1.93-2.08 s after the dialling, with no `gsm accept` needed
-# (eight runs on the four AVDs, 2026-11-05), and the call screen is up about
-# 0.7 s before that: a key press sent from the runner once the off-hook line
-# came back lost that window on the runners' Android 12 image (2026-12-09:
-# off-hook 35.337, the call's voice path 36.037, call ended 36.860 - the call
-# was up, the app right to record it, and the check sat 30 s for a "never
-# answered" that could not come; the push gate went red on it). Presses that
-# began at the intent instead cancelled the call before it was ever placed -
-# no off-hook at all, on both AVDs (2026-12-09) - so here the first press waits
-# for the call to be off-hook on the phone, and presses go on every ~150 ms
-# until the phone is idle: one that lands while the call screen is still coming
-# up does nothing (hang_up's note), and the next ends the call.
-UNANSWERED_SH = '''\
-am start -a android.intent.action.CALL -d "tel:$1" >/dev/null 2>&1
-i=0
-while [ "$i" -lt 10 ]; do
-  if dumpsys telephony.registry 2>/dev/null | grep -m1 -q "mCallState=2"; then
-    break
-  fi
-  i=$((i+1))
-  sleep 0.02
-done
-i=0
-while [ "$i" -lt 20 ]; do
-  input keyevent KEYCODE_ENDCALL
-  sleep 0.05
-  if dumpsys telephony.registry 2>/dev/null | grep -m1 -q "mCallState=0"; then
-    break
-  fi
-  i=$((i+1))
-done
-'''
-
-
 def unanswered():
     """A call hung up while it rings leaves no recording. The hang-up has to
     come well before the AVD's modem answers by itself: it made every outgoing
@@ -1397,22 +1358,22 @@ def unanswered():
     off-hook left half a second of that: with off-hook 0.7 s late, on the
     Android 13 AVD just after a cold boot, the hang-up came 20 ms after Telecom
     said ACTIVE, and the app was right to keep the call. On the runners that
-    half second went too (2026-12-09, the Android 12 AVD): the hang-up is made
-    on the phone now (UNANSWERED_SH) - waited for the call to be off-hook
-    there, pressed, and pressed again once if it is still up - and a call the
-    modem answered before that landed is dialled again: the premise, a call
-    hung up while it rings, was not there, and the assertion is the same one
-    each try."""
+    half second went too (2026-12-09, the Android 12 AVD), so the hang-up is
+    three presses in one command on the phone, and a call the modem answered
+    before they landed is dialled again: the premise, a call hung up while it
+    rings, was not there, and the assertion is the same one each try."""
     for attempt in (1, 2, 3):
         sh("logcat -c")
-        with tempfile.NamedTemporaryFile("w", suffix=".sh", delete=False) as f:
-            f.write(UNANSWERED_SH)
-            local = f.name
-        try:
-            adb("push", local, UNANSWERED_SH_PATH, check=True, timeout=SLOW_ADB_S)
-        finally:
-            os.unlink(local)
-        adb("shell", f"sh {UNANSWERED_SH_PATH} 5559876", timeout=SLOW_ADB_S)
+        before = count(r"off-hook \(")
+        sh("am start -a android.intent.action.CALL -d tel:5559876")
+        wait_more(r"off-hook \(", before, 15, "the call to 5559876 to go off-hook")
+        # Hung up at once, three presses in one command on the phone: a press
+        # sent from here is a round trip, and the window is about 0.7 s. One
+        # that lands before the call screen is up does nothing (hang_up's
+        # note); presses that begin before the call is placed cancel it, which
+        # is why this waits for the off-hook line first.
+        adb("shell", "input keyevent KEYCODE_ENDCALL; input keyevent KEYCODE_ENDCALL; "
+                     "input keyevent KEYCODE_ENDCALL", timeout=SLOW_ADB_S)
         try:
             wait_log(r"never answered", 20, "")
             break
