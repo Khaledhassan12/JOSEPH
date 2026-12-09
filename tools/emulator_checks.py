@@ -1455,8 +1455,9 @@ LOGGED_AS_SH_PATH = "/data/local/tmp/jemrec-logged-as.sh"
 # caller_id lost the name on the Android 12 AVD and number_names the call's
 # country on the 17, each passing on the other AVD, and both passing in the
 # run before). Polled here, the change lands a fraction of a second after the
-# row. The row is read back after the change, and printed: a failure then says
-# whether the app had the name to use or not.
+# row. The row is printed as it appeared and after the change, with the
+# phone's clock at the change, and read once more as the app saved: a failure
+# then says whether the app had the name to use, and when it had it.
 LOGGED_AS_SH = '''\
 start="$1"
 bind="$2"
@@ -1468,17 +1469,54 @@ while [ "$i" -lt 400 ]; do
   i=$((i + 1))
   sleep 0.05
 done
-content update --uri content://call_log/calls --bind "$bind" --where "date>=$start" 2>&1
-content query --uri content://call_log/calls --where "date>=$start" 2>&1 | tail -1
+echo "appeared: $(content query --uri content://call_log/calls --where "date>=$start" 2>&1 | tail -1)"
+echo "updated: $(content update --uri content://call_log/calls --bind "$bind" --where "date>=$start" 2>&1)"
+echo "changed at: $(date +%s%3N)"
+echo "changed: $(content query --uri content://call_log/calls --where "date>=$start" 2>&1 | tail -1)"
 '''
 
+# How many calls logged_as makes again when the row did not carry the change
+# when the app looked: two, the cap set on 2026-12-09.
+LOGGED_AS_RETRIES = 2
 
-def logged_as(number, bind, name_part):
-    """A call dialled to [number] whose row in the call log is changed by
-    [bind] (content update's --bind) before it is saved, then exact(). For
-    the change to come first, the save at hang-up is turned off - the backup
-    collector saves 5 s later - and the change is made on the phone, in the
-    command that waits for the row (LOGGED_AS_SH)."""
+# How long before the app's save line the change has to have landed for the app
+# to be said to have had it: the app reads the row as it builds the save's plan
+# and writes the line when the file is published, a fraction of a second later
+# - a save within this much of the change does not say which came first.
+LOGGED_AS_SETTLED_MS = 1000
+
+
+class _RowMissed:
+    """The change was not in the row when the app looked: another call may
+    make it land first. [why]: what the row and the app's own lines say."""
+
+    def __init__(self, why):
+        self.why = why
+
+
+def _app_lines():
+    """The app's own lines for this call, on the phone's clock: when it saved,
+    and when it said the call log had no entry for the call - its own word for
+    what it had to read. logcat is cleared as the call begins, so a line here
+    is this call's."""
+    saved_at = no_entry_at = None
+    for line in adb("logcat", "-d", "-v", "epoch", "-s", "JemRec:V").splitlines():
+        m = re.match(r"\s*(\d+\.\d+)\s", line)
+        if not m:
+            continue
+        if saved_at is None and "save: wrote " in line:
+            saved_at = float(m.group(1)) * 1000
+        elif no_entry_at is None and "save: the call log has no entry for the call at" in line:
+            no_entry_at = float(m.group(1)) * 1000
+    return saved_at, no_entry_at
+
+
+def _logged_as_once(number, bind, name_part, attempt, tries):
+    """One call, its row changed on the phone, and what the app saved:
+    exact()'s line where the recording carries [name_part], and a _RowMissed
+    where it was named by the number and the row's own state says the app
+    never had the change to use. A recording named by the number with the row
+    carrying the change while the app looked is raised here: the app's."""
     as_root(f"pm disable {PKG}/.capture.CallMonitorService")
     try:
         start = sh("date +%s").strip()
@@ -1491,26 +1529,82 @@ def logged_as(number, bind, name_part):
             adb("push", local, LOGGED_AS_SH_PATH, check=True, timeout=SLOW_ADB_S)
         finally:
             os.unlink(local)
-        began = time.monotonic()
         out = adb("shell", f"sh {LOGGED_AS_SH_PATH} {start}000 '{bind}'", timeout=SLOW_ADB_S).strip()
-        row = out.splitlines()[-1] if out else "(no row)"
-        print(f"     the call log row, changed on the phone {time.monotonic() - began:.1f} s "
-              f"after the call ended: {row}")
-        try:
+        said = {}
+        for line in out.splitlines():
+            for key in ("appeared", "updated", "changed at", "changed"):
+                if line.startswith(f"{key}: "):
+                    said[key] = line[len(key) + 2:].strip()
+        appeared = said.get("appeared") or "(no row)"
+        changed_at = int(said["changed at"]) if said.get("changed at", "").isdigit() else None
+        changed = said.get("changed") or "(no row)"
+        value = bind.split(":", 2)[2]
+        print(f"     try {attempt} of {tries}: the row, as it appeared: {appeared}")
+        print(f"     try {attempt} of {tries}: {said.get('updated') or '(nothing said)'}; "
+              f"the row then: {changed}")
+        _, _, name = saved()
+        saved_at, no_entry_at = _app_lines()
+        when = f"{saved_at:.0f}" if saved_at else "(no time read)"
+        gap = f", {(saved_at - changed_at) / 1000:.1f} s after the change" if saved_at and changed_at else ""
+        print(f"     try {attempt} of {tries}: the app saved {name} at {when}{gap}")
+        if name_part in name:
             return exact(name_part)
-        except Exception as e:
-            # The row again, as the app had it: the change above lands before
-            # the save, so a row still carrying it here is a change the app
-            # did not use, and a row that lost it is one something wrote over
-            # after the change - the app's own read is not the question then.
-            later = sh(f"content query --uri content://call_log/calls --where 'date>={start}000' | tail -1").strip()
-            raise RuntimeError(f"{e}\nthe call log row it had: {row}"
-                               f"\nand after the save: {later or '(no row)'}") from e
+        # Named by the number: which of the two it was, the row and the app's
+        # own lines say. No name to have, and the call is made again; the name
+        # there while the app looked, and it is the app's.
+        at_save = sh(f"content query --uri content://call_log/calls --where 'date>={start}000' | tail -1").strip()
+        if no_entry_at:
+            return _RowMissed(f"the app's own line at {no_entry_at:.0f}: the call log had no entry "
+                              f"for the call, so the row was not there when it looked")
+        if value not in changed:
+            return _RowMissed(f"the row did not carry {value!r} after the change: {changed}")
+        if value not in at_save:
+            return _RowMissed(f"the row carried {value!r} at the change and had lost it by the save: "
+                              f"{at_save or '(no row)'}")
+        if not saved_at or not changed_at:
+            return _RowMissed("the app's save and the change have no times to compare")
+        if saved_at - changed_at < LOGGED_AS_SETTLED_MS:
+            return _RowMissed(f"the change landed {(saved_at - changed_at) / 1000:.1f} s before the save, "
+                              f"too close to the app's read to say which came first")
+        raise RuntimeError(
+            f"the app's own: saved as {name}, wanted {name_part!r} in it, with the row carrying "
+            f"{value!r} {(saved_at - changed_at) / 1000:.1f} s before it saved"
+            f"\nthe row as it appeared: {appeared}"
+            f"\nthe row at the change: {changed}"
+            f"\nthe row as the app saved: {at_save or '(no row)'}")
     except Exception as e:
         # Before the finally: putting the service back restarts the daemon.
         raise RuntimeError(f"{e}\n{what_happened()}") from e
     finally:
         quietly(as_root, f"pm enable {PKG}/.capture.CallMonitorService")
+
+
+def logged_as(number, bind, name_part):
+    """A call dialled to [number] whose row in the call log is changed by
+    [bind] (content update's --bind) before it is saved, then exact(). For
+    the change to come first, the save at hang-up is turned off - the backup
+    collector saves 5 s later - and the change is made on the phone, in the
+    command that waits for the row (LOGGED_AS_SH).
+
+    Named by the number, the row says whether the app had the change to use:
+    the call is made again - twice at most - only where the row did not carry
+    it when the app looked (no row yet, the change not taken, or the change
+    landing too close to the save to say which came first). A row carrying it
+    with the app's save after is the app's, and fails on the first try."""
+    tries = LOGGED_AS_RETRIES + 1
+    missed = None
+    for attempt in range(1, tries + 1):
+        got = _logged_as_once(number, bind, name_part, attempt, tries)
+        if not isinstance(got, _RowMissed):
+            return got
+        missed = got
+        print(f"     try {attempt} of {tries}: no name to have: {missed.why}")
+        if attempt < tries:
+            # Its own call and its own row: a second on, the next row is not
+            # this one's, and logcat is cleared as it begins.
+            time.sleep(2)
+    raise RuntimeError(f"named by the number on all {tries} tries, the row not carrying "
+                       f"{bind.split(':', 2)[2]!r} when the app looked: {missed.why}")
 
 
 def caller_id():
