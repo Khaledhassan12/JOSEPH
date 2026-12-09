@@ -81,8 +81,9 @@ class TheAvdsItMakes(unittest.TestCase):
         self.assertIn("github.event.before", changed)
 
     def test_the_full_run_covers_every_version_once(self):
-        # --full is every check on all six: a matrix that leaves one out is a
-        # full run that is not one, and a version named twice is a job wasted.
+        # --full is every check on every version the script can run: a matrix
+        # that leaves one out is a full run that is not one, and a version
+        # named twice is a job wasted.
         matrix = re.search(r"matrix:\s*\n(.*?)\n\s{4}steps:", workflow(), re.S)
         self.assertIsNotNone(matrix, "no matrix in the workflow")
         text = matrix.group(1)

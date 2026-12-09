@@ -16,15 +16,15 @@
 # that it does not know runs no check, and one made on another version's image
 # runs a phone's checks on the wrong phone. tools/tests/test_emulator_workflow.py
 # holds this file to that table, to the two versions --changed picks, and to
-# the six --full must cover.
+# the five --full must cover.
 #
 # Two jobs, and what they are for:
 #   changed - what a change takes, on the two versions --changed picks, on
 #             every push to main and every pull request (about a quarter of an
 #             hour): the gate a change goes through.
-#   full    - every check, on all six versions, weekly and by hand: two
-#             versions to a job, so each ends well inside the six hours a job
-#             has.
+#   full    - every check, on all five versions, weekly and by hand: two
+#             versions to a job and the last on its own, so each ends well
+#             inside the six hours a job has.
 #
 # IT BLOCKS A MERGE. Since 2026-12-08 main requires `changed`: a pull request
 # cannot merge until this job is green on it. A direct push to main is still
@@ -49,11 +49,11 @@ on:
         type: boolean
         default: false
       full_run:
-        description: Run every check on all six versions (hours) - the weekly run
+        description: Run every check on all five versions (hours) - the weekly run
         type: boolean
         default: false
       avds:
-        description: With full_run, just these AVDs, comma-separated (e.g. jemrec-api33:android-33) - one job, for settling one version's question without paying for six
+        description: With full_run, just these AVDs, comma-separated (e.g. jemrec-api33:android-33) - one job, for settling one version's question without paying for five
         type: string
         default: ""
   schedule:
@@ -115,7 +115,7 @@ jobs:
       # /data: the app's packaging meeting an image with no ARM, not the build,
       # the disk or the AVD. The version stays in the script's table (AVDS)
       # with the reason in NO_IMAGE, and 12 and 14 either side of it cover it.
-      - name: The six AVDs
+      - name: The five AVDs
         run: |
           yes | sdkmanager --licenses > /dev/null
           sdkmanager --install "emulator" "platform-tools"
