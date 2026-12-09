@@ -10465,6 +10465,9 @@ def version_only_change(diff):
     return bool(changed) and all(VERSION_LINE.match(row) for row in changed)
 
 
+SYSTEM_ANR_AT = None  # when Android's "Process system isn't responding" was answered
+
+
 def let_android_wait():
     """Android's "<app> isn't responding" dialog, if one is up, answered
     Wait. On an emulator under load System UI stops answering now and then -
@@ -10472,7 +10475,9 @@ def let_android_wait():
     and its dialog holds the screen from the check after it. Wait, not Close
     app: System UI closed starts again, and that takes more from a check.
     JemRec's own is answered as well, and fails its check: app_crashes counts
-    it."""
+    it. The emulator's own System process answering is remembered instead, and
+    names the emulator's fault for the check under it (system_anr), so that
+    try is run again rather than reported against JemRec."""
     try:
         if "Application Not Responding" not in sh("dumpsys window | grep -m1 mCurrentFocus"):
             return
@@ -10484,6 +10489,11 @@ def let_android_wait():
     # Which app, as the dialog's title says: JemRec's own is answered too, so
     # the check under way can finish, and fails it (app_crashes).
     who = re.search(r'text="([^"]*) (?:isn\'t|isn&apos;t) responding"', dump)
+    # The emulator's own System process, not JemRec: remembered for the check
+    # under it, which a dialog that is answered can still fail (system_anr).
+    if who and re.search(r"\b(?:system|system ui)\b", who.group(1), re.I):
+        global SYSTEM_ANR_AT
+        SYSTEM_ANR_AT = time.monotonic()
     for node in dump.split("<node")[1:]:
         box = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node)
         if 'text="Wait"' in node and box:
@@ -11242,7 +11252,18 @@ FAULTS = {
     # AOSP system/logging liblog/logd_writer.cpp); the run's kept stream has
     # none of it either. One of some 45,000 of the app's lines that run.
     "save_line_lost": "logcat lost the app's line saying it wrote a recording it saved",
+    # The emulator's own System process stopped answering: "Process system
+    # isn't responding" was over the launcher in a reinstall try on the
+    # Android 12 AVD (2026-12-09, run 48237578464's screenshot), and the check
+    # under it failed on the dialog's screen. Not JemRec's own ANR, which
+    # app_crashes keeps and which fails its check whatever this says.
+    "system_anr": "the emulator's own System process stopped answering",
 }
+
+# How long after Android's dialog was answered the system ANR still stands as
+# the failure's cause: a dialog can come up early in a check that gives up
+# only when its own wait runs out.
+SYSTEM_ANR_S = 180
 
 # The audio server's crash is the emulator's: with JemRec's recorder stopped
 # and the app force-stopped, the Android 17 AVD's audio server crashed so 8
@@ -11446,6 +11467,8 @@ def _emulator_fault(error):
             at = audioserver_patchtrack(window["logcat"], now)
     if at:
         return "audioserver_patchtrack", f"{FAULTS['audioserver_patchtrack']} ({at})"
+    if SYSTEM_ANR_AT is not None and time.monotonic() - SYSTEM_ANR_AT < SYSTEM_ANR_S:
+        return "system_anr", FAULTS["system_anr"]
     # Only for a check that waited for a save - each wait for the saver's
     # line says "to be saved" - as a lost line anywhere else in its window
     # is not why it failed.
@@ -11543,6 +11566,11 @@ def repair(fault):
     if fault == "audioserver_patchtrack":
         wait_for(lambda: sh("pidof audioserver").strip(), 30, "the audio server back after its crash")
         print(f"     ({fresh_audio_server()})")
+        return True
+    if fault == "system_anr":
+        # The dialog was answered Wait, and the phone is as it was: nothing
+        # to put right but the check's own try, run again.
+        print("     (nothing to put right: the dialog was answered Wait)")
         return True
     if fault == "save_line_lost":
         # The phone is as it should be, the recording saved: nothing to put
