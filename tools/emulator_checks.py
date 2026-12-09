@@ -1450,35 +1450,41 @@ def succession():
 LOGGED_AS_SH_PATH = "/data/local/tmp/jemrec-logged-as.sh"
 LOGGED_AS_OUT = "/data/local/tmp/jemrec-logged-as.out"
 
-# The wait for the row and the change to it, on the phone in one command, and
-# started before the call so that it is watching when the row appears: the app
-# reads the row once, as it saves the file, and that read comes within a second
-# of the row - so a wait started after the call, with a push and a round trip
-# in it, came after that read (2026-12-09: caller_id lost the name on the
-# Android 12 AVD and number_names the call's country on the 17, each passing on
-# the other AVD; and on the 34 AVD three tries in a row had the row changed
-# after the app had read it). Watching from before the call, the change lands
-# a fraction of a second after the row.
+# The change to the row, on the phone in one command and started before the
+# call so that it is trying when the row appears: the app reads the row once,
+# as it saves the file, and that read comes about 5 s after the row - the save
+# at hang-up is off, the backup collector saves. The update is the poll: one
+# `content` start per try, and the change lands in the start that first finds
+# the row. Two starts, one to see the row and one to change it, outlast that
+# window on a loaded runner (2026-12-09: caller_id lost all three tries on the
+# 34 and the 17 AVDs, each "the app had saved before the row was changed", and
+# number_names with it on the 34; 0.5-3 s a start there).
 #
 # What the app had to read, the phone writes down as it changes the row: the
-# row as it appeared, the update's own answer, whether the app had saved by
-# then, and the row after the change. The times are not compared: logcat's
-# clock and `date` are not the same clock on these AVDs (a save carrying the
-# caller's name was stamped 0.1 s before the change that gave it the name), and
-# whether a save line was there already is the ordering fact that does not lie.
+# second, on the phone's own clock, when the change landed (its `date +%s`,
+# the clock the row's own date field is in), the update's own answer, whether
+# the app had saved by then, and the row after the change. The times are not
+# taken from logcat: logcat's clock and `date` are not the same clock on these
+# AVDs (a save carrying the caller's name was stamped 0.1 s before the change
+# that gave it the name), and whether a save line was there already is the
+# ordering fact that does not lie.
 LOGGED_AS_SH = '''\
 start="$1"
 bind="$2"
 i=0
+answer=""
+seen=""
 while [ "$i" -lt 400 ]; do
-  if content query --uri content://call_log/calls --projection _id --where "date>=$start" 2>/dev/null | grep -q _id; then
-    break
-  fi
+  answer=$(content update --uri content://call_log/calls --bind "$bind" --where "date>=$start" 2>&1)
+  case "$answer" in
+    *"Updated 0"*) : ;;
+    *"Updated"*) seen=$(date +%s); break ;;
+  esac
   i=$((i + 1))
   sleep 0.05
 done
-echo "appeared: $(content query --uri content://call_log/calls --where "date>=$start" 2>&1 | tail -1)"
-echo "updated: $(content update --uri content://call_log/calls --bind "$bind" --where "date>=$start" 2>&1)"
+echo "seen at: $seen"
+echo "updated: $answer"
 echo "saved by then: $(logcat -d -s JemRec:V 2>/dev/null | grep 'save: wrote' | tail -1)"
 echo "changed: $(content query --uri content://call_log/calls --where "date>=$start" 2>&1 | tail -1)"
 '''
@@ -1504,6 +1510,18 @@ def _app_no_entry():
         if "save: the call log has no entry for the call at" in line:
             return line.strip()
     return None
+
+
+def _after_the_row(seen_at, changed):
+    """How long after the row Android wrote it the change landed, both read on
+    the phone's own clock: the row's own date field, and the `date +%s` the
+    phone took as the change went in. The date is in milliseconds and the clock
+    in seconds, so this reads in whole seconds - enough against a window of
+    about five. Never logcat's clock: it is not the same clock on these AVDs."""
+    row = re.search(r"\bdate=(\d+)", changed or "")
+    if not (row and (seen_at or "").isdigit()):
+        return "(the phone's clock was not read)"
+    return f"{int(seen_at) - int(row.group(1)) // 1000} s after the row's own date"
 
 
 def _logged_as_once(number, bind, name_part, attempt, tries):
@@ -1544,14 +1562,15 @@ def _logged_as_once(number, bind, name_part, attempt, tries):
         out = wait_for(changed_out, 30, "the row changed on the phone")
         said = {}
         for line in out.splitlines():
-            for key in ("appeared", "updated", "saved by then", "changed"):
+            for key in ("seen at", "updated", "saved by then", "changed"):
                 if line.startswith(f"{key}: "):
                     said[key] = line[len(key) + 2:].strip()
-        appeared = said.get("appeared") or "(no row)"
+        seen_at = said.get("seen at") or ""
         changed = said.get("changed") or "(no row)"
         saved_by_then = said.get("saved by then") or ""
         value = bind.split(":", 2)[2]
-        print(f"     try {attempt} of {tries}: the row, as it appeared: {appeared}")
+        print(f"     try {attempt} of {tries}: the change landed "
+              f"{_after_the_row(seen_at, changed)}")
         print(f"     try {attempt} of {tries}: {said.get('updated') or '(nothing said)'}; "
               f"the row then: {changed}")
         _, _, name = saved()
@@ -1576,7 +1595,7 @@ def _logged_as_once(number, bind, name_part, attempt, tries):
         raise RuntimeError(
             f"the app's own: saved as {name}, wanted {name_part!r} in it, with the row carrying "
             f"{value!r} before the app saved"
-            f"\nthe row as it appeared: {appeared}"
+            f"\nthe change landed {_after_the_row(seen_at, changed)}"
             f"\nthe row at the change: {changed}"
             f"\nthe row as the app saved: {at_save or '(no row)'}")
     except Exception as e:
@@ -5136,6 +5155,27 @@ def app_file(path):
     these checks install is not debuggable (app/build.gradle.kts says why), so
     run-as refuses it. Empty when there is no such file, as run-as cat was."""
     return su(f"cat {APP_DIR}/{path} 2>/dev/null")
+
+
+def switch_history():
+    """The record switch's own history, as the app keeps it (CoverageHistory):
+    (ms, STATE) per change, oldest first. Read as the file it is, not through a
+    diag broadcast - diag clears the log a check keeps, and this is read twice
+    for every check. [] where it cannot be read: no history read is not a
+    history that says nothing changed, and a check is never failed on it."""
+    try:
+        xml = app_file(PREFS)
+    except Exception:  # noqa: BLE001 - adb hung, or the app's file is gone with it
+        return []
+    block = re.search(r'<set name="coverage_history">(.*?)</set>', xml, re.S)
+    if not block:
+        return []
+    out = []
+    for entry in re.findall(r"<string>(.*?)</string>", block.group(1)):
+        at, _, state = entry.partition(":")
+        if at.isdigit():
+            out.append((int(at), state))
+    return sorted(out)
 
 
 def adbd_stopped():
@@ -12220,17 +12260,30 @@ def check_clock(name):
     """[name]'s check stopped after CHECK_TIMEOUT_S, as its own failure: the
     alarm raised inside it, so its traceback is where it hung and its
     cleanup runs as for any failure (its try's except). Not read from the
-    phone in the handler: that is a read that may itself hang."""
+    phone in the handler: that is a read that may itself hang.
+
+    The record switch's history is read before the check and again after it,
+    and any change printed as the check's own fact (switch_history)."""
     def ring(signum, frame):
         raise TimeoutError(f"{name} ran longer than {CHECK_TIMEOUT_S // 60} minutes and was stopped: "
                            f"the step it was at is the last line of its traceback")
     was = signal.signal(signal.SIGALRM, ring)
     signal.setitimer(signal.ITIMER_REAL, CHECK_TIMEOUT_S)
+    before = switch_history()
     try:
         yield
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, was)
+        # The record switch as the check left it, printed beside the check: the
+        # run can turn it off through the app's diag `switch`, and a run that
+        # did so without saying so left every recording check after it to fail
+        # for it (2026-12-09, the 15 AVD: 14 red, one cause, and no line
+        # anywhere saying when the switch went off).
+        for at, state in switch_history():
+            if (at, state) not in before:
+                print(f"     (the record switch during {name}: {state} at {at}, "
+                      f"by the app's own history)")
 
 
 def order_prep(check, previous):

@@ -179,6 +179,28 @@ came from: a test leaking past its own end. One sighting is a flake; a
 second is not - then the test that leaks wants finding, not the job
 re-running.
 
+**A run that turned recording off without saying so.** The emulator checks
+can set the app's record switch through its diag `switch` broadcast, and one
+of them puts it back inside `quietly`, which throws the error away. On
+2026-12-09 a full run (48358719259, the 15 AVD) left the switch off from
+18:10:21, and 14 checks failed for it: every recording check after that
+second, the first of them reported as its own failure. The app had said so
+all along - the recorder's own line was "recording: switched off, not
+recording this call", and the tool's revive read SWITCHED_OFF - but nothing
+in the run said when the switch went off or which check did it. Every check
+now carries the app's own switch history (`coverage_history`, a time and a
+state per change) and prints any change it saw as its own fact. A red that
+says the app did not record is not to be read as the app's until that line
+is absent: the tool can turn the switch off itself, and did.
+
+The same run lost the caller-name race on the 34 and the 17 AVDs. The
+watcher on the phone took two `content` starts, one to see the call-log row
+and one to change it, against the app's window of about five seconds before
+it saves; it lost all three tries on each. It is one start now, the update
+being the poll, and the artifact prints the phone's own clock at the change
+beside the row's own date, so how late it landed reads in one clock instead
+of logcat's.
+
 **What the code does today, pinned.** Before the 1.0 restructuring moves any
 code, tests hold what it does now where no test reached before:
 `CallMonitorService` driven by the recorder's wakes, the after-call notices
