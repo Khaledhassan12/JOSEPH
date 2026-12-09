@@ -2062,7 +2062,22 @@ class ThePhonePrepared(unittest.TestCase):
         return commands
 
     def test_the_battery_question_is_taken_off_the_phone(self):
-        self.assertEqual([f"cmd deviceidle whitelist +{ec.PKG}"], self.ran(ec.no_battery_question))
+        # The entry, and the list read back: a check that needs the app on it
+        # has to have it there (2026-12-09, the full run's battery_restricted
+        # refused the restricted bucket for the list the checks before it had
+        # put the app on).
+        commands = []
+        with unittest.mock.patch.object(ec, "sh",
+                                        lambda command: commands.append(command) or f"{ec.PKG},10123"):
+            ec.no_battery_question()
+        self.assertEqual([f"cmd deviceidle whitelist +{ec.PKG}", "cmd deviceidle whitelist"], commands)
+
+    def test_an_entry_that_did_not_take_is_said(self):
+        with unittest.mock.patch.object(ec, "sh", lambda command: "com.other,10099"):
+            with self.assertRaises(AssertionError) as raised:
+                ec.no_battery_question()
+        self.assertIn("not on the phone's device-idle allow list", str(raised.exception))
+        self.assertIn("com.other,10099", str(raised.exception))
 
     def test_the_phone_is_woken_and_its_lock_dismissed(self):
         self.assertEqual(["input keyevent KEYCODE_WAKEUP", "wm dismiss-keyguard"],

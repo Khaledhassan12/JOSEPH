@@ -8291,7 +8291,22 @@ def battery_restricted():
 
     # The recorder up: the Wi-Fi checks before this one may have left it down.
     start_recorder()
+    # On the phone's own device-idle allow list before this check - ask_button
+    # and usb_default_lock, before it in CHECKS, put it there
+    # (no_battery_question) - and an app on that list is exempt from the
+    # battery rules, its standby bucket forced to EXEMPTED, so the restricted
+    # bucket this check needs does not take: on the full run of 2026-12-09 it
+    # did not on any of the five versions, the set refused in 21 to 38 s. Taken
+    # off for the check, read back, and put back as it was after.
+    allowed_before = on_the_allow_list()
     try:
+        if allowed_before:
+            sh(f"cmd deviceidle whitelist -{PKG}")
+        assert not on_the_allow_list(), (
+            "the app is on the phone's device-idle allow list, which exempts it from the battery rules: "
+            "the restricted standby bucket cannot take")
+        print(f"     (off the phone's device-idle allow list for this check"
+              f"{', as it was on it before' if allowed_before else ''})")
         sh("dumpsys battery unplug")
         for label, hold, on, at_once, idle in (
             ("Battery Restricted", restricted, True, True, True),
@@ -8474,6 +8489,10 @@ def battery_restricted():
     finally:
         release()
         sh("dumpsys battery reset")
+        # As the phone had it: the checks after this one are what the list is
+        # for, and battery_restricted is the one that must not have it.
+        if allowed_before:
+            quietly(sh, f"cmd deviceidle whitelist +{PKG}")
         quietly(set_prefs, call_tracking=True, recording_mode="AUTOMATIC")
         start_recorder_after()
     return "on battery, uid idle - " + "; ".join(said)
@@ -9637,6 +9656,14 @@ def end_the_process(pid, wait=10):
         return "ended by the signal Android sends, which Android would not send here"
 
 
+def on_the_allow_list():
+    """Whether JemRec is on the phone's own device-idle allow list, as `cmd
+    deviceidle whitelist` has it (each entry "pkg,uid"). An app on it is
+    exempt from the battery rules and its standby bucket forced to EXEMPTED,
+    so a bucket set to restricted does not take (battery_restricted, 2026-12-09)."""
+    return PKG in sh("cmd deviceidle whitelist").replace("\n", " ")
+
+
 def no_battery_question():
     """Android's own battery question never asked: Joseph on the phone's own
     allow list, so the dialog that asks it - "Let app always run in the
@@ -9646,8 +9673,16 @@ def no_battery_question():
     check had begun waiting for the row and for the app lock's cover, on both
     versions (2026-12-08). Answering it works - answering_cards does - and
     not being asked is surer: the app's own request is already answered when
-    the phone has it allowed."""
+    the phone has it allowed.
+
+    Read back, not only asked for: a check that needs the list has to have
+    it, and the entry goes with an uninstall (reinstall). The list is also
+    the state battery_restricted has to undo - an exempt app's bucket cannot
+    be set to restricted - so a check that puts the app on it is one the
+    checks after it are held to."""
     sh(f"cmd deviceidle whitelist +{PKG}")
+    assert on_the_allow_list(), (f"the app is not on the phone's device-idle allow list, and the check needs it there: "
+                                f"{sh('cmd deviceidle whitelist').strip() or '(the list is empty)'}")
 
 
 def unlock_the_phone():
