@@ -2100,7 +2100,17 @@ def fake_call_up(tone=False):
     sh(f"rm -f {FAKE_CALL_LOG}")
     sh("CLASSPATH=/data/local/tmp/voip-probe.jar setsid nohup app_process / "
        f"com.khaledhassan.joseph.probe.FakeCallProbe 60{' tone' if tone else ''} < /dev/null > {FAKE_CALL_LOG} 2>&1 &")
-    wait_for(lambda: "mode=3" in sh(f"cat {FAKE_CALL_LOG}"), 15, "the stand-in call's audio mode")
+    try:
+        wait_for(lambda: "mode=3" in sh(f"cat {FAKE_CALL_LOG}"), 15, "the stand-in call's audio mode")
+    except TimeoutError:
+        # What the probe itself said, whether its process is alive, and the jar
+        # it was started from: a stand-in that never came up names none of
+        # these, and three checks fail on the same wait (2026-12-09).
+        said = sh(f"cat {FAKE_CALL_LOG}")
+        alive = sh("ps -A | grep '[F]akeCallProbe'") or "no process"
+        jar = sh("ls -l /data/local/tmp/voip-probe.jar") or "no jar"
+        raise AssertionError(f"the stand-in call did not come up; the probe said {said[-700:]!r}; "
+                             f"running: {alive.strip()}; {jar.strip()}") from None
 
 
 def fake_call_down():
