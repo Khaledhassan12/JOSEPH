@@ -9566,6 +9566,11 @@ def a_person_uses_the_whole_app():
     sh(f"am start -n {PKG}/.MainActivity")
     row = row_after_opening(name, seconds)
     assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it"
+    # The row read again: playing opens the player and the list moves up, so
+    # the box read before it is stale and the star is not where that box says
+    # (2026-12-09, both versions: the tap landed on nothing, twice, and the
+    # star never went on).
+    row = row_after_opening(name, seconds)
     # Off, then on, as the journey meets it: an earlier check's star on this
     # number is this row's star too, and a tap that sets it has to be a tap
     # that set it.
