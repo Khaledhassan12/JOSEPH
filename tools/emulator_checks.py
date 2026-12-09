@@ -2996,7 +2996,7 @@ def _quality(said):
 
 
 MONO_ON = "Both sides in one channel. Turn off if calls come out silent"
-MONO_OFF = "Turn on if phone calls have only your voice"
+MONO_OFF = "Turn on if phone calls come out with only your voice"
 
 
 def mono_capture():
