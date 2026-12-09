@@ -8133,9 +8133,18 @@ def battery_restricted():
             return "ignore" in sh(f"cmd appops get {PKG} RUN_ANY_IN_BACKGROUND")
         return sh(f"am get-standby-bucket {PKG}").strip() == "45"
 
-    def to_background(label):
+    def to_background(label, idle=True):
         sh("logcat -c")
         sh("input keyevent KEYCODE_HOME")
+        if not idle:
+            # This case's own premise, and not idleness: a live foreground
+            # recorder can never be idle (2026-12-09), and the case proves a
+            # call recorded whole under the restriction, not a start judged
+            # as an idle app's. Its activity has to be gone, or the screen's
+            # open would record for it.
+            wait_for(lambda: PKG not in sh("dumpsys activity activities | grep -m1 mResumedActivity"), 15,
+                     f"{label}: JemRec's activity gone from the screen")
+            return
 
         # Idled once Android has the uid in the background: before that,
         # `am make-uid-idle` passes it over (ActivityManagerService's
@@ -8190,17 +8199,22 @@ def battery_restricted():
     start_recorder()
     try:
         sh("dumpsys battery unplug")
-        for label, hold, on, at_once in (
-            ("Battery Restricted", restricted, True, True),
-            ("the restricted standby bucket", bucket, True, True),
-            ("Battery Restricted, tracking off", restricted, False, False),
-            ("the restricted standby bucket, tracking off", bucket, False, True),
+        for label, hold, on, at_once, idle in (
+            ("Battery Restricted", restricted, True, True, True),
+            ("the restricted standby bucket", bucket, True, True, True),
+            ("Battery Restricted, tracking off", restricted, False, False, True),
+            ("the restricted standby bucket, tracking off", bucket, False, True, False),
         ):
             if not on and "tracking: off" not in sh("cat /data/local/tmp/jemrec-capture.out"):
                 tracking(False)
             sh(hold)
             assert held(hold), f"{label}: not held back - {hold} did not take"
-            to_background(label)
+            if hold == bucket:
+                # Read back from Android and printed, so the run shows the
+                # restriction took rather than that the check assumed it (45
+                # is restricted).
+                print(f"     ({label}: the standby bucket reads {sh(f'am get-standby-bucket {PKG}').strip()})")
+            to_background(label, idle=idle)
             if not at_once:
                 # Nothing of the app's own left running: the screen's open
                 # (tracking's start_recorder, just before) starts a reconcile,
@@ -8214,10 +8228,14 @@ def battery_restricted():
             refused_before = refused()
             try:
                 dial(CONTACT, ring_s=2, talk_s=6)
-                if at_once:
+                if at_once and idle:
                     _, seconds, _ = saved()
                     assert seconds > 4, f"{label}: saved {seconds:.1f} s of a 6 s call"
                     said.append(f"{label}: {seconds:.1f} s saved at once")
+                elif at_once:
+                    # Whole, the daemon's own file agreeing: a recorder
+                    # quietly killed and restarted mid-call fails this.
+                    said.append(f"{label}: {exact('_in_')}")
                 else:
                     wait_for(lambda: refused() > refused_before, 40, "Android to refuse the hang-up's wake")
                     # Past the wake's last try (3, 2 s apart, each up to 10 s:
