@@ -6342,8 +6342,20 @@ def lock_now():
     sh("input keyevent KEYCODE_POWER")
     adb("wait-for-device", timeout=60)
     wait_for(adb_ready, 60, "adb back after the lock")
+
+    def up():
+        if keyguard_up():
+            return True
+        # A press that only woke the screen - mWakefulness saying Awake with
+        # the screen off, or a dozing phone - leaves no lock screen: pressed
+        # again, as a person would (the Android 12 AVD, 2026-12-09: the lock
+        # screen never came, and the USB service said screen_locked=false).
+        sh("input keyevent KEYCODE_POWER")
+        time.sleep(2)
+        return False
+
     try:
-        wait_for(keyguard_up, 15, "the lock screen")
+        wait_for(up, 15, "the lock screen")
     except TimeoutError:
         raise TimeoutError("the lock screen up after the lock; dumpsys usb says: " + " | ".join(
             line.strip() for line in sh("dumpsys usb").splitlines() if "lock" in line.lower())) from None
