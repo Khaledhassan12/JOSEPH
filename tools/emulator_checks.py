@@ -1361,27 +1361,31 @@ UNANSWERED_SH_PATH = "/data/local/tmp/jemrec-unanswered-dial.sh"
 # came back lost that window on the runners' Android 12 image (2026-12-09:
 # off-hook 35.337, the call's voice path 36.037, call ended 36.860 - the call
 # was up, the app right to record it, and the check sat 30 s for a "never
-# answered" that could not come; the push gate went red on it). Here the press
-# waits for the call to be off-hook on the phone, and presses once more if it
-# is still up a moment later. Presses that began at the intent instead
-# cancelled the call before it was ever placed - no off-hook at all, on both
-# AVDs (2026-12-09) - and one pressed before the call screen is up does
-# nothing (hang_up's note), so both edges are guarded.
+# answered" that could not come; the push gate went red on it). Presses that
+# began at the intent instead cancelled the call before it was ever placed -
+# no off-hook at all, on both AVDs (2026-12-09) - so here the first press waits
+# for the call to be off-hook on the phone, and presses go on every ~150 ms
+# until the phone is idle: one that lands while the call screen is still coming
+# up does nothing (hang_up's note), and the next ends the call.
 UNANSWERED_SH = '''\
 am start -a android.intent.action.CALL -d "tel:$1" >/dev/null 2>&1
 i=0
-while [ "$i" -lt 8 ]; do
-  if dumpsys telephony.registry 2>/dev/null | grep -q "mCallState=2"; then
+while [ "$i" -lt 10 ]; do
+  if dumpsys telephony.registry 2>/dev/null | grep -m1 -q "mCallState=2"; then
     break
   fi
   i=$((i+1))
-  sleep 0.05
+  sleep 0.02
 done
-input keyevent KEYCODE_ENDCALL
-sleep 0.3
-if dumpsys telephony.registry 2>/dev/null | grep -q "mCallState=2"; then
+i=0
+while [ "$i" -lt 20 ]; do
   input keyevent KEYCODE_ENDCALL
-fi
+  sleep 0.05
+  if dumpsys telephony.registry 2>/dev/null | grep -m1 -q "mCallState=0"; then
+    break
+  fi
+  i=$((i+1))
+done
 '''
 
 
