@@ -1361,17 +1361,27 @@ UNANSWERED_SH_PATH = "/data/local/tmp/jemrec-unanswered-dial.sh"
 # came back lost that window on the runners' Android 12 image (2026-12-09:
 # off-hook 35.337, the call's voice path 36.037, call ended 36.860 - the call
 # was up, the app right to record it, and the check sat 30 s for a "never
-# answered" that could not come; the push gate went red on it). Presses here
-# begin as the intent is dispatched and go on past the answer; one pressed
-# before the call screen is up does nothing (hang_up's note).
+# answered" that could not come; the push gate went red on it). Here the press
+# waits for the call to be off-hook on the phone, and presses once more if it
+# is still up a moment later. Presses that began at the intent instead
+# cancelled the call before it was ever placed - no off-hook at all, on both
+# AVDs (2026-12-09) - and one pressed before the call screen is up does
+# nothing (hang_up's note), so both edges are guarded.
 UNANSWERED_SH = '''\
 am start -a android.intent.action.CALL -d "tel:$1" >/dev/null 2>&1
 i=0
-while [ "$i" -lt 15 ]; do
-  input keyevent KEYCODE_ENDCALL
-  sleep 0.1
+while [ "$i" -lt 8 ]; do
+  if dumpsys telephony.registry 2>/dev/null | grep -q "mCallState=2"; then
+    break
+  fi
   i=$((i+1))
+  sleep 0.05
 done
+input keyevent KEYCODE_ENDCALL
+sleep 0.3
+if dumpsys telephony.registry 2>/dev/null | grep -q "mCallState=2"; then
+  input keyevent KEYCODE_ENDCALL
+fi
 '''
 
 
@@ -1384,9 +1394,11 @@ def unanswered():
     Android 13 AVD just after a cold boot, the hang-up came 20 ms after Telecom
     said ACTIVE, and the app was right to keep the call. On the runners that
     half second went too (2026-12-09, the Android 12 AVD): the hang-up is made
-    on the phone now (UNANSWERED_SH), and a call the modem answered before it
-    landed is dialled again - the premise, a call hung up while it rings, was
-    not there, and the assertion is the same one each try."""
+    on the phone now (UNANSWERED_SH) - waited for the call to be off-hook
+    there, pressed, and pressed again once if it is still up - and a call the
+    modem answered before that landed is dialled again: the premise, a call
+    hung up while it rings, was not there, and the assertion is the same one
+    each try."""
     for attempt in (1, 2, 3):
         sh("logcat -c")
         with tempfile.NamedTemporaryFile("w", suffix=".sh", delete=False) as f:
@@ -1401,18 +1413,20 @@ def unanswered():
             wait_log(r"never answered", 20, "")
             break
         except TimeoutError:
-            # No "never answered": either the call never went off-hook, or the
-            # app did not say it - both the app's to answer for - or the
-            # emulator's modem answered it before the hang-up landed, which
-            # says nothing about the app and is dialled again.
-            if not re.search(r"off-hook \(outgoing\)", log()):
-                raise RuntimeError("the call never went off-hook") from None
-            if not re.search(SAVE_SAID, log()):
-                raise RuntimeError("no recording saved, and no \"never answered\" either: "
-                                   "the app did not say the call was never answered") from None
+            went_up = re.search(r"off-hook \(outgoing\)", log())
+            saved = re.search(SAVE_SAID, log())
+            if went_up and not saved:
+                # Off-hook, nothing saved, and no "never answered": the app's
+                # to answer for, and not a premise that was never there.
+                raise RuntimeError("the call went off-hook and no recording was saved, but the app "
+                                   "never said it was never answered") from None
             if attempt == 3:
-                raise RuntimeError("three calls, each answered by the emulator's own modem "
-                                   "before the hang-up landed: the premise was never there") from None
+                raise RuntimeError("three calls, each " + ("answered by the emulator's own modem "
+                                   "before the hang-up landed" if went_up else
+                                   "gone before it went off-hook") + ": the premise was never there") from None
+            # The premise was not there - the modem answered first, or the call
+            # was cancelled before it was placed - so this try says nothing
+            # about the app. Dialled again.
             end_any_call()
             wait_for(phone_idle, 10, "the phone to be idle again")
     assert not re.search(SAVE_SAID, log()), "it was saved"
