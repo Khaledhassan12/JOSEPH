@@ -4761,6 +4761,11 @@ def reinstall():
     sh("pkill -f '[c]om.jemcik.jemrec.shell.Main'")
     adb("uninstall", PKG, check=True)
     set_up(reinstall.apk)
+    # The allowlist entry goes with the uninstall, and the app asks again for
+    # it: Android's "Let app always run in the background?" came up over the
+    # launcher in place of the media question this waits for (2026-12-09, the
+    # 17 AVD, with the question kept off the screen before the uninstall).
+    no_battery_question()
     assert not marks("message_recordings") and not marks("kept_recordings"), "the reinstall kept the old marks"
     try:
         # As a person does it: the empty list's card, then Android's own
