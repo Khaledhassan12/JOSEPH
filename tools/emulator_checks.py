@@ -3494,7 +3494,15 @@ def background_playback():
         # process frozen or starved updates nothing while its session still
         # says PLAYING (review, 2026-11-18).
         assert second["updated"] > first["updated"], "with the screen off the app updated its session not once in 5 s"
-        assert title == "Call recording", f"with the screen off it is called {title!r}"
+        # The name read again with the screen still off, four seconds on: the
+        # Android 17 AVD had the caller's number at 2 s where 12 had "Call
+        # recording" (2026-12-09), and this says whether the app's locked name
+        # arrives late there or not at all - which decides whether it is a
+        # defect of the app on 17 or a read taken too soon.
+        time.sleep(4)
+        later = session_read()
+        assert title == "Call recording", \
+            f"with the screen off it is called {title!r} (and {later['title']!r} four seconds later)"
         sh("input keyevent KEYCODE_WAKEUP")
         sh("wm dismiss-keyguard")
         wait_for(lambda: STRANGER_OUT in digits((session() or ("", 0, ""))[2]), 10,
@@ -3518,7 +3526,8 @@ def background_playback():
     finally:
         sh(f"am force-stop {PKG}")
     return (f"{fresh}; {after - before} ms played in 5 s with the screen off (at +1 to +4 s: {off} ms), "
-            f"and {on} ms at +1 to +4 s with the screen on, as \"{title}\"; held back by a call, then on")
+            f"and {on} ms at +1 to +4 s with the screen on, as \"{title}\" (and {later['title']!r} four "
+            "seconds later); held back by a call, then on")
 
 
 def both_ears():
