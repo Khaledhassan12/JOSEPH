@@ -8244,7 +8244,13 @@ def battery_restricted():
                     row = wait_for(lambda: logged_row(CONTACT, since), 10, "Android's call log row")
                     assert row and row[1] > 4, f"{label}: Android's call log says {row} of the call"
                     lost = undelivered()
-                    assert abs(seconds + lost - row[1]) <= 0.5, (
+                    # Covered, not matched: the call log's duration leaves out
+                    # the ring, and the recording runs from the off-hook the
+                    # recorder hears until it learns the call ended, so a
+                    # whole recording can be longer (11.00 s for a 6 s call,
+                    # the 12 AVD, 2026-12-09). What it cannot be is shorter -
+                    # that is audio the call had and the file has not.
+                    assert seconds + lost >= row[1] - 0.5, (
                         f"{label}: {name}: {seconds:.2f} s saved"
                         + (f" + {lost:.2f} s the capture did not deliver" if lost else "")
                         + f" for Android's {row[1]} s call")
