@@ -167,6 +167,18 @@ answered without a go-ahead for the ring in progress, never during another
 call, the microphone always given back, and the phone's own unmute at the
 end of a call not taken for *Talk to them*.
 
+**A flake seen once, and how it reads.** `PairingServiceTest
+> theDeadlineCountsFromTheRunsStart` failed on c7af3be (2026-12-09, build run
+48354176859, job "tests", "3049 tests completed, 1 failed") with
+`kotlinx.coroutines.test.UncaughtExceptionsBeforeTest: There were uncaught
+exceptions before the test started` at `PairingServiceTest.kt:272`, and the
+same commit's rerun of that job went green. The kotlinx-coroutines-test
+driver hands a coroutine that threw after its own test had ended to the next
+test that starts, so the log shows where the exception arrived, not where it
+came from: a test leaking past its own end. One sighting is a flake; a
+second is not - then the test that leaks wants finding, not the job
+re-running.
+
 **What the code does today, pinned.** Before the 1.0 restructuring moves any
 code, tests hold what it does now where no test reached before:
 `CallMonitorService` driven by the recorder's wakes, the after-call notices
