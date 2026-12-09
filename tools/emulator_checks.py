@@ -2114,8 +2114,17 @@ def fake_call_up(tone=False):
         said = sh(f"cat {FAKE_CALL_LOG}")
         alive = sh("ps -A | grep '[F]akeCallProbe'") or "no process"
         jar = sh("ls -l /data/local/tmp/voip-probe.jar") or "no jar"
+        # The same class in the foreground, capped: the launch above detaches
+        # and says nothing, so a probe that dies at once - no app_process, no
+        # main class, a jar it cannot read - leaves an empty file and no
+        # process, and this is what makes it say which (2026-12-09).
+        at_once = sh("timeout 6 env CLASSPATH=/data/local/tmp/voip-probe.jar app_process / "
+                     "com.khaledhassan.joseph.probe.FakeCallProbe 5 2>&1 | head -c 500") or "(no output)"
+        where = sh("which app_process setsid nohup timeout 2>&1") or "(none found)"
         raise AssertionError(f"the stand-in call did not come up; the probe said {said[-700:]!r}; "
-                             f"running: {alive.strip()}; {jar.strip()}") from None
+                             f"running: {alive.strip()}; {jar.strip()}; "
+                             f"in the foreground it said {at_once.strip()!r}; "
+                             f"tools: {' '.join(where.split())}") from None
 
 
 def fake_call_down():
