@@ -11,10 +11,11 @@
 --changed takes the core checks (CORE) and those tagged for the files changed
 since BASE (origin/main; TAGS, FILE_TAGS), on the Android 12 and 17 AVDs; for
 a platform tag (PLATFORM_TAGS), all of them on 12 and 16 and the core and
-version-specific ones (VERSIONED) on 13, 14, 15 and 17; a build file, or a
-file no pattern maps, takes every check that way, and an SDK change every
-check on all six. --core the core checks alone, --full every check on all
-six (the weekly run), --files the pick for the files listed. A core check
+version-specific ones (VERSIONED) on the other versions it can run (14, 15
+and 17); a build file, or a file no pattern maps, takes every check that way,
+and an SDK change every check on every version it can run (five: Android 13
+is out, and why is in NO_IMAGE). --core the core checks alone, --full every
+check on all of them (the weekly run), --files the pick for the files listed. A core check
 whose every assertion the run's others make (COVERED_BY) is left out of that
 run - but not where a change to this script reaches it or them (uncovered).
 A change to this script runs the checks it reaches, in depth and breadth
@@ -3508,15 +3509,22 @@ def background_playback():
         # process frozen or starved updates nothing while its session still
         # says PLAYING (review, 2026-11-18).
         assert second["updated"] > first["updated"], "with the screen off the app updated its session not once in 5 s"
-        # The name read again with the screen still off, four seconds on: the
-        # Android 17 AVD had the caller's number at 2 s where 12 had "Call
-        # recording" (2026-12-09), and this says whether the app's locked name
-        # arrives late there or not at all - which decides whether it is a
-        # defect of the app on 17 or a read taken too soon.
-        time.sleep(4)
-        later = session_read()
-        assert title == "Call recording", \
-            f"with the screen off it is called {title!r} (and {later['title']!r} four seconds later)"
+        # The locked name waited for, not read once: the app republishes the
+        # session's description when ACTION_SCREEN_OFF arrives, and a read
+        # taken before that is the unlocked one. The Android 17 AVD gave the
+        # caller's number 2 s after the screen went off and "Call recording"
+        # four seconds later (2026-12-09), and a second run gave the locked
+        # name at 2 s - so what is held here is that it arrives, with how long
+        # it took said in the line.
+        started = time.time()
+        locked = title
+        while time.time() - started < 8:
+            locked = session_read()["title"]
+            if locked == "Call recording":
+                break
+            time.sleep(0.5)
+        assert locked == "Call recording", \
+            f"with the screen off it is called {title!r} (and {locked!r} {time.time() - started:.1f} s later)"
         sh("input keyevent KEYCODE_WAKEUP")
         sh("wm dismiss-keyguard")
         wait_for(lambda: STRANGER_OUT in digits((session() or ("", 0, ""))[2]), 10,
@@ -3540,8 +3548,8 @@ def background_playback():
     finally:
         sh(f"am force-stop {PKG}")
     return (f"{fresh}; {after - before} ms played in 5 s with the screen off (at +1 to +4 s: {off} ms), "
-            f"and {on} ms at +1 to +4 s with the screen on, as \"{title}\" (and {later['title']!r} four "
-            "seconds later); held back by a call, then on")
+            f"and {on} ms at +1 to +4 s with the screen on, as \"{title}\" (the locked name after "
+            f"{(time.time() - started):.1f} s); held back by a call, then on")
 
 
 def both_ears():
@@ -9753,7 +9761,24 @@ PLATFORM_TAGS = {"call", "answer", "messenger", "play", "revive", "debugging", "
 # Every Android version JemRec supports (minSdk 31), by its AVD.
 AVDS = {"31": "jemrec-api31-0.14", "33": "jemrec-api33", "34": "jemrec-api34", "35": "jemrec-api35",
         "36": "jemrec-api36", "37": "jemrec-api37.2"}
-SDKS = tuple(AVDS)
+# A version no image on the runners can install the app on. The app ships ARM
+# libraries only - app/build.gradle.kts drops **/x86/** and **/x86_64/** from
+# Conscrypt on purpose, "phones are ARM" - and every x86_64 image for
+# android-33 on the runners lists no ARM ABI: "the phone's ABIs: x86_64"
+# against the other five versions' "x86_64,arm64-v8a". google_apis,
+# google_apis_playstore and default were each tried on 2026-12-09, and each
+# failed the install with INSTALL_FAILED_NO_MATCHING_ABIS, "Failed to extract
+# native libraries". The AVD is still made and its name still means 33; no run
+# takes it, and 12 and 14 either side of it still cover the version. Take this
+# out if the app ever ships x86_64 libraries or Google publishes an image for
+# 33 with an ARM ABI.
+NO_IMAGE = {
+    "33": ("2026-12-09",
+           "the app ships ARM libraries only and no x86_64 image for android-33 lists an ARM ABI, "
+           "so the APK cannot install there; 12 and 14 cover the version"),
+}
+
+SDKS = tuple(sdk for sdk in AVDS if sdk not in NO_IMAGE)
 # A change with no platform tag: the oldest and the newest.
 TWO_SDKS = ("31", "37")
 # Every check a platform change picks: the oldest, where a call missing on old

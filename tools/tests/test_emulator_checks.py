@@ -1611,8 +1611,13 @@ class EscalationRefused(unittest.TestCase):
 class Spread(unittest.TestCase):
     """Which checks each Android version runs (option D, 2026-11-30)."""
 
-    def test_six_versions_two_in_depth(self):
-        self.assertEqual(ec.SDKS, ("31", "33", "34", "35", "36", "37"))
+    def test_the_versions_it_can_run_two_in_depth(self):
+        # Five, not six: Android 13 is in the table and out of every run,
+        # because the app ships ARM libraries only and no x86_64 image for
+        # android-33 lists an ARM ABI (NO_IMAGE, 2026-12-09).
+        self.assertEqual(ec.SDKS, ("31", "34", "35", "36", "37"))
+        self.assertIn("33", ec.AVDS)
+        self.assertIn("33", ec.NO_IMAGE)
         self.assertEqual(ec.DEPTH_SDKS, ("31", "36"))
         self.assertEqual(ec.TWO_SDKS, (min(ec.SDKS), max(ec.SDKS)))
         self.assertEqual(set(ec.DEPTH_SDKS) | set(ec.BREADTH_SDKS), set(ec.SDKS))
@@ -1632,7 +1637,7 @@ class Spread(unittest.TestCase):
         for sdk in ec.BREADTH_SDKS:
             self.assertEqual(plan[sdk], [n for n in NAMES if n in names and n != "quality"])
 
-    def test_an_sdk_change_or_the_weekly_run_takes_every_check_on_all_six(self):
+    def test_an_sdk_change_or_the_weekly_run_takes_every_check_on_every_version(self):
         plan = ec.spread(NAMES, True, every=True)
         self.assertEqual(sorted(plan), sorted(ec.SDKS))
         for checks in plan.values():
