@@ -8227,15 +8227,30 @@ def battery_restricted():
                 wait_for(lambda: not sh(f"pidof {PKG}").strip(), 15, f"{label}: JemRec's process to end")
             refused_before = refused()
             try:
+                since = int(sh("date +%s%3N").strip()) - 5000
                 dial(CONTACT, ring_s=2, talk_s=6)
                 if at_once and idle:
                     _, seconds, _ = saved()
                     assert seconds > 4, f"{label}: saved {seconds:.1f} s of a 6 s call"
                     said.append(f"{label}: {seconds:.1f} s saved at once")
                 elif at_once:
-                    # Whole, the daemon's own file agreeing: a recorder
-                    # quietly killed and restarted mid-call fails this.
-                    said.append(f"{label}: {exact('_in_')}")
+                    # The app keeps no account of a call with tracking off,
+                    # so the call is held to Android's: the call log's own
+                    # duration against the recording's, with the daemon's
+                    # file agreeing. The log's duration is whole seconds,
+                    # hence the half second; a recorder quietly killed and
+                    # restarted mid-call fails it.
+                    _, seconds, name = saved()
+                    row = wait_for(lambda: logged_row(CONTACT, since), 10, "Android's call log row")
+                    assert row and row[1] > 4, f"{label}: Android's call log says {row} of the call"
+                    lost = undelivered()
+                    assert abs(seconds + lost - row[1]) <= 0.5, (
+                        f"{label}: {name}: {seconds:.2f} s saved"
+                        + (f" + {lost:.2f} s the capture did not deliver" if lost else "")
+                        + f" for Android's {row[1]} s call")
+                    said.append(f"{label}: {name}: {seconds:.2f} s saved"
+                                + (f" + {lost:.2f} s the capture did not deliver" if lost else "")
+                                + f" for Android's {row[1]} s call ({accounted() or 'no daemon line'})")
                 else:
                     wait_for(lambda: refused() > refused_before, 40, "Android to refuse the hang-up's wake")
                     # Past the wake's last try (3, 2 s apart, each up to 10 s:
