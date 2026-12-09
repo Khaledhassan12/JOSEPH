@@ -169,10 +169,14 @@ jobs:
       # which is hours, and failing a release because a green run was still
       # going would cost a version for nothing.
       #
-      # Two failures, said apart: the check ran and failed, and the FAIL lines
-      # above name the check and the phone it broke on; or nothing failed and
-      # nothing was seen finish either, which is not the same thing and does
-      # not read like it.
+      # THREE STATES, TOLD APART, because two of them look the same to a
+      # careless read: no emulator run exists (go on, after the five minutes);
+      # a run exists and is red (stop, and the FAIL lines name the check and
+      # the phone); or the lookup itself failed (stop and say so - an API that
+      # could not be read is not an empty answer, and publishing beside a check
+      # nobody managed to look up is exactly the hole this step closes). A
+      # failed lookup is retried for five minutes first, so a blip does not
+      # cost a version.
       #
       # Only the push's run: a workflow_dispatch run on the same commit is a
       # person's own extra look, not the check that commit had to pass.
@@ -182,10 +186,26 @@ jobs:
           SHA: ${{ needs.decide.outputs.sha }}
         run: |
           waited=0
+          blind=0
           while :; do
-            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=push&per_page=100" \
-              --jq '[.workflow_runs[] | {id: .id, status: .status, conclusion: .conclusion, url: .html_url}]' 2>/dev/null || echo '[]')
-            count=$(printf '%s' "$runs" | jq 'length')
+            if runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=push&per_page=100" \
+                 --jq '[.workflow_runs[] | {id: .id, status: .status, conclusion: .conclusion, url: .html_url}]' 2>&1); then
+              count=$(printf '%s' "$runs" | jq 'length' 2>/dev/null || true)
+            else
+              count=""
+            fi
+            if [ -z "$count" ]; then
+              blind=$((blind + 1))
+              echo "the emulator runs on $SHA could not be read (try $blind): $(printf '%s' "$runs" | head -c 300)"
+              if [ "$blind" -ge 10 ]; then
+                echo "::error::the emulator runs on $SHA could not be looked up after five minutes, so nothing says the check passed: not released. The lookup failed; it did not come back empty."
+                exit 1
+              fi
+              sleep 30
+              waited=$((waited + 30))
+              continue
+            fi
+            blind=0
             if [ "$count" -eq 0 ]; then
               if [ "$waited" -ge 300 ]; then
                 echo "No emulator run on $SHA: nothing ran, and a check that never ran blocks no release."
