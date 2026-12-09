@@ -6525,6 +6525,10 @@ def ask_button():
     refuses SystemUI that window (escalation_refused): there the refusal is
     read from Android's log, and the question must still be posted. The PIN,
     the permission and the mode put back after."""
+    # On the phone's own allow list first: the lock below is what Android's
+    # own card warns about, and off the list the lock can take the recorder
+    # with it (usb_default_lock, 2026-12-09).
+    no_battery_question()
     lock_was_off = sh("locksettings get-disabled").strip() == "true"
     said = []
 
@@ -6698,6 +6702,13 @@ def usb_default_lock():
     start_recorder()
     log_start = revive_log()
     try:
+        # On the phone's own allow list first: the lock this check takes is
+        # exactly what Android's own card warns about ("Android may pause
+        # Joseph when the phone is locked and idle"), and off the list the
+        # lock killed the recorder's daemon and the capture began 1.67 s into
+        # the call on the 17 AVD (2026-12-09, usb_default_lock alone on a
+        # fresh phone, the card on screen when it failed).
+        no_battery_question()
         sh("locksettings set-disabled false")
         assert "Pin set" in sh(f"locksettings set-pin {LOCK_PIN}"), "the PIN was not set"
         usb_default("mtp")
