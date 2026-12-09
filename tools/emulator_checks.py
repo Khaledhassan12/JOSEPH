@@ -9557,10 +9557,12 @@ def app_lock_covers_the_app():
 
 def a_person_uses_the_whole_app():
     """One call, then the app used the way a person uses it, in one go: the
-    call made and saved, the list opened on its row, the row played, the star
-    set, Settings opened and left, and Joseph closed and opened again - the
+    call made and saved, the list opened on its row, the star set, the row
+    played, Settings opened and left, and Joseph closed and opened again - the
     row still there, still starred, the file still on the phone, and it plays
-    again.
+    again. The star comes before the player opens: with the player up the
+    row's own length is replaced by the player's "0:00 / 0:04" and the row
+    cannot be found by it, so a tap has no box to aim at (2026-12-09).
 
     Every other check holds one thing still and sets the rest up itself; this
     one holds the way between them, which is where the user's own defects
@@ -9573,15 +9575,12 @@ def a_person_uses_the_whole_app():
     assert name, "no file in the recordings folder after the call"
     sh(f"am start -n {PKG}/.MainActivity")
     row = row_after_opening(name, seconds)
-    assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it"
-    # The row read again: playing opens the player and the list moves up, so
-    # the box read before it is stale and the star is not where that box says
-    # (2026-12-09, both versions: the tap landed on nothing, twice, and the
-    # star never went on).
-    row = row_after_opening(name, seconds)
     # Off, then on, as the journey meets it: an earlier check's star on this
     # number is this row's star too, and a tap that sets it has to be a tap
-    # that set it.
+    # that set it. Before the player opens, because with it up the row's own
+    # length is the player's "0:00 / 0:04" and the row cannot be found by it
+    # at all (2026-12-09, both versions: the tap aimed at the row read before
+    # the player opened landed on nothing, twice).
     star_on(row, f"n:{STRANGER_OUT}", want="0")
     star_on(row, f"n:{STRANGER_OUT}")
     key = f"1:n:{STRANGER_OUT}"
@@ -9594,6 +9593,8 @@ def a_person_uses_the_whole_app():
         if key not in su(f"cat {APP_DIR}/{PREFS}"):
             raise AssertionError(f"the star was taken off {tenth * 0.25:.2f} s after it was set, with "
                                  f"nothing else tapped; {prefs_said()}")
+    # The recording played, with the star on it: what a person does next.
+    assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it"
     # A look around Settings, then back: what a person does with an app they
     # have just recorded in.
     tap_until("Settings", "Back", 30, "the Settings gear")
