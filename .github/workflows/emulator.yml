@@ -116,6 +116,11 @@ jobs:
             # keyboard shows the on-screen one, which is not the phone the
             # checks were written against.
             echo "hw.keyboard=yes" >> "$HOME/.android/avd/$name.avd/config.ini"
+            # What the AVD came out as, in its own file: an image whose device
+            # list will not load (devices.xml, seen for android-33 on the
+            # runners, 2026-12-09) leaves a default AVD, and an install that
+            # fails on its ABIs is read against this line rather than guessed.
+            grep -E 'abi|image.sysdir|cpu.arch|dataPartition' "$HOME/.android/avd/$name.avd/config.ini" || true
             names="$names${names:+,}$name"
           done
           echo "AVDS=$names" >> "$GITHUB_ENV"
@@ -205,6 +210,11 @@ jobs:
             echo no | avdmanager create avd -n "$name" -k "system-images;$image;google_apis;x86_64" \
               -d pixel_6 --force
             echo "hw.keyboard=yes" >> "$HOME/.android/avd/$name.avd/config.ini"
+            # What the AVD came out as, in its own file: an image whose device
+            # list will not load (devices.xml, seen for android-33 on the
+            # runners, 2026-12-09) leaves a default AVD, and an install that
+            # fails on its ABIs is read against this line rather than guessed.
+            grep -E 'abi|image.sysdir|cpu.arch|dataPartition' "$HOME/.android/avd/$name.avd/config.ini" || true
             names="$names${names:+,}$name"
           done
           echo "AVDS=$names" >> "$GITHUB_ENV"

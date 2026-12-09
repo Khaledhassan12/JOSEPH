@@ -349,6 +349,7 @@ import signal
 import socket
 import subprocess
 import sys
+import zipfile
 import tempfile
 import threading
 import time
@@ -884,8 +885,15 @@ def set_up(apk):
         print(f"     the phone's ABIs: {sh('getprop ro.product.cpu.abilist').strip() or '(not read)'}")
         print(f"     its Android: {sh('getprop ro.build.version.sdk').strip() or '(not read)'}")
         print("     room on /data: " + " | ".join(l for l in sh("df -h /data").split("\n") if l.strip()))
-        libs = sh(f"unzip -l {apk} | grep -E 'lib/[^/]+/' | awk '{{print $4}}' | cut -d/ -f2 | sort -u | tr '\n' ' '").strip()
-        print(f"     the APK's libraries: {libs or '(none listed)'}")
+        # The APK read here, not on the phone: sh() is adb shell, and the
+        # first cut of this asked the phone about a file on the runner.
+        try:
+            with zipfile.ZipFile(apk) as z:
+                abis = sorted({n.split("/")[1] for n in z.namelist()
+                               if n.startswith("lib/") and n.count("/") >= 2})
+        except Exception as e:
+            abis = [f"(not read: {e})"]
+        print(f"     the APK's libraries: {', '.join(abis) or '(none: no lib/ in it)'}")
         raise
     for permission in ("READ_CALL_LOG", "READ_CONTACTS", "POST_NOTIFICATIONS"):
         sh(f"pm grant {PKG} android.permission.{permission}")  # NOTIFICATIONS fails before 13: fine
