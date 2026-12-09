@@ -3459,11 +3459,21 @@ def background_playback():
         time.sleep(2)
         first = session_read()
         before, title = first["position"], first["title"]
-        time.sleep(5)
+        # The five seconds read once at each end, and sampled every second
+        # inside them (2026-12-09): a position that moves at a steady 69% and
+        # one that jumps in coarse steps read the same across two points, and
+        # only the samples say which - so the failure names the shape of what
+        # moved, not only its total.
+        off = []
+        for _ in range(4):
+            time.sleep(1)
+            off.append(session_read()["position"] - before)
+        time.sleep(1)
         second = session_read()
         state, after = second["state"], second["position"]
         assert state == "PLAYING" and after - before >= 4000, \
-            f"with the screen off it went {state}, {before} -> {after} ms in 5 s"
+            f"with the screen off it went {state}, {before} -> {after} ms in 5 s " \
+            f"(at +1 to +4 s: {off} ms past {before})"
         # Moved on by the app's own updates, not only worked out from the
         # last: Media3 updates the session every 3 s while it plays, and a
         # process frozen or starved updates nothing while its session still
@@ -3474,6 +3484,13 @@ def background_playback():
         sh("wm dismiss-keyguard")
         wait_for(lambda: STRANGER_OUT in digits((session() or ("", 0, ""))[2]), 10,
                  "the caller's number back once unlocked")
+        # The same five seconds with the screen on, for the comparison the
+        # screen-off total needs: the same recording, the same player.
+        base = session_read()["position"]
+        on = []
+        for _ in range(4):
+            time.sleep(1)
+            on.append(session_read()["position"] - base)
         adb("emu", "gsm", "call", STRANGER_IN)
         wait_for(lambda: session_is("PAUSED"), 15, "a ringing call to hold it back")
         adb("emu", "gsm", "cancel", STRANGER_IN)
@@ -3485,7 +3502,8 @@ def background_playback():
         no_underrun("as it played, the screen off and on, and held back by a call")
     finally:
         sh(f"am force-stop {PKG}")
-    return f"{fresh}; {after - before} ms played in 5 s with the screen off, as \"{title}\"; held back by a call, then on"
+    return (f"{fresh}; {after - before} ms played in 5 s with the screen off (at +1 to +4 s: {off} ms), "
+            f"and {on} ms at +1 to +4 s with the screen on, as \"{title}\"; held back by a call, then on")
 
 
 def both_ears():
