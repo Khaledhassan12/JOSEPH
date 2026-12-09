@@ -4774,6 +4774,12 @@ def reinstall():
     """A message, kept from its row, is shown as a kept message again after
     the app is uninstalled and installed again: the marks are in the file
     (RecordingTags), and the app's preferences go with an uninstall."""
+    # The battery question is kept off the screen: a fresh AVD's home offers
+    # its own "Allow" (the allowlist notice), and the tap below meant for the
+    # empty list's card took it, which brought Android's "Let app always run in
+    # the background?" up over the launcher instead of the media question this
+    # waits for (2026-12-09, both AVDs on the runners).
+    no_battery_question()
     answering()
     _, seconds, name = saved()
     assert b"JEMREC_MESSAGE=1" in head(name), f"{name} was saved without its message tag"
@@ -6231,8 +6237,7 @@ def usb_mode():
         sh("input keyevent KEYCODE_HOME")
         time.sleep(2)
         app = sh(f"pidof {PKG}").strip()
-        sh(f"am kill {PKG}")
-        wait_for(lambda: sh(f"pidof {PKG}").strip() != app, 10, "JemRec's process ended")
+        end_the_process(app)
         function = "ptp" if "mtp=true" in _last_usb_state() else "mtp"
         try:
             adb("shell", f"svc usb setFunctions {function}", timeout=20)
@@ -6359,7 +6364,14 @@ def unlock_now():
     sh("input keyevent KEYCODE_ENTER")
     adb("wait-for-device", timeout=60)
     wait_for(adb_ready, 60, "adb back after the unlock")
-    wait_for(lambda: usb_locked(False), 15, "Android to take the phone for unlocked")
+    try:
+        wait_for(lambda: usb_locked(False), 15, "Android to take the phone for unlocked")
+    except TimeoutError:
+        # The phone was unlocked (the keyguard's own transitions say so on the
+        # 17 AVD, 2026-12-09) while the USB service's own line never came:
+        # what it does say is printed, so the next run names the difference.
+        raise TimeoutError("Android to take the phone for unlocked; dumpsys usb says: " + " | ".join(
+            line.strip() for line in sh("dumpsys usb").splitlines() if "lock" in line.lower())) from None
 
 
 BUTTON_WINDOW = "JemRecButton"  # CallButtonWindow.TITLE
@@ -9417,6 +9429,23 @@ def prefs_stamp():
     """When the app last wrote its file, and how big it is: the time and size
     `ls -l` gives, so a write that took the star says when it did."""
     return su(f"ls -l {APP_DIR}/{PREFS}").strip()
+
+
+def end_the_process(pid, wait=10):
+    """JemRec's process ended, as Android ends one for memory: `am kill`, and
+    where Android will not take it for cached, the signal Android itself sends
+    - sent here instead. On the runners' fresh AVDs `am kill` left the app's
+    process up on both versions: process_death met it first (2026-12-08), and
+    usb_mode next (2026-12-09), whose app holds the recorder's foreground
+    notification, which no background kill takes."""
+    sh(f"am kill {PKG}")
+    try:
+        wait_for(lambda: sh(f"pidof {PKG}").strip() != pid, wait, "")
+        return "ended by Android"
+    except TimeoutError:
+        quietly(su, f"kill -9 {pid}")
+        wait_for(lambda: sh(f"pidof {PKG}").strip() != pid, 15, "the process to end")
+        return "ended by the signal Android sends, which Android would not send here"
 
 
 def no_battery_question():
