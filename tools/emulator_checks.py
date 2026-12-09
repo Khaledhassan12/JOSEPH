@@ -234,10 +234,12 @@ through the real app and daemon, checking what each one leaves behind:
               PIN-locked phone, not while it rings nor on the lock screen
               itself. With the permission taken back the question is a banner,
               which the power key makes a window over the call's screen: a
-              tap outside its dialog gives the call's screen back, unanswered
-              - on Android 14's first release, which refuses SystemUI that
-              window, the refusal read from Android's log and the question
-              still posted
+              tap outside its dialog closes it, unanswered, where a window of
+              the app's holds that outside, and where none does (Android 17
+              draws the dialog in a window of its own) the question stays up
+              and Back closes it - on Android 14's first release, which
+              refuses SystemUI that window, the refusal read from Android's
+              log and the question still posted
   notifications-off  notifications taken back after setup leave home and the
               recordings there with a notice; in Ask first the header says
               no call can be recorded (Android 13 and later); full-screen
@@ -6610,6 +6612,57 @@ def in_front(activity):
     return re.search(rf"esumedActivity[=:].*{activity}", sh("dumpsys activity activities")) is not None
 
 
+def front_activity():
+    """The component Android has resumed now, in its own words, for a red or
+    a said line to name the screen that is there instead of the one wanted."""
+    at = re.search(r"topResumedActivity[=:].*?\s([\w.]+/[\w.$]+)",
+                   sh("dumpsys activity activities | grep -m1 topResumedActivity"))
+    return at.group(1) if at else "nothing resumed"
+
+
+def prompt_windows():
+    """The question's own windows on the screen (RecordPromptActivity), their
+    frames as (left, top, right, bottom), the largest first, from
+    `dumpsys window windows`. Android 17 draws the dialog in a window of its
+    own that wraps it, so the app holds nothing outside the dialog there and a
+    tap outside it lands on whatever is behind (2026-12-09, the 17 AVD: the
+    tap at the top of the screen pulled the lock screen's shade)."""
+    frames = []
+    for block in sh("dumpsys window windows").split("Window #")[1:]:
+        head = block.split("\n", 1)[0]
+        if "RecordPromptActivity" not in head:
+            continue
+        if "isOnScreen=true" not in block or "isVisible=true" not in block:
+            continue
+        at = re.search(r"(?:\bframe|mFrame)=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", block)
+        if at:
+            frames.append(tuple(int(v) for v in at.groups()))
+    return sorted(frames, key=lambda f: (f[2] - f[0]) * (f[3] - f[1]), reverse=True)
+
+
+def outside_the_dialog(frames, width, height):
+    """A point inside one of the question's windows and outside its dialog -
+    the dialog being the smallest of those windows - or None where the app
+    holds no window out there, so that no tap of the app's can be a tap
+    outside the dialog. One window as tall as the screen is the dialog and its
+    outside in one (Android 12 to 16); the band above the dialog where another
+    window holds it."""
+    if not frames:
+        return None
+    dialog = frames[-1]
+    for left, top, right, bottom in frames:
+        if (left, top, right, bottom) == dialog:
+            continue
+        if dialog[1] - top >= 80:
+            return (left + right) // 2, (top + dialog[1]) // 2
+        if bottom - dialog[3] >= 80:
+            return (left + right) // 2, (dialog[3] + bottom) // 2
+    left, top, right, bottom = frames[0]
+    if len(frames) == 1 and bottom - top >= height * 0.6:
+        return (left + right) // 2, top + (bottom - top) // 10
+    return None
+
+
 def ask_button():
     """Ask first's question and its ways to say Record (1.8,
     tmp/ask-first-button/PLAN.md), asked for by a Galaxy A17's owner whose
@@ -6622,7 +6675,10 @@ def ask_button():
     (the Honor's owner, 2026-11-25: both were a clutter); not shown once the
     permission is taken back, the question then a banner that stays, which
     the power key makes a window over the call's screen - a tap outside its
-    dialog gives the call's back. On Android 14's first release Android
+    dialog closes it where a window of the app's holds that outside, and where
+    none does (Android 17: the dialog's window is the dialog alone) the
+    question stays up and Back closes it, the call untouched either way. On
+    Android 14's first release Android
     refuses SystemUI that window (escalation_refused): there the refusal is
     read from Android's log, and the question must still be posted. The PIN,
     the permission and the mode put back after."""
@@ -6742,13 +6798,41 @@ def ask_button():
                         "the question's window (fixed in 14 QPR1); the question still posted")
         else:
             time.sleep(1)
-            width = int(re.search(r"(\d+)x\d+", sh("wm size")).group(1))
-            sh(f"input tap {width // 2} 300")
-            wait_for(lambda: in_front("InCallActivity"), 10,
-                     "the call's screen back, the question's dialog closed by a tap outside it")
-            assert count(r"user declined") == 0 and count(r"on-demand recording started") == 0, \
-                "a tap outside the dialog was taken for an answer"
-            said.append("with the permission taken back the question's window is a dialog a tap outside closes")
+            width, height = (int(v) for v in re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
+            frames = prompt_windows()
+            point = outside_the_dialog(frames, width, height)
+            where = f"the question's windows {frames or 'none'} on {width}x{height}"
+            if point is None:
+                # Android 17 draws the dialog in a window of its own, wrapping
+                # it: nothing of the app's is out there to take a tap, so a tap
+                # outside it is the screen behind's and closes nothing
+                # (2026-12-09, the 17 AVD). The question must still be up and
+                # unanswered, Back must close it - the app's own other way
+                # (RecordThisCallDialog's KDoc) - and the call must go on with
+                # nothing recorded.
+                assert frames, f"no window of the question's on the screen ({where})"
+                assert question_posted(), "the question gone from the shade"
+                assert count(r"user declined") == 0 and count(r"on-demand recording started") == 0, \
+                    "the question's window up and already answered"
+                sh("input keyevent KEYCODE_BACK")
+                wait_for(lambda: not in_front("RecordPromptActivity"), 10,
+                         f"Back to close the question's dialog, no window of the app's outside it ({where})")
+                assert not phone_idle(), f"the call ended with the question's dialog closed ({where})"
+                assert count(r"user declined") == 0 and count(r"on-demand recording started") == 0, \
+                    "closing the question's dialog was taken for an answer"
+                said.append("with the permission taken back the question's window is the dialog alone "
+                            f"({where}), so a tap outside it is the screen behind's: the question stayed up, "
+                            f"Back closed it, and the call went on with nothing recorded ({front_activity()} in front)")
+            else:
+                sh(f"input tap {point[0]} {point[1]}")
+                wait_for(lambda: not in_front("RecordPromptActivity"), 10,
+                         f"the question's dialog closed by a tap outside it at {point[0]},{point[1]} ({where})")
+                assert not phone_idle(), f"the call ended with the question's dialog closed ({where})"
+                assert count(r"user declined") == 0 and count(r"on-demand recording started") == 0, \
+                    "a tap outside the dialog was taken for an answer"
+                said.append("with the permission taken back the question's window is a dialog a tap outside "
+                            f"closes (at {point[0]},{point[1]}, {where}), and {front_activity()} is back, "
+                            "nothing recorded")
         adb("emu", "gsm", "cancel", STRANGER_IN)
         wait_for(phone_idle, 10, "the call to end")
 
