@@ -873,7 +873,20 @@ def set_up(apk):
     # whose stop of the app covers the one an enable makes.
     quietly(su, f"pm enable {PKG}/.capture.CallMonitorService")
     print(f"installing {apk}")
-    adb("install", "-r", apk, check=True, timeout=SLOW_ADB_S)
+    try:
+        adb("install", "-r", apk, check=True, timeout=SLOW_ADB_S)
+    except Exception:
+        # The phone, when an install fails: the same APK installs on the other
+        # AVDs, so the phone is the question - its ABIs, its Android and its
+        # room - and it is said here rather than guessed at afterwards
+        # (2026-12-09, the Android 13 AVD: INSTALL_FAILED_NO_MATCHING_ABIS,
+        # "Failed to extract native libraries, res=-113", on two fresh boots).
+        print(f"     the phone's ABIs: {sh('getprop ro.product.cpu.abilist').strip() or '(not read)'}")
+        print(f"     its Android: {sh('getprop ro.build.version.sdk').strip() or '(not read)'}")
+        print("     room on /data: " + " | ".join(l for l in sh("df -h /data").split("\n") if l.strip()))
+        libs = sh(f"unzip -l {apk} | grep -E 'lib/[^/]+/' | awk '{{print $4}}' | cut -d/ -f2 | sort -u | tr '\n' ' '").strip()
+        print(f"     the APK's libraries: {libs or '(none listed)'}")
+        raise
     for permission in ("READ_CALL_LOG", "READ_CONTACTS", "POST_NOTIFICATIONS"):
         sh(f"pm grant {PKG} android.permission.{permission}")  # NOTIFICATIONS fails before 13: fine
     # Setup grants this to the app over its own ADB session, and these checks
