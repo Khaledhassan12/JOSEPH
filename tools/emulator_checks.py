@@ -874,15 +874,20 @@ def set_up(apk):
     # whose stop of the app covers the one an enable makes.
     quietly(su, f"pm enable {PKG}/.capture.CallMonitorService")
     print(f"installing {apk}")
+    # Every phone's ABIs, on every run, not only when an install fails: the
+    # app ships ARM libraries only (app/build.gradle.kts drops x86 and x86_64
+    # on purpose), so an image that lists no ARM ABI refuses it - which is
+    # what the Android 13 AVD does and the other five do not (2026-12-09).
+    print(f"     the phone's ABIs: {sh('getprop ro.product.cpu.abilist').strip() or '(not read)'}")
     try:
         adb("install", "-r", apk, check=True, timeout=SLOW_ADB_S)
     except Exception:
         # The phone, when an install fails: the same APK installs on the other
-        # AVDs, so the phone is the question - its ABIs, its Android and its
-        # room - and it is said here rather than guessed at afterwards
-        # (2026-12-09, the Android 13 AVD: INSTALL_FAILED_NO_MATCHING_ABIS,
-        # "Failed to extract native libraries, res=-113", on two fresh boots).
-        print(f"     the phone's ABIs: {sh('getprop ro.product.cpu.abilist').strip() or '(not read)'}")
+        # AVDs, so the phone is the question - its Android and its room, with
+        # its ABIs printed above and the APK's own libraries below - and it is
+        # said here rather than guessed at afterwards (2026-12-09, the Android
+        # 13 AVD: INSTALL_FAILED_NO_MATCHING_ABIS, "Failed to extract native
+        # libraries, res=-113").
         print(f"     its Android: {sh('getprop ro.build.version.sdk').strip() or '(not read)'}")
         print("     room on /data: " + " | ".join(l for l in sh("df -h /data").split("\n") if l.strip()))
         # The APK read here, not on the phone: sh() is adb shell, and the
