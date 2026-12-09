@@ -109,15 +109,17 @@ jobs:
           for pair in jemrec-api31-0.14:android-31 jemrec-api33:android-33 jemrec-api34:android-34 \
                       jemrec-api35:android-35 jemrec-api36:android-36 jemrec-api37.2:android-37.0; do
             name=${pair%%:*}; image=${pair##*:}
-            # The Android 13 AVD comes from the Play Store channel. The app
-            # ships ARM libraries only (app/build.gradle.kts drops x86 and
-            # x86_64 on purpose), and the google_apis image for android-33
-            # lists no ARM ABI - "the phone's ABIs: x86_64" against the other
-            # five's "x86_64,arm64-v8a" - so its install fails with
+            # The Android 13 AVD comes from the AOSP channel. The app ships
+            # ARM libraries only (app/build.gradle.kts drops x86 and x86_64 on
+            # purpose), and the google_apis image for android-33 lists no ARM
+            # ABI - "the phone's ABIs: x86_64" against the other five's
+            # "x86_64,arm64-v8a" - so its install fails with
             # INSTALL_FAILED_NO_MATCHING_ABIS, "Failed to extract native
-            # libraries" (2026-12-09).
+            # libraries" (2026-12-09). google_apis_playstore for android-33 is
+            # the same, x86_64 and nothing else; this is the last image there
+            # is to try.
             channel=google_apis
-            if [ "$image" = "android-33" ]; then channel=google_apis_playstore; fi
+            if [ "$image" = "android-33" ]; then channel=default; fi
             sdkmanager --install "system-images;$image;$channel;x86_64"
             echo no | avdmanager create avd -n "$name" -k "system-images;$image;$channel;x86_64" \
               -d pixel_6 --force
@@ -215,15 +217,17 @@ jobs:
           names=""
           for pair in $(echo "${{ matrix.avds }}" | tr ',' ' '); do
             name=${pair%%:*}; image=${pair##*:}
-            # The Android 13 AVD comes from the Play Store channel. The app
-            # ships ARM libraries only (app/build.gradle.kts drops x86 and
-            # x86_64 on purpose), and the google_apis image for android-33
-            # lists no ARM ABI - "the phone's ABIs: x86_64" against the other
-            # five's "x86_64,arm64-v8a" - so its install fails with
+            # The Android 13 AVD comes from the AOSP channel. The app ships
+            # ARM libraries only (app/build.gradle.kts drops x86 and x86_64 on
+            # purpose), and the google_apis image for android-33 lists no ARM
+            # ABI - "the phone's ABIs: x86_64" against the other five's
+            # "x86_64,arm64-v8a" - so its install fails with
             # INSTALL_FAILED_NO_MATCHING_ABIS, "Failed to extract native
-            # libraries" (2026-12-09).
+            # libraries" (2026-12-09). google_apis_playstore for android-33 is
+            # the same, x86_64 and nothing else; this is the last image there
+            # is to try.
             channel=google_apis
-            if [ "$image" = "android-33" ]; then channel=google_apis_playstore; fi
+            if [ "$image" = "android-33" ]; then channel=default; fi
             sdkmanager --install "system-images;$image;$channel;x86_64"
             echo no | avdmanager create avd -n "$name" -k "system-images;$image;$channel;x86_64" \
               -d pixel_6 --force
