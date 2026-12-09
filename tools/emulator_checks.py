@@ -6350,22 +6350,33 @@ def lock_now():
 
 
 def unlock_now():
-    """The phone woken and the PIN typed, as a person unlocks it."""
+    """The phone woken and the PIN typed, as a person unlocks it - tried
+    again while the lock screen stays up, as unlock_screen() does: on the
+    Android 17 AVD one dismiss and PIN left it up (2026-12-09), where the
+    USB service also goes on saying screen_locked=true after a real
+    unlock."""
     sh("input keyevent KEYCODE_WAKEUP")
     time.sleep(1)
-    sh("wm dismiss-keyguard")
-    time.sleep(1)
-    sh(f"input text {LOCK_PIN}")
-    sh("input keyevent KEYCODE_ENTER")
-    adb("wait-for-device", timeout=60)
-    wait_for(adb_ready, 60, "adb back after the unlock")
+
+    def gone():
+        if not keyguard_up():
+            return True
+        sh("wm dismiss-keyguard")
+        time.sleep(1)
+        sh(f"input text {LOCK_PIN}")
+        sh("input keyevent KEYCODE_ENTER")
+        time.sleep(1)
+        return False
+
     try:
-        wait_for(lambda: not keyguard_up(), 15, "the lock screen gone")
+        wait_for(gone, 20, "the lock screen gone")
     except TimeoutError:
         # The PIN was typed and the lock screen is still up: what the USB
         # service makes of it is printed beside it.
         raise TimeoutError("the lock screen gone after the PIN; dumpsys usb says: " + " | ".join(
             line.strip() for line in sh("dumpsys usb").splitlines() if "lock" in line.lower())) from None
+    adb("wait-for-device", timeout=60)
+    wait_for(adb_ready, 60, "adb back after the unlock")
 
 
 BUTTON_WINDOW = "JemRecButton"  # CallButtonWindow.TITLE
