@@ -8326,6 +8326,10 @@ def battery_restricted():
         # idle - ... FGS fgServices", both AVDs, 2026-12-09). Ended first, the
         # app really is idle in the restricted bucket when the kick comes, and
         # the kick still has to bring it back.
+        pids = sh(f"pidof {PKG}").split()
+        assert pids, "the restricted bucket: JemRec's process is not up"
+        for pid in pids:
+            print(f"     (the restricted bucket: {end_the_process(pid)})")
         sh("pkill -f '[c]om.jemcik.jemrec.shell.Main'")
         wait_for(lambda: not recorder_answers(), 10, "the recorder gone")
         to_background("the restricted standby bucket, a kick")
