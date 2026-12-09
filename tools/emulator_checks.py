@@ -10691,6 +10691,7 @@ def version_only_change(diff):
 
 
 SYSTEM_ANR_AT = None  # when Android's "Process system isn't responding" was answered
+SYSTEM_ANR_SAID = None  # (which of the phone's own stopped answering, when), as the runner's clock has it
 
 
 def let_android_wait():
@@ -10717,8 +10718,9 @@ def let_android_wait():
     # The emulator's own System process, not JemRec: remembered for the check
     # under it, which a dialog that is answered can still fail (system_anr).
     if who and re.search(r"\b(?:system|system ui)\b", who.group(1), re.I):
-        global SYSTEM_ANR_AT
+        global SYSTEM_ANR_AT, SYSTEM_ANR_SAID
         SYSTEM_ANR_AT = time.monotonic()
+        SYSTEM_ANR_SAID = (who.group(1), datetime.datetime.now())
     for node in dump.split("<node")[1:]:
         box = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node)
         if 'text="Wait"' in node and box:
@@ -11659,6 +11661,23 @@ def adb_hung(error):
     return False
 
 
+def system_anr_beside(failed_at=None):
+    """The phone's own last "not responding" beside a check's failure, with
+    the time it came and the time the check failed, however wide the gap: the
+    fact a reader needs to judge a red on a phone that had already stopped
+    answering - and a fact, not a verdict. The check's failure stands as it is
+    and the fault this may name (system_anr) is unchanged; this only says what
+    the phone was doing before it (usb_default_lock, 2026-12-09: the recorder
+    began 1.82 s after the call's audio on 37, its System UI having stopped
+    answering minutes before, where the 180 s of a fault's memory had gone)."""
+    if SYSTEM_ANR_SAID is None:
+        return None
+    who, at = SYSTEM_ANR_SAID
+    now = failed_at or datetime.datetime.now()
+    return (f"       {who} stopped answering at {at:%H:%M:%S}; this check failed at "
+            f"{now:%H:%M:%S} ({(now - at).total_seconds():.0f} s later)")
+
+
 def emulator_fault(error):
     """The emulator fault the try that just failed with [error] shows, by
     its signature: (fault, what it saw), or None. Its own reads of the
@@ -12348,6 +12367,11 @@ def _tries(check, tries, previous, seen, no_rerun):
             said = str(e).strip()
             print(f"FAIL {name:11} {first_line(said)}  ({took:.0f} s)"
                   + ("\n" + "\n".join(said.splitlines()[1:]) if "\n" in said else f"\n{what_happened()}"))
+            # The phone's own "not responding", if it had one: beside the
+            # failure, with both times, for the reader to weigh.
+            anr = system_anr_beside()
+            if anr:
+                print(anr)
             if fault:
                 print(f"       ({fault[1]}, for the {faults_before + 1}th time in this check)")
             # After its cleanup: a check that prints it as it fails prints

@@ -2084,6 +2084,29 @@ class ThePhonePrepared(unittest.TestCase):
                          self.ran(ec.unlock_the_phone))
 
 
+class ThePhonesOwnAnr(unittest.TestCase):
+    """What the phone was doing before a check failed, printed beside the red
+    (2026-12-09, main: usb_default_lock's 1.82 s late start on 37 came minutes
+    after its System UI stopped answering, and the red read as the app's)."""
+
+    def setUp(self):
+        self.was = ec.SYSTEM_ANR_SAID
+        ec.SYSTEM_ANR_SAID = None
+
+    def tearDown(self):
+        ec.SYSTEM_ANR_SAID = self.was
+
+    def test_a_phone_that_never_stopped_answering_says_nothing(self):
+        self.assertIsNone(ec.system_anr_beside())
+
+    def test_the_fact_carries_both_times_and_however_wide_the_gap(self):
+        at = datetime.datetime(2026, 12, 9, 18, 4, 12)
+        ec.SYSTEM_ANR_SAID = ("System UI", at)
+        line = ec.system_anr_beside(datetime.datetime(2026, 12, 9, 18, 9, 40))
+        self.assertEqual("       System UI stopped answering at 18:04:12; this check failed at "
+                         "18:09:40 (328 s later)", line)
+
+
 class TheChipsRow(unittest.TestCase):
     """tap_chip: a chip swiped into view where Compose has not made it.
 
