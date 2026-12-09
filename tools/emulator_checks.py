@@ -8302,13 +8302,37 @@ def battery_restricted():
         start_recorder()
         sh(bucket)
         assert held(bucket), "the restricted bucket did not take"
-        to_background("the restricted standby bucket, a kick")
+        # The recorder ended before the uid is idled, not after: it holds the
+        # app's foreground notification, and Android does not judge a uid with
+        # one idle - `am make-uid-idle` passes it over ("JemRec's uid is not
+        # idle - ... FGS fgServices", both AVDs, 2026-12-09). Ended first, the
+        # app really is idle in the restricted bucket when the kick comes, and
+        # the kick still has to bring it back.
         sh("pkill -f '[c]om.jemcik.jemrec.shell.Main'")
         wait_for(lambda: not recorder_answers(), 10, "the recorder gone")
+        to_background("the restricted standby bucket, a kick")
         diag("monitor")
         began = time.monotonic()
         wait_for(recorder_answers, 60, "the restricted bucket: the recorder back by a kick", step=1)
-        said.append(f"the restricted bucket: the recorder ended, back {time.monotonic() - began:.0f} s after a kick")
+        back = time.monotonic() - began
+        # Back, and recording: a process that answers is not this check's
+        # claim - the call after it has to be saved whole.
+        dial(CONTACT, ring_s=2, talk_s=6)
+        _, seconds, _ = saved()
+        assert seconds > 4, f"the restricted bucket: back by a kick, it saved {seconds:.1f} s of a 6 s call"
+        said.append(f"the restricted bucket: the recorder ended, back {back:.0f} s after a kick, "
+                    f"{seconds:.1f} s of a call saved")
+        # The state this does not claim to survive, asserted so a check that
+        # passed by the wrong route cannot: force-stopped, no kick brings it
+        # back.
+        sh(f"am force-stop {PKG}")
+        sh("pkill -f '[c]om.jemcik.jemrec.shell.Main'")
+        try:
+            wait_for(recorder_answers, 25, "")
+            raise AssertionError("the recorder came back after a force-stop: a kick did not bring it")
+        except TimeoutError:
+            pass
+        said.append("force-stopped, no kick brought it back")
         release()
     finally:
         release()
