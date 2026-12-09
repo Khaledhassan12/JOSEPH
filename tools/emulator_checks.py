@@ -1413,20 +1413,60 @@ def succession():
     return saved
 
 
+LOGGED_AS_SH_PATH = "/data/local/tmp/jemrec-logged-as.sh"
+
+# The wait for the row and the change to it, on the phone in one command: the
+# app reads the row once, as it saves the file, and that save lands within a
+# second of the row appearing - so a wait here and an update from the runner,
+# a round trip each way, came after that read about half the time (2026-12-09:
+# caller_id lost the name on the Android 12 AVD and number_names the call's
+# country on the 17, each passing on the other AVD, and both passing in the
+# run before). Polled here, the change lands a fraction of a second after the
+# row. The row is read back after the change, and printed: a failure then says
+# whether the app had the name to use or not.
+LOGGED_AS_SH = '''\
+start="$1"
+bind="$2"
+i=0
+while [ "$i" -lt 400 ]; do
+  if content query --uri content://call_log/calls --projection _id --where "date>=$start" 2>/dev/null | grep -q _id; then
+    break
+  fi
+  i=$((i + 1))
+  sleep 0.05
+done
+content update --uri content://call_log/calls --bind "$bind" --where "date>=$start" 2>&1
+content query --uri content://call_log/calls --where "date>=$start" 2>&1 | tail -1
+'''
+
+
 def logged_as(number, bind, name_part):
     """A call dialled to [number] whose row in the call log is changed by
     [bind] (content update's --bind) before it is saved, then exact(). For
     the change to come first, the save at hang-up is turned off - the backup
-    collector saves 5 s later."""
+    collector saves 5 s later - and the change is made on the phone, in the
+    command that waits for the row (LOGGED_AS_SH)."""
     as_root(f"pm disable {PKG}/.capture.CallMonitorService")
     try:
         start = sh("date +%s").strip()
         sh("logcat -c")
         dial(number, ring_s=2, talk_s=4)
-        wait_for(lambda: "Row" in sh(f"content query --uri content://call_log/calls --projection _id --where \"date>={start}000\""),
-                 20, "the call log entry")
-        sh(f"content update --uri content://call_log/calls --bind '{bind}' --where 'date>={start}000'")
-        return exact(name_part)
+        with tempfile.NamedTemporaryFile("w", suffix=".sh", delete=False) as f:
+            f.write(LOGGED_AS_SH)
+            local = f.name
+        try:
+            adb("push", local, LOGGED_AS_SH_PATH, check=True, timeout=SLOW_ADB_S)
+        finally:
+            os.unlink(local)
+        began = time.monotonic()
+        out = adb("shell", f"sh {LOGGED_AS_SH_PATH} {start}000 '{bind}'", timeout=SLOW_ADB_S).strip()
+        row = out.splitlines()[-1] if out else "(no row)"
+        print(f"     the call log row, changed on the phone {time.monotonic() - began:.1f} s "
+              f"after the call ended: {row}")
+        try:
+            return exact(name_part)
+        except Exception as e:
+            raise RuntimeError(f"{e}\nthe call log row it had: {row}") from e
     except Exception as e:
         # Before the finally: putting the service back restarts the daemon.
         raise RuntimeError(f"{e}\n{what_happened()}") from e
