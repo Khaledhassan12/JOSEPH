@@ -1987,13 +1987,15 @@ class AskCardOnce(unittest.TestCase):
 
 
 class TheStarSet(unittest.TestCase):
-    """star_on: the star left on whichever way it was.
+    """star_on: the star put in the state wanted, tapping only when it is not
+    already there.
 
-    A star already marked is a star a tap takes off: the journey's one tap
-    wrote "0:" where the check wanted "1:", and the wait after it passed on
-    the "1:" that was already in the file (2026-12-08, the runners)."""
+    A star set on a number by an earlier check is the next row's star too, so
+    a check that wants it on cannot tap blindly: the journey's first tap took
+    an inherited star off and the tap after it did not put it back (2026-12-09,
+    both versions). Two taps at most, the file read between them."""
 
-    def run_with(self, before, after_taps):
+    def run_with(self, before, after_taps, want="1"):
         clock, tapped, file = [0.0], [], {"text": before}
         left = list(after_taps)
 
@@ -2014,7 +2016,7 @@ class TheStarSet(unittest.TestCase):
                 unittest.mock.patch.object(ec.time, "monotonic", lambda: clock[0]), \
                 unittest.mock.patch.object(ec.time, "sleep", sleep):
             try:
-                ec.star_on("the row", "n:5551234")
+                ec.star_on("the row", "n:5551234", want=want)
                 return None, tapped
             except AssertionError as e:
                 return e, tapped
@@ -2024,16 +2026,22 @@ class TheStarSet(unittest.TestCase):
         self.assertIsNone(problem)
         self.assertEqual(1, len(tapped))
 
-    def test_a_star_already_on_takes_a_second_tap(self):
+    def test_a_star_already_on_is_left_alone(self):
         before = '<set name="favourite_keys"><string>1:n:5551234</string></set>'
-        problem, tapped = self.run_with(before, ['<set name="favourite_keys"><string>0:n:5551234</string></set>',
-                                                 '<set name="favourite_keys"><string>1:n:5551234</string></set>'])
+        problem, tapped = self.run_with(before, [])
         self.assertIsNone(problem)
-        self.assertEqual(2, len(tapped))
+        self.assertEqual(0, len(tapped))
+
+    def test_a_star_wanted_off_takes_one_tap(self):
+        before = '<set name="favourite_keys"><string>1:n:5551234</string></set>'
+        problem, tapped = self.run_with(before, ['<set name="favourite_keys"><string>0:n:5551234</string></set>'],
+                                        want="0")
+        self.assertIsNone(problem)
+        self.assertEqual(1, len(tapped))
 
     def test_a_star_that_never_goes_on_says_so(self):
         problem, tapped = self.run_with("<map></map>", ["<map></map>"])
-        self.assertIn("would not stay on", str(problem))
+        self.assertIn("is not in the app's file", str(problem))
         self.assertEqual(2, len(tapped))
 
 

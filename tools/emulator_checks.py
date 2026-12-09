@@ -9312,23 +9312,28 @@ def unlock_the_phone():
     sh("wm dismiss-keyguard")
 
 
-def star_on(row, key):
-    """The star on [row] on, whichever way it was before the tap.
+def star_on(row, key, want="1"):
+    """The star on [row] as [want] - "1" on, "0" off - tapping only while it is
+    not already so.
 
-    A star already marked is a star a tap takes off, and the journey met one:
-    the tap wrote "0:" where the check wanted "1:", and the wait after it
-    passed on the "1:" that was already in the file (2026-12-08, the
-    runners). Two taps at most, the file read between them."""
-    want, off = f"1:{key}", f"0:{key}"
-    kept = lambda: su(f"cat {APP_DIR}/{PREFS}")
+    A star set on this number by an earlier check is this row's star too: the
+    mark is kept by number, not by recording. The journey's star was already
+    on when it arrived, the first of its two taps took it off, and the tap
+    after that did not put it back (2026-12-09, both versions). So the file is
+    read before the first tap, and a tap that does not move it is said with
+    what it landed on."""
+    marks = {"1": f"1:{key}", "0": f"0:{key}"}
+    other = "0" if want == "1" else "1"
 
     def said():
-        text = kept()
-        return "1" if want in text else ("0" if off in text else None)
+        text = su(f"cat {APP_DIR}/{PREFS}")
+        return want if marks[want] in text else (other if marks[other] in text else None)
 
     taps = []
     for _ in range(2):
         was = said()
+        if was == want:
+            return
         where = tap_star(row)
         # Polled at a quarter second rather than waited on: how long the app
         # took to write the mark says whether a tap went unheard or was heard
@@ -9343,9 +9348,9 @@ def star_on(row, key):
             time.sleep(0.25)
         took = f"{time.time() - started:.2f} s" if changed else "8 s"
         taps.append(f"{where}; the file said {was} before and {changed or said()} {took} later")
-        if changed == "1":
+        if changed == want:
             return
-    raise AssertionError(f"the star would not stay on: {want} is not in the app's file after two taps "
+    raise AssertionError(f"the star would not go {want}: {marks[want]} is not in the app's file after two taps "
                          f"({'; '.join(taps)}); {prefs_said()}")
 
 
@@ -9372,6 +9377,9 @@ def favourite_survives_a_restart():
     assert other_name and other_name != name, f"the second call was not saved: {other_name}"
     sh(f"am start -n {PKG}/.MainActivity")
     row = row_after_opening(name, seconds)
+    # A star an earlier check set on this number is this row's star too, so it
+    # is taken off first: the tap that sets it is then a tap that set it.
+    star_on(row, f"n:{STRANGER_OUT}", want="0")
     star_on(row, f"n:{STRANGER_OUT}")
     key = f"1:n:{STRANGER_OUT}"
     # Closed and opened again: the force-stop is the closing, and without it
@@ -9544,6 +9552,10 @@ def a_person_uses_the_whole_app():
     sh(f"am start -n {PKG}/.MainActivity")
     row = row_after_opening(name, seconds)
     assert play_row(STRANGER_OUT, name, seconds), "the recording's row did not play it"
+    # Off, then on, as the journey meets it: an earlier check's star on this
+    # number is this row's star too, and a tap that sets it has to be a tap
+    # that set it.
+    star_on(row, f"n:{STRANGER_OUT}", want="0")
     star_on(row, f"n:{STRANGER_OUT}")
     key = f"1:n:{STRANGER_OUT}"
     # The star watched for five seconds before anything else is touched: by
