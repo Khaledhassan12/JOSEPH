@@ -1519,6 +1519,12 @@ def _logged_as_once(number, bind, name_part, attempt, tries):
     carrying the change while the app looked is raised here: the app's."""
     as_root(f"pm disable {PKG}/.capture.CallMonitorService")
     try:
+        # The recorder up before the call: a try after one that failed puts the
+        # call service back, which restarts the daemon, and a call dialled
+        # while it starts is one the recording can miss the beginning of -
+        # a length the check would then fail for, not the name it is asking
+        # about.
+        wait_for(recorder_answers, 60, "the recorder up for the call", step=1)
         start = sh("date +%s").strip()
         sh("logcat -c")
         dial(number, ring_s=2, talk_s=4)
