@@ -1458,7 +1458,12 @@ LOGGED_AS_OUT = "/data/local/tmp/jemrec-logged-as.out"
 # the row. Two starts, one to see the row and one to change it, outlast that
 # window on a loaded runner (2026-12-09: caller_id lost all three tries on the
 # 34 and the 17 AVDs, each "the app had saved before the row was changed", and
-# number_names with it on the 34; 0.5-3 s a start there).
+# number_names with it on the 34; 0.5-3 s a start there). Making the update the
+# poll, one start per try, was tried and taken out the same night: on the 31 and
+# the 17 AVDs neither caller_id nor number_names ever saw its row changed, so
+# the update's own answer is not something to poll on here (run 48383480973).
+# The wait is the query it was, and the second the change went in is written
+# down beside it.
 #
 # What the app had to read, the phone writes down as it changes the row: the
 # second, on the phone's own clock, when the change landed (its `date +%s`,
@@ -1472,19 +1477,18 @@ LOGGED_AS_SH = '''\
 start="$1"
 bind="$2"
 i=0
-answer=""
 seen=""
 while [ "$i" -lt 400 ]; do
-  answer=$(content update --uri content://call_log/calls --bind "$bind" --where "date>=$start" 2>&1)
-  case "$answer" in
-    *"Updated 0"*) : ;;
-    *"Updated"*) seen=$(date +%s); break ;;
-  esac
+  if content query --uri content://call_log/calls --projection _id --where "date>=$start" 2>/dev/null | grep -q _id; then
+    seen=$(date +%s)
+    break
+  fi
   i=$((i + 1))
   sleep 0.05
 done
 echo "seen at: $seen"
-echo "updated: $answer"
+echo "updated: $(content update --uri content://call_log/calls --bind "$bind" --where "date>=$start" 2>&1)"
+echo "changed at: $(date +%s)"
 echo "saved by then: $(logcat -d -s JemRec:V 2>/dev/null | grep 'save: wrote' | tail -1)"
 echo "changed: $(content query --uri content://call_log/calls --where "date>=$start" 2>&1 | tail -1)"
 '''
@@ -1562,10 +1566,10 @@ def _logged_as_once(number, bind, name_part, attempt, tries):
         out = wait_for(changed_out, 30, "the row changed on the phone")
         said = {}
         for line in out.splitlines():
-            for key in ("seen at", "updated", "saved by then", "changed"):
+            for key in ("seen at", "changed at", "updated", "saved by then", "changed"):
                 if line.startswith(f"{key}: "):
                     said[key] = line[len(key) + 2:].strip()
-        seen_at = said.get("seen at") or ""
+        seen_at = said.get("changed at") or ""
         changed = said.get("changed") or "(no row)"
         saved_by_then = said.get("saved by then") or ""
         value = bind.split(":", 2)[2]
