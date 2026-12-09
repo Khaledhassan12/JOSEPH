@@ -1466,7 +1466,13 @@ def logged_as(number, bind, name_part):
         try:
             return exact(name_part)
         except Exception as e:
-            raise RuntimeError(f"{e}\nthe call log row it had: {row}") from e
+            # The row again, as the app had it: the change above lands before
+            # the save, so a row still carrying it here is a change the app
+            # did not use, and a row that lost it is one something wrote over
+            # after the change - the app's own read is not the question then.
+            later = sh(f"content query --uri content://call_log/calls --where 'date>={start}000' | tail -1").strip()
+            raise RuntimeError(f"{e}\nthe call log row it had: {row}"
+                               f"\nand after the save: {later or '(no row)'}") from e
     except Exception as e:
         # Before the finally: putting the service back restarts the daemon.
         raise RuntimeError(f"{e}\n{what_happened()}") from e
