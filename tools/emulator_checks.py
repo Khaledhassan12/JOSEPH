@@ -2103,8 +2103,13 @@ def fake_call_up(tone=False):
     microphone open."""
     prepare_fake_call()
     sh(f"rm -f {FAKE_CALL_LOG}")
+    # The probe keeps the original package, com.jemcik.jemrec.probe, while the
+    # app it stands in for is com.khaledhassan.joseph: the class named here was
+    # the app's package and no such class is in the jar, so app_process found
+    # nothing to run, said nothing to the log, and left no process - the three
+    # stand-in checks' "audio mode" wait, on every version (2026-12-09).
     sh("CLASSPATH=/data/local/tmp/voip-probe.jar setsid nohup app_process / "
-       f"com.khaledhassan.joseph.probe.FakeCallProbe 60{' tone' if tone else ''} < /dev/null > {FAKE_CALL_LOG} 2>&1 &")
+       f"com.jemcik.jemrec.probe.FakeCallProbe 60{' tone' if tone else ''} < /dev/null > {FAKE_CALL_LOG} 2>&1 &")
     try:
         wait_for(lambda: "mode=3" in sh(f"cat {FAKE_CALL_LOG}"), 15, "the stand-in call's audio mode")
     except TimeoutError:
@@ -2119,7 +2124,7 @@ def fake_call_up(tone=False):
         # main class, a jar it cannot read - leaves an empty file and no
         # process, and this is what makes it say which (2026-12-09).
         at_once = sh("timeout 6 env CLASSPATH=/data/local/tmp/voip-probe.jar app_process / "
-                     "com.khaledhassan.joseph.probe.FakeCallProbe 5 2>&1 | head -c 500") or "(no output)"
+                     "com.jemcik.jemrec.probe.FakeCallProbe 5 2>&1 | head -c 500") or "(no output)"
         where = sh("which app_process setsid nohup timeout 2>&1") or "(none found)"
         raise AssertionError(f"the stand-in call did not come up; the probe said {said[-700:]!r}; "
                              f"running: {alive.strip()}; {jar.strip()}; "
@@ -2435,7 +2440,7 @@ def app_call_not_listed():
         wait_for(lambda: "onFailedIncomingCall for call" in adb("logcat", "-d", "-s", "Telecom:I"), 10,
                  "Telecom to fail the stand-in's refused call")
         probe = adb("shell", "CLASSPATH=/data/local/tmp/voip-probe.jar app_process / "
-                    "com.khaledhassan.joseph.probe.TelecomProbe 1", timeout=30)
+                    "com.jemcik.jemrec.probe.TelecomProbe 1", timeout=30)
         assert f"{PKG}/UserHandle{{0}}=true" in probe and "mCalls: (none)" in probe, \
             f"Telecom does not say yes for the failed call with nothing listed:\n{probe}"
         reports = []
