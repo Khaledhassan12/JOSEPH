@@ -1,4 +1,4 @@
-package com.jemcik.jemrec.standin;
+package com.khaledhassan.joseph.standin;
 
 import android.app.Activity;
 import android.media.AudioAttributes;
@@ -24,7 +24,7 @@ import android.util.Log;
  * until `am force-stop` ends it - Android then puts the mode back, as it does
  * for a messenger killed mid-call (AudioService's mode death handler).
  *
- *   am start -n org.telegram.messenger.web/com.jemcik.jemrec.standin.StandInCall --ei seconds 90
+ *   am start -n org.telegram.messenger.web/com.khaledhassan.joseph.standin.StandInCall --ei seconds 90
  *
  * Built under another messenger's name too (new_messengers, 1.12). Two
  * extras make it a call the recorder does not take, as some apps' are

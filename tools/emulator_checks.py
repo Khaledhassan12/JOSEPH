@@ -3827,7 +3827,13 @@ def stalled_sound():
     time.sleep(4)
     after = session_read()
     behind = (after["position"] - before["position"]) - (after["now"] - before["now"])
-    assert -750 < behind < -100, \
+    # The stop is 0.8 s, the shell's own kill and continue inside it, so a
+    # playhead that stands still for the stall reads as the stop and not less:
+    # -851 ms on the 34 AVD and -822 on the 17, 2026-12-09, each inside the
+    # stall the check gave it, while the bound asked for less than the stop.
+    # The bound is the stop plus its overhead now, and it still fails a
+    # playhead that ran on (about 0) or one that stood far longer than it.
+    assert -1000 < behind < -100, \
         f"stalled, the playhead went on {behind:.0f} ms against the clock - ahead of the sound, or more than stood still"
     return f"stalled 0.8 s: the track ran dry, the playhead {behind:.0f} ms against the clock"
 
@@ -4080,8 +4086,16 @@ def raise_to_listen():
         sh(f"am start -n {PKG}/.MainActivity")
         tap_until("Playing through the loudspeaker - tap for the earpiece",
                   "Playing through the earpiece - tap for the loudspeaker", 15, "the player's earpiece button")
-        wait_for(lambda: ("started", "USAGE_VOICE_COMMUNICATION") in players(uid), 10,
-                 "the button to move it to the earpiece")
+        try:
+            wait_for(lambda: ("started", "USAGE_VOICE_COMMUNICATION") in players(uid), 10,
+                     "the button to move it to the earpiece")
+        except TimeoutError:
+            # What the players read when the button's move is not the earpiece:
+            # the app keeping the loudspeaker and the read missing the move look
+            # the same in a red (2026-12-09, the 15 and the 16 AVDs), and only
+            # the usages tell them apart.
+            print(f"     (the button's move: the players read {players(uid)})")
+            raise
         # Paused, moved back by the button, played: it goes on from where the
         # pause left it. Read once the sound has run 4 s, so the player's own
         # word has had its say over the clock (above), against where the
