@@ -3596,15 +3596,35 @@ def tap_recording(number, name, seconds):
 
 def recording_row(number, name, seconds, dump=None):
     """The node of the row of the recording [name] that shows [number], by
-    the three words tap_recording looks for; None with no such row on
-    screen."""
+    the three words tap_recording looks for - the number, the time and the
+    length - each after the one before it; None with no such row on screen.
+
+    They are not neighbours, and asking for neighbours found no row at all:
+    since 1.15.7 the row draws the SIM's carrier between the time and the
+    length ("T-Mobile", strings.xml recordingrows_sim), so on every Android
+    version every row the checks looked for came back missing - the row
+    checks failed on all five phones of the full run of 2026-12-09, and the
+    full set had been behind the app since 1.15.7 without anything noticing,
+    because a push runs only the ten core checks. What is looked for, then,
+    is the number, the time after it, and the length after that, inside the
+    row's own few nodes: a row draws a number, a direction, the kind of call,
+    the time, the SIM and its carrier, the length, and what it keeps."""
     at = f"{name[9:11]}:{name[11:13]}"
     lengths = {f"{t // 60}:{t % 60:02d}" for t in (int(seconds) - 1, int(seconds), int(seconds) + 1)}
     nodes = [(n, re.search(r' text="([^"]*)"', n)) for n in re.findall(r"<node [^>]*>", dump if dump is not None else ui())]
     nodes = [(n, m.group(1)) for n, m in nodes if m and m.group(1)]
-    for i in range(len(nodes) - 2):
-        if number in digits(nodes[i][1]) and nodes[i + 1][1] == at and nodes[i + 2][1] in lengths:
-            return nodes[i][0]
+    # Six nodes is a row's own from the number to its length, and one more
+    # than a row draws, so the length of one row is never read as another's.
+    for i, (node, text) in enumerate(nodes):
+        if number not in digits(text):
+            continue
+        for j in range(i + 1, min(i + 7, len(nodes))):
+            if nodes[j][1] != at:
+                continue
+            for k in range(j + 1, min(j + 7, len(nodes))):
+                if nodes[k][1] in lengths:
+                    return node
+            break
     return None
 
 
