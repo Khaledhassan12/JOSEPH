@@ -143,10 +143,14 @@ jobs:
         env:
           ONLY: ${{ github.event.inputs.only }}
           CORE_ONLY: ${{ github.event.inputs.core }}
+          ASKED_AVDS: ${{ github.event.inputs.avds }}
         run: |
           if [ -n "$ONLY" ]; then
             echo "the checks asked for: $ONLY"
-            python3 tools/emulator_checks.py --avds jemrec-api31-0.14,jemrec-api37.2 --only "$ONLY"
+            # The two versions unless the run names others: a check that is
+            # red only on one of the other three has to be settleable without
+            # paying for every check on that version.
+            python3 tools/emulator_checks.py --avds "${ASKED_AVDS:-jemrec-api31-0.14,jemrec-api37.2}" --only "$ONLY"
             exit
           fi
           if [ "$CORE_ONLY" = "true" ]; then
