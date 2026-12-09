@@ -1378,7 +1378,11 @@ def unanswered():
             wait_log(r"never answered", 20, "")
             break
         except TimeoutError:
-            went_up = re.search(r"off-hook \(outgoing\)", log())
+            # A group, not the one word: the app builds the line from
+            # "off-hook (" and "incoming"/"outgoing", so the whole of it is a
+            # line no source writes as it is (LogLinesTest), and this dialled
+            # call can only be the outgoing one.
+            went_up = re.search(r"off-hook \((?:incoming|outgoing)\)", log())
             saved = re.search(SAVE_SAID, log())
             if went_up and not saved:
                 # Off-hook, nothing saved, and no "never answered": the app's
