@@ -9104,16 +9104,40 @@ def star_node(row, dump=None):
     return min(found)[1] if found else None
 
 
+def node_at(x, y, dump=None):
+    """What the dump has at a point: the last node whose bounds hold it, which
+    is the deepest - the one a tap there lands on. A player drawn over the
+    list takes the tap, not the star under it (2026-12-09)."""
+    found = None
+    for node in re.findall(r"<node [^>]*>", dump if dump is not None else ui()):
+        a, b, c, d = bounds(node)
+        if a <= x <= c and b <= y <= d:
+            found = node
+    if found is None:
+        return "nothing"
+    bits = [f"{k}={v!r}" for k, v in re.findall(
+        r'(text|content-desc|resource-id|clickable)="([^"]*)"', found) if v and v != "false"]
+    return ", ".join(bits) or "an unnamed node"
+
+
 def tap_star(row):
     """Tap the star on [row]: its own node where the dump has one, else the
-    place it is drawn - just past the name, on the name's line."""
+    place it is drawn - just past the name, on the name's line.
+
+    Says where it tapped and what the dump has there, so that a star that did
+    not take can be told from a tap that never reached it (2026-12-09)."""
     node = star_node(row)
     if node is not None:
         x1, y1, x2, y2 = bounds(node)
-        sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
-        return
-    x1, y1, x2, y2 = bounds(row)
-    sh(f"input tap {x2 + int(12 * density_px())} {(y1 + y2) // 2}")
+        x, y = (x1 + x2) // 2, (y1 + y2) // 2
+        how = "the star's own node"
+    else:
+        x1, y1, x2, y2 = bounds(row)
+        x, y = x2 + int(12 * density_px()), (y1 + y2) // 2
+        how = "past the row's end, where the star is drawn"
+    at = node_at(x, y)
+    sh(f"input tap {x} {y}")
+    return f"tapped {x},{y} ({how}), where the dump has {at}"
 
 
 def ask_card_up():
@@ -9278,17 +9302,27 @@ def star_on(row, key):
         text = kept()
         return "1" if want in text else ("0" if off in text else None)
 
+    taps = []
     for _ in range(2):
         was = said()
-        tap_star(row)
-        try:
-            wait_for(lambda: said() not in (was, None), 8, "")
-        except TimeoutError:
-            continue
-        if said() == "1":
+        where = tap_star(row)
+        # Polled at a quarter second rather than waited on: how long the app
+        # took to write the mark says whether a tap went unheard or was heard
+        # and saved late (2026-12-09).
+        started = time.time()
+        changed = None
+        while time.time() - started < 8:
+            now = said()
+            if now not in (was, None):
+                changed = now
+                break
+            time.sleep(0.25)
+        took = f"{time.time() - started:.2f} s" if changed else "8 s"
+        taps.append(f"{where}; the file said {was} before and {changed or said()} {took} later")
+        if changed == "1":
             return
-    raise AssertionError(f"the star would not stay on: {want} is not in the app's file after two taps; "
-                         f"{prefs_said()}")
+    raise AssertionError(f"the star would not stay on: {want} is not in the app's file after two taps "
+                         f"({'; '.join(taps)}); {prefs_said()}")
 
 
 def favourite_survives_a_restart():
