@@ -6318,14 +6318,35 @@ def usb_locked(locked=True):
     return f"screen_locked={'true' if locked else 'false'}" in sh("dumpsys usb")
 
 
+def keyguard_up():
+    """Android's own word that the lock screen is up: the WindowManager's
+    policy dump, the line lock_screen() waits for."""
+    return bool(re.search(r"\bshowing=true", sh("dumpsys window policy")))
+
+
 def lock_now():
-    """The power key, as a person locks the phone - only with the screen on,
-    where it puts it off - and the PIN lock screen up."""
-    if "mWakefulness=Awake" in sh("dumpsys power | grep -m1 mWakefulness="):
-        sh("input keyevent KEYCODE_POWER")
+    """The power key, as a person locks the phone - woken first if it was
+    asleep, where that key would only wake it - and the PIN lock screen up.
+
+    The lock screen's own line is what is waited for, not the USB service's
+    `screen_locked`: on the Android 12 and 17 AVDs (2026-12-09) `dumpsys usb`
+    said screen_locked=true after a real unlock, and on 12 a lock sometimes
+    never reached it at all, while the lock screen was up. What the USB
+    service makes of the lock is printed when the lock screen does not come,
+    so a run that shows the two disagreeing says so. The checks that lock
+    hold the lock to its consequences anyway: the recorder has to end with
+    the default set to a data mode, and has to keep running with none."""
+    if "mWakefulness=Awake" not in sh("dumpsys power | grep -m1 mWakefulness="):
+        sh("input keyevent KEYCODE_WAKEUP")
+        time.sleep(1)
+    sh("input keyevent KEYCODE_POWER")
     adb("wait-for-device", timeout=60)
     wait_for(adb_ready, 60, "adb back after the lock")
-    wait_for(usb_locked, 15, "Android to take the phone for locked")
+    try:
+        wait_for(keyguard_up, 15, "the lock screen")
+    except TimeoutError:
+        raise TimeoutError("the lock screen up after the lock; dumpsys usb says: " + " | ".join(
+            line.strip() for line in sh("dumpsys usb").splitlines() if "lock" in line.lower())) from None
 
 
 def unlock_now():
@@ -6339,12 +6360,11 @@ def unlock_now():
     adb("wait-for-device", timeout=60)
     wait_for(adb_ready, 60, "adb back after the unlock")
     try:
-        wait_for(lambda: usb_locked(False), 15, "Android to take the phone for unlocked")
+        wait_for(lambda: not keyguard_up(), 15, "the lock screen gone")
     except TimeoutError:
-        # The phone was unlocked (the keyguard's own transitions say so on the
-        # 17 AVD, 2026-12-09) while the USB service's own line never came:
-        # what it does say is printed, so the next run names the difference.
-        raise TimeoutError("Android to take the phone for unlocked; dumpsys usb says: " + " | ".join(
+        # The PIN was typed and the lock screen is still up: what the USB
+        # service makes of it is printed beside it.
+        raise TimeoutError("the lock screen gone after the PIN; dumpsys usb says: " + " | ".join(
             line.strip() for line in sh("dumpsys usb").splitlines() if "lock" in line.lower())) from None
 
 
