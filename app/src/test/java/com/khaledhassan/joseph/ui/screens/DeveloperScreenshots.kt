@@ -119,6 +119,17 @@ class DeveloperScreenshots : ScreenTest() {
 
     /** The bottom of the page, down to the credit line the releases carry -
      *  one text, its two names on two lines. */
+    /** The marks in the dark look: the brand marks keep the brands' own
+     *  colours and are not tinted to the theme, so they have to read on a
+     *  dark page as well as a light one. */
+    @Config(qualifiers = "+night")
+    @Test fun theMarksInTheDark() {
+        page(developer())
+        waitForHistory()
+        compose.onNodeWithText("Find him").performScrollTo()
+        snap("developer-marks-dark")
+    }
+
     @Test fun theBottom() {
         page(developer())
         waitForHistory()
