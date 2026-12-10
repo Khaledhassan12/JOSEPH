@@ -16,6 +16,7 @@ import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.ui.WEEK_CHART
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -218,8 +219,17 @@ class DeveloperScreenshots : ScreenTest() {
         val rest = portraitPixels()
         compose.mainClock.autoAdvance = false
         compose.onNodeWithTag(DEVELOPER_PORTRAIT).performTouchInput { click(center) }
-        compose.mainClock.advanceTimeBy(700)
-        assertFalse("the portrait did not turn under the finger", rest.contentEquals(portraitPixels()))
+        // The tap is delivered on the next frame, and the turn it starts is
+        // PORTRAIT_TURN_MS of frames after it: one jump past the tap read the
+        // head before the turn had begun, so the picture was the one at rest
+        // and the test failed on a turn that does happen. Watched frame by
+        // frame instead, as the opening's turn is.
+        compose.mainClock.advanceTimeByFrame()
+        val turning = (1..5).map {
+            compose.mainClock.advanceTimeBy(250)
+            portraitPixels()
+        }
+        assertTrue("the portrait did not turn under the finger", turning.any { !it.contentEquals(rest) })
     }
 
     /**
