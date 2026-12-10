@@ -166,6 +166,27 @@ class DeveloperScreenshots : ScreenTest() {
         }
     }
 
+    /**
+     * Coming back to the page grows its charts again. The page is one branch
+     * of the app's screen switch, so leaving it takes the charts out of the
+     * composition with it: opening it is a first composition every time, not
+     * only the first time in a session.
+     */
+    @Test fun openingThePageAgainGrowsTheChartsAgain() {
+        val vm = viewModel(developer())
+        showApp(vm)
+        compose.onNodeWithTag(WEEK_CHART).performScrollTo()
+        val settled = tallestBarTop()
+        compose.mainClock.autoAdvance = false
+        vm.back()
+        compose.mainClock.advanceTimeBy(500)
+        vm.showScreen(Screen.DEVELOPER)
+        compose.onNodeWithTag(WEEK_CHART).performScrollTo()
+        compose.mainClock.advanceTimeBy(60)
+        val again = tallestBarTop()
+        assertTrue("the page came back with its chart already at the numbers: $settled then $again", again > settled)
+    }
+
     /** The top of the tallest bar, in the chart's own pixels: the fixtures'
      *  last week is their tallest, and a bar always stands on the floor. */
     private fun tallestBarTop(): Int {
