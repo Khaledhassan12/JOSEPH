@@ -11,16 +11,18 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
+import androidx.annotation.StringRes
 import androidx.core.graphics.createBitmap
 import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.language.Strings
+import com.khaledhassan.joseph.recorder.RecorderHealth
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.setup.Setup
 
 /**
  * Joseph's standing presence: a foreground service with one quiet, permanent
- * notification, for as long as Joseph is set up and switched on.
+ * notification, for as long as Joseph is set up - switched on or off.
  *
  * WHY. A foreground service keeps the app's process at a high priority, which
  * is what keeps Android's idle clean-up and Doze from ending it between calls,
@@ -33,8 +35,19 @@ import com.khaledhassan.joseph.setup.Setup
  * WHAT IT DOES NOT PROMISE. It does not beat a maker's app killer that
  * force-stops Joseph, the user's Battery setting Restricted, or the user
  * stopping the app from Android's Active apps list; a force-stopped app gets
- * no broadcast and starts nothing until it is opened. The notification says
- * only that Joseph is running, not that the recorder is up.
+ * no broadcast and starts nothing until it is opened.
+ *
+ * WHAT IT SAYS. Two lines, and they are not the same claim. The first is the
+ * app's own state - running, or off because the user turned it off. The second
+ * is the recorder's: the daemon being up, not the switch being on, and when it
+ * is not up the cause and the way back (RecorderHealth's own sentences, so the
+ * two never disagree). Khaled asked for exactly that (2026-12-10), and for the
+ * notice to stay when recording is switched off, so the phone always says what
+ * Joseph is doing rather than going quiet.
+ *
+ * NO WAY OUT OF IT. There is no button that dismisses the notice or stops the
+ * app, and it is ongoing, so it cannot be swiped away either (Khaled,
+ * 2026-12-10). A tap opens Joseph and nothing else.
  *
  * STARTED where the recorder's keepers are armed - boot, an update, the
  * setup check, opening the app, On (RecorderLifecycle, Keeper.READY_SERVICE) -
@@ -42,8 +55,10 @@ import com.khaledhassan.joseph.setup.Setup
  * start a foreground service from the background (developer.android.com,
  * Android 12 behavior changes). Where Android refuses (a start from the
  * background that is not one of those), the start is only logged: the next
- * keeper tries again. STOPPED when the switch goes Off. START_STICKY, so
- * Android brings it back after it ends the process.
+ * keeper tries again. START_STICKY, so Android brings it back after it ends
+ * the process. It is refreshed rather than stopped when the switch goes Off,
+ * and again whenever a revive has judged the recorder (RecorderHealth.onRevive),
+ * so the second line follows the daemon.
  *
  * The type is specialUse, as the call service's, which needs no permission the
  * app does not hold; the permission is declared already.
@@ -87,9 +102,38 @@ class ReadyService : Service() {
         internal const val CHANNEL_ID = "jemrec.ready.v1"
         internal const val NOTIFICATION_ID = 7
 
-        /** Set up, and switched on: the only time Joseph stands in the shade. */
-        internal fun wanted(context: Context): Boolean =
-            RecorderSwitch.isOn(context) && Setup.isComplete(context)
+        /** Set up: the only time Joseph stands in the shade. Not the switch -
+         *  the notice stays when recording is off, and says so (Khaled,
+         *  2026-12-10). */
+        internal fun wanted(context: Context): Boolean = Setup.isComplete(context)
+
+        /** Say the standing notice again, with the state as it is now. Cheap
+         *  and quiet: the same notification, updated in place. */
+        fun refresh(context: Context) = start(context)
+
+        /** The notice's two lines, by resource: the app's own state first, the
+         *  recorder's - the daemon's, not the switch - second. Pure, so a test
+         *  can hold every state to its words without a service.
+         *
+         *  One cause, one line, and short: the card shows a line and a half
+         *  before it is opened, and a cause's full sentence (RecorderHealth's,
+         *  for the alert) is three of them - a sentence cut off mid-way in the
+         *  shade reads as a bug, and says less than "the phone forgot the
+         *  pairing. Open Joseph." The cause is the same one either way, so the
+         *  notice and the alert cannot disagree about which it is; the alert is
+         *  the one with room to say it all. */
+        internal data class Standing(@StringRes val title: Int, @StringRes val text: Int)
+
+        internal fun standing(on: Boolean, cause: RecorderHealth.Problem?): Standing = when {
+            !on -> Standing(R.string.readyservice_title_off, R.string.readyservice_text_off)
+            cause == null -> Standing(R.string.readyservice_title, R.string.readyservice_text)
+            else -> Standing(R.string.readyservice_title, when (cause) {
+                RecorderHealth.Problem.NEEDS_WIFI -> R.string.readyservice_down_wifi
+                RecorderHealth.Problem.NETWORK_NOT_ALLOWED -> R.string.readyservice_down_not_allowed
+                RecorderHealth.Problem.CANNOT_CONNECT -> R.string.readyservice_down_pairing
+                RecorderHealth.Problem.CANNOT_START -> R.string.readyservice_down_start
+            })
+        }
 
         /** Start it, where it is wanted. Android may refuse a start from the
          *  background; that is logged and left to the next keeper. */
@@ -129,9 +173,10 @@ class ReadyService : Service() {
 
         internal fun build(context: Context): Notification {
             val tap = PendingIntent.getActivity(context, 0, DeepLink.home(context), PendingIntent.FLAG_IMMUTABLE)
+            val said = standing(RecorderSwitch.isOn(context), RecorderHealth.cause(context))
             return Notification.Builder(context, CHANNEL_ID)
-                .setContentTitle(Strings.get(R.string.readyservice_title))
-                .setContentText(Strings.get(R.string.readyservice_text))
+                .setContentTitle(Strings.get(said.title))
+                .setContentText(Strings.get(said.text))
                 // The app's own icon: its monochrome disc and half-mic in the
                 // status bar, as Android requires of a small icon, and the
                 // launcher icon in the card.

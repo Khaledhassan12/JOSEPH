@@ -76,7 +76,8 @@ internal enum class Keeper {
     WIFI_WATCH,
 
     /** Joseph's standing notification and the foreground service behind it
-     *  (ReadyService): started where set up and switched on. */
+     *  (ReadyService): started wherever Joseph is set up, switched on or off -
+     *  the notice says which (Khaled, 2026-12-10). */
     READY_SERVICE,
 }
 

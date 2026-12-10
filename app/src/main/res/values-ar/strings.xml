@@ -303,6 +303,12 @@
     <string name="readyservice_channel">Joseph شغّال</string>
     <string name="readyservice_title">Joseph شغّال</string>
     <string name="readyservice_text">شغّال في الخلفية وجاهز لمكالماتك.</string>
+    <string name="readyservice_title_off">Joseph مقفول</string>
+    <string name="readyservice_text_off">مفيش حاجة بتتسجّل. افتح Joseph وشغّله.</string>
+    <string name="readyservice_down_wifi">المسجّل واقف: محتاج واي فاي كام ثانية.</string>
+    <string name="readyservice_down_not_allowed">المسجّل واقف: أندرويد ماسمحش بالواي فاي ده. افتح Joseph.</string>
+    <string name="readyservice_down_pairing">المسجّل واقف: الموبايل نسي الاقتران. افتح Joseph.</string>
+    <string name="readyservice_down_start">المسجّل واقف: ماقدرش يشتغل تاني. افتح Joseph.</string>
     <string name="callmonitorservice_call_recording">تسجيل المكالمة</string>
     <string name="callmonitorservice_hang_up">إنهاء</string>
     <string name="callmonitorservice_talk_to_them">اتكلم معاه</string>

@@ -12,6 +12,7 @@ import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.AfterCall.silenced
 import com.khaledhassan.joseph.capture.CaptureDaemon
+import com.khaledhassan.joseph.capture.ReadyService
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.system.AdbdState
 import com.khaledhassan.joseph.system.GlobalSettings
@@ -123,8 +124,11 @@ internal object RecorderHealth {
             )
         }
         judge(context, alive, seen, down)
-        // The recorder's state may have changed, and a widget shows it.
+        // The recorder's state may have changed, and a widget shows it - and
+        // the standing notice's second line, which is the daemon's state and
+        // not the switch's (ReadyService).
         JosephWidgets.refresh(context)
+        ReadyService.refresh(context)
     }.onFailure { Log.w(TAG, "health: could not judge the recorder", it) }
 
     /** [onRevive]'s judging, under the alert's lock: the flags only - and,

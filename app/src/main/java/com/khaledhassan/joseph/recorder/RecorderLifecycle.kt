@@ -6,6 +6,7 @@ import com.khaledhassan.joseph.adb.AdbIdentity
 import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.calls.CallButton
 import com.khaledhassan.joseph.capture.CallMonitorService
+import com.khaledhassan.joseph.capture.ReadyService
 import com.khaledhassan.joseph.capture.RecorderKeepAlive
 import com.khaledhassan.joseph.capture.UsbDebuggingWatch
 import com.khaledhassan.joseph.setup.Setup
@@ -268,6 +269,11 @@ object RecorderLifecycle {
     private suspend fun standDown(context: Context) {
         DebugSwitchesOff.finishOffLeftUndone(context)
         RecorderHealth.standingDown(context)
+        // The standing notice says Joseph is off, here as at the switch: a
+        // keeper that finds it already off (a reboot with the switch off, a
+        // revive that ends standing down) has no switch of the user's to have
+        // refreshed it, and the notice would go on saying it is running.
+        ReadyService.refresh(context)
     }
 
     /** Off: what When JemRec is off switches off with it
@@ -344,7 +350,7 @@ object RecorderLifecycle {
             Keeper.KICK -> RecorderKeepAlive.kickNow(context)
             Keeper.WIFI_RUN -> RecorderKeepAlive.kickForWifi(context)
             Keeper.WIFI_WATCH -> NetworkRevive.arm(context)
-            Keeper.READY_SERVICE -> com.khaledhassan.joseph.capture.ReadyService.start(context)
+            Keeper.READY_SERVICE -> ReadyService.start(context)
         }
     }
 

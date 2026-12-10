@@ -303,6 +303,12 @@
     <string name="readyservice_channel">Joseph is running</string>
     <string name="readyservice_title">Joseph is running</string>
     <string name="readyservice_text">On in the background, ready for your calls.</string>
+    <string name="readyservice_title_off">Joseph is off</string>
+    <string name="readyservice_text_off">Nothing is being recorded. Open Joseph to turn it on.</string>
+    <string name="readyservice_down_wifi">Recorder is down: it needs Wi-Fi for a few seconds.</string>
+    <string name="readyservice_down_not_allowed">Recorder is down: Android has not allowed this Wi-Fi. Open Joseph.</string>
+    <string name="readyservice_down_pairing">Recorder is down: the phone forgot the pairing. Open Joseph.</string>
+    <string name="readyservice_down_start">Recorder is down: it could not restart. Open Joseph.</string>
     <string name="callmonitorservice_call_recording">Call recording</string>
     <string name="callmonitorservice_hang_up">Hang up</string>
     <string name="callmonitorservice_talk_to_them">Talk to them</string>

@@ -19,7 +19,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 
 /** Joseph's standing notification (ReadyService): when it is wanted, what it
- *  says, and that it goes with the switch. */
+ *  says, and that it stays when the switch goes off. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 @ConscryptMode(ConscryptMode.Mode.OFF)
@@ -27,12 +27,15 @@ class ReadyServiceTest {
 
     private val context: Context get() = RuntimeEnvironment.getApplication()
 
-    @Test fun wantedOnlyWhenSetUpAndSwitchedOn() {
+    /** Set up is the whole of it: the notice stays when recording is off and
+     *  says so, which is what Khaled asked for (2026-12-10) - the phone always
+     *  says what Joseph is doing rather than going quiet. */
+    @Test fun wantedWheneverSetUpSwitchedOnOrOff() {
         assertFalse(ReadyService.wanted(context))
         TestPhone.setUp(context)
         assertTrue(ReadyService.wanted(context))
         RecorderSwitch.set(context, false)
-        assertFalse(ReadyService.wanted(context))
+        assertTrue(ReadyService.wanted(context))
     }
 
     @Test fun startsTheServiceWhereWanted() {
@@ -43,13 +46,14 @@ class ReadyServiceTest {
         assertEquals(ReadyService::class.java.name, started.component?.className)
     }
 
-    @Test fun startsNothingBeforeSetupOrWhenOff() {
+    @Test fun startsNothingBeforeSetup() {
         ReadyService.start(context)
         assertNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedService)
         TestPhone.setUp(context)
         RecorderSwitch.set(context, false)
+        // Off is a state to say, not a reason to stay out of the shade.
         ReadyService.start(context)
-        assertNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedService)
+        assertNotNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedService)
     }
 
     @Test fun theNotificationIsQuietPermanentAndOnItsOwnChannel() {
@@ -69,11 +73,22 @@ class ReadyServiceTest {
         assertNotNull(notification.getLargeIcon())
     }
 
-    @Test fun anOffSwitchTakesItDown() {
+    /** Off is said on the notice, and the notice stays: no swiping it away and
+     *  no button to stop Joseph (Khaled, 2026-12-10). */
+    @Test fun anOffSwitchIsSaidAndTheNoticeStays() {
         TestPhone.setUp(context)
         RecorderSwitch.set(context, false)
         val controller = Robolectric.buildService(ReadyService::class.java).create()
         controller.startCommand(0, 1)
-        assertTrue(shadowOf(controller.get()).isStoppedBySelf)
+        val service = controller.get()
+        assertFalse(service.isStoppedBySelf)
+        val notification = shadowOf(service).lastForegroundNotification
+        assertNotNull(notification)
+        assertEquals("Joseph is off", notification.extras.getString(Notification.EXTRA_TITLE))
+        assertEquals("Nothing is being recorded. Open Joseph to turn it on.",
+                     notification.extras.getString(Notification.EXTRA_TEXT))
+        // And nothing to press: the only action is the tap that opens Joseph.
+        assertNull(notification.actions)
+        assertTrue(notification.flags and Notification.FLAG_ONGOING_EVENT != 0)
     }
 }
