@@ -70,6 +70,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/** The sheet itself: for the tests that must find it - or find it absent
+ *  while the app is locked. */
+internal const val UPDATE_SHEET = "update-sheet"
+
 /**
  * Settings' Check Updates, as a sheet from the bottom: the app's own icon, the
  * version that is running and the one that is waiting, what the release says,
@@ -88,10 +92,6 @@ import java.util.Locale
  * phone with no network is the one thing this must not say.
  */
 @OptIn(ExperimentalMaterial3Api::class)
-/** The sheet itself: for the tests that must find it - or find it absent
- *  while the app is locked. */
-internal const val UPDATE_SHEET = "update-sheet"
-
 @Composable
 internal fun UpdateSheet(state: UiState, vm: MainViewModel) {
     val update = state.update
