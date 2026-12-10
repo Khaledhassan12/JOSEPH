@@ -47,6 +47,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -209,9 +210,9 @@ private fun DeveloperHead(version: String) {
  *  build without one falls back to the monogram rather than failing to draw. */
 @Composable
 private fun hasPortrait(): Boolean {
-    val context = LocalContext.current
-    return remember(context) {
-        runCatching { context.getDrawable(R.drawable.developer_portrait) }.isSuccess
+    val resources = LocalResources.current
+    return remember(resources) {
+        runCatching { resources.getDrawable(R.drawable.developer_portrait, null) }.isSuccess
     }
 }
 
