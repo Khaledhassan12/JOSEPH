@@ -27,11 +27,9 @@ internal object RecordingLibrary {
 
     /** The places listed: the folder chosen and app storage whole, trashed
      *  or not, and Recordings/Joseph's rows and its trash as MediaStore gives
-     *  them - asked once, in one query, where used (MediaStoreRecordings
-     *  .listings: in two, a restore between them was in neither).
-     *  [folderListed]: false if the folder chosen could not be listed, its
-     *  [documents] then none; [standardListed], whether MediaStore
-     *  answered both. */
+     *  them - asked once each, where used. [folderListed]: false if the
+     *  folder chosen could not be listed, its [documents] then none;
+     *  [standardListed], whether MediaStore answered both. */
     class Scan(
         val documents: List<FolderRecordings.Document>,
         val files: List<File>,
@@ -39,10 +37,11 @@ internal object RecordingLibrary {
         context: Context,
     ) {
         private val app = context.applicationContext
-        private val stored by lazy { MediaStoreRecordings.listings(app) }
-        val inStandard: List<Recording> get() = stored?.kept.orEmpty()
-        val inStandardTrash: List<Recording> get() = stored?.trashed.orEmpty()
-        val standardListed: Boolean get() = stored != null
+        private val stored by lazy { MediaStoreRecordings.listing(app) }
+        private val storedTrashed by lazy { MediaStoreRecordings.trashedListing(app) }
+        val inStandard: List<Recording> get() = stored.orEmpty()
+        val inStandardTrash: List<Recording> get() = storedTrashed.orEmpty()
+        val standardListed: Boolean get() = stored != null && storedTrashed != null
     }
 
     /** The folder's files - old names Honor's Phone app cannot read put
