@@ -501,9 +501,6 @@ private fun TalkLine(minutes: List<Int>) {
     }
 }
 
-/** The stack, in the app's own terms: no library names beyond the two a person
- *  would recognise, and nothing it does not use. */
-@Composable
 /**
  * A brand's mark, as the brand itself draws it: a vector in the brand's own
  * colours, so it is not tinted to the theme - the mark of a thing should look
@@ -543,6 +540,9 @@ private fun BrandPair(@DrawableRes first: Int, @DrawableRes second: Int) {
     }
 }
 
+/** The stack, in the app's own terms: no library names beyond the two a person
+ *  would recognise, and nothing it does not use. */
+@Composable
 private fun BuiltWith() {
     SettingsGroup(stringResource(R.string.developer_built)) {
         row {
