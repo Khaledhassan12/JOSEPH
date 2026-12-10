@@ -2640,13 +2640,18 @@ class CallMonitorServiceTest {
         eventually("the service stands down after the warning") { stopped }
     }
 
-    @Test fun theBackgroundKillWakeStartsNothingWhereJosephIsOff() {
+    /** Off, a wake starts the notice and nothing of the recorder's: the notice
+     *  is Joseph's state, and off is a state it says (Khaled, 2026-12-10). The
+     *  old rule - nothing at all started where Joseph is off - went with the
+     *  notice that went away with the switch. */
+    @Test fun theBackgroundKillWakeWhereJosephIsOffStartsOnlyTheNotice() {
         TestPhone.setUp(context)
         com.khaledhassan.joseph.recorder.RecorderSwitch.set(context, false)
         wake("BACKGROUND_KILLED")
-        val started = generateSequence { shadowOf(context).nextStartedService }
-            .firstOrNull { it.component?.className == ReadyService::class.java.name }
-        assertNull("Off: nothing started", started)
+        val names = generateSequence { shadowOf(context).nextStartedService }
+            .mapNotNull { it.component?.className }.toList()
+        assertTrue("Off: the standing notice says so", ReadyService::class.java.name in names)
+        assertNull("Off: no call service", names.firstOrNull { it == CallMonitorService::class.java.name })
         eventually("the service stands down after the warning") { stopped }
     }
 
