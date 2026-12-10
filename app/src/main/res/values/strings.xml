@@ -164,7 +164,7 @@
     <string name="answeringmachine_ask_the_carrier">Ask the carrier</string>
     <string name="answeringmachine_asking_the_recorder_how_it">Asking the recorder how it went...</string>
     <string name="answeringmachine_asking_your_carrier_this_takes">Asking your carrier... this takes a few seconds</string>
-    <string name="answeringmachine_best_someone_calls_you_the">Best: someone calls you. The next call in three minutes is answered with a short tone and your greeting, whoever is calling - then you are asked whether they heard it. Ask them to say a few words after the beep: that checks a message would be recorded.</string>
+    <string name="answeringmachine_best_someone_calls_you_the">Best: someone calls you. The next call in three minutes is answered with a short tone, your greeting and a beep, whoever is calling - then you are asked whether they heard the greeting. Ask them to say a few words after the beep at the end, not the tone before your greeting: that checks a message would be recorded.</string>
     <string name="answeringmachine_both_sims">Both SIMs</string>
     <string name="answeringmachine_call_the_number">Call the number</string>
     <string name="answeringmachine_calling">Calling...</string>

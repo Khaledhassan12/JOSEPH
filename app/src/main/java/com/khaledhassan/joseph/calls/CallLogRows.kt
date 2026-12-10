@@ -42,7 +42,12 @@ internal object CallLogRows {
     const val OFF_HOOK: String = "(${CallLog.Calls.TYPE} IN (${CallLog.Calls.INCOMING_TYPE}, " +
         "${CallLog.Calls.OUTGOING_TYPE}) OR $MACHINE_ANSWERED)"
 
-    /** One row. A column the query did not ask for reads as 0 or none. */
+    /** One row. A column the query did not ask for reads as 0 or none.
+     *  [logged]: when the row was last written (LAST_MODIFIED) - Android's
+     *  provider stamps it at every insert and update (AOSP ContactsProvider,
+     *  DbModifierWithNotification, android12-release and main), and
+     *  Telecom inserts a call's row as the call ends (CallLogManager); 0
+     *  where the provider leaves it so. */
     data class Row(
         val at: Long,
         val seconds: Int,
@@ -53,6 +58,10 @@ internal object CallLogRows {
         /** The phone account the call went through, as Telecom names it: for
          *  the phone's own calling, the SIM (see SimNames). */
         val simId: String? = null,
+        /** When the call log's own row says the call ended, 0 where it
+         *  does not: the length a row reads by where the recorder kept no
+         *  recording of its own (CallMatch, SavePlan.switchedOffNotes). */
+        val logged: Long = 0L,
     ) {
         /** An incoming call answered: INCOMING, or the machine's
          *  (answeredByMachine). */
@@ -83,6 +92,7 @@ internal object CallLogRows {
             val component = column(CallLog.Calls.PHONE_ACCOUNT_COMPONENT_NAME)
             val simId = column(CallLog.Calls.PHONE_ACCOUNT_ID)
             val country = column(CallLog.Calls.COUNTRY_ISO)
+            val logged = column(CallLog.Calls.LAST_MODIFIED)
             while (cursor.moveToNext()) {
                 if (!CallLogLookup.isPhoneCall(cursor.text(component))) continue
                 out += Row(
@@ -93,6 +103,7 @@ internal object CallLogRows {
                     name = cursor.text(name)?.takeIf { it.isNotBlank() },
                     country = cursor.text(country)?.takeIf { it.isNotBlank() },
                     simId = cursor.text(simId)?.takeIf { it.isNotBlank() },
+                    logged = if (logged < 0) 0L else cursor.getLong(logged),
                 )
             }
         }

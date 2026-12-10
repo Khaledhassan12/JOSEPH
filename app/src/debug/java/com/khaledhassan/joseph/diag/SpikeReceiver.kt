@@ -15,6 +15,7 @@ import com.khaledhassan.joseph.diag.ops.AudioCheckOp
 import com.khaledhassan.joseph.diag.ops.BootstrapOp
 import com.khaledhassan.joseph.diag.ops.CallButtonOp
 import com.khaledhassan.joseph.diag.ops.CallReportOp
+import com.khaledhassan.joseph.diag.ops.CallStatusOp
 import com.khaledhassan.joseph.diag.ops.CheckOp
 import com.khaledhassan.joseph.diag.ops.ClearNotesOp
 import com.khaledhassan.joseph.diag.ops.CodecRoomOp
@@ -46,15 +47,15 @@ import com.khaledhassan.joseph.diag.ops.PressActionOp
 import com.khaledhassan.joseph.diag.ops.ProbeOp
 import com.khaledhassan.joseph.diag.ops.RefuseGrantOp
 import com.khaledhassan.joseph.diag.ops.RepageOp
-import com.khaledhassan.joseph.diag.ops.StandInOp
 import com.khaledhassan.joseph.diag.ops.ReviveLaterOp
 import com.khaledhassan.joseph.diag.ops.SeekCheckOp
 import com.khaledhassan.joseph.diag.ops.SelfTestOp
-import com.khaledhassan.joseph.diag.ops.TakeOp
 import com.khaledhassan.joseph.diag.ops.SettingsOp
+import com.khaledhassan.joseph.diag.ops.StandInOp
 import com.khaledhassan.joseph.diag.ops.StatusOp
 import com.khaledhassan.joseph.diag.ops.StoreOp
 import com.khaledhassan.joseph.diag.ops.SwitchOp
+import com.khaledhassan.joseph.diag.ops.TakeOp
 import com.khaledhassan.joseph.diag.ops.TalkOp
 import com.khaledhassan.joseph.diag.ops.TestResultOp
 import com.khaledhassan.joseph.diag.ops.TrashOp
@@ -187,6 +188,7 @@ class SpikeReceiver : BroadcastReceiver() {
                     "codecroom" -> CodecRoomOp.run(appContext, intent)
                     "m4ahash" -> M4aHashOp.run(appContext, intent)
                     "missednotice" -> MissedNoticeOp.run(appContext, intent)
+                    "callstatus" -> CallStatusOp.run(appContext, intent)
                     else -> report(appContext, "?", "unknown op '$op'")
                 }
             } catch (t: Throwable) {

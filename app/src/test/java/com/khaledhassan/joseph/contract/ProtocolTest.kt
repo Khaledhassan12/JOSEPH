@@ -96,6 +96,7 @@ class ProtocolTest {
                 com.khaledhassan.joseph.recorder.DaemonClient.WirelessOff.ALREADY_OFF,
                 com.khaledhassan.joseph.recorder.DaemonClient.WirelessOff.USB_OFF,
                 com.khaledhassan.joseph.recorder.DaemonClient.WirelessOff.REFUSED,
+                com.khaledhassan.joseph.recorder.DaemonClient.WirelessOff.UNREAD,
             ),
             replies.filter { it.command == "I" }.map { CaptureDaemon.parseWirelessOffReply(it.example) },
         )
@@ -128,6 +129,14 @@ class ProtocolTest {
         assertEquals(
             com.khaledhassan.joseph.recorder.DaemonClient.Listing(listOf(listed), whole = true),
             com.khaledhassan.joseph.recorder.DaemonClient.listingFrom(listOf(listed, example("L", "end "))),
+        )
+        // The file being written, in the recorder's words: held, not fetched.
+        val open = example("L", "open ")
+        assertEquals(
+            com.jemcik.jemrec.recorder.DaemonClient.Listing(
+                listOf(listed), whole = true, open = listOf(open.removePrefix("open ")),
+            ),
+            com.jemcik.jemrec.recorder.DaemonClient.listingFrom(listOf(listed, open, "end 2")),
         )
 
         // The rest are read by their head alone.

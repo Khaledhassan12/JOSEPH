@@ -163,7 +163,7 @@
     <string name="answeringmachine_ask_the_carrier">اسأل الشركة</string>
     <string name="answeringmachine_asking_the_recorder_how_it">بنسأل المسجّل المكالمة عدّت إزاي...</string>
     <string name="answeringmachine_asking_your_carrier_this_takes">بنسأل شركة الاتصالات... ده بياخد كام ثانية</string>
-    <string name="answeringmachine_best_someone_calls_you_the">الأفضل: حد يتصل بيك. المكالمة الجاية خلال تلات دقايق هتتردّ عليها بنغمة قصيرة والترحيب بتاعك، أيًّا كان المتصل، وبعدين هنسألك هل سمعوه. اطلب منهم يقولوا كام كلمة بعد النغمة: ده بيتأكد إن الرسالة هتتسجل.</string>
+    <string name="answeringmachine_best_someone_calls_you_the">الأفضل: حد يتصل بيك. المكالمة الجاية خلال تلات دقايق هتتردّ عليها بنغمة قصيرة، وبعدها الترحيب بتاعك، وبعدها بيب، أيًّا كان المتصل، وبعدين هنسألك هل سمعوا الترحيب. اطلب منهم يقولوا كام كلمة بعد البيب اللي في الآخر، مش النغمة اللي قبل الترحيب: ده بيتأكد إن الرسالة هتتسجل.</string>
     <string name="answeringmachine_both_sims">الشريحتين</string>
     <string name="answeringmachine_call_the_number">اتصل بالرقم</string>
     <string name="answeringmachine_calling">بنتصل...</string>
