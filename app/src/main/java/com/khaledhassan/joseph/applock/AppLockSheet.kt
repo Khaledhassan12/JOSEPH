@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -154,8 +156,16 @@ internal fun AppLockSheetFrame(onDismiss: () -> Unit, content: @Composable () ->
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    ) { content() }
+    ) {
+        // Named, so a test can say whether this window was drawn - the one
+        // thing the lock has to stop (LocalAppLocked).
+        Box(Modifier.testTag(APP_LOCK_SHEET)) { content() }
+    }
 }
+
+/** The lock's sheet itself, for the tests that must find it, or find it
+ *  absent while the app is locked. */
+internal const val APP_LOCK_SHEET = "app-lock-sheet"
 
 /**
  * The sheet's body, as it looks - every state of it driven by what is passed

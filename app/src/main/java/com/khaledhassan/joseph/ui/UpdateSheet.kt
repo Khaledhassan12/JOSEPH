@@ -58,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import com.khaledhassan.joseph.language.Language
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -87,6 +88,10 @@ import java.util.Locale
  * phone with no network is the one thing this must not say.
  */
 @OptIn(ExperimentalMaterial3Api::class)
+/** The sheet itself: for the tests that must find it - or find it absent
+ *  while the app is locked. */
+internal const val UPDATE_SHEET = "update-sheet"
+
 @Composable
 internal fun UpdateSheet(state: UiState, vm: MainViewModel) {
     val update = state.update
@@ -111,6 +116,7 @@ internal fun UpdateSheet(state: UiState, vm: MainViewModel) {
             Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
+                .testTag(UPDATE_SHEET)
                 .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
         ) {
             // The version running: the one Settings' About row shows, read
