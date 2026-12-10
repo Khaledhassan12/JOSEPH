@@ -150,9 +150,9 @@ fun SettingsScreen(
 
     // Check Updates' sheet, over Settings: the row opens it, and so does a
     // new version's notification (DeepLink.Kind.UPDATE).
-    if (state.update.sheet && !locked) UpdateSheet(state, vm)
+    if (state.update.sheet) UpdateSheet(state, vm)
 
-    if (lockSheet && !locked) {
+    if (lockSheet) {
         AppLockSheet(
             onLocked = { method ->
                 lockSheet = false
