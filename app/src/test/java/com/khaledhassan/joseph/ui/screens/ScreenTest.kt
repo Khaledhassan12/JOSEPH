@@ -221,8 +221,18 @@ abstract class ScreenTest {
     /** Draws [content] as the app would: its theme - [look], Memo unless
      *  said, or with null the saved choice as it changes, as the activity
      *  draws it - its background, the fixed clock, and the text at
-     *  [fontScale] times the phone's size. */
-    fun show(fontScale: Float = 1f, look: LookChoice? = LookChoice(), content: @Composable () -> Unit) {
+     *  [fontScale] times the phone's size.
+     *
+     *  [settle] false leaves the first frame to the caller: a test that holds
+     *  the clock still to watch an animation go (`mainClock.autoAdvance =
+     *  false`) must not wait for it to come to rest here first, or the motion
+     *  it came to see has already finished. */
+    fun show(
+        fontScale: Float = 1f,
+        look: LookChoice? = LookChoice(),
+        settle: Boolean = true,
+        content: @Composable () -> Unit,
+    ) {
         forgetAppIcons()
         // Read inline, so waitForIdle below waits for the icons too (iconsLoadOn).
         iconsLoadOn = kotlinx.coroutines.Dispatchers.Unconfined
@@ -263,7 +273,7 @@ abstract class ScreenTest {
                 }
             }
         }
-        compose.waitForIdle()
+        if (settle) compose.waitForIdle()
     }
 
     /** What MainScreen draws (AppScaffold) over [vm]'s state as it changes,

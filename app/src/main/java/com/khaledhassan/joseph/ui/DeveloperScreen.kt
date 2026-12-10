@@ -1,11 +1,13 @@
 package com.khaledhassan.joseph.ui
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -47,6 +49,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
@@ -167,18 +171,58 @@ internal fun DeveloperScreen(state: UiState, vm: MainViewModel) {
     }
 }
 
+/** The two parts of the head the tests reach for: the whole row, for a picture
+ *  of the name beside the photo, and the circle itself, for a finger. */
+internal const val DEVELOPER_HEAD = "developer-head"
+internal const val DEVELOPER_PORTRAIT = "developer-portrait"
+
+/**
+ * A finger landing anywhere on what this is put on, for the portrait's turn:
+ * no click of its own, so nothing beside it gains a tap target that reads as a
+ * button, and the picture keeps the row's own reading order.
+ */
+private fun Modifier.turnsOnTap(onTap: () -> Unit): Modifier =
+    pointerInput(Unit) { detectTapGestures { onTap() } }
+
 /** The photo, the name, and the version on the phone. The portrait is a
  *  bundled image cropped to the circle; the monogram stays underneath it for a
- *  build that carries no such file. */
+ *  build that carries no such file.
+ *
+ *  The circle turns once about its upright axis every time the page opens, and
+ *  again under a finger (Khaled, 2026-12-10). It goes the whole way round, so it
+ *  comes back to the face it started on and nothing has to be put back, and it is
+ *  turned where it is drawn rather than where it is laid out, so the name beside
+ *  it does not move. A phone with its animations turned off is given the photo as
+ *  it is. */
 @Composable
 private fun DeveloperHead(version: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    var turns by remember { mutableIntStateOf(0) }
+    val turn = remember { Animatable(0f) }
+    val still = rememberAnimationsStilled()
+    LaunchedEffect(turns, still) {
+        turn.snapTo(0f)
+        if (still) return@LaunchedEffect
+        turn.animateTo(360f, tween(durationMillis = PORTRAIT_TURN_MS, easing = FastOutSlowInEasing))
+    }
+    Row(
+        modifier = Modifier.testTag(DEVELOPER_HEAD),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
         Box(
             Modifier
                 .size(64.dp)
                 .liftedShadow()
+                .graphicsLayer {
+                    // The whole way round about its upright axis, drawn where
+                    // it is rather than laid out: the name beside it does not
+                    // move, and the row keeps its height.
+                    rotationY = turn.value
+                }
                 .clip(RoundedCornerShape(32.dp))
-                .background(MaterialTheme.colorScheme.primaryContainer),
+                .background(MaterialTheme.colorScheme.primaryContainer)
+                .turnsOnTap { turns++ }
+                .testTag(DEVELOPER_PORTRAIT),
             contentAlignment = Alignment.Center,
         ) {
             if (hasPortrait()) {
@@ -301,8 +345,27 @@ internal const val TALK_CHART = "developer-talk-chart"
 /** How long one bar or point waits behind the one before it, and the headroom
  *  the settle is given: a spring goes a little past its number before it rests
  *  there, and the tallest bar must not run out of the top of its box. */
-private const val CHART_STAGGER_MS = 60L
+private const val CHART_STAGGER_MS = 120L
 private const val CHART_HEADROOM = 0.92f
+
+/**
+ * How the bars and points come up: a softer spring than the app's other
+ * motion, and slower to rest. Khaled found the first cut of these charts too
+ * fast (2026-12-10) and asked for them to take their time - this page is the
+ * one place that is a show rather than an answer to a tap, so it is the one
+ * place allowed to run past the 120-250 ms band everything else lands in.
+ * StiffnessMedium had each bar at its number in about a fifth of a second, so
+ * the eight weeks were over almost before they were seen.
+ */
+private const val CHART_SETTLE_STIFFNESS = 220f
+private const val CHART_SETTLE_DAMPING = 0.7f
+
+/**
+ * How long the portrait takes to turn the whole way round, on opening the page
+ * and again under a finger: slow enough to watch the face go edge-on and come
+ * back, which is the whole of the effect (Khaled, 2026-12-10).
+ */
+private const val PORTRAIT_TURN_MS = 1_500
 
 /**
  * How far each bar or point has grown, 0 to 1, one number each: from nothing
@@ -324,7 +387,7 @@ private fun staggeredGrowth(count: Int, data: Any, replays: Int, still: Boolean)
         marks.forEachIndexed { index, mark ->
             launch {
                 delay(index * CHART_STAGGER_MS)
-                mark.animateTo(1f, spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMedium))
+                mark.animateTo(1f, spring(dampingRatio = CHART_SETTLE_DAMPING, stiffness = CHART_SETTLE_STIFFNESS))
             }
         }
     }

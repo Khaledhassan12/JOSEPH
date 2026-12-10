@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.ui.AppScaffold
+import com.khaledhassan.joseph.ui.DEVELOPER_PORTRAIT
 import com.khaledhassan.joseph.ui.Screen
 import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.ui.WEEK_CHART
@@ -38,9 +39,9 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [36], qualifiers = ScreenTest.PHONE)
 class DeveloperScreenshots : ScreenTest() {
 
-    private fun page(state: UiState) {
+    private fun page(state: UiState, settle: Boolean = true) {
         val vm = viewModel(state)
-        show { AppScaffold(state, vm) }
+        show(settle = settle) { AppScaffold(state, vm) }
     }
 
     /** [Fixtures.recordings] with the milliseconds their labels describe. */
@@ -187,6 +188,60 @@ class DeveloperScreenshots : ScreenTest() {
      *  move, and to see it come back to the same picture. */
     private fun chartPixels(): IntArray =
         compose.onNodeWithTag(WEEK_CHART).captureToImage().toPixelMap().buffer
+
+    /**
+     * The portrait turns as the page opens, slowly, and comes to rest: a
+     * moment into it the head is a different picture from the one it settles
+     * on, and once it has turned the whole way round nothing moves again.
+     */
+    @Test fun thePortraitTurnsAsThePageOpens() {
+        compose.mainClock.autoAdvance = false
+        page(developer(), settle = false)
+        compose.mainClock.advanceTimeBy(60)
+        val opening = portraitPixels()
+        compose.mainClock.advanceTimeBy(700)
+        val turning = portraitPixels()
+        assertFalse("the portrait did not turn as the page opened", opening.contentEquals(turning))
+        compose.mainClock.advanceTimeBy(2_500)
+        val settled = portraitPixels()
+        compose.mainClock.advanceTimeBy(500)
+        assertArrayEquals("the portrait was still turning after the page had settled", settled, portraitPixels())
+    }
+
+    /**
+     * A finger on the portrait turns it again: the head a moment after the tap
+     * is not the head it was at rest.
+     */
+    @Test fun aFingerOnThePortraitTurnsItAgain() {
+        page(developer())
+        val rest = portraitPixels()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag(DEVELOPER_PORTRAIT).performTouchInput { click(center) }
+        compose.mainClock.advanceTimeBy(700)
+        assertFalse("the portrait did not turn under the finger", rest.contentEquals(portraitPixels()))
+    }
+
+    /**
+     * Coming back to the page turns the portrait again. The page is one branch
+     * of the app's screen switch, so leaving it takes the head out of the
+     * composition with it: opening it is a first composition every time, not
+     * only the first time in a session.
+     */
+    @Test fun openingThePageAgainTurnsThePortraitAgain() {
+        val vm = viewModel(developer())
+        showApp(vm)
+        val rest = portraitPixels()
+        compose.mainClock.autoAdvance = false
+        vm.back()
+        compose.mainClock.advanceTimeBy(500)
+        vm.showScreen(Screen.DEVELOPER)
+        compose.mainClock.advanceTimeBy(700)
+        assertFalse("the page came back with its portrait already at rest", rest.contentEquals(portraitPixels()))
+    }
+
+    /** The head's own pixels, the portrait included. */
+    private fun portraitPixels(): IntArray =
+        compose.onNodeWithTag(DEVELOPER_PORTRAIT).captureToImage().toPixelMap().buffer
 
     private fun waitForHistory() {
         compose.waitUntil(10_000) {
