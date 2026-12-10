@@ -185,11 +185,8 @@ class DeveloperScreenshots : ScreenTest() {
 
     /** The chart's own pixels, as drawn: what the tests compare to see it
      *  move, and to see it come back to the same picture. */
-    private fun chartPixels(): IntArray {
-        val map = compose.onNodeWithTag(WEEK_CHART).captureToImage().toPixelMap()
-        map.buffer.rewind()
-        return IntArray(map.buffer.remaining()).also { map.buffer.get(it) }
-    }
+    private fun chartPixels(): IntArray =
+        compose.onNodeWithTag(WEEK_CHART).captureToImage().toPixelMap().buffer
 
     private fun waitForHistory() {
         compose.waitUntil(10_000) {
