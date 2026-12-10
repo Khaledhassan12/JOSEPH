@@ -43,7 +43,7 @@ import com.khaledhassan.joseph.R
  * or one whose picture was never kept, is a sheet with words and nothing
  * missing.
  */
-internal data class MessageUi(
+data class MessageUi(
     val title: String,
     val body: String,
     val imagePath: String? = null,

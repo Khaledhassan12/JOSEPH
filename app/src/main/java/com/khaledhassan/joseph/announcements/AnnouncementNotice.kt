@@ -84,7 +84,6 @@ internal object AnnouncementNotice {
                     // sheet draws it in.
                     Notification.BigPictureStyle()
                         .bigPicture(picture)
-                        .bigLargeIcon(null as Icon?)
                         .setSummaryText(title)
                 },
             )

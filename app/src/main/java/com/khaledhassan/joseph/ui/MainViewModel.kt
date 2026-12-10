@@ -14,7 +14,6 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.announcements.AnnouncementCheck
 import com.khaledhassan.joseph.announcements.AnnouncementImages
-import com.khaledhassan.joseph.update.UpdateCheck
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.answering.Greeting
