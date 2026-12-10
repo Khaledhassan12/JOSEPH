@@ -4,6 +4,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
 
 /**
  * One look at the database's answer: which rows are messages this app can
@@ -13,7 +17,13 @@ import org.junit.Test
  * not a fact a test can hold. The request itself is held to its shape - the
  * project, the columns, and the public key - because those are the three
  * things a typo in this file would silently break.
+ *
+ * Robolectric, for org.json: the platform's own parser is a stub in a plain
+ * unit test, and a stub answers every row with nothing.
  */
+@RunWith(RobolectricTestRunner::class)
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@Config(sdk = [36])
 class AnnouncementSourceTest {
 
     private fun row(

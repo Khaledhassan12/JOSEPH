@@ -133,14 +133,21 @@ class AnnouncementCheckTest {
      *  the rest wait for the next look rather than being lost. */
     @Test
     fun aBurstIsPostedLoudestFirstAndFinishedLater() {
-        look(answer(row(slug = "note-a"), row(slug = "note-b"), row(slug = "note-c"), row(slug = "note-d", severity = "critical")))
+        val burst = arrayOf(row(slug = "note-a"), row(slug = "note-b"), row(slug = "note-c"),
+                            row(slug = "note-d", severity = "critical"), row(slug = "note-e"))
+        look(answer(*burst))
         val first = posted()
         assertEquals(3, first.size)
-        assertEquals("Joseph 1.18 is out", title(first[0]))
-        assertEquals("jemrec.announcements.important.v1", first[0].channelId)
+        // The loud one is one of the three the shade took, in the channel
+        // allowed to make a sound: the rest is the note's quiet channel. (The
+        // shade hands its notices back in no order of its own, so the sort is
+        // read from which four of the five were posted.)
+        assertEquals(listOf("jemrec.announcements.important.v1"),
+                     first.map { it.channelId }.filter { it.endsWith(".important.v1") })
         manager.cancelAll()
-        look(answer(row(slug = "note-a"), row(slug = "note-b"), row(slug = "note-c"), row(slug = "note-d", severity = "critical")))
-        assertEquals(1, posted().size)
+        // And the two that did not fit are the next look's, not lost.
+        look(answer(*burst))
+        assertEquals(2, posted().size)
     }
 
     /** A look that failed keeps the copy it had, tells nobody, and does not
