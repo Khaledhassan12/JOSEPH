@@ -264,6 +264,7 @@ public class WireTest {
         assertEquals('X', Wire.COMMAND_DIAGNOSE);
         assertEquals('C', Wire.COMMAND_REPORT);
         assertEquals('B', Wire.COMMAND_ALLOW_LISTENER);
+        assertEquals('j', Wire.COMMAND_NOTICE);
         assertEquals('J', Wire.COMMAND_KEEP_PAIRED);
         assertEquals('I', Wire.COMMAND_WIRELESS_OFF);
         assertEquals('Z', Wire.COMMAND_SET_QUALITY);
