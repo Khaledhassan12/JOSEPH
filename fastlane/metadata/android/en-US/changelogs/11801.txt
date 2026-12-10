@@ -1,0 +1,1 @@
+The Developer page takes its time: the charts grow slowly instead of racing to the end, and his photo turns all the way round each time the page opens. Tap the photo and it turns again.
