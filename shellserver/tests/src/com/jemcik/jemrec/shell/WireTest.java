@@ -70,6 +70,8 @@ public class WireTest {
         b.put("a APPCALLS 1 0 1", () -> Wire.appCalls(1, 0, 1));
         b.put("B LISTENER ok", () -> Wire.listener(true));
         b.put("B LISTENER failed", () -> Wire.listener(false));
+        b.put("j NOTICE ok", () -> Wire.notice(true));
+        b.put("j NOTICE failed", () -> Wire.notice(false));
         b.put("J PAIRING ok", () -> Wire.pairing(true));
         b.put("J PAIRING failed", () -> Wire.pairing(false));
         b.put("I WIRELESS off", () -> Wire.WIRELESS_SWITCHED_OFF);
