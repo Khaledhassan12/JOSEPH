@@ -81,7 +81,7 @@ class ReadyServiceTest {
         val controller = Robolectric.buildService(ReadyService::class.java).create()
         controller.startCommand(0, 1)
         val service = controller.get()
-        assertFalse(service.isStoppedBySelf)
+        assertFalse(shadowOf(service).isStoppedBySelf)
         val notification = shadowOf(service).lastForegroundNotification
         assertNotNull(notification)
         assertEquals("Joseph is off", notification.extras.getString(Notification.EXTRA_TITLE))
