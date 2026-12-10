@@ -11184,6 +11184,9 @@ FILE_TAGS = [
     ("libadb/lint.xml", ("core",)), ("libadb/UPSTREAM.sha256", ("core",)), ("libadb/COPYING", ("core",)),
     # What no check runs: the core checks alone.
     ("tools/*", ("core",)), ("docs/*", ("core",)), ("fastlane/*", ("core",)), (".gitignore", ("core",)),
+    # The messages' schema and its runbook (1.18): pasted into a dashboard,
+    # nothing here compiles them.
+    ("supabase/*", ("core",)),
     (".github/*", ("core",)), ("*.md", ("core",)), ("*LICENSE*", ("core",)), ("shellprobe/*", ("core",)),
     ("app/src/main/assets/licenses/*", ("core",)),
     # The probes the messenger checks build their stand-in calls from.
@@ -11325,6 +11328,9 @@ FILE_TAGS = [
     # Joseph's own: the language choice and the in-app update.
     (_A + "language/*", ("screens",)),
     (_A + "update/*", ("screens", "revive")),
+    # The messages a person is told about without a release (1.18): the same
+    # worker fetches them, so the update's checks.
+    (_A + "announcements/*", ("screens", "revive")),
     # The screens a person opens, one entry each, naming the checks that reach
     # it: a screen with no entry of its own took the catch-all below - the
     # screens' checks, which open the list and the deck - and a new screen
@@ -11343,6 +11349,9 @@ FILE_TAGS = [
     (_A + "ui/MergeSheets.kt", ("save", "screens")),
     (_A + "ui/ShareSheets.kt", ("save", "screens")),
     (_A + "ui/UpdateSheet.kt", ("screens",)),
+    # The message a notification opens (1.18): the screens' checks, which are
+    # the ones that look at what the app draws.
+    (_A + "ui/MessageSheet.kt", ("screens",)),
     (_A + "ui/*", ("screens",)),
     # The app lock: the switch in Settings, the sheet that takes the phone's
     # own protection, and the cover over the app. What the user sees, and what
