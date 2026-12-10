@@ -187,13 +187,19 @@ class DeveloperScreenshots : ScreenTest() {
         assertTrue("the page came back with its chart already at the numbers: $settled then $again", again > settled)
     }
 
-    /** The top of the tallest bar, in the chart's own pixels: the fixtures'
-     *  last week is their tallest, and a bar always stands on the floor. */
+    /**
+     * The top of the tallest bar drawn, in the chart's own pixels. The bars
+     * share one colour and every bar stands on the floor, so the colour is
+     * read at the floor of the first one - the one that sets off first - and
+     * the highest pixel of that colour anywhere in the chart is the tallest
+     * bar's top.
+     */
     private fun tallestBarTop(): Int {
         val bitmap = compose.onNodeWithTag(WEEK_CHART).captureToImage().asAndroidBitmap()
-        val x = bitmap.width - bitmap.width / 16
-        val bar = bitmap.getPixel(x, bitmap.height - 2)
-        for (y in 0 until bitmap.height) if (bitmap.getPixel(x, y) == bar) return y
+        val bar = bitmap.getPixel(4, bitmap.height - 2)
+        for (y in 0 until bitmap.height) {
+            for (x in 0 until bitmap.width) if (bitmap.getPixel(x, y) == bar) return y
+        }
         return -1
     }
 

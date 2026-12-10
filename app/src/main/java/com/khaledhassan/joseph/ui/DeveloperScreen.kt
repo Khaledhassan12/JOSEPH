@@ -1,8 +1,8 @@
 package com.khaledhassan.joseph.ui
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -45,7 +45,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.layout.ContentScale
@@ -65,6 +64,8 @@ import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.Recordings
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -297,31 +298,47 @@ private fun ChartCard(title: String, note: String, chart: @Composable () -> Unit
 internal const val WEEK_CHART = "developer-week-chart"
 internal const val TALK_CHART = "developer-talk-chart"
 
+/** How long one bar or point waits behind the one before it, and the headroom
+ *  the settle is given: a spring goes a little past its number before it rests
+ *  there, and the tallest bar must not run out of the top of its box. */
+private const val CHART_STAGGER_MS = 60L
+private const val CHART_HEADROOM = 0.92f
+
 /**
- * How far a chart has grown, 0 to 1: from nothing when the page opens, and
- * from nothing again each time a finger lands on it, so what it draws comes to
- * rest on the same numbers it drew before (Khaled, 2026-12-10). [data] is what
- * the chart counts, and new numbers replay it as well.
+ * How far each bar or point has grown, 0 to 1, one number each: from nothing
+ * when the page opens and from nothing again each time a finger lands on it,
+ * so what is drawn comes to rest on the same numbers it drew before (Khaled,
+ * 2026-12-10). [data] is what the chart counts, and new numbers replay it too.
  *
- * A phone with its animations turned off is given the chart at its real values
- * and nothing else, as [pulsing] keeps still for the same setting.
+ * They set off one behind another and each springs up, so the chart reads as
+ * climbing rather than appearing, and settles on its own number rather than
+ * stopping dead. A phone with its animations turned off is given the real
+ * numbers at once, as [pulsing] keeps still for the same setting.
  */
 @Composable
-private fun chartGrowth(source: InteractionSource, data: Any, durationMillis: Int): Float {
-    val still = rememberAnimationsStilled()
-    val growth = remember { Animatable(0f) }
+private fun staggeredGrowth(count: Int, data: Any, replays: Int, still: Boolean): List<Float> {
+    val marks = remember(count) { List(count) { Animatable(0f) } }
+    LaunchedEffect(count, data, replays, still) {
+        marks.forEach { it.snapTo(if (still) 1f else 0f) }
+        if (still) return@LaunchedEffect
+        marks.forEachIndexed { index, mark ->
+            launch {
+                delay(index * CHART_STAGGER_MS)
+                mark.animateTo(1f, spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMedium))
+            }
+        }
+    }
+    return marks.map { it.value }
+}
+
+/** How many fingers have landed on a chart since it was composed: none until
+ *  the first press, one more for each after it. */
+@Composable
+private fun rememberReplays(source: InteractionSource): Int {
     var replays by remember { mutableIntStateOf(0) }
     val pressed by source.collectIsPressedAsState()
     LaunchedEffect(pressed) { if (pressed) replays++ }
-    LaunchedEffect(data, replays) {
-        if (still) {
-            growth.snapTo(1f)
-            return@LaunchedEffect
-        }
-        growth.snapTo(0f)
-        growth.animateTo(1f, tween(durationMillis = durationMillis, easing = FastOutSlowInEasing))
-    }
-    return growth.value
+    return replays
 }
 
 /**
@@ -332,7 +349,7 @@ private fun chartGrowth(source: InteractionSource, data: Any, durationMillis: In
 @Composable
 private fun WeekBars(counts: List<Int>) {
     val source = remember { MutableInteractionSource() }
-    val growth = chartGrowth(source, counts, 900)
+    val growth = staggeredGrowth(counts.size, counts, rememberReplays(source), rememberAnimationsStilled())
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val bar = MaterialTheme.colorScheme.primary
     val track = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
@@ -353,7 +370,7 @@ private fun WeekBars(counts: List<Int>) {
             val slot = if (rtl) n - 1 - index else index
             val x = slot * (width + gap)
             drawRoundRect(color = track, topLeft = Offset(x, 0f), size = Size(width, size.height), cornerRadius = radius)
-            val tall = size.height * (value.toFloat() / tallest) * growth
+            val tall = size.height * CHART_HEADROOM * (value.toFloat() / tallest) * growth[index]
             if (tall > 0f) {
                 drawRoundRect(
                     color = bar,
@@ -368,14 +385,15 @@ private fun WeekBars(counts: List<Int>) {
 }
 
 /**
- * The week's talk time as a line, drawn from the first point to the last as
- * the screen opens and again under a finger (PathMeasure, so the line grows
- * rather than fading in).
+ * The week's talk time as a line, climbing from the first point to the last as
+ * the screen opens and again under a finger: each point springs up a little
+ * after the one before it, so the line is pulled into place rather than
+ * appearing whole.
  */
 @Composable
 private fun TalkLine(minutes: List<Int>) {
     val source = remember { MutableInteractionSource() }
-    val growth = chartGrowth(source, minutes, 1100)
+    val growth = staggeredGrowth(minutes.size, minutes, rememberReplays(source), rememberAnimationsStilled())
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val ink = MaterialTheme.colorScheme.primary
     val dot = MaterialTheme.colorScheme.secondary
@@ -393,26 +411,29 @@ private fun TalkLine(minutes: List<Int>) {
         fun at(index: Int): Offset {
             val along = index * step
             val x = if (rtl) size.width - along else along
-            val y = size.height - size.height * (minutes[index].toFloat() / tallest)
+            val y = size.height - size.height * CHART_HEADROOM * (minutes[index].toFloat() / tallest) * growth[index]
             return Offset(x, y)
         }
-        val line = Path()
-        for (index in minutes.indices) {
-            val point = at(index)
-            if (index == 0) line.moveTo(point.x, point.y) else line.lineTo(point.x, point.y)
-        }
-        val measure = PathMeasure()
-        measure.setPath(line, false)
+        // Up to the last point that has set off: the line is pulled into place
+        // from one end rather than drawn along its length.
         val drawn = Path()
-        measure.getSegment(0f, measure.length * growth, drawn, true)
-        drawPath(
-            drawn,
-            color = ink,
-            style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
-        )
+        var started = 0
+        minutes.indices.forEach { index ->
+            if (growth[index] <= 0f) return@forEach
+            val point = at(index)
+            if (started == 0) drawn.moveTo(point.x, point.y) else drawn.lineTo(point.x, point.y)
+            started++
+        }
+        if (started >= 2) {
+            drawPath(
+                drawn,
+                color = ink,
+                style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
+            )
+        }
         // The weeks themselves, so the line has something to sit on.
         minutes.forEachIndexed { index, value ->
-            if (value <= 0) return@forEachIndexed
+            if (value <= 0 || growth[index] <= 0f) return@forEachIndexed
             val point = at(index)
             if (point.x <= (if (rtl) size.width else 0f) || point.x >= (if (rtl) 0f else size.width)) return@forEachIndexed
             drawCircle(color = dot, radius = 3.dp.toPx(), center = point)
