@@ -23,7 +23,6 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.graphicsLayer
@@ -307,31 +306,20 @@ private fun ReleaseBody(release: Release, skipped: List<ReleaseLine>, notesMax: 
         // there is more below the edge, the last line fades into the sheet, so
         // a release cut at the bottom reads as a page to scroll rather than a
         // sentence that stopped (review, 2026-12-07).
+        // It was the one surface with a fade of its own, drawn by hand here;
+        // it is the shared shade now, above and below like the rest
+        // (ScrollEdges).
         val scroll = rememberScrollState()
-        Box {
-            Text(
-                if (release.notes.isBlank()) AnnotatedString(stringResource(R.string.update_no_notes)) else ReleaseNotesText.render(ReleaseNotesText.forLanguage(release.notes, Language.isArabic(LocalContext.current))),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .padding(top = 8.dp)
-                    .heightIn(max = notesMax)
-                    .verticalScroll(scroll),
-            )
-            if (scroll.canScrollForward) {
-                Box(
-                    Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .height(12.dp)
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color.Transparent, MaterialTheme.colorScheme.surfaceContainerLow),
-                            ),
-                        ),
-                )
-            }
-        }
+        Text(
+            if (release.notes.isBlank()) AnnotatedString(stringResource(R.string.update_no_notes)) else ReleaseNotesText.render(ReleaseNotesText.forLanguage(release.notes, Language.isArabic(LocalContext.current))),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .padding(top = 8.dp)
+                .heightIn(max = notesMax)
+                .scrollEdges(scroll, colour = MaterialTheme.colorScheme.surfaceContainerLow)
+                .verticalScroll(scroll),
+        )
         val facts = listOfNotNull(
             release.apkSize.takeIf { it > 0 }?.let { stringResource(R.string.update_size, megabytes(it)) },
             release.publishedAt.takeIf { it > 0 }?.let {

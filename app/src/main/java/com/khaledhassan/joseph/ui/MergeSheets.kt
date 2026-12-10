@@ -193,10 +193,12 @@ internal fun MergeSheets(state: UiState, vm: MainViewModel) {
             // A long call can be many parts, and the sheet may not grow past
             // the screen: everything that lists or explains scrolls, the
             // button at the bottom does not.
+            val parts = rememberScrollState()
             Column(
                 Modifier
                     .heightIn(max = 340.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .scrollEdges(parts, colour = MaterialTheme.colorScheme.surfaceContainerLow)
+                    .verticalScroll(parts),
             ) {
                 rows.forEachIndexed { index, recording ->
                     MergePartRow(

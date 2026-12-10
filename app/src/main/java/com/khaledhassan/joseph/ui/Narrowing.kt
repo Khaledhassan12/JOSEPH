@@ -124,9 +124,14 @@ internal fun ListChipRow(
         }
     }
     BoxWithConstraints(Modifier.fillMaxWidth().height(HeaderRowHeight)) {
+        // Sideways, so the shade is too - at the end of the row that has more
+        // chips, which is the left or the right depending on the language
+        // (ScrollEdgesAlong).
+        val sideways = rememberScrollState()
         Row(
             modifier = Modifier
-                .horizontalScroll(rememberScrollState())
+                .scrollEdgesAlong(sideways)
+                .horizontalScroll(sideways)
                 .widthIn(min = maxWidth)
                 .fillMaxHeight()
                 .padding(horizontal = 16.dp),

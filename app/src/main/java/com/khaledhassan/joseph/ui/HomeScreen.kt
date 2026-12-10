@@ -244,7 +244,10 @@ fun HomeScreen(
     // longer wrapped in the page scroll.
     LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize(),
+        // The shade at the foot of the list while there is more of it. Not at
+        // the head: the pinned header covers that edge, and its rule already
+        // says the list goes on above (NarrowingHeader).
+        modifier = modifier.fillMaxSize().scrollEdges(canAbove = false, canBelow = listState.canScrollForward),
         // No TOP content padding: it would sit above the sticky header and let
         // it travel that far before pinning. The header carries its own top
         // padding instead, which pins with it. Bottom padding is fine - it is

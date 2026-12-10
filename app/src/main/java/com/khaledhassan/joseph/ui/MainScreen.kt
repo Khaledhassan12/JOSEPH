@@ -453,7 +453,10 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
                         .padding(padding)
                         // verticalScroll BEFORE the 16dp, so the scroll viewport
                         // reaches up to the header rule and content clips exactly
-                        // there as it scrolls under it.
+                        // there as it scrolls under it. The shade over the edge
+                        // goes before both, so it sits still over the scroll
+                        // (ScrollEdges).
+                        .scrollEdges(scrollState)
                         .verticalScroll(scrollState)
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),

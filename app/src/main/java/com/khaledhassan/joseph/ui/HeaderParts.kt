@@ -121,7 +121,10 @@ internal fun Modifier.lineAtEnd(color: Color) = drawBehind {
  */
 @Composable
 internal fun ColumnScope.PanelMiddle(content: @Composable () -> Unit) {
-    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) { content() }
+    // Scrolling when its chips need more than the panel's middle has, with the
+    // shade at the edge that still has something beyond it (ScrollEdges).
+    val scroll = rememberScrollState()
+    Column(Modifier.weight(1f).fillMaxWidth().scrollEdges(scroll).verticalScroll(scroll)) { content() }
 }
 
 /** A 1dp line along the bottom: what Multitrack's panels and lanes end on. */

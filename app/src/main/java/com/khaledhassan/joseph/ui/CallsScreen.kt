@@ -125,7 +125,10 @@ fun CallsScreen(
     CompositionLocalProvider(LocalRowsSelectable provides false) {
         LazyColumn(
             state = listState,
-            modifier = modifier.fillMaxSize(),
+            // The shade at the foot of the list while there is more of it. Not
+            // at the head: the pinned header covers that edge, and its rule
+            // already says the list goes on above (NarrowingHeader).
+            modifier = modifier.fillMaxSize().scrollEdges(canAbove = false, canBelow = listState.canScrollForward),
             contentPadding = PaddingValues(bottom = 16.dp),
         ) {
             // The Recordings tab's chips, by the same rule (chipsFor), and its

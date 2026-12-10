@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -43,8 +44,12 @@ import com.khaledhassan.joseph.recordings.Trash
 fun TrashScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier) {
     val haptics = LocalHapticFeedback.current
     if (state.confirmingEmptyTrash) EmptyTrashDialog(state.trashed.size, vm)
+    // Its own state, so the foot of the list can say whether it is cut off
+    // (ScrollEdges).
+    val listState = rememberLazyListState()
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        state = listState,
+        modifier = modifier.fillMaxSize().scrollEdges(listState),
         contentPadding = PaddingValues(bottom = 16.dp),
     ) {
         item {

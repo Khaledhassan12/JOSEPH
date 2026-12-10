@@ -67,12 +67,14 @@ internal fun MessageSheet(state: UiState, vm: MainViewModel) {
         onDismissRequest = vm::closeMessage,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
     ) {
+        val scroll = rememberScrollState()
         Column(
             Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
                 .testTag(MESSAGE_SHEET)
-                .verticalScroll(rememberScrollState())
+                .scrollEdges(scroll, colour = MaterialTheme.colorScheme.surfaceContainerLow)
+                .verticalScroll(scroll)
                 .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
         ) {
             Text(message.title, style = MaterialTheme.typography.titleLarge)

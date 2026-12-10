@@ -620,8 +620,12 @@ internal fun <T> ChoiceDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
+            // The dialog's own ground, so the shade is the surface coming
+            // forward and not a colour of its own (ScrollEdges).
+            val scroll = rememberScrollState()
             Column(
-                Modifier.verticalScroll(rememberScrollState()),
+                Modifier.scrollEdges(scroll, colour = MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .verticalScroll(scroll),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (intro != null) Text(intro, style = MaterialTheme.typography.bodyMedium)
