@@ -2,6 +2,7 @@ package com.khaledhassan.joseph.ui.screens
 
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -216,7 +217,7 @@ class DeveloperScreenshots : ScreenTest() {
         page(developer())
         val rest = portraitPixels()
         compose.mainClock.autoAdvance = false
-        compose.onNodeWithTag(DEVELOPER_PORTRAIT).performTouchInput { down(center); up() }
+        compose.onNodeWithTag(DEVELOPER_PORTRAIT).performTouchInput { click(center) }
         compose.mainClock.advanceTimeBy(700)
         assertFalse("the portrait did not turn under the finger", rest.contentEquals(portraitPixels()))
     }
