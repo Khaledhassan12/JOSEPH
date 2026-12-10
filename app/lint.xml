@@ -83,11 +83,14 @@
       (LocalLabelsShrink) and turning notifications back on
       (LocalTurnOnNotifications: one action, needing a permission launcher
       registered once where the screen is laid out, for the header's tap
-      three looks deep and home's notice alike). A NEW one is still reported,
-      so it gets the same thought before it is added here.
+      three looks deep and home's notice alike) and whether Joseph is locked
+      (LocalAppLocked: a sheet is a window of its own and is drawn over the
+      lock unless it asks, and handing it down would mean every screen in
+      between carrying a flag that is not its business). A NEW one is still
+      reported, so it gets the same thought before it is added here.
     -->
     <issue id="ComposeCompositionLocalUsage">
         <option name="allowed-composition-locals"
-            value="LocalNow,LocalLook,LocalLookChoice,LocalDark,LocalCallerColours,LocalRowsSelectable,LocalPlayerHere,LocalBarSides,LocalInventedLevels,LocalLabelsShrink,LocalTurnOnNotifications" />
+            value="LocalNow,LocalLook,LocalLookChoice,LocalDark,LocalCallerColours,LocalRowsSelectable,LocalPlayerHere,LocalBarSides,LocalInventedLevels,LocalLabelsShrink,LocalTurnOnNotifications,LocalAppLocked" />
     </issue>
 </lint>
