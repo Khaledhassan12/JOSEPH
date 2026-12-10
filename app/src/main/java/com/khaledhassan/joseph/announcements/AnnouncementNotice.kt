@@ -70,10 +70,6 @@ internal object AnnouncementNotice {
         val channel = if (announcement.important) CHANNEL_IMPORTANT else CHANNEL
         val builder = Notification.Builder(context, channel)
             .setSmallIcon(if (announcement.important) R.drawable.ic_notify_warning else R.drawable.ic_notify_message)
-            // The message's own picture where it has one, the app's icon where
-            // it has not: the shade is the one place a picture reaches someone
-            // who never opens Joseph.
-            .setLargeIcon(picture ?: Icon.createWithResource(context, R.mipmap.ic_launcher))
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(
@@ -102,6 +98,15 @@ internal object AnnouncementNotice {
             .setCategory(
                 if (announcement.important) Notification.CATEGORY_RECOMMENDATION else Notification.CATEGORY_STATUS,
             )
+        // The message's own picture where it has one, the app's icon where it
+        // has not: the shade is the one place a picture reaches someone who
+        // never opens Joseph. Set apart from the chain above because the two
+        // overloads (a Bitmap and an Icon) do not meet in one expression.
+        if (picture == null) {
+            builder.setLargeIcon(Icon.createWithResource(context, R.mipmap.ic_launcher))
+        } else {
+            builder.setLargeIcon(picture)
+        }
         runCatching { context.getSystemService(NotificationManager::class.java).notify(idOf(announcement.slug), builder.build()) }
             .onFailure { android.util.Log.w("JemRec", "messages: the notice was refused - ${it.javaClass.simpleName}") }
     }
