@@ -153,8 +153,7 @@ class ReadyService : Service() {
             if (!wanted(app)) return
             runCatching { starter(app) }
                 .onFailure {
-                    Log.w(TAG, "ready service: Android would not start it (${it.javaClass.simpleName}): asking the recorder")
-                    ask(app)
+                    Log.w(TAG, "ready service: Android would not start it (${it.javaClass.simpleName})")
                 }
         }
 
