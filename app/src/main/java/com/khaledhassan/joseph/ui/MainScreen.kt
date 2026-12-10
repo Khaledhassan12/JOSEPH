@@ -591,6 +591,6 @@ internal fun oneLineAutoSize(min: Dp, max: TextUnit): TextAutoSize =
 @Composable
 internal fun LinksWhileLocked(link: DeepLink.Link?, locked: Boolean, open: (DeepLink.Link) -> Unit) {
     LaunchedEffect(link, locked) {
-        if (!locked) link?.let(open)
+        link?.let(open)
     }
 }
