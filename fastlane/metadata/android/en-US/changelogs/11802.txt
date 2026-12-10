@@ -1,0 +1,1 @@
+Nothing opens over the lock any more: the update window and the lock window wait for the unlock. The icons are the real brand marks, sharp at any size. The lists carry a soft shade at the edge where the content slides away. The standing notification says two things now: what Joseph is doing, and whether the recorder is really up.
