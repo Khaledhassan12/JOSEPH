@@ -33,7 +33,7 @@ import java.security.SecureRandom
  */
 object DeepLink {
 
-    enum class Kind { PLAY, SHARE, SELF_TEST, PAIR_AGAIN, ALLOW_WIFI, BACKGROUND_SETTINGS, BATTERY_SETTINGS, HOME, CALLS, SETTINGS, CHOOSE_FOLDER, USB_DEFAULT_NONE, UPDATE }
+    enum class Kind { PLAY, SHARE, SELF_TEST, PAIR_AGAIN, ALLOW_WIFI, BACKGROUND_SETTINGS, BATTERY_SETTINGS, HOME, CALLS, SETTINGS, CHOOSE_FOLDER, USB_DEFAULT_NONE, UPDATE, MESSAGE }
 
     data class Link(val kind: Kind, val name: String?)
 
@@ -65,6 +65,15 @@ object DeepLink {
      */
     fun home(context: Context): Intent = intent(context, Kind.HOME).setIdentifier("home")
 
+    /**
+     * A message from the developer, opened by its own slug: the tap on its
+     * notice, which opens Joseph with that message's sheet up
+     * (MainViewModel, MessageSheet). Its own identity per message, so two
+     * notices' taps are not each other's PendingIntent.
+     */
+    fun message(context: Context, slug: String): Intent =
+        intent(context, Kind.MESSAGE, slug).setIdentifier("message:$slug")
+
     /** A link to somewhere of its own - play this call (the after-call
      *  notification's tap and button), the self-test - which never opened a
      *  new window (DeepLink's flags): the
@@ -78,7 +87,7 @@ object DeepLink {
         intent?.action == ACTION &&
             runCatching { Kind.valueOf(intent.getStringExtra(EXTRA_KIND) ?: "") }.getOrNull() !in OPENINGS
 
-    private val OPENINGS = setOf(Kind.HOME, Kind.CALLS, Kind.SETTINGS, Kind.CHOOSE_FOLDER, Kind.USB_DEFAULT_NONE, Kind.UPDATE)
+    private val OPENINGS = setOf(Kind.HOME, Kind.CALLS, Kind.SETTINGS, Kind.CHOOSE_FOLDER, Kind.USB_DEFAULT_NONE, Kind.UPDATE, Kind.MESSAGE)
 
     /** Called by the activity with every intent it is started or re-entered with. */
     fun offer(context: Context, intent: Intent?) {

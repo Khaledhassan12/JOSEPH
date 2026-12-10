@@ -11,6 +11,15 @@
     <string name="missedcallnotice_title_from">مكالمة فائتة من %1$s</string>
     <string name="playback_channel">تشغيل تسجيل</string>
 
+    <!-- Messages from Joseph's developer, read without an update
+         (announcements). Two channels: notes, and the ones that matter. -->
+    <string name="announcement_channel">رسايل</string>
+    <string name="announcement_channel_description">رسايل من اللي بيعمل Joseph، بتوصلك من غير تحديث</string>
+    <string name="announcement_channel_important">رسايل مهمة</string>
+    <string name="announcement_channel_important_description">تحذيرات ورسايل مستعجلة عن Joseph</string>
+    <string name="announcement_notification_public">فيه رسالة من Joseph</string>
+    <string name="message_close">تمام</string>
+
     <!-- actions -->
     <string name="actions_add_a_contact">إضافة جهة اتصال</string>
     <string name="actions_allow_this_wi_fi">السماح بشبكة الواي فاي دي</string>

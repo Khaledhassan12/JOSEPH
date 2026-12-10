@@ -8,6 +8,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
+import com.khaledhassan.joseph.announcements.AnnouncementCheck
 import java.util.concurrent.TimeUnit
 
 /**
@@ -24,6 +25,11 @@ import java.util.concurrent.TimeUnit
  * ONLY WHILE ONLINE, as the feature asks: the job carries a network
  * constraint, so Android runs it when there is a connection and holds it
  * otherwise - no wake-up that would only fail.
+ *
+ * TWO REQUESTS, ONE LOOK. The look also reads the developer's messages
+ * (AnnouncementCheck, in the announcements package): a small table of notes
+ * the app can be told about without a new version, fetched here rather than by
+ * a job of its own.
  *
  * EVERY FIFTEEN MINUTES, AND NEVER MORE OFTEN THAN ANDROID ALLOWS. That is
  * WorkManager's floor for a periodic job. GitHub cannot push to a phone, and
@@ -42,7 +48,14 @@ class UpdateCheckWorker(
         // Switched off between the job being scheduled and it running: it
         // goes quietly, and the next arm puts it back when it is on again.
         if (!UpdateStore.automatic(app)) return Result.success()
-        return if (UpdateCheck.run(app, notify = true).isSuccess) Result.success() else Result.retry()
+        // The messages Joseph's developer writes ride this same look
+        // (AnnouncementCheck): one wake, one network constraint, and the one
+        // switch - a phone with the background look off asks nothing at all.
+        // Either request failing retries the look, because a phone that was
+        // offline for one of them was offline for the other.
+        val update = UpdateCheck.run(app, notify = true).isSuccess
+        val messages = AnnouncementCheck.run(app, notify = true).isSuccess
+        return if (update && messages) Result.success() else Result.retry()
     }
 
     companion object {

@@ -474,6 +474,9 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
                 }
             }
         }
+        // A message from the developer, over whatever screen the app was on:
+        // the notice's tap brought it here (DeepLink.Kind.MESSAGE).
+        if (state.message != null) MessageSheet(state, vm)
         // Over everything, while a recording plays at the earpiece held to
         // the ear (EarCover).
         if (state.earCovered) EarCover()

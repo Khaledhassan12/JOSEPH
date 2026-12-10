@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/d5503485-3c3f-4040-95e5-c1597a72ec03
 
 - **Both sides of every call.** Phone calls, plus WhatsApp, Telegram, Viber, Google Meet, Instagram, Messenger, imo, Google Voice, Zoom and WeChat calls on Android 14 or newer.
 - **No root, no computer, no second app.** The phone pairs with its own Wireless debugging and sets itself up in a few minutes.
-- **Your recordings never leave your phone.** No account, no cloud, no analytics. The one network use is *Check Updates*, which asks this project's GitHub Releases for a newer version.
+- **Your recordings never leave your phone.** No account, no cloud, no analytics. Two reads go out and nothing else: *Check Updates* asks this project's GitHub Releases for a newer version, and the same background look fetches the developer's short messages, so Joseph can tell you something without shipping a release.
 - **It tells you when something is wrong.** A silent recording, a recorder that is down or a call that went unrecorded each get a notification.
 - **Your rules.** Record every call or be asked first, keep only some people's calls, and let old or very short recordings clear away.
 - **Free and open.** Apache-2.0.
@@ -265,8 +265,11 @@ mono* to try, and a tap on it shows that switch in Settings.
   with no number, name or sound in it, only when you tap it. *Check Updates*
   in Settings asks this project's GitHub Releases page whether a newer version
   exists (by hand, or in the background every 15 minutes and when Joseph
-  opens, while the phone is online, unless you switch it off). It sends no recordings, settings or
-  identifiers, and downloads an update only when you tap *Install Joseph*. The
+  opens, while the phone is online, unless you switch it off). The same
+  background look reads the developer's messages - a small table of notes,
+  warnings and announcements - so Joseph can tell you something without a new
+  release. Neither request carries a recording, a setting or an identifier, and
+  an update is downloaded only when you tap *Install Joseph*. The
   sheet says what is new in the version it offers, and - one short line each -
   what changed in the versions a phone skipped on the way there; Settings'
   *Check Updates* keeps the last few changes to read at any time.
@@ -306,7 +309,7 @@ recorder does not explain is one its user has to guess at:
 
 | Permission | Why |
 | --- | --- |
-| `INTERNET` | For Check Updates to reach GitHub Releases. Android also requires it for any TCP socket, including the recorder's to `127.0.0.1`. |
+| `INTERNET` | For Check Updates to reach GitHub Releases, and the same look to read the developer's messages. Android also requires it for any TCP socket, including the recorder's to `127.0.0.1`. |
 | `REQUEST_INSTALL_PACKAGES` | To hand a downloaded update to Android's installer after you tap *Install Joseph*. |
 | `ACCESS_NETWORK_STATE` | To tell whether there is Wi-Fi to rebuild the recorder over, instead of trying and failing - and for the background checks to ask Android for a network to run with (from Android 14 a job that asks for one needs it). |
 | `WRITE_SECURE_SETTINGS` | Granted by the app to itself over its own ADB session. Nothing but a shell can grant it, so no user can be talked into it. It lets Joseph switch Wireless debugging on for each start of the recorder, USB debugging back on when the phone turns it off, and debugging off with Joseph when you ask it to. |

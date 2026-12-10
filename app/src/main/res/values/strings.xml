@@ -11,6 +11,14 @@
     <string name="missedcallnotice_title">Missed call</string>
     <string name="missedcallnotice_title_from">Missed call from %1$s</string>
     <string name="playback_channel">Playing a recording</string>
+    <!-- Messages from Joseph's developer, read without an update
+         (announcements). Two channels: notes, and the ones that matter. -->
+    <string name="announcement_channel">Messages</string>
+    <string name="announcement_channel_description">Notes from the developer, sent without an update</string>
+    <string name="announcement_channel_important">Important messages</string>
+    <string name="announcement_channel_important_description">Warnings and urgent messages about Joseph</string>
+    <string name="announcement_notification_public">Joseph has a message</string>
+    <string name="message_close">Close</string>
 
     <!-- actions -->
     <string name="actions_add_a_contact">add a contact</string>

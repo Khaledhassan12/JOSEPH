@@ -134,6 +134,11 @@ class PreferencesInventoryTest {
         // new version without asking - and nothing found yet.
         assertTrue("automatic update checks on", com.khaledhassan.joseph.update.UpdateStore.automatic(context))
         assertEquals(null, com.khaledhassan.joseph.update.UpdateStore.saved(context, 0))
+        // And nothing kept of the developer's messages: no copy, nothing told,
+        // no notice in the shade.
+        assertEquals(null, com.khaledhassan.joseph.announcements.AnnouncementStore.cached(context))
+        assertEquals(emptySet<String>(), com.khaledhassan.joseph.announcements.AnnouncementStore.told(context))
+        assertEquals(emptySet<String>(), com.khaledhassan.joseph.announcements.AnnouncementStore.shown(context))
         // Asked, with Android's timeout on as a fresh phone has it, and
         // nothing waiting for a recorder.
         assertTrue("keep paired asked", KeepPaired.needsChoice(context))
@@ -158,7 +163,7 @@ class PreferencesInventoryTest {
          *  preference keys, plus the few key-named constants that are file
          *  and extra names, which a rename breaks just the same. */
         val KEYS = listOf(
-            "adb_private_key.der", "adb_refused_in_a_row", "after_call_notice", "answer_cleared_by_update", "answer_default_sim",
+            "adb_private_key.der", "adb_refused_in_a_row", "after_call_notice", "announcements_cache", "announcements_checked_at", "announcements_shown", "announcements_told", "answer_cleared_by_update", "answer_default_sim",
             "answer_delay_s", "answer_dnd_short", "answer_longest_s", "answer_messages_", "answer_mixer_", "answer_on", "answer_result_",
             "answer_route", "answer_routes_by_path", "answer_sim", "answer_sim_count", "answer_stage_one", "answer_test",
             "answer_volte_cleared", "app_lock_method", "auto_delete_after_days",

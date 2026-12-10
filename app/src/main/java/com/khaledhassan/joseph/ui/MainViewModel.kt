@@ -12,6 +12,9 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
 import com.khaledhassan.joseph.DeepLink
+import com.khaledhassan.joseph.announcements.AnnouncementCheck
+import com.khaledhassan.joseph.announcements.AnnouncementImages
+import com.khaledhassan.joseph.update.UpdateCheck
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.answering.Greeting
@@ -356,6 +359,29 @@ class MainViewModel @JvmOverloads constructor(
                 // row among them - where until 0.30 each of these opened a
                 // window of its own on that list.
                 DeepLink.Kind.HOME -> _state.update { it.revealed() }
+                // A message's notice: the message itself, in the sheet over
+                // whatever the app was showing - the copy the last look kept,
+                // so it opens with no network at all - and the app revealed,
+                // as any notification's tap is.
+                DeepLink.Kind.MESSAGE -> {
+                    val wanted = link.name
+                    val found = wanted?.let { slug ->
+                        AnnouncementCheck.cachedVisible(app, UpdateCheck.installedCode(app), System.currentTimeMillis())
+                            .firstOrNull { it.slug == slug }
+                    }
+                    _state.update {
+                        it.revealed().copy(
+                            message = found?.let { announcement ->
+                                val arabic = Strings.isArabic()
+                                MessageUi(
+                                    title = announcement.title(arabic),
+                                    body = announcement.body(arabic),
+                                    imagePath = AnnouncementImages.cached(app, announcement)?.path,
+                                )
+                            },
+                        )
+                    }
+                }
                 // From the "stopped in the background" warning: open the vendor
                 // auto-start screen. JemRec cannot change the setting itself,
                 // so the button only takes the user there. BackgroundKill.cancel
@@ -591,6 +617,9 @@ class MainViewModel @JvmOverloads constructor(
     fun openUpdateSheet() = updates.opened()
 
     fun closeUpdateSheet() = updates.closed()
+
+    /** The message's sheet, dismissed. */
+    fun closeMessage() = _state.update { it.copy(message = null) }
 
     fun checkForUpdates() = updates.check()
 

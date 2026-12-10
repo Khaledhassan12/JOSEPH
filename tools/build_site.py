@@ -3688,11 +3688,12 @@ PRIVACY_POINTS = [
      "The app never records; the recorder does the capturing &mdash; calls, "
      "and your answering-machine greeting."),
     ("cloud", "No recording leaves the phone",
-     "No account, no server, no analytics, and nothing is collected about you. "
+     "No account, no analytics, and nothing is collected about you. "
      "<em>Copy a report</em> in Diagnostics puts how the last call was recorded "
      "on the clipboard, with no number, name or sound in it, only when you tap "
      "it. <em>Check Updates</em> in Settings asks this project&rsquo;s GitHub "
-     "Releases whether a newer version exists, and sends nothing about you."),
+     "Releases whether a newer version exists, and the same background look "
+     "reads the developer&rsquo;s messages; neither sends anything about you."),
     ("person", "Calls and contacts only if you allow them",
      "To name callers, keep calls by who they were with, and notice a call that "
      "went unrecorded. Everything works without them."),
@@ -4191,8 +4192,8 @@ INDEX_BODY = f"""
 <section class="band" id="privacy">
   <div class="column">
     <h2>Privacy and permissions</h2>
-    <p class="intro">Joseph has no servers, no accounts and no analytics: what it
-       records stays on your phone.</p>
+    <p class="intro">Joseph has no accounts and no analytics: what it records
+       stays on your phone.</p>
     <div class="reasons">
       {"".join(reason(*p) for p in PRIVACY_POINTS)}
     </div>
@@ -4719,14 +4720,18 @@ def privacy_table() -> str:
 
 PRIVACY_BODY = f"""
   <h1>Privacy policy</h1>
-  <p class="lead">Joseph has no servers, no accounts, and no analytics. Nothing it
-     records or reads ever leaves your phone.</p>
+  <p class="lead">Joseph has no accounts, no analytics, and nothing it records
+     ever leaves your phone. Two small reads leave it, and carry nothing about
+     you.</p>
   <p class="muted">Last updated: December 2026.</p>
 
   <h2>What it collects</h2>
-  <p><strong>Nothing is sent anywhere.</strong> There is no backend to send it to.
+  <p><strong>Nothing about you is sent anywhere.</strong> The app has no account
+     and no profile, and no recording, contact, call or setting leaves the phone.
      The developer cannot see your recordings, your contacts, your call history,
-     or that you use the app at all.</p>
+     or that you use the app at all. Two requests do leave the phone, both of
+     them reads of a fixed address, and both are described under <em>Network
+     use</em>.</p>
 
   <h2>What stays on the phone</h2>
   <p class="muted">Each row in short, then in full: open a row for the
@@ -4751,13 +4756,18 @@ PRIVACY_BODY = f"""
      kept.</p>
 
   <h2>Network use</h2>
-  <p>The app holds the <code>INTERNET</code> permission for one purpose of its
-     own: <em>Check Updates</em> in Settings asks this project&rsquo;s GitHub
+  <p>The app holds the <code>INTERNET</code> permission for two reads of its
+     own. <em>Check Updates</em> in Settings asks this project&rsquo;s GitHub
      Releases page whether a newer version exists, by hand or in the background
      every 15 minutes and when the app opens, while the phone is online (you can switch the background
-     check off). The request carries no recordings, settings or identifiers.
+     check off). The same background look reads the developer&rsquo;s messages:
+     a small table in a Supabase project, holding the notes and warnings Joseph
+     can show you without a new version being installed. Neither request carries
+     a recording, a setting or an identifier; the message request is the same
+     address from every phone, with the public key that ships in the app, and
+     that key may read and nothing else.
      An update is downloaded only when you tap <em>Install Joseph</em>, and
-     installed through Android&rsquo;s own installer. Apart from that, the
+     installed through Android&rsquo;s own installer. Apart from those two reads, the
      app&rsquo;s two sockets are to the phone itself (<code>127.0.0.1</code>):
      pairing with its own Wireless debugging during setup, and talking to its
      recorder afterwards.</p>
@@ -4869,7 +4879,7 @@ if __name__ == "__main__":
     (DOCS / "privacy-policy.html").write_text(
         page(
             "Joseph · Privacy policy",
-            "Joseph has no servers and no analytics: no recording leaves your phone.",
+            "Joseph has no accounts and no analytics: no recording leaves your phone.",
             PRIVACY_BODY,
             "privacy-policy.html",
         )

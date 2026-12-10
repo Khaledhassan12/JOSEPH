@@ -359,6 +359,10 @@ data class UiState(
      * download.
      */
     val update: UpdateUi = UpdateUi(),
+    /** The developer's message that is open in the app, if one is
+     *  (MessageSheet): what the tap on its notice opens, read from the copy
+     *  the last look kept. */
+    val message: MessageUi? = null,
     /**
      * How many of them the list is currently showing.
      *
