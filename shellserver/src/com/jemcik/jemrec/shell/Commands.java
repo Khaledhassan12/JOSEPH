@@ -225,6 +225,13 @@ final class Commands {
             client.getOutputStream().flush();
             return;
         }
+        if (command == Wire.COMMAND_NOTICE) {
+            // The app was refused a foreground service from the background and
+            // asked for the notice to be posted: shell may start one. Its own
+            // `cmd`, not the calls' queue - it is not a call.
+            Wire.reply(client.getOutputStream(), Wire.notice(Wakes.notice()));
+            return;
+        }
         if (command == Wire.COMMAND_ALLOW_LISTENER) {
             Wire.reply(client.getOutputStream(), Wire.listener(Listener.allow()));
             return;
