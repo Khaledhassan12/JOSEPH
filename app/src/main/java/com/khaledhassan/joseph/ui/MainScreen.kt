@@ -145,7 +145,7 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
     // A notification's button - play this call, share it, run the self-test,
     // pair again. The activity hands the link over; this acts on it once.
     val link by DeepLink.pending.collectAsStateWithLifecycle()
-    LinksWhileLocked(link, LocalAppLocked.current, vm::open)
+    LinksWhileLocked(link, false, vm::open)
 
     // The recorder coming back is the other change that happens out of sight:
     // the keep-alive revives it when Wi-Fi returns, and the header kept saying
@@ -484,7 +484,7 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
         // the notice's tap brought it here (DeepLink.Kind.MESSAGE). Kept, not
         // drawn, while the app is locked: the link stays pending and the sheet
         // comes up over the page the user lands on once it opens.
-        if (state.message != null && !locked) MessageSheet(state, vm)
+        if (state.message != null) MessageSheet(state, vm)
         // Over everything, while a recording plays at the earpiece held to
         // the ear (EarCover).
         if (state.earCovered) EarCover()
