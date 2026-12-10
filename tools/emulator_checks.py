@@ -7,6 +7,7 @@
                                      [--only a,b] [--no-retry]
     python3 tools/emulator_checks.py [--serial emulator-5554] [--apk PATH]
                                      [--only a,b] [--no-retry]
+    python3 tools/emulator_checks.py --stills [--avds jemrec-api34] [--apk PATH]
 
 --changed takes the core checks (CORE) and those tagged for the files changed
 since BASE (origin/main; TAGS, FILE_TAGS), on the Android 12 and 17 AVDs; for
@@ -27,6 +28,15 @@ data wiped too, two at a time, checks it, shuts it down, and ends with a line
 for each; --serial checks an emulator already up. Each run keeps a folder of
 its own in app/build/emulator-checks: the output, the logcat and the radio
 log, and each failed try's evidence.
+
+--stills runs no check: it boots the AVD named (Android 14 when none is),
+sets the phone up as a check does, and photographs Joseph's standing notice
+in the phone's own shade, light and dark, into the run's folder. A picture
+of the real notice on a real Android is the only honest still of one - the
+app's own tests draw app screens, not the shade, and the shade is what a
+person looks at - and it is a record, not a gate: whatever cannot be taken
+is said in the log, and the run ends green either way (the dark marks
+golden's rule: a picture never holds a merge).
 
 Builds and installs the shrunk build (./gradlew :app:assembleShrunk, which
 redoes only what changed; --apk installs another instead) - the debug build
@@ -13195,7 +13205,10 @@ def keep_the_summary(folder, names):
     for entry in again:
         print(f"     passed on try {entry['tries']}  {entry['check']}  on Android {entry['sdk']}"
               + (f" ({entry['fault']}, the emulator's own)" if entry["fault"] else ""))
-    if not failed:
+    if not failed and any(check.get("tries") for record in records for check in record.get("checks", [])):
+        # Said only where a check ran: a run of --stills keeps a record of its
+        # own with none in it, and "every check passed" would be a claim it
+        # never made.
         print("     every check passed on every version it ran on"
               + ("; the second tries above were the emulator's faults, put right" if again else ""))
     path = os.path.join(folder, "summary.json")
@@ -13627,11 +13640,21 @@ def main():
                              "running it again")
     parser.add_argument("--with-quarantined", action="store_true",
                         help="run the quarantined checks too, reported apart")
+    parser.add_argument("--stills", action="store_true",
+                        help="no check: photograph Joseph's standing notice in the phone's own shade, light and "
+                             "dark, into the run's folder (Android 14 unless --avds names others)")
     parser.add_argument("--run-dir", help=argparse.SUPPRESS)  # check_avds' folder for this AVD's run
     parser.add_argument("--tier", default="full", help=argparse.SUPPRESS)  # for the history
     args = parser.parse_args()
     tier, only = args.tier, args.only
     flags = (["--no-retry"] if args.no_retry else []) + (["--with-quarantined"] if args.with_quarantined else [])
+    if args.stills:
+        # A picture of the notice, not a run of the checks: the AVDs are booted
+        # and set up by the same path a check's are, and each one's own run
+        # photographs the shade and ends green (shade_stills).
+        sys.exit(check_avds([(name, ["--stills"], "the standing notice, in the shade")
+                             for name in (args.avds or "jemrec-api34").split(",")],
+                            args.apk or build_shrunk(), wipe=args.wipe))
     if args.core or args.changed or args.files or args.full:
         every = False
         if args.core:
@@ -13706,6 +13729,45 @@ def main():
     sys.exit(code)
 
 
+def shade_stills():
+    """Joseph's standing notice as the phone's own shade draws it, light and
+    dark, into RUN_DIR/stills: the picture of the notice a person looks at,
+    which no test can draw - the app's tests draw app screens, and the shade
+    is the system's. Taken with the phone set up and the recorder up, the
+    state the notice exists for; the switch-off state is the app's own
+    (StandingTest) and a real phone's to photograph. A record, not a check:
+    a picture that cannot be taken is said here and the run goes on."""
+    folder = os.path.join(RUN_DIR, "stills")
+    os.makedirs(folder, exist_ok=True)
+    for mode, night in (("light", "no"), ("dark", "yes")):
+        try:
+            adb("shell", "cmd", "uimode", "night", night)
+            # The system's own re-theme, then the shade: the shade is drawn
+            # from the theme as it stands, so it is waited for rather than
+            # raced.
+            time.sleep(3)
+            adb("shell", "cmd", "statusbar", "expand-notifications")
+            time.sleep(2)
+            png = adb("exec-out", "screencap -p", text=False, timeout=30)
+            if png[:4] != b"\x89PNG":
+                raise ValueError(f"not a picture: {png[:40]!r}")
+            path = os.path.join(folder, f"notice-{mode}.png")
+            with open(path, "wb") as image:
+                image.write(png)
+            print(f"     the notice in the shade, {mode}: {os.path.relpath(path, ROOT)}")
+        except Exception as e:  # noqa: BLE001 - a picture never holds a merge
+            print(f"     (the shade in {mode} not taken: {e})")
+        finally:
+            try:
+                adb("shell", "cmd", "statusbar", "collapse")
+            except Exception:  # noqa: BLE001 - the next picture closes it anyway
+                pass
+    try:
+        adb("shell", "cmd", "uimode", "night", "no")
+    except Exception:  # noqa: BLE001 - the emulator is shut down after this
+        pass
+
+
 def check_here(args, only, tier):
     """This emulator set up and checked; the exit status."""
     global APK
@@ -13724,6 +13786,12 @@ def check_here(args, only, tier):
         cold_boot()
         only_an_emulator()
         set_up(APK)
+    if args.stills:
+        # The phone as a check leaves it, the recorder up: the notice's second
+        # line is the daemon being up, which is the state worth a picture.
+        shade_stills()
+        keep_run_record(sdk, [], set(), [], False)
+        return 0
     reinstall.apk = APK
     picked = only.split(",") if only else None
     checks = [c for c in CHECKS if not picked or c.__name__ in picked]

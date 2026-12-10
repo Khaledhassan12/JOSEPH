@@ -80,6 +80,18 @@ class TheAvdsItMakes(unittest.TestCase):
         # fall back to the core checks.
         self.assertIn("github.event.before", changed)
 
+    def test_the_notice_stills_are_a_record_and_not_a_gate(self):
+        # A photograph of the real notice is worth having and worth nothing as
+        # a merge gate: the step is continue-on-error, so a picture that cannot
+        # be taken - an emulator that will not boot, a shade that will not open
+        # - is said in the log and the job goes on. It boots a phone of its own,
+        # so it is taken only where a change can move the notice.
+        changed = workflow().split("\n  changed:")[1].split("\n  full:")[0]
+        self.assertIn("tools/emulator_checks.py --stills", changed)
+        step = changed.split("- name: The standing notice, in the shade")[1].split("- name:")[0]
+        self.assertIn("continue-on-error: true", step)
+        self.assertIn("ReadyService", step)
+
     def test_the_full_run_covers_every_version_once(self):
         # --full is every check on every version the script can run: a matrix
         # that leaves one out is a full run that is not one, and a version
