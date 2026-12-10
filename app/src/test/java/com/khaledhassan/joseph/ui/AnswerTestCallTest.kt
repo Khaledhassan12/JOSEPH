@@ -28,8 +28,11 @@ import java.nio.ByteBuffer
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
@@ -46,12 +49,26 @@ class AnswerTestCallTest {
 
     private val context = RuntimeEnvironment.getApplication()
     private val recorder = FakeRecorder(context).apply { replies["N"] = "ANSWER 1,60,music" }
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    /** What a take threw after its own test had ended: caught here, it fails
+     *  that test instead of arriving at the next one's start. */
+    private val leaked = CopyOnWriteArrayList<Throwable>()
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, t -> leaked += t },
+    )
     private val said = CopyOnWriteArrayList<String>()
     private val controller = AnswerController(context, scope, { said += it })
 
     @After fun closeAll() {
         scope.cancel()
+        // A cancelled coroutine runs on to its next suspension point: a take
+        // cancelled at the test's end read a string after the next test's
+        // application had taken this one's place, and the exception arrived
+        // at that test's start - kotlinx-coroutines-test's "uncaught
+        // exceptions before the test started", seen on 2026-12-09 and again
+        // on 2026-12-10 in PairingServiceTest. Waited for here, it cannot.
+        runBlocking { withTimeout(10_000) { scope.coroutineContext[Job]?.join() } }
+        val unexpected = leaked.filter { it !is CancellationException }
+        assertTrue("threw past the end of its own test: $unexpected", unexpected.isEmpty())
         recorder.close()
         // The one-arming flag is the process's: an arming a failed test left
         // in flight would refuse the next test's. So is a take's mark.

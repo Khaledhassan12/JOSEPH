@@ -177,7 +177,14 @@ driver hands a coroutine that threw after its own test had ended to the next
 test that starts, so the log shows where the exception arrived, not where it
 came from: a test leaking past its own end. One sighting is a flake; a
 second is not - then the test that leaks wants finding, not the job
-re-running.
+re-running. A second sighting came on 2026-12-10 (build run 48486313996 on
+34817c9, "3117 tests completed, 2 failed"), while the same commit's
+record-screens run 48487033878 passed it. That run's report names the leak:
+a cancelled coroutine of `AnswerTestCallTest`'s class-wide scope still
+running a take, `AnswerController.processTake` reading `Strings.get` after
+that test's application had gone (`getApplication(...) must not be null`) on
+`Dispatchers.IO`. Its `@After` cancelled the scope and returned; it now waits
+for the scope's children, and fails the test that threw past its own end.
 
 **A run that turned recording off without saying so.** The emulator checks
 can set the app's record switch through its diag `switch` broadcast, and one
