@@ -1,4 +1,4 @@
-package com.jemcik.jemrec.recorder
+package com.khaledhassan.joseph.recorder
 
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities

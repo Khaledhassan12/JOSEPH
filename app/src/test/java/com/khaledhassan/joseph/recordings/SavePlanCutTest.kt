@@ -75,7 +75,7 @@ class SavePlanCutTest {
         // callsIn gives them, so the input cannot drift from it.
         val own = Tracked(t - 20 * 60_000, true, null, listOf(t - 20 * 60_000 + 5_000, t - 3 * 60_000), t + 10 * 60_000)
         val held = Tracked(t - 5 * 60_000, false, null, listOf(t - 4 * 60_000, t + 60_000), t + 2 * 60_000)
-        val tracked = com.jemcik.jemrec.calls.CallTracking.callsIn(listOf(own, held), revive, false, joined = true)
+        val tracked = com.khaledhassan.joseph.calls.CallTracking.callsIn(listOf(own, held), revive, false, joined = true)
         assertEquals(listOf(own, held), tracked)
         assertEquals(
             listOf(Recorded(revive, true, 600, callAt = own.id), Recorded(revive + 1_000, false, 119, callAt = held.id)),

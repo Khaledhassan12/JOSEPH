@@ -545,7 +545,7 @@ class CallHistoryTest {
             "app/src/main/java/com/jemcik/jemrec/ui/Reading.kt",
             "app/src/debug/java/com/jemcik/jemrec/diag/ops/CallStatusOp.kt",
         )) {
-            val code = com.jemcik.jemrec.contract.Repo.text(path)
+            val code = com.khaledhassan.joseph.contract.Repo.text(path)
             val before = code.indexOf("CallHistory.before(")
             val recordings = code.indexOf("RecordingLibrary.read(")
             assertTrue("$path reads the recordings first", before in 0 until recordings)
@@ -558,7 +558,7 @@ class CallHistoryTest {
      *  the tab out of unread (review round 2, A8). */
     @Test fun aReadingAsksForTheCallLogOnce() {
         fun body(path: String, start: String): String {
-            val code = com.jemcik.jemrec.contract.Repo.text(path)
+            val code = com.khaledhassan.joseph.contract.Repo.text(path)
             val at = code.indexOf(start)
             assertTrue("$start in $path", at >= 0)
             return code.substring(at, code.indexOf("\n    }\n", at))

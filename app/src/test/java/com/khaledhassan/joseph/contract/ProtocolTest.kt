@@ -133,10 +133,10 @@ class ProtocolTest {
         // The file being written, in the recorder's words: held, not fetched.
         val open = example("L", "open ")
         assertEquals(
-            com.jemcik.jemrec.recorder.DaemonClient.Listing(
+            com.khaledhassan.joseph.recorder.DaemonClient.Listing(
                 listOf(listed), whole = true, open = listOf(open.removePrefix("open ")),
             ),
-            com.jemcik.jemrec.recorder.DaemonClient.listingFrom(listOf(listed, open, "end 2")),
+            com.khaledhassan.joseph.recorder.DaemonClient.listingFrom(listOf(listed, open, "end 2")),
         )
 
         // The rest are read by their head alone.

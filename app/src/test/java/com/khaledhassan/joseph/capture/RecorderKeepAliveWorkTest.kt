@@ -373,7 +373,7 @@ class RecorderKeepAliveWorkTest {
      *  JobScheduler has it, so its kick asks for none; once connected, it
      *  asks (review r11b, L5). */
     @Test fun theOpensKickWithAWifiNotYetConnectedAsksForNone() {
-        com.jemcik.jemrec.recorder.StartWithoutWifi.setEnabled(context, false)
+        com.khaledhassan.joseph.recorder.StartWithoutWifi.setEnabled(context, false)
         val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
         val shadow = org.robolectric.Shadows.shadowOf(cm)
         shadow.clearAllNetworks()

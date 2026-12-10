@@ -1,12 +1,12 @@
-package com.jemcik.jemrec.diag.ops
+package com.khaledhassan.joseph.diag.ops
 
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
 import android.util.Log
-import com.jemcik.jemrec.calls.CallHistory
-import com.jemcik.jemrec.recordings.RecordingLibrary
-import com.jemcik.jemrec.recordings.Waveforms
+import com.khaledhassan.joseph.calls.CallHistory
+import com.khaledhassan.joseph.recordings.RecordingLibrary
+import com.khaledhassan.joseph.recordings.Waveforms
 import kotlinx.coroutines.delay
 
 /**

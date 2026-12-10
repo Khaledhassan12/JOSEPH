@@ -65,10 +65,10 @@ object RecordingSaver {
 
         /** The files it holds, the one being written apart, and whether the
          *  list is known whole - an older recorder's may be cut short unseen
-         *  (com.jemcik.jemrec.recorder.DaemonClient.Listing); null when it
+         *  (com.khaledhassan.joseph.recorder.DaemonClient.Listing); null when it
          *  could not be asked. No default: one made from a flat list of
          *  names gave the open file as finished, to fetch. */
-        suspend fun listing(context: Context): com.jemcik.jemrec.recorder.DaemonClient.Listing?
+        suspend fun listing(context: Context): com.khaledhassan.joseph.recorder.DaemonClient.Listing?
 
         /** Every file it holds, the one being written among them; null when
          *  it could not be asked. */
@@ -1392,7 +1392,7 @@ object RecordingSaver {
         // 1.16.1, a file being written held no group of parts (CallParts) -
         // only a reconcile in the seconds between a call's end and the
         // file's close could meet that (a call up waits it out, above).
-        val listed = listing?.held
+        val listed = listing?.names
         // A save cut short whose recorder copy is gone - killed after the
         // delete, before the journal was told - is put right here, as no
         // save of that file will come (SaveJournal). Only when the recorder

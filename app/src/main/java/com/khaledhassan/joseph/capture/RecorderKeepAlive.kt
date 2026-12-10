@@ -343,7 +343,7 @@ class RecorderKeepAlive(
                 cm.getNetworkCapabilities(network)?.let {
                     it.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED) &&
                         it.hasCapability(NetworkCapabilities.NET_CAPABILITY_TRUSTED)
-                } == true && com.jemcik.jemrec.recorder.NetworkRevive.connected(cm, network)
+                } == true && com.khaledhassan.joseph.recorder.NetworkRevive.connected(cm, network)
             }
         }.getOrDefault(true)
 

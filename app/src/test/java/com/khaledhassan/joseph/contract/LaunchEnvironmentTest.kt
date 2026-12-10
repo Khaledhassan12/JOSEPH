@@ -1,4 +1,4 @@
-package com.jemcik.jemrec.contract
+package com.khaledhassan.joseph.contract
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

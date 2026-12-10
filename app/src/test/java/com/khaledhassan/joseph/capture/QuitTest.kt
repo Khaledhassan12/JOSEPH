@@ -1,7 +1,7 @@
 package com.khaledhassan.joseph.capture
 
 import android.media.AudioManager
-import com.jemcik.jemrec.contract.Repo
+import com.khaledhassan.joseph.contract.Repo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -49,7 +49,7 @@ class QuitTest {
      *  no ADB session it does nothing and answers "<failed: ...>", a text,
      *  so a warning that waited for a throw was never said (review r7c). */
     @Test fun aStopIsSaidToHaveRunOnlyByItsOwnWord() {
-        val launcher = com.jemcik.jemrec.recorder.DaemonLauncher
+        val launcher = com.khaledhassan.joseph.recorder.DaemonLauncher
         assertTrue(launcher.stopped("stopped\n"))
         assertTrue(launcher.stopped("pkill: something\nstopped"))
         assertFalse(launcher.stopped("<failed: ADB is not connected>"))
@@ -60,10 +60,10 @@ class QuitTest {
     /** The reset warns only of a busy recorder its stop did not reach: one
      *  that did not answer is most often none at all (review r7d). */
     @Test fun theResetWarnsOnlyOfABusyRecorderItCouldNotStop() {
-        val reset = com.jemcik.jemrec.recorder.RecorderLifecycle
-        val busy = com.jemcik.jemrec.recorder.DaemonClient.QuitReply.BUSY
-        val none = com.jemcik.jemrec.recorder.DaemonClient.QuitReply.NONE
-        val bye = com.jemcik.jemrec.recorder.DaemonClient.QuitReply.BYE
+        val reset = com.khaledhassan.joseph.recorder.RecorderLifecycle
+        val busy = com.khaledhassan.joseph.recorder.DaemonClient.QuitReply.BUSY
+        val none = com.khaledhassan.joseph.recorder.DaemonClient.QuitReply.NONE
+        val bye = com.khaledhassan.joseph.recorder.DaemonClient.QuitReply.BYE
         assertTrue(reset.resetStopNote(busy, "<failed: ADB is not connected>").orEmpty().contains("carries on"))
         assertEquals(null, reset.resetStopNote(busy, "stopped"))
         assertEquals(null, reset.resetStopNote(none, "<failed: ADB is not connected>"))
@@ -81,8 +81,8 @@ class QuitTest {
             Regex("""static final (?:long|int) $name = ([0-9_]+)L?;""").find(Repo.recorder),
         ) { "$name is gone from the recorder" }.groupValues[1].replace("_", "").toLong()
         val settles = recorder("CUT_WAIT_MS") + recorder("CUT_HANG_UP_TRIES") * recorder("CUT_HANG_UP_EVERY_MS")
-        val wedged = com.jemcik.jemrec.recorder.DaemonLauncher.WEDGE_RECHECKS *
-            com.jemcik.jemrec.recorder.DaemonLauncher.WEDGE_RECHECK_MS
+        val wedged = com.khaledhassan.joseph.recorder.DaemonLauncher.WEDGE_RECHECKS *
+            com.khaledhassan.joseph.recorder.DaemonLauncher.WEDGE_RECHECK_MS
         // Not counted in [settles]: the recorder's start before its cap is
         // posted (it answers a quit from its port's opening), and Telecom's
         // twenty answers to the hang-up, each a binder call on its looper.

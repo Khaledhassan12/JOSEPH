@@ -67,7 +67,7 @@ class MissedCallNoticeTest {
                 throw AssertionError("not fetched")
             override suspend fun delete(context: android.content.Context, name: String) = false
             override suspend fun listing(context: android.content.Context) =
-                com.jemcik.jemrec.recorder.DaemonClient.Listing(waiting, whole = true)
+                com.khaledhassan.joseph.recorder.DaemonClient.Listing(waiting, whole = true)
         }
     }
 
