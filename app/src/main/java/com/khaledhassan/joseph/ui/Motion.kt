@@ -142,17 +142,27 @@ internal fun Modifier.starBounce(on: Boolean, glow: Color): Modifier {
 }
 
 /**
+ * Whether the phone asks for no animations: Developer options' animator
+ * duration scale at 0. What [pulsing] stays still for, and what the Developer
+ * page's charts do not grow for - an animation the phone has turned off is not
+ * played at all, and what it would have drawn is simply there.
+ */
+@Composable
+internal fun rememberAnimationsStilled(): Boolean {
+    val resolver = androidx.compose.ui.platform.LocalContext.current.contentResolver
+    return remember {
+        android.provider.Settings.Global.getFloat(resolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }
+}
+
+/**
  * A mark that breathes: a little smaller and paler, and back, once every
  * 1.2 seconds. Only put on a mark while what it stands for is going on - the
  * moment it leaves the screen the animation goes with it.
  */
 @Composable
 internal fun Modifier.pulsing(): Modifier {
-    // The phone's "remove animations" (animator scale 0) stills it.
-    val resolver = androidx.compose.ui.platform.LocalContext.current.contentResolver
-    val still = remember {
-        android.provider.Settings.Global.getFloat(resolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-    }
+    val still = rememberAnimationsStilled()
     if (still) return this
     val beat by rememberInfiniteTransition(label = "pulse").animateFloat(
         initialValue = 1f,

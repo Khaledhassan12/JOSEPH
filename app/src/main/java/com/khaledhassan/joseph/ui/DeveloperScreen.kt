@@ -6,6 +6,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,8 +33,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +53,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -169,6 +175,7 @@ private fun DeveloperHead(version: String) {
         Box(
             Modifier
                 .size(64.dp)
+                .liftedShadow()
                 .clip(RoundedCornerShape(32.dp))
                 .background(MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center,
@@ -189,7 +196,11 @@ private fun DeveloperHead(version: String) {
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text("Kha Led Hassan", style = MaterialTheme.typography.headlineSmall)
+            Text(
+                "Kha Led Hassan",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+            )
             Text(
                 stringResource(R.string.developer_role),
                 style = MaterialTheme.typography.bodyMedium,
@@ -282,23 +293,57 @@ private fun ChartCard(title: String, note: String, chart: @Composable () -> Unit
     }
 }
 
+/** The two charts, for the tests to press and measure. */
+internal const val WEEK_CHART = "developer-week-chart"
+internal const val TALK_CHART = "developer-talk-chart"
+
 /**
- * A bar for each week, grown from the floor when the screen opens - the
- * animation is the only thing that moves, so a chart read twice reads the
- * same.
+ * How far a chart has grown, 0 to 1: from nothing when the page opens, and
+ * from nothing again each time a finger lands on it, so what it draws comes to
+ * rest on the same numbers it drew before (Khaled, 2026-12-10). [data] is what
+ * the chart counts, and new numbers replay it as well.
+ *
+ * A phone with its animations turned off is given the chart at its real values
+ * and nothing else, as [pulsing] keeps still for the same setting.
+ */
+@Composable
+private fun chartGrowth(source: InteractionSource, data: Any, durationMillis: Int): Float {
+    val still = rememberAnimationsStilled()
+    val growth = remember { Animatable(0f) }
+    var replays by remember { mutableIntStateOf(0) }
+    val pressed by source.collectIsPressedAsState()
+    LaunchedEffect(pressed) { if (pressed) replays++ }
+    LaunchedEffect(data, replays) {
+        if (still) {
+            growth.snapTo(1f)
+            return@LaunchedEffect
+        }
+        growth.snapTo(0f)
+        growth.animateTo(1f, tween(durationMillis = durationMillis, easing = FastOutSlowInEasing))
+    }
+    return growth.value
+}
+
+/**
+ * A bar for each week, grown from the floor when the screen opens and again
+ * under a finger - the animation is the only thing that moves, so a chart read
+ * twice reads the same.
  */
 @Composable
 private fun WeekBars(counts: List<Int>) {
-    val growth = remember { Animatable(0f) }
-    LaunchedEffect(counts) {
-        growth.snapTo(0f)
-        growth.animateTo(1f, tween(durationMillis = 900, easing = FastOutSlowInEasing))
-    }
+    val source = remember { MutableInteractionSource() }
+    val growth = chartGrowth(source, counts, 900)
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val bar = MaterialTheme.colorScheme.primary
     val track = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
     val tallest = max(1, counts.maxOrNull() ?: 1)
-    Canvas(Modifier.fillMaxWidth().height(120.dp)) {
+    Canvas(
+        Modifier
+            .fillMaxWidth()
+            .height(120.dp)
+            .reportsPress(source)
+            .testTag(WEEK_CHART),
+    ) {
         val n = counts.size
         if (n == 0) return@Canvas
         val gap = 8.dp.toPx()
@@ -308,7 +353,7 @@ private fun WeekBars(counts: List<Int>) {
             val slot = if (rtl) n - 1 - index else index
             val x = slot * (width + gap)
             drawRoundRect(color = track, topLeft = Offset(x, 0f), size = Size(width, size.height), cornerRadius = radius)
-            val tall = size.height * (value.toFloat() / tallest) * growth.value
+            val tall = size.height * (value.toFloat() / tallest) * growth
             if (tall > 0f) {
                 drawRoundRect(
                     color = bar,
@@ -324,20 +369,24 @@ private fun WeekBars(counts: List<Int>) {
 
 /**
  * The week's talk time as a line, drawn from the first point to the last as
- * the screen opens (PathMeasure, so the line grows rather than fading in).
+ * the screen opens and again under a finger (PathMeasure, so the line grows
+ * rather than fading in).
  */
 @Composable
 private fun TalkLine(minutes: List<Int>) {
-    val growth = remember { Animatable(0f) }
-    LaunchedEffect(minutes) {
-        growth.snapTo(0f)
-        growth.animateTo(1f, tween(durationMillis = 1100, easing = FastOutSlowInEasing))
-    }
+    val source = remember { MutableInteractionSource() }
+    val growth = chartGrowth(source, minutes, 1100)
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val ink = MaterialTheme.colorScheme.primary
     val dot = MaterialTheme.colorScheme.secondary
     val tallest = max(1, minutes.maxOrNull() ?: 1)
-    Canvas(Modifier.fillMaxWidth().height(120.dp)) {
+    Canvas(
+        Modifier
+            .fillMaxWidth()
+            .height(120.dp)
+            .reportsPress(source)
+            .testTag(TALK_CHART),
+    ) {
         val n = minutes.size
         if (n < 2) return@Canvas
         val step = size.width / (n - 1)
@@ -355,7 +404,7 @@ private fun TalkLine(minutes: List<Int>) {
         val measure = PathMeasure()
         measure.setPath(line, false)
         val drawn = Path()
-        measure.getSegment(0f, measure.length * growth.value, drawn, true)
+        measure.getSegment(0f, measure.length * growth, drawn, true)
         drawPath(
             drawn,
             color = ink,

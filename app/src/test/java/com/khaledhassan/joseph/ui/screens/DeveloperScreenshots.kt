@@ -1,15 +1,23 @@
 package com.khaledhassan.joseph.ui.screens
 
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.ui.AppScaffold
 import com.khaledhassan.joseph.ui.Screen
 import com.khaledhassan.joseph.ui.UiState
+import com.khaledhassan.joseph.ui.WEEK_CHART
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
@@ -113,6 +121,59 @@ class DeveloperScreenshots : ScreenTest() {
         waitForHistory()
         compose.onNodeWithText("TAJ AI ASSISTANT", substring = true).performScrollTo()
         snap("developer-bottom")
+    }
+
+    /**
+     * A finger on a chart plays its growth again, and the chart comes to rest
+     * on the same numbers it drew before: the tallest bar stands lower a
+     * moment after the press than it did before it, and back where it was once
+     * the growth has finished.
+     */
+    @Test fun aPressGrowsAChartAgain() {
+        page(developer())
+        compose.onNodeWithTag(WEEK_CHART).performScrollTo()
+        val settled = tallestBarTop()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag(WEEK_CHART).performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(150)
+        val under = tallestBarTop()
+        compose.onNodeWithTag(WEEK_CHART).performTouchInput { up() }
+        compose.mainClock.advanceTimeBy(2_000)
+        val after = tallestBarTop()
+        assertTrue("the chart did not move under the finger: $settled then $under", under > settled)
+        assertEquals("the chart came to rest off its real numbers: $settled then $after", settled, after)
+    }
+
+    /**
+     * A phone with its animations turned off is given the chart at its real
+     * numbers at once, with nothing growing: the same setting [pulsing] keeps
+     * still for.
+     */
+    @Test fun aPhoneWithNoAnimationsGetsTheRealNumbersAtOnce() {
+        val resolver = RuntimeEnvironment.getApplication().contentResolver
+        val scale = android.provider.Settings.Global.ANIMATOR_DURATION_SCALE
+        android.provider.Settings.Global.putFloat(resolver, scale, 0f)
+        try {
+            compose.mainClock.autoAdvance = false
+            page(developer())
+            compose.onNodeWithTag(WEEK_CHART).performScrollTo()
+            compose.mainClock.advanceTimeBy(60)
+            val early = tallestBarTop()
+            compose.mainClock.advanceTimeBy(2_000)
+            assertEquals("the chart grew on a phone with its animations off", tallestBarTop(), early)
+        } finally {
+            android.provider.Settings.Global.putFloat(resolver, scale, 1f)
+        }
+    }
+
+    /** The top of the tallest bar, in the chart's own pixels: the fixtures'
+     *  last week is their tallest, and a bar always stands on the floor. */
+    private fun tallestBarTop(): Int {
+        val bitmap = compose.onNodeWithTag(WEEK_CHART).captureToImage().asAndroidBitmap()
+        val x = bitmap.width - bitmap.width / 16
+        val bar = bitmap.getPixel(x, bitmap.height - 2)
+        for (y in 0 until bitmap.height) if (bitmap.getPixel(x, y) == bar) return y
+        return -1
     }
 
     private fun waitForHistory() {
