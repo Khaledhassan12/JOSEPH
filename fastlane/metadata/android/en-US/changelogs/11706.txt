@@ -1,0 +1,1 @@
+His photo now fills the circle on the Developer page, with a soft shadow under it and his name in bold. Both charts climb one after another, speeding up as they go and settling on the real numbers, every time the page opens; tap a chart to play it again.
