@@ -9,6 +9,7 @@ import android.net.Uri
 import android.provider.Settings
 import com.google.common.util.concurrent.SettableFuture
 import com.khaledhassan.joseph.DeepLink
+import com.khaledhassan.joseph.announcements.AnnouncementStore
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.Recordings
 import com.khaledhassan.joseph.recordings.Waveforms
@@ -359,5 +360,23 @@ class DeepLinksTest : ScreenTest() {
         }
         assertNotNull("the picker asked for", asked)
         settle(vm)
+    }
+
+    /** A message's notice opens the sheet over the page the person is on, and
+     *  leaves that page where it was: no revealed(), which would take them to
+     *  Home (Khaled, 2026-12-10). */
+    @Test
+    fun aMessageOpensOverThePageThatIsOpen() {
+        AnnouncementStore.cache(
+            app,
+            """[{"slug":"1-18-is-out","severity":"notice","title_en":"Joseph 1.18 is out",""" +
+                """"body_en":"One small thing changed.","title_ar":"نسخة 1.18 نزلت",""" +
+                """"body_ar":"حاجة صغيرة اتغيرت.","min_version_code":0,"expires_at":null,""" +
+                """"updated_at":"2026-12-10T10:00:00Z"}]""",
+        )
+        val vm = viewModel(Fixtures.ready().copy(screen = Screen.ANSWERING_MACHINE))
+        vm.open(DeepLink.Link(DeepLink.Kind.MESSAGE, "1-18-is-out"))
+        assertEquals(Screen.ANSWERING_MACHINE, vm.state.value.screen)
+        assertEquals("Joseph 1.18 is out", vm.state.value.message?.title)
     }
 }
