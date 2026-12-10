@@ -16,6 +16,7 @@ import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.ui.WEEK_CHART
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -211,26 +212,33 @@ class DeveloperScreenshots : ScreenTest() {
 
     /**
      * A finger on the portrait turns it again, and only a finger does: the
-     * opening turn is first run out to its end with the clock in the test's
-     * hand, and the head is held to be still before the tap, so anything that
-     * moves afterwards can only be the tap. A test that samples the head
+     * opening turn is first run out to its end, and the head is then held to
+     * be still before the tap, so anything that moves afterwards can only be
+     * the tap. A test that samples the head
      * after a tap without that is answered by the opening turn still going,
      * and passes with the finger wired to nothing.
      */
     @Test fun aFingerOnThePortraitTurnsItAgain() {
+        // Opened and left to settle, the way a finger finds it: the opening's
+        // own turn is run out by the harness, which is the only way it has been
+        // seen to end with the clock back in the test's hand.
+        page(developer())
         compose.mainClock.autoAdvance = false
-        page(developer(), settle = false)
-        compose.mainClock.advanceTimeBy(60)
-        // The opening's own turn, run out in the open: PORTRAIT_TURN_MS, and
-        // room after it.
-        compose.mainClock.advanceTimeBy(3_000)
         val rest = portraitPixels()
         compose.mainClock.advanceTimeBy(500)
         assertArrayEquals("the page was still moving before the finger", rest, portraitPixels())
         compose.onNodeWithTag(DEVELOPER_PORTRAIT).performTouchInput { click(center) }
+        // The turn the tap starts begins on the frame after it, so it is
+        // watched frame by frame rather than read in one jump: a jump past the
+        // tap read the head before the turn had begun, and failed on a turn
+        // that does happen.
         compose.mainClock.advanceTimeByFrame()
-        compose.mainClock.advanceTimeBy(700)
-        assertFalse("the portrait did not turn under the finger", rest.contentEquals(portraitPixels()))
+        val turning = (1..5).map {
+            compose.mainClock.advanceTimeBy(250)
+            portraitPixels()
+        }
+        val moved = turning.count { !it.contentEquals(rest) }
+        assertTrue("the portrait did not turn under the finger ($moved of ${turning.size} frames moved)", moved > 0)
     }
 
     /**
