@@ -120,6 +120,12 @@ object DaemonClient {
      *  (Setup.grantNotificationAccess). A recorder before 0.31 hangs up on it. */
     private const val COMMAND_ALLOW_LISTENER = 'B'.code.toByte()
 
+    /** Joseph's standing notice, posted by the recorder because Android refused
+     *  the app a foreground service from the background (ReadyService). Lower
+     *  case: every capital letter is taken. A recorder older than this hangs up
+     *  on it. */
+    private const val COMMAND_NOTICE = 'j'.code.toByte()
+
     /** Android's pairing timeout off, or put back, by the recorder (KeepPaired).
      *  A recorder before 1.1 hangs up on it. */
     private const val COMMAND_KEEP_PAIRED = 'J'.code.toByte()
@@ -732,6 +738,30 @@ object DaemonClient {
     internal fun parseListenerReply(line: String?): Boolean? = when (line?.trim()) {
         "LISTENER ok" -> true
         "LISTENER failed" -> false
+        else -> null
+    }
+
+    /**
+     * The recorder starting Joseph's standing notice, for the one place the app
+     * may not: Android refuses a foreground service started from the background
+     * (Android 12's ForegroundServiceStartNotAllowedException), and the recorder
+     * runs as shell, which may start one. True or false as the recorder's own
+     * `cmd` ended; null with no answer - no recorder, or one before this
+     * command, which hangs up on it.
+     */
+    suspend fun postNotice(context: Context): Boolean? = withContext(Dispatchers.IO) {
+        runCatching {
+            open(context, COMMAND_NOTICE).use { socket ->
+                parseNoticeReply(socket.getInputStream().bufferedReader().readLine())
+            }
+        }.getOrNull()
+    }
+
+    /** The recorder's answer to COMMAND_NOTICE (Wire.notice): null for anything
+     *  else, as no answer. */
+    internal fun parseNoticeReply(line: String?): Boolean? = when (line?.trim()) {
+        "NOTICE ok" -> true
+        "NOTICE failed" -> false
         else -> null
     }
 

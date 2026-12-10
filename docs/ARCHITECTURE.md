@@ -2298,6 +2298,32 @@ below, and Android's App Standby Buckets page. A first measurement,
 
 The release check `battery_restricted` keeps each of these so.
 
+### A foreground service the app may not start, and the recorder that may
+
+Android refuses a foreground service started from the background (Android 12's
+ForegroundServiceStartNotAllowedException), and the standing notice is started
+from exactly such a place: a revive that finds Joseph already off stands down
+and refreshes it (`RecorderLifecycle.standDown`), and a background kill's wake
+does the same. Where the service is already running there is no start and no
+refusal - it is refreshed in place - so this is the case of a notice that is not
+running at all: after a reboot that never reached the app (a vendor's
+auto-launch off, above), or a kill that took the service with it.
+
+The recorder is the way back, and it is the app's own way already: it runs as
+shell, and shell may start a foreground service from the background - the same
+`cmd activity start-foreground-service` a call's service is woken with
+(Wakes.notice). So a refused start asks the recorder (`ReadyService.start`,
+`DaemonClient.postNotice`, the wire's COMMAND_NOTICE), and the recorder starts
+the notice itself. The reply says whether its `cmd` exited 0. A phone with no
+recorder, or a recorder older than the command, answers nothing, and the notice
+then waits for the next thing that starts it the ordinary way: the next app
+open, the next call, or the next boot that reaches the app.
+
+Measured on the AVDs? Not yet. What is known is the shape: the same `cmd`
+through the same `Child.run` starts the recording service on a call on every
+version the checks run on, which is why the notice borrows it rather than a new
+mechanism.
+
 ## A phone that dies mid-call
 
 A battery that runs out, a crash or a forced restart in the middle of a call

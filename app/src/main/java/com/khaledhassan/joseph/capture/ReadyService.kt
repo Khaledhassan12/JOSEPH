@@ -16,9 +16,12 @@ import androidx.core.graphics.createBitmap
 import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.language.Strings
+import com.khaledhassan.joseph.recorder.DaemonClient
 import com.khaledhassan.joseph.recorder.RecorderHealth
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.setup.Setup
+import com.khaledhassan.joseph.ui.OUTLIVING
+import kotlinx.coroutines.launch
 
 /**
  * Joseph's standing presence: a foreground service with one quiet, permanent
@@ -135,13 +138,35 @@ class ReadyService : Service() {
             })
         }
 
-        /** Start it, where it is wanted. Android may refuse a start from the
-         *  background; that is logged and left to the next keeper. */
-        fun start(context: Context) {
+        /** Start it, where it is wanted. Android refuses a start from the
+         *  background, and then the recorder starts it instead (askTheRecorder). */
+        fun start(context: Context) = start(
+            context,
+            starter = { app -> app.startForegroundService(Intent(app, ReadyService::class.java)) },
+            ask = ::askTheRecorder,
+        )
+
+        /** [start] with its two steps open to a test: the start itself, and the
+         *  ask that follows Android's refusal of one. */
+        internal fun start(context: Context, starter: (Context) -> Unit, ask: (Context) -> Unit) {
             val app = context.applicationContext
             if (!wanted(app)) return
-            runCatching { app.startForegroundService(Intent(app, ReadyService::class.java)) }
-                .onFailure { Log.w(TAG, "ready service: Android would not start it (${it.javaClass.simpleName})") }
+            runCatching { starter(app) }
+                .onFailure {
+                    Log.w(TAG, "ready service: Android would not start it (${it.javaClass.simpleName}): asking the recorder")
+                    ask(app)
+                }
+        }
+
+        /** The recorder starts it where the app may not: shell may start a
+         *  foreground service from the background, and the recorder runs as
+         *  shell - the same `cmd activity start-foreground-service` a call's
+         *  service is woken with (the recorder's Wakes). Off the caller's
+         *  thread, since the ask is a socket round trip, and nothing waits on
+         *  it: a phone with no recorder answers nothing, and the next keeper,
+         *  call or app open starts the notice the ordinary way. */
+        private fun askTheRecorder(context: Context) {
+            OUTLIVING.launch { DaemonClient.postNotice(context) }
         }
 
         fun stop(context: Context) {

@@ -188,6 +188,15 @@ final class Wire {
     static final int COMMAND_ALLOW_LISTENER = 'B';
 
     /**
+     * Joseph's standing notice, posted by the recorder because Android refused
+     * the app a foreground service from the background (ReadyService). The
+     * recorder runs as shell, and shell may start one - the same
+     * `cmd activity start-foreground-service` a call's service is woken with
+     * (Wakes.notice). Lower case: every capital letter is taken.
+     */
+    static final int COMMAND_NOTICE = 'j';
+
+    /**
      * Keep JemRec paired - setup's question and setup's end, the switch in
      * Settings, and Start fresh's put back: one byte, 1 to turn Android's
      * pairing timeout off, 0 to put back what it was before (PairingTimeout). The app cannot keep what it was where the Custodian
@@ -336,6 +345,11 @@ final class Wire {
 
     /** COMMAND_ALLOW_LISTENER's answer: whether Android lists the app's
      *  listener as allowed, read back after the grant. */
+    /** The standing notice's answer: whether the recorder's own start exited 0. */
+    static String notice(boolean started) {
+        return "NOTICE " + (started ? "ok" : "failed");
+    }
+
     static String listener(boolean allowed) {
         return "LISTENER " + (allowed ? "ok" : "failed");
     }

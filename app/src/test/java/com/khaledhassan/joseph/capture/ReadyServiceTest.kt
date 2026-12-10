@@ -46,6 +46,27 @@ class ReadyServiceTest {
         assertEquals(ReadyService::class.java.name, started.component?.className)
     }
 
+    /** Android refuses a foreground service started from the background, and
+     *  the notice must still come back: the recorder is asked, and it runs as
+     *  shell, which may start one (Khaled, 2026-12-11). */
+    @Test fun aRefusedStartAsksTheRecorderToPostIt() {
+        TestPhone.setUp(context)
+        var asked = 0
+        ReadyService.start(
+            context,
+            starter = { throw IllegalStateException("refused") },
+            ask = { asked++ },
+        )
+        assertEquals("a refused start asks the recorder", 1, asked)
+    }
+
+    @Test fun aStartThatWorksAsksNobody() {
+        TestPhone.setUp(context)
+        var asked = 0
+        ReadyService.start(context, starter = { }, ask = { asked++ })
+        assertEquals("a start that worked asks nobody", 0, asked)
+    }
+
     @Test fun startsNothingBeforeSetup() {
         ReadyService.start(context)
         assertNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedService)

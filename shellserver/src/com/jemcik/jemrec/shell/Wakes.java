@@ -131,4 +131,31 @@ final class Wakes {
             }
         });
     }
+
+    /**
+     * Joseph's standing notice, started by the recorder because Android refused
+     * the app one (ReadyService, COMMAND_NOTICE): the app may not start a
+     * foreground service from the background, and shell may. The same
+     * `cmd activity start-foreground-service` a call's service is woken with,
+     * with no action and no extras - the notice says what it finds. Run here,
+     * not on the calls' queue: it is not a call, and a call's wake must not
+     * wait behind it (or it behind a call's). True when `cmd` exited 0.
+     */
+    static boolean notice() {
+        java.util.List<String> command = java.util.Arrays.asList(
+                Shell.CMD, "activity", "start-foreground-service",
+                "-n", "com.khaledhassan.joseph/.capture.ReadyService");
+        try {
+            Child.Ran ran = Child.run(WAKE_TIMEOUT_MS, command.toArray(new String[0]));
+            if (ran.exit != null && ran.exit == 0) {
+                Ln.i("notice: the standing notice started");
+                return true;
+            }
+            Ln.w("notice: -> " + (ran.exit == null ? ran.failure : "exit " + ran.exit)
+                    + ": " + Reads.joined(ran.both()));
+        } catch (Throwable t) {
+            Ln.e("notice: could not start it", t);
+        }
+        return false;
+    }
 }
