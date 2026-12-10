@@ -4,11 +4,13 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -41,9 +43,11 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -155,8 +159,9 @@ internal fun DeveloperScreen(state: UiState, vm: MainViewModel) {
     }
 }
 
-/** The photo, the name, and the version on the phone: a monogram while the
- *  portrait is not in the app's own files. */
+/** The photo, the name, and the version on the phone. The portrait is a
+ *  bundled image cropped to the circle; the monogram stays underneath it for a
+ *  build that carries no such file. */
 @Composable
 private fun DeveloperHead(version: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -167,11 +172,20 @@ private fun DeveloperHead(version: String) {
                 .background(MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                "KH",
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
+            if (hasPortrait()) {
+                Image(
+                    painter = painterResource(R.drawable.developer_portrait),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                Text(
+                    "KH",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text("Kha Led Hassan", style = MaterialTheme.typography.headlineSmall)
@@ -188,6 +202,16 @@ private fun DeveloperHead(version: String) {
                 )
             }
         }
+    }
+}
+
+/** Whether this build carries the portrait: it is an ordinary drawable, so a
+ *  build without one falls back to the monogram rather than failing to draw. */
+@Composable
+private fun hasPortrait(): Boolean {
+    val context = LocalContext.current
+    return remember(context) {
+        runCatching { context.getDrawable(R.drawable.developer_portrait) }.isSuccess
     }
 }
 
