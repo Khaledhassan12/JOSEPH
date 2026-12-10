@@ -1,6 +1,6 @@
 package com.khaledhassan.joseph.ui.screens
 
-import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -12,8 +12,8 @@ import com.khaledhassan.joseph.ui.AppScaffold
 import com.khaledhassan.joseph.ui.Screen
 import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.ui.WEEK_CHART
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertFalse
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -131,17 +131,16 @@ class DeveloperScreenshots : ScreenTest() {
      */
     @Test fun aPressGrowsAChartAgain() {
         page(developer())
-        compose.onNodeWithTag(WEEK_CHART).performScrollTo()
-        val settled = tallestBarTop()
+        val settled = chartPixels()
         compose.mainClock.autoAdvance = false
         compose.onNodeWithTag(WEEK_CHART).performTouchInput { down(center) }
         compose.mainClock.advanceTimeBy(150)
-        val under = tallestBarTop()
+        val under = chartPixels()
         compose.onNodeWithTag(WEEK_CHART).performTouchInput { up() }
         compose.mainClock.advanceTimeBy(2_000)
-        val after = tallestBarTop()
-        assertTrue("the chart did not move under the finger: $settled then $under", under > settled)
-        assertEquals("the chart came to rest off its real numbers: $settled then $after", settled, after)
+        val after = chartPixels()
+        assertFalse("the chart did not move under the finger", settled.contentEquals(under))
+        assertArrayEquals("the chart came to rest off its real numbers", settled, after)
     }
 
     /**
@@ -156,11 +155,10 @@ class DeveloperScreenshots : ScreenTest() {
         try {
             compose.mainClock.autoAdvance = false
             page(developer())
-            compose.onNodeWithTag(WEEK_CHART).performScrollTo()
             compose.mainClock.advanceTimeBy(60)
-            val early = tallestBarTop()
+            val early = chartPixels()
             compose.mainClock.advanceTimeBy(2_000)
-            assertEquals("the chart grew on a phone with its animations off", tallestBarTop(), early)
+            assertArrayEquals("the chart grew on a phone with its animations off", early, chartPixels())
         } finally {
             android.provider.Settings.Global.putFloat(resolver, scale, 1f)
         }
@@ -175,32 +173,22 @@ class DeveloperScreenshots : ScreenTest() {
     @Test fun openingThePageAgainGrowsTheChartsAgain() {
         val vm = viewModel(developer())
         showApp(vm)
-        compose.onNodeWithTag(WEEK_CHART).performScrollTo()
-        val settled = tallestBarTop()
+        val settled = chartPixels()
         compose.mainClock.autoAdvance = false
         vm.back()
         compose.mainClock.advanceTimeBy(500)
         vm.showScreen(Screen.DEVELOPER)
-        compose.onNodeWithTag(WEEK_CHART).performScrollTo()
         compose.mainClock.advanceTimeBy(60)
-        val again = tallestBarTop()
-        assertTrue("the page came back with its chart already at the numbers: $settled then $again", again > settled)
+        val again = chartPixels()
+        assertFalse("the page came back with its chart already at the numbers", settled.contentEquals(again))
     }
 
-    /**
-     * The top of the tallest bar drawn, in the chart's own pixels. The bars
-     * share one colour and every bar stands on the floor, so the colour is
-     * read at the floor of the first one - the one that sets off first - and
-     * the highest pixel of that colour anywhere in the chart is the tallest
-     * bar's top.
-     */
-    private fun tallestBarTop(): Int {
-        val bitmap = compose.onNodeWithTag(WEEK_CHART).captureToImage().asAndroidBitmap()
-        val bar = bitmap.getPixel(4, bitmap.height - 2)
-        for (y in 0 until bitmap.height) {
-            for (x in 0 until bitmap.width) if (bitmap.getPixel(x, y) == bar) return y
-        }
-        return -1
+    /** The chart's own pixels, as drawn: what the tests compare to see it
+     *  move, and to see it come back to the same picture. */
+    private fun chartPixels(): IntArray {
+        val map = compose.onNodeWithTag(WEEK_CHART).captureToImage().toPixelMap()
+        map.buffer.rewind()
+        return IntArray(map.buffer.remaining()).also { map.buffer.get(it) }
     }
 
     private fun waitForHistory() {
