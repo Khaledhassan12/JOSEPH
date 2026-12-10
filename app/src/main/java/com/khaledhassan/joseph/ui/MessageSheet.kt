@@ -23,9 +23,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.khaledhassan.joseph.R
+
+/** The sheet itself: for the tests that must find it - or find it absent
+ *  while the app is locked. */
+internal const val MESSAGE_SHEET = "message-sheet"
 
 /**
  * A message from the developer, open in the app: its words in the language the
@@ -66,6 +71,7 @@ internal fun MessageSheet(state: UiState, vm: MainViewModel) {
             Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
+                .testTag(MESSAGE_SHEET)
                 .verticalScroll(rememberScrollState())
                 .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
         ) {

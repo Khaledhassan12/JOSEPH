@@ -56,6 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.applock.AppLockSheet
+import com.khaledhassan.joseph.applock.LocalAppLocked
 import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.language.Language
@@ -140,11 +141,18 @@ fun SettingsScreen(
     }
 
 
+    // A sheet is a window of its own, above the app's: one opened while the
+    // lock is up would paint over the lock instead of under it
+    // (LocalAppLocked). The dialogs below it are only ever opened by a tap on
+    // this screen, and the lock takes the taps, so they need no gate of their
+    // own.
+    val locked = LocalAppLocked.current
+
     // Check Updates' sheet, over Settings: the row opens it, and so does a
     // new version's notification (DeepLink.Kind.UPDATE).
-    if (state.update.sheet) UpdateSheet(state, vm)
+    if (state.update.sheet && !locked) UpdateSheet(state, vm)
 
-    if (lockSheet) {
+    if (lockSheet && !locked) {
         AppLockSheet(
             onLocked = { method ->
                 lockSheet = false

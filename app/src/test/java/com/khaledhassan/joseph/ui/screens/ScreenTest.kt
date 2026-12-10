@@ -32,6 +32,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
+import com.khaledhassan.joseph.applock.LocalAppLocked
 import com.khaledhassan.joseph.ui.AnswerUi
 import com.khaledhassan.joseph.ui.AppScaffold
 import com.khaledhassan.joseph.ui.LocalNow
@@ -231,6 +232,10 @@ abstract class ScreenTest {
         fontScale: Float = 1f,
         look: LookChoice? = LookChoice(),
         settle: Boolean = true,
+        /** Whether the app lock is over the screen. Anything that opens a
+         *  window of its own asks it (LocalAppLocked), so a test of the lock
+         *  draws the app behind it and finds no sheet. */
+        locked: Boolean = false,
         content: @Composable () -> Unit,
     ) {
         forgetAppIcons()
@@ -263,6 +268,7 @@ abstract class ScreenTest {
             CompositionLocalProvider(
                 LocalNow provides { Fixtures.NOW },
                 LocalDensity provides Density(density.density, fontScale),
+                LocalAppLocked provides locked,
             ) {
                 JemRecTheme(pinned(chosen)) {
                     CompositionLocalProvider(LocalLookChoice provides chosen) {

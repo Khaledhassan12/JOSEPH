@@ -62,6 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.applock.LocalAppLocked
 import com.khaledhassan.joseph.calls.CallLogLookup
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.language.Strings
@@ -144,7 +145,7 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
     // A notification's button - play this call, share it, run the self-test,
     // pair again. The activity hands the link over; this acts on it once.
     val link by DeepLink.pending.collectAsStateWithLifecycle()
-    LaunchedEffect(link) { link?.let(vm::open) }
+    LinksWhileLocked(link, LocalAppLocked.current, vm::open)
 
     // The recorder coming back is the other change that happens out of sight:
     // the keep-alive revives it when Wi-Fi returns, and the header kept saying
@@ -212,6 +213,9 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AppScaffold(state: UiState, vm: MainViewModel) {
+    // Whether the lock is over the app: every window Joseph would open asks
+    // (LocalAppLocked), because one opened now would paint over the lock.
+    val locked = LocalAppLocked.current
     // The call log and the contacts, asked for from four places - the
     // Recordings tab's offer, the Calls tab, Settings and Whose calls -
     // through one request, registered here above them all: the answer is
@@ -306,10 +310,12 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
                 }
             },
         ) { padding ->
-            // Share's sheet, over whichever tab asked for it.
-            if (ready) ShareSheets(state, vm)
+            // Share's sheet, over whichever tab asked for it. Not while the
+            // app is locked: a sheet is a window of its own and would paint
+            // over the lock (LocalAppLocked).
+            if (ready && !locked) ShareSheets(state, vm)
             // The merge's sheet, over the list that asked for it.
-            if (ready) MergeSheets(state, vm)
+            if (ready && !locked) MergeSheets(state, vm)
             // Settings keeps its place while a screen opened from it is up -
             // Recently deleted included, which is drawn by a different branch
             // below, so this lives above them all - and Back lands where the tap
@@ -475,8 +481,10 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
             }
         }
         // A message from the developer, over whatever screen the app was on:
-        // the notice's tap brought it here (DeepLink.Kind.MESSAGE).
-        if (state.message != null) MessageSheet(state, vm)
+        // the notice's tap brought it here (DeepLink.Kind.MESSAGE). Kept, not
+        // drawn, while the app is locked: the link stays pending and the sheet
+        // comes up over the page the user lands on once it opens.
+        if (state.message != null && !locked) MessageSheet(state, vm)
         // Over everything, while a recording plays at the earpiece held to
         // the ear (EarCover).
         if (state.earCovered) EarCover()
@@ -571,3 +579,18 @@ internal fun HomeHeader(state: UiState, vm: MainViewModel, answering: Boolean, p
 @ReadOnlyComposable
 internal fun oneLineAutoSize(min: Dp, max: TextUnit): TextAutoSize =
     with(LocalDensity.current) { TextAutoSize.StepBased(minFontSize = min.toSp(), maxFontSize = max) }
+
+/**
+ * A notification's link acted on once, and only on an open Joseph.
+ *
+ * While the lock is up nothing a link asks for happens: no sheet, no screen
+ * changed, no folder picker, no recording played, no setting written - the
+ * whole of MainViewModel.open waits. The link is left where it is, so the
+ * moment the phone says yes this runs it, over the page the user lands on.
+ */
+@Composable
+internal fun LinksWhileLocked(link: DeepLink.Link?, locked: Boolean, open: (DeepLink.Link) -> Unit) {
+    LaunchedEffect(link, locked) {
+        if (!locked) link?.let(open)
+    }
+}

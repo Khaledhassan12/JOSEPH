@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -128,7 +129,12 @@ internal fun LockGate(content: @Composable () -> Unit) {
     DisposableEffect(Unit) { onDispose { prompt?.cancel() } }
 
     Box(Modifier.fillMaxSize()) {
-        content()
+        // Everything Joseph draws is told whether the lock is over it: a sheet
+        // is a window of its own and would paint over the lock rather than
+        // under it (LocalAppLocked).
+        CompositionLocalProvider(LocalAppLocked provides (!unlocked && offer != null)) {
+            content()
+        }
         if (!unlocked && offer != null) {
             LockScreen(
                 offer = offer,
