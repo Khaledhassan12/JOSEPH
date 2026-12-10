@@ -1,0 +1,1 @@
+Joseph can tell you something now without a new version being installed: a short message that arrives by itself, in your language, and opens in the app. A message can carry a picture, it appears once and comes back only when it changes, and nothing about you or your phone is sent.
