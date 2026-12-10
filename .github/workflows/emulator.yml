@@ -196,7 +196,15 @@ jobs:
             echo "no change that can move the notice: no pictures this time"
             exit 0
           fi
+          # The checks' own emulators are shut down a step ago, and their
+          # ports are not free the instant they go: a boot that starts on one
+          # of them exits at once. Waited for, not raced - and the boot log
+          # kept with the run, since a phone that would not boot says why
+          # there and nowhere else.
+          adb devices | tail -n +2 | grep -v '^$' && sleep 15 || sleep 2
           python3 tools/emulator_checks.py --stills --avds jemrec-api34
+          mkdir -p app/build/emulator-checks
+          cp /tmp/jemrec-checks-*.log app/build/emulator-checks/ 2>/dev/null || true
 
       - name: Upload the run
         if: always()
