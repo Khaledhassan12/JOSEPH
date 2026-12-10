@@ -216,7 +216,7 @@ class DeveloperScreenshots : ScreenTest() {
         page(developer())
         val rest = portraitPixels()
         compose.mainClock.autoAdvance = false
-        compose.onNodeWithTag(DEVELOPER_PORTRAIT).performTouchInput { click(center) }
+        compose.onNodeWithTag(DEVELOPER_PORTRAIT).performTouchInput { down(center); up() }
         compose.mainClock.advanceTimeBy(700)
         assertFalse("the portrait did not turn under the finger", rest.contentEquals(portraitPixels()))
     }
