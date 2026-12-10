@@ -16,7 +16,7 @@ import org.junit.Test
  */
 class LaunchEnvironmentTest {
 
-    private val launcher = Repo.code(Repo.text("app/src/main/java/com/jemcik/jemrec/recorder/DaemonLauncher.kt"), kotlin = true)
+    private val launcher = Repo.code(Repo.text("app/src/main/java/com/khaledhassan/joseph/recorder/DaemonLauncher.kt"), kotlin = true)
     private val recorder = Repo.recorder
 
     /** The app's launch line: from the exec holding app_process to its end,

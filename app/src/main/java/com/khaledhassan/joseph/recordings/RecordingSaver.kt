@@ -1392,7 +1392,7 @@ object RecordingSaver {
         // 1.16.1, a file being written held no group of parts (CallParts) -
         // only a reconcile in the seconds between a call's end and the
         // file's close could meet that (a call up waits it out, above).
-        val listed = listing?.names
+        val listed = listing?.held
         // A save cut short whose recorder copy is gone - killed after the
         // delete, before the journal was told - is put right here, as no
         // save of that file will come (SaveJournal). Only when the recorder

@@ -542,8 +542,8 @@ class CallHistoryTest {
     /** The tab and the debug build's check read in that order. */
     @Test fun theTabReadsTheRecorderAndTheLedgerBeforeTheRecordings() {
         for (path in listOf(
-            "app/src/main/java/com/jemcik/jemrec/ui/Reading.kt",
-            "app/src/debug/java/com/jemcik/jemrec/diag/ops/CallStatusOp.kt",
+            "app/src/main/java/com/khaledhassan/joseph/ui/Reading.kt",
+            "app/src/debug/java/com/khaledhassan/joseph/diag/ops/CallStatusOp.kt",
         )) {
             val code = com.khaledhassan.joseph.contract.Repo.text(path)
             val before = code.indexOf("CallHistory.before(")
@@ -563,10 +563,10 @@ class CallHistoryTest {
             assertTrue("$start in $path", at >= 0)
             return code.substring(at, code.indexOf("\n    }\n", at))
         }
-        val history = "app/src/main/java/com/jemcik/jemrec/calls/CallHistory.kt"
+        val history = "app/src/main/java/com/khaledhassan/joseph/calls/CallHistory.kt"
         assertTrue(body(history, "suspend fun before(").contains("CallLogLookup.granted("))
         assertTrue("load asks again", "granted(" !in body(history, "suspend fun load("))
-        val reading = body("app/src/main/java/com/jemcik/jemrec/ui/Reading.kt", "suspend fun now()")
+        val reading = body("app/src/main/java/com/khaledhassan/joseph/ui/Reading.kt", "suspend fun now()")
         assertTrue("the reading asks again", "CallLogLookup.granted(" !in reading)
         assertTrue(reading.contains("before?.withLog == true"))
     }
