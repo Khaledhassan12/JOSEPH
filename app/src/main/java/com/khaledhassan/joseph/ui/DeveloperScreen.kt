@@ -1,5 +1,6 @@
 package com.khaledhassan.joseph.ui
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.spring
@@ -22,13 +23,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -62,6 +58,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.language.Strings
@@ -507,12 +504,71 @@ private fun TalkLine(minutes: List<Int>) {
 /** The stack, in the app's own terms: no library names beyond the two a person
  *  would recognise, and nothing it does not use. */
 @Composable
+/**
+ * A brand's mark, as the brand itself draws it: a vector in the brand's own
+ * colours, so it is not tinted to the theme - the mark of a thing should look
+ * like that thing on every look. GitHub's mark is one colour by design and
+ * its near black would vanish on the dark looks, so it takes the theme's ink
+ * instead, as a single-colour mark is meant to ([BrandInk]).
+ */
+@Composable
+private fun BrandMark(@DrawableRes mark: Int, size: Dp = 24.dp) {
+    Image(
+        painter = painterResource(mark),
+        contentDescription = null,
+        modifier = Modifier.size(size),
+    )
+}
+
+/** A single-colour mark, in the theme's ink, so it reads on every look. */
+@Composable
+private fun BrandInk(@DrawableRes mark: Int) {
+    Icon(
+        painter = painterResource(mark),
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.size(24.dp),
+    )
+}
+
+/** Two marks on one row's leading edge: Kotlin, and the Compose it draws in. */
+@Composable
+private fun BrandPair(@DrawableRes first: Int, @DrawableRes second: Int) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BrandMark(first, 22.dp)
+        BrandMark(second, 22.dp)
+    }
+}
+
 private fun BuiltWith() {
     SettingsGroup(stringResource(R.string.developer_built)) {
-        row { SettingsRow(title = stringResource(R.string.developer_built_language), icon = Icons.Filled.Star) }
-        row { SettingsRow(title = stringResource(R.string.developer_built_design), icon = Icons.Filled.Face) }
-        row { SettingsRow(title = stringResource(R.string.developer_built_capture), icon = Icons.Filled.Build) }
-        row { SettingsRow(title = stringResource(R.string.developer_built_offline), icon = Icons.Filled.Info) }
+        row {
+            SettingsRow(
+                title = stringResource(R.string.developer_built_language),
+                leading = { BrandPair(R.drawable.brand_kotlin, R.drawable.brand_compose) },
+            )
+        }
+        row {
+            SettingsRow(
+                title = stringResource(R.string.developer_built_design),
+                leading = { BrandMark(R.drawable.brand_material) },
+            )
+        }
+        row {
+            SettingsRow(
+                title = stringResource(R.string.developer_built_capture),
+                icon = SettingsIcons.Mic,
+            )
+        }
+        row {
+            SettingsRow(
+                title = stringResource(R.string.developer_built_offline),
+                icon = SettingsIcons.CloudOff,
+            )
+        }
     }
 }
 
@@ -524,7 +580,7 @@ private fun FindHim(onOpen: (String) -> Unit) {
             SettingsRow(
                 title = "GitHub",
                 summary = stringResource(R.string.developer_github_what),
-                icon = Icons.Filled.Share,
+                leading = { BrandInk(R.drawable.brand_github) },
                 onClick = { onOpen(GITHUB) },
             )
         }
@@ -532,7 +588,7 @@ private fun FindHim(onOpen: (String) -> Unit) {
             SettingsRow(
                 title = "YouTube",
                 summary = stringResource(R.string.developer_youtube_what),
-                icon = Icons.Filled.PlayArrow,
+                leading = { BrandMark(R.drawable.brand_youtube) },
                 onClick = { onOpen(YOUTUBE) },
             )
         }
@@ -540,7 +596,7 @@ private fun FindHim(onOpen: (String) -> Unit) {
             SettingsRow(
                 title = "Facebook",
                 summary = stringResource(R.string.developer_facebook_what),
-                icon = Icons.Filled.ThumbUp,
+                leading = { BrandMark(R.drawable.brand_facebook) },
                 onClick = { onOpen(FACEBOOK) },
             )
         }
