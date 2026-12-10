@@ -345,13 +345,13 @@ final class Wire {
 
     /** COMMAND_ALLOW_LISTENER's answer: whether Android lists the app's
      *  listener as allowed, read back after the grant. */
+    static String listener(boolean allowed) {
+        return "LISTENER " + (allowed ? "ok" : "failed");
+    }
+
     /** The standing notice's answer: whether the recorder's own start exited 0. */
     static String notice(boolean started) {
         return "NOTICE " + (started ? "ok" : "failed");
-    }
-
-    static String listener(boolean allowed) {
-        return "LISTENER " + (allowed ? "ok" : "failed");
     }
 
     /** COMMAND_KEEP_PAIRED's answer: whether the timeout reads as asked. */
