@@ -360,8 +360,11 @@ class MainViewModel @JvmOverloads constructor(
                 DeepLink.Kind.HOME -> _state.update { it.revealed() }
                 // A message's notice: the message itself, in the sheet over
                 // whatever the app was showing - the copy the last look kept,
-                // so it opens with no network at all - and the app revealed,
-                // as any notification's tap is.
+                // so it opens with no network at all. The screen is left
+                // alone on purpose (Khaled, 2026-12-10): the sheet comes up
+                // over the page the person is on, Home or any other, and
+                // nothing moves them off it - so no revealed() here, which
+                // would take them to Home.
                 DeepLink.Kind.MESSAGE -> {
                     val wanted = link.name
                     val found = wanted?.let { slug ->
@@ -369,7 +372,7 @@ class MainViewModel @JvmOverloads constructor(
                             .firstOrNull { it.slug == slug }
                     }
                     _state.update {
-                        it.revealed().copy(
+                        it.copy(
                             message = found?.let { announcement ->
                                 val arabic = Strings.isArabic()
                                 MessageUi(

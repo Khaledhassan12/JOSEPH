@@ -24,9 +24,12 @@ import java.io.File
  * app/src/test/screenshots: its words in English, the same in Arabic, the dark
  * look, and a message that came with a picture.
  *
- * The sheet is a window of its own over the screen the app was on, so these are
- * taken with snapWithDialog, as Check for updates' sheet is: the sheet is the
- * screen here, and Settings behind it only shows at its edges.
+ * The sheet is a window of its own over the screen the app is on, whatever that
+ * is: MainScreen draws it once, above the screen under it (MainScreen, the end),
+ * so the notice's tap brings it up over Home as readily as over Settings, and
+ * never moves the user anywhere. These are taken with snapWithDialog, as Check
+ * for updates' sheet is: the sheet is the picture, the screen behind it at its
+ * edges.
  *
  * The words are the ones the last look kept (AnnouncementCheck), already picked
  * out of the message's two languages, so what is drawn here is the sheet and
@@ -52,20 +55,32 @@ class MessageScreenshots : ScreenTest() {
         )
     }
 
-    /** The sheet open over Settings, as the app draws it: [message] is what the
-     *  app knows when the notice's tap brings it up. */
-    private fun sheet(message: MessageUi, look: LookChoice = LookChoice()) {
+    /** The sheet open over [screen] - Home unless a test says otherwise - as
+     *  the app draws it: [message] is what the app knows when the notice's tap
+     *  brings it up. */
+    private fun sheet(
+        message: MessageUi,
+        look: LookChoice = LookChoice(),
+        screen: Screen = Screen.HOME,
+    ) {
         val state: UiState = Fixtures.ready().copy(
-            screen = Screen.SETTINGS,
+            screen = screen,
             message = message,
         )
         show(1f, look) { AppScaffold(state, viewModel(state)) }
         compose.waitForIdle()
     }
 
-    @Test fun aMessageIsShown() {
+    @Test fun aMessageOverHome() {
         sheet(ENGLISH)
         snapWithDialog("message")
+    }
+
+    /** Not Settings' sheet and not Home's: the tap brings it up over whatever
+     *  page is open, and the page stays where it was. */
+    @Test fun aMessageOverAnotherPage() {
+        sheet(ENGLISH, screen = Screen.ANSWERING_MACHINE)
+        snapWithDialog("message-over-another-page")
     }
 
     @Config(qualifiers = "ar-rEG-w360dp-h800dp-hdpi")
@@ -82,7 +97,7 @@ class MessageScreenshots : ScreenTest() {
     /** The picture that came with it, drawn at the size it was meant to be
      *  seen: the file the last look kept, decoded here as the sheet does. */
     @Test fun aMessageWithItsPicture() {
-        sheet(ENGLISH.copy(imagePath = picture()))
+        sheet(ENGLISH.copy(imagePath = picture()), screen = Screen.ANSWERING_MACHINE)
         snapWithDialog("message-picture")
     }
 
