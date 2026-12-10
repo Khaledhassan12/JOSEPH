@@ -1,6 +1,6 @@
 package com.khaledhassan.joseph.applock
 
-import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
  * Whether Joseph is locked right now: true from the moment the lock is seen
@@ -17,5 +17,9 @@ import androidx.compose.runtime.compositionLocalOf
  *
  * False by default: a screen drawn without the gate - a preview, or a test
  * that is not about the lock - is an open Joseph, as it always was.
+ *
+ * STATIC, AND WHY. The value turns twice in a session, locked and unlocked,
+ * and when it turns the whole tree behind the lock is drawn again anyway -
+ * there is nothing to be saved by having each reader watch it on its own.
  */
-val LocalAppLocked = compositionLocalOf { false }
+val LocalAppLocked = staticCompositionLocalOf { false }
