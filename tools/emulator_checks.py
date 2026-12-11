@@ -4351,11 +4351,35 @@ def raise_to_listen():
         # pause held it and the moment the session said it played - its
         # first word's update time, not the media key's, whose `input`
         # command took up to half a second to start (2026-11-18).
-        sh("input keyevent KEYCODE_MEDIA_PAUSE")
-        wait_for(lambda: session_is("PAUSED"), 10, "the media key to pause it")
-        time.sleep(1)
-        paused = session_read()
+        def pause_it():
+            sh("input keyevent KEYCODE_MEDIA_PAUSE")
+            wait_for(lambda: session_is("PAUSED"), 10, "the media key to pause it")
+            time.sleep(1)
+            return session_read()
+
+        paused = pause_it()
         held = paused["position"]
+        # A recording at its end is no measurement of a pause: reopened
+        # there, the player ends and rewinds to 0, and the play after it
+        # starts from the beginning - read as the position going back the
+        # whole file (31,798 and 31,160 ms on the 12 AVD, 30,732 on the 14,
+        # its pause 350 ms from the end of a 30,732 ms recording, 2026-12-11).
+        if held > seconds * 1000 - 3_000:
+            sh(f"am force-stop {PKG}")
+            sh(f"am start -n {PKG}/.MainActivity")
+            wait_for(lambda: play_row(STRANGER_OUT, name, seconds), 40, "the recording playing from the top")
+            wait_for(lambda: session_is("PLAYING"), 15, "the recording playing from the top")
+            wait_for(lambda: on_screen("Playing through the loudspeaker - tap for the earpiece"), 15,
+                     "the player's earpiece button on screen")
+            assert tap("Playing through the loudspeaker - tap for the earpiece"), \
+                "the player's earpiece button could not be tapped"
+            wait_for(lambda: ("started", "USAGE_VOICE_COMMUNICATION") in players(uid), 10,
+                     "the button to move it to the earpiece")
+            paused = pause_it()
+            held = paused["position"]
+            assert held <= seconds * 1000 - 3_000, (
+                f"paused at {held} ms of a {seconds * 1000:.0f} ms recording, too near its end to measure a move")
+
         tap_until("Playing through the earpiece - tap for the loudspeaker",
                   "Playing through the loudspeaker - tap for the earpiece", 15, "the button, paused")
         # Opened again where the pause held it: both the clock's place, so
@@ -4368,7 +4392,7 @@ def raise_to_listen():
         time.sleep(4)
         later = session_read()
         skipped_paused = (aim_paused, (later["position"] - held) - (later["now"] - went_on["updated"]))
-        assert_went_on(skipped_paused, "paused and moved")
+        assert_went_on(skipped_paused, f"paused and moved, held at {held} ms of {seconds * 1000:.0f} ms")
         # Every move opens a new audio track - at the ear, as voice-call
         # audio - and none ran short in all of them (review, 2026-11-18).
         no_underrun("moved between the loudspeaker and the earpiece")
@@ -4402,7 +4426,8 @@ def raise_to_listen():
     return (f"{fresh}; raised: voice-call audio, aimed {skipped[0]:+.0f} ms, {skipped[1]:.0f} ms ahead of the clock"
             f"{silent}, screen covered, mode NORMAL, lock held; "
             f"lowered: the loudspeaker, aimed {skipped_down[0]:+.0f} ms, {skipped_down[1]:.0f} ms{silent_down}, playing on; "
-            f"paused, moved and played: aimed {skipped_paused[0]:+.0f} ms, {skipped_paused[1]:.0f} ms; "
+            f"paused at {held} ms of {seconds * 1000:.0f} ms, moved and played: "
+            f"aimed {skipped_paused[0]:+.0f} ms, {skipped_paused[1]:.0f} ms; "
             "raised under a call: the earpiece while held back, playing on there; "
             "the button moves it; Earpiece in Settings opens it there")
 
