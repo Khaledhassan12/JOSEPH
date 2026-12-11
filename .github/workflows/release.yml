@@ -209,7 +209,7 @@ jobs:
           # running on the weekly and by-hand full runs, where their own
           # emulator faults cost nobody a release (2026-12-11).
           if ! gh workflow run emulator.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG" -f full_run=true \
-               -f 'avds=["jemrec-api31-0.14","jemrec-api34","jemrec-api35"]'; then
+               -f 'avds=["jemrec-api31-0.14:android-31","jemrec-api34:android-34","jemrec-api35:android-35"]'; then
             echo "::error::the full emulator run on $SHA could not be asked for, so nothing proves this release: not released."
             exit 1
           fi

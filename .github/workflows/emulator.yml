@@ -148,7 +148,9 @@ jobs:
           # The input is a JSON array of AVD names; the script takes a comma
           # list. Anything that is not an array is passed through as it came.
           if [ -n "$ASKED_AVDS" ]; then
-            ASKED_AVDS=$(printf '%s' "$ASKED_AVDS" | jq -r 'if type == "array" then join(",") else . end' 2>/dev/null || printf '%s' "$ASKED_AVDS")
+            # A name:image pair is the full job's form; the script wants the
+            # name alone.
+            ASKED_AVDS=$(printf '%s' "$ASKED_AVDS" | jq -r 'if type == "array" then map(split(":")[0]) | join(",") else . end' 2>/dev/null || printf '%s' "$ASKED_AVDS")
           fi
           if [ -n "$ONLY" ]; then
             echo "the checks asked for: $ONLY"
