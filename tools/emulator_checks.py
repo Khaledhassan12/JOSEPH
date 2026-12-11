@@ -7720,8 +7720,16 @@ def usb_default_lock():
         # row did (2026-12-09, 2026-12-11: eleven recording checks lost, no line
         # saying why). Named here, at the tap, where it happens.
         now_on = switch_state()[0]
-        assert now_on == was_on, (f"the tap for the USB default turned the record switch "
-                                  f"{said_switch(was_on)} -> {said_switch(now_on)}")
+        # A read that fails is no evidence either way: the tap's own change of
+        # the USB default restarts adbd, and a su over an adbd coming back is a
+        # read with nothing to say (the 15 AVD, 2026-12-11: "on -> unread").
+        # Printed, not taken for a change; the check's own switch facts name
+        # the change if there was one.
+        if now_on is None:
+            print("     (the record switch could not be read after the tap)")
+        else:
+            assert now_on == was_on, (f"the tap for the USB default turned the record switch "
+                                      f"{said_switch(was_on)} -> {said_switch(now_on)}")
         wait_for(lambda: daemon_pid() not in (None, before) and recorder_answers(), 40,
                  "the recorder back after the tap", step=1)
         took = time.monotonic() - tapped
