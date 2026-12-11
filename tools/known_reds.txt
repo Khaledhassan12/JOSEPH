@@ -22,11 +22,6 @@ side_capture | jemrec-api35 | the same as api34: the app's own 1 s release budge
 # --- the tool's own, or not yet judged -----------------------------------
 caller_id | jemrec-api34 | the tool's race: its change to the call-log row lands after the app has saved
 caller_id | jemrec-api36 | the tool's race: its change to the call-log row lands after the app has saved
-raise_to_listen | jemrec-api31-0.14 | the button step tapped a recording that had already ended: the check fixed 2026-12-11, cleared when proven
-raise_to_listen | jemrec-api34 | the button step tapped a recording that had already ended: the check fixed 2026-12-11, cleared when proven
-raise_to_listen | jemrec-api35 | the button step tapped a recording that had already ended: the check fixed 2026-12-11, cleared when proven
-raise_to_listen | jemrec-api36 | the button step tapped a recording that had already ended: the check fixed 2026-12-11, cleared when proven
-raise_to_listen | jemrec-api37.2 | the button step tapped a recording that had already ended: the check fixed 2026-12-11, cleared when proven
 usb_default_lock | jemrec-api34 | "the recording to be saved" failed after the record switch was found off: the tool's own, cause not yet named
 background_playback | jemrec-api34 | the audio track ran short as it played with the screen off and a call holding it: not judged yet
 background_playback | jemrec-api36 | the audio track ran short as it played with the screen off and a call holding it: not judged yet
