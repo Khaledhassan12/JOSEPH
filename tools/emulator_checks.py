@@ -11097,7 +11097,7 @@ CORE = ("ringing", "unanswered", "incoming", "self_test", "answering", "opus_val
         "process_death", "usb_debugging", "recently_deleted")
 
 TAGS = {
-    "call": ("ringing", "ringing_gap", "unanswered", "incoming", "after_call_status", "rules", "succession", "caller_id",
+    "call": ("ringing", "ringing_gap", "unanswered", "incoming", "after_call_status", "after_call_app_open", "rules", "succession", "caller_id",
              "number_names", "self_test", "quality", "mono_capture", "side_capture", "app_call", "mode_switch",
              "app_call_in_front", "app_call_ringing", "app_call_not_listed", "stopped_early", "early_end", "doze",
              "audio_server_restart", "stall_told", "power_cut", "framework_restart_reads", "framework_restart_message"),
