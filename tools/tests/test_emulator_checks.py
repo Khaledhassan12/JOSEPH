@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import types
 import unittest
 import unittest.mock
 
@@ -3063,6 +3064,78 @@ class TheChipsRow(unittest.TestCase):
         self.assertEqual([], commands)
         self.assertEqual(["Favourites"], taps)
 
+
+
+
+class TheReleaseGate(unittest.TestCase):
+    """judge_full_run: what a release refuses on. A failure blocks unless it is
+    named in the written list for that AVD or is not a verdict at all - beside
+    a recorded emulator fault, or never run because the AVD could not be booted
+    afresh. The three lists are printed every run."""
+
+    def gate(self, results, failed, known=""):
+        folder = tempfile.mkdtemp(prefix="jemrec-known-")
+        path = os.path.join(folder, "known_reds.txt")
+        with open(path, "w") as out:
+            out.write(known)
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            blocking = ec.judge_full_run("jemrec-api34", results, failed, path)
+        return blocking, said.getvalue()
+
+    def test_a_check_left_unrun_by_a_failed_boot_is_inconclusive_not_a_red(self):
+        # The 15 image, 2026-12-11: 25 of 86 passed, then the AVD could not be
+        # booted afresh and every check after it was "not run". That is the
+        # emulator's, and a gate that called it a red refused on nothing.
+        unrun = [dict(status="FAIL", fault=None, seconds=0.0, message="not run: no boot", ran=False)]
+        failed = [dict(status="FAIL", fault=None, seconds=2.0, message="boom", ran=True)]
+        results = [("never_ran", unrun), ("really_failed", failed)]
+        blocking, said = self.gate(results, ["never_ran", "really_failed"])
+        self.assertEqual(blocking, ["really_failed"])
+        self.assertIn("never_ran: it never ran", said)
+        self.assertIn("inconclusive", said)
+
+    def test_a_check_that_ran_and_then_could_not_be_booted_after_is_its_own(self):
+        # A pass and then a failed boot: the check itself left a call up or
+        # crashed, and that verdict is kept (own_verdicts), so it blocks.
+        tries = [dict(status="PASS", fault=None, seconds=9.0, message=""),
+                 dict(status="FAIL", fault=None, seconds=0.0, message="no boot", ran=False)]
+        blocking, _ = self.gate([("left_up", tries)], ["left_up"])
+        self.assertEqual(blocking, ["left_up"])
+
+    def test_a_known_red_is_printed_and_does_not_block(self):
+        failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
+        blocking, said = self.gate([("both_ears", failed)], ["both_ears"],
+                                   "both_ears | jemrec-api34 | the quarter second has gone by\n")
+        self.assertEqual(blocking, [])
+        self.assertIn("known reds for jemrec-api34", said)
+        self.assertIn("both_ears: the quarter second has gone by", said)
+
+    def test_a_red_that_is_not_in_the_list_blocks(self):
+        failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
+        blocking, said = self.gate([("both_ears", failed)], ["both_ears"],
+                                   "both_ears | jemrec-api35 | another image's\n")
+        self.assertEqual(blocking, ["both_ears"])
+        self.assertIn("blocking on jemrec-api34: 1", said)
+
+    def test_a_known_red_that_passed_says_to_drop_it(self):
+        blocking, said = self.gate([("both_ears", [dict(status="PASS", fault=None, seconds=1.0, message="",
+                                                        ran=True)])], [],
+                                   "both_ears | jemrec-api34 | the quarter second has gone by\n")
+        self.assertEqual(blocking, [])
+        self.assertIn("cleared this run, drop it from the file: both_ears", said)
+
+
+class TheChildRuns(unittest.TestCase):
+    def test_the_known_list_goes_to_the_child_that_runs_the_checks(self):
+        # Each AVD under --avds runs in a process of its own: a list kept in
+        # the parent judged nothing (2026-12-11).
+        args = types.SimpleNamespace(no_retry=False, with_quarantined=False, known_reds="tools/known_reds.txt")
+        self.assertEqual(ec.child_flags(args), ["--known-reds", "tools/known_reds.txt"])
+
+    def test_without_a_list_the_flags_are_the_run_s_own(self):
+        args = types.SimpleNamespace(no_retry=True, with_quarantined=True, known_reds=None)
+        self.assertEqual(ec.child_flags(args), ["--no-retry", "--with-quarantined"])
 
 
 if __name__ == "__main__":

@@ -11694,6 +11694,7 @@ NOT_ENV = {
     "summary": "what a run prints at its end: its verdicts are verdicts'",
     "check_avds": "the AVDs booted, two at a time: its boots are boot's",
     "check_here": "the checks run on an emulator: what they run inside is ENV_ROOTS'",
+    "child_flags": "the arguments a --avds child run is given: which checks it runs, not how",
     "pass_rows": "the kept verdicts, read",
     "keep_verdicts": "the kept verdicts, written",
     "keep_run_record": "every AVD's own record, written (keep_the_summary joins them)",
@@ -14205,6 +14206,18 @@ def summary(sdk, results, quarantined_run, quarantined_left):
     return bool(failed)
 
 
+def child_flags(args):
+    """The arguments a --avds child run gets beyond its own --only and --tier:
+    this run's flags, and the known list when the gate is judged there. The
+    list left behind in the parent judged nothing - each AVD runs in a process
+    of its own - so every failure blocked and no list was printed (2026-12-11:
+    the release gate passed --known-reds, the children never saw it)."""
+    flags = (["--no-retry"] if args.no_retry else []) + (["--with-quarantined"] if args.with_quarantined else [])
+    if args.known_reds:
+        flags += ["--known-reds", args.known_reds]
+    return flags
+
+
 def main():
     global serial, avd, home_serial, RUN_DIR, KEEPER, APK
     # Each line as it is printed, into a log file too: Python holds output
@@ -14247,7 +14260,7 @@ def main():
     parser.add_argument("--tier", default="full", help=argparse.SUPPRESS)  # for the history
     args = parser.parse_args()
     tier, only = args.tier, args.only
-    flags = (["--no-retry"] if args.no_retry else []) + (["--with-quarantined"] if args.with_quarantined else [])
+    flags = child_flags(args)
     if args.core or args.changed or args.files or args.full:
         every = False
         if args.core:
@@ -14369,7 +14382,9 @@ def judge_full_run(avd_name, results, failed, path):
     failure), and what is left, which blocks. [results] is the run's
     (check, tries); [failed] its FAILs."""
     known = {}
-    for line in open(path, encoding="utf-8"):
+    with open(path, encoding="utf-8") as said:
+        lines = said.read().splitlines()
+    for line in lines:
         line = line.strip()
         if not line or line.startswith("#"):
             continue
@@ -14377,8 +14392,14 @@ def judge_full_run(avd_name, results, failed, path):
         if len(parts) >= 3:
             known.setdefault(parts[1], {})[parts[0]] = parts[2]
     mine = known.get(avd_name, {})
+    # Beside a recorded emulator fault, or never run at all: a check a failed
+    # boot left unrun (BootFailed, ran False) says nothing about the app, and
+    # a run that ended that way is the emulator's, not a red (2026-12-11, the
+    # 15 image: 25 of 86 passed, then the AVD could not be booted afresh).
     faulted = {n for n, tries in results
-               if any(t.get("status") in ("EMU", "LOST") for t in tries)}
+               if any(t.get("status") in ("EMU", "LOST") for t in tries)
+               or not any(t.get("ran", True) for t in tries)}
+    tries_of = dict(results)
     said_known = [n for n in failed if n in mine]
     inconclusive = [n for n in failed if n not in mine and n in faulted]
     blocking = [n for n in failed if n not in mine and n not in faulted]
@@ -14391,7 +14412,9 @@ def judge_full_run(avd_name, results, failed, path):
     print(f"     inconclusive - failed beside a recorded emulator fault, not a pass and not a failure: "
           f"{len(inconclusive)}")
     for n in inconclusive:
-        print(f"       {n}: the emulator faulted during it")
+        never = not any(t.get("ran", True) for t in tries_of.get(n, []))
+        print(f"       {n}: " + ("it never ran: the emulator could not be booted afresh and set up" if never
+                                 else "the emulator faulted during it"))
     if avd_name not in BLOCKING_AVDS:
         # 16 and 17 run, are recorded and printed, and block nothing until
         # their own emulator faults stop: tonight the 16 image recorded 12 of
