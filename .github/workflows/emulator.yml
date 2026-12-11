@@ -209,7 +209,12 @@ jobs:
       matrix:
         # A comma list of AVDs asked for becomes one job each, so a release's
         # three blocking images run in parallel rather than one after another.
-        avds: ${{ github.event.inputs.avds != '' && fromJSON(format('["{0}"]', replace(github.event.inputs.avds, ',', '","'))) || fromJSON('["jemrec-api31-0.14:android-31","jemrec-api34:android-34,jemrec-api35:android-35","jemrec-api36:android-36,jemrec-api37.2:android-37.0"]') }}
+        # The AVDs asked for, as a JSON array of names (release.yml passes the
+        # three blocking images), become one job each: in parallel, not one
+        # after another on one runner. Read with fromJSON and nothing else - a
+        # replace() in an expression is no GitHub function, and it fails the
+        # whole workflow at dispatch time (2026-12-11).
+        avds: ${{ github.event.inputs.avds != '' && fromJSON(github.event.inputs.avds) || fromJSON('["jemrec-api31-0.14:android-31","jemrec-api34:android-34,jemrec-api35:android-35","jemrec-api36:android-36,jemrec-api37.2:android-37.0"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
