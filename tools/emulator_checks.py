@@ -1491,6 +1491,42 @@ def after_call_status():
     return "read " + said_readings(read)
 
 
+def after_call_app_open():
+    """The number a person actually sees. Nobody looks at Joseph during a
+    call: the phone is at their ear, and the only place the call's state
+    shows is the list they open once it has ended. So this measures what
+    after_call_status does not - from Joseph being opened, after the call,
+    to its row reading RECORDED.
+
+    Read with the same debug callstatus as the tab reads it, started after
+    `am start` returns, so each stamp is milliseconds from the open, and
+    the first reading is what a person sees as the list comes up. `am
+    start` returns before the screen is drawn, so the number is an upper
+    bound by that much, and the app's own sampling is 150 ms - it is a
+    number in seconds, not milliseconds.
+
+    Both ends are reported: what it read at the open, and when it read
+    RECORDED."""
+    since = int(sh("date +%s").strip()) * 1000
+    rings, answers = count(r"callwatch: ringing"), count(r"off-hook \(")
+    adb("emu", "gsm", "call", CONTACT)
+    wait_more(r"callwatch: ringing", rings, 15, f"{CONTACT} to ring")
+    time.sleep(2)
+    answer_ring(f"the call from {CONTACT}")
+    wait_more(r"off-hook \(", answers, 15, f"the call from {CONTACT} to be answered")
+    time.sleep(5)
+    sh(f"am force-stop {PKG}")  # closed, as it is in a pocket through the call
+    hang_up()
+    sh(f"am start -n {PKG}/.MainActivity")
+    read = calls_tab_readings(since, lambda: None, ms=15000)
+    fault = readings_fault(read, "RECORDED", needs_pending=False)
+    assert not fault, f"opened after the call, the row {fault}"
+    first = read[0].split()
+    last = read[-1].split()
+    return (f"opened: {first[-1]} at {first[0]} ms; RECORDED at {last[0]} ms after the open "
+            f"({said_readings(read)})")
+
+
 def calls_tab_readings(since, act, until="RECORDED", ms=15000):
     """The Calls tab's readings of the newest call begun at or after
     [since] (ms, whole seconds), while [act]() runs: the debug build's
@@ -10975,7 +11011,7 @@ def a_person_uses_the_whole_app():
     return "recorded, played, starred, Settings opened and left, closed and opened again: there, starred, playing"
 
 
-CHECKS = [ringing, ringing_gap, unanswered, incoming, after_call_status, rules, succession, caller_id, number_names, self_test,
+CHECKS = [ringing, ringing_gap, unanswered, incoming, after_call_status, after_call_app_open, rules, succession, caller_id, number_names, self_test,
           answering, greeting_hangup, greeting_hangup_by_user, call_back, message_recorder_lost, answer_rules,
           answer_during_voip, mute_after_app_call,
           answer_after_emergency, answer_takeover_ask_first, test_call_wifi, greeting_moves, app_call, mode_switch, app_call_in_front,
