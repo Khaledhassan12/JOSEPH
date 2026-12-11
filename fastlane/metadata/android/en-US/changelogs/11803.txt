@@ -1,0 +1,1 @@
+The notice comes back even when Android refuses to put it up from the background. A recorded call reads as recorded from the first moment, not "not recorded" for a second or two. The recorder comes back by itself after Android restarts itself, and records the next call. A paused recording keeps its place when you switch it to the ear.
