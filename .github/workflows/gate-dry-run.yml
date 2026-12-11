@@ -1,0 +1,128 @@
+# THE RELEASE GATE'S ASK, EXERCISED WITHOUT A RELEASE.
+#
+# release.yml's "checked" job asks for a full emulator run on the release's
+# commit and waits for that exact run. Two things there can only be proved
+# inside Actions: that the tag decide produced reaches the step that asks, and
+# that the list of runs taken before the ask is carried from that step to the
+# one that waits. This workflow runs the same two steps against a tag named by
+# hand, with no publish step and nothing tagged, and cancels the run it found
+# instead of waiting hours for a full one - so it proves the mechanics and
+# costs a runner a few seconds.
+#
+# It asks for one check (only=ringing), not a full run: the full run is the
+# release's business, and the run id this proves is picked by the same rule
+# release.yml uses.
+name: gate-dry-run
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: An existing tag to ask on, standing in for the release's tag (e.g. 1.18.2)
+        required: true
+        default: 1.18.2
+      check:
+        description: The one check to ask for, so the run found is short
+        required: true
+        default: ringing
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  # The release's decide job, in miniature: the tag comes from the ask, and
+  # the SHA is what the tag points at - the two outputs the gate's steps read.
+  mimic-decide:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.mimic.outputs.tag }}
+      sha: ${{ steps.mimic.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: mimic
+        run: |
+          TAG="${{ github.event.inputs.tag }}"
+          SHA=$(git rev-list -n1 "refs/tags/$TAG")
+          echo "tag: $TAG -> $SHA"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+  # release.yml's two gate steps, verbatim but for the check asked for and the
+  # ending: the run found is cancelled rather than waited out.
+  mimic-gate:
+    needs: mimic-decide
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    env:
+      TAG: ${{ needs.mimic-decide.outputs.tag }}
+      SHA: ${{ needs.mimic-decide.outputs.sha }}
+      CHECK: ${{ github.event.inputs.check }}
+    steps:
+      - name: The tag output reached this job
+        run: |
+          echo "TAG=$TAG SHA=$SHA CHECK=$CHECK"
+          test -n "$TAG" || { echo "::error::the tag output did not reach the gate's job"; exit 1; }
+          test -n "$SHA" || { echo "::error::the sha output did not reach the gate's job"; exit 1; }
+
+      - name: Ask for a full emulator run on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read_ok=0
+          BEFORE=""
+          for i in $(seq 1 5); do
+            if BEFORE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=workflow_dispatch&per_page=100" \
+                 --jq '[.workflow_runs[].id] | join(" ")'); then
+              read_ok=1
+              break
+            fi
+            sleep 10
+          done
+          if [ "$read_ok" -ne 1 ]; then
+            echo "::error::the dispatched emulator runs on $SHA could not be listed, so the run asked for could not be told apart from an older one"
+            exit 1
+          fi
+          echo "ASKED_BEFORE=$BEFORE" >> "$GITHUB_ENV"
+          echo "listed before the ask: [$BEFORE]"
+          if ! gh workflow run emulator.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG" -f only="$CHECK"; then
+            echo "::error::the emulator run on $SHA could not be asked for"
+            exit 1
+          fi
+          echo "asked for a run of $CHECK on $TAG ($SHA)"
+
+      - name: The run asked for, by its own id
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "ASKED_BEFORE carried into this step: [$ASKED_BEFORE]"
+          asked=""
+          waited=0
+          while [ -z "$asked" ]; do
+            if ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=workflow_dispatch&per_page=100" \
+                 --jq '.workflow_runs[].id' 2>&1); then
+              for id in $ids; do
+                case " $ASKED_BEFORE " in *" $id "*) continue ;; esac
+                asked="$id"
+                break
+              done
+            fi
+            if [ -z "$asked" ]; then
+              if [ "$waited" -ge 300 ]; then
+                echo "::error::the run asked for on $SHA never appeared"
+                exit 1
+              fi
+              sleep 15
+              waited=$((waited + 15))
+            fi
+          done
+          head=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$asked" --jq '.head_sha')
+          echo "the run asked for on $SHA is $asked (head_sha $head): https://github.com/$GITHUB_REPOSITORY/actions/runs/$asked"
+          test "$head" = "$SHA" || { echo "::error::run $asked is on $head, not on the release's $SHA"; exit 1; }
+          echo "::notice::proved: tag $TAG -> $SHA, run $asked found by its new id, head_sha matches"
+          gh run cancel "$asked" --repo "$GITHUB_REPOSITORY" || true
+          echo "cancelled $asked: this is a dry run, not the release's proof"
