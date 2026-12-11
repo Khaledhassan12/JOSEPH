@@ -157,6 +157,12 @@ class FrozenNamesTest {
             ".widget.RecordingsWidget",
             ".widget.StatsWidget",
             ".widget.StatusWidget",
+            // Not the app's own class: the manifest names androidx.startup's
+            // provider itself to take WorkManager's initializer out of it
+            // (AndroidManifest.xml, JemRecApp's WorkManager configuration).
+            // Its authority is the application id's, so the name it is
+            // declared under is the one the merged manifest keeps.
+            "androidx.startup.InitializationProvider",
         )
 
         val DEBUG_COMPONENTS = setOf(
