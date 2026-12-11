@@ -13,23 +13,9 @@
 # chased - the reason is on the both_ears lines below.
 
 # --- the app's, with the app worker --------------------------------------
-after_call_status | jemrec-api31-0.14 | a recorded call reads NOT_RECORDED for 1-3 s before PENDING, then RECORDED: the window 1.16.1 fixed, back on this build
-after_call_status | jemrec-api36 | a recorded call reads NOT_RECORDED for 1-3 s before PENDING, then RECORDED: the window 1.16.1 fixed, back on this build
-after_call_status | jemrec-api37.2 | a recorded call reads NOT_RECORDED for 1-3 s before PENDING, then RECORDED: the window 1.16.1 fixed, back on this build
-test_call_wifi | jemrec-api31-0.14 | the test call reads NOT_RECORDED before TEST_CALL: the same window as after_call_status
-test_call_wifi | jemrec-api36 | the test call reads NOT_RECORDED before TEST_CALL: the same window as after_call_status
-test_call_wifi | jemrec-api37.2 | the test call reads NOT_RECORDED before TEST_CALL: the same window as after_call_status
-framework_restart_reads | jemrec-api31-0.14 | the recorder does not start a fresh one after Android's framework restart: 1.16.1's behaviour, not there on this build
-framework_restart_reads | jemrec-api34 | the recorder does not start a fresh one after Android's framework restart: 1.16.1's behaviour, not there on this build
-framework_restart_reads | jemrec-api36 | the recorder does not start a fresh one after Android's framework restart: 1.16.1's behaviour, not there on this build
-framework_restart_reads | jemrec-api37.2 | the recorder does not start a fresh one after Android's framework restart: 1.16.1's behaviour, not there on this build
-framework_restart_message | jemrec-api31-0.14 | the recorder ends while Android's framework is down, before a fresh one starts: 1.16.1's behaviour, not there on this build
-framework_restart_message | jemrec-api34 | the recorder ends while Android's framework is down, before a fresh one starts: 1.16.1's behaviour, not there on this build
-framework_restart_message | jemrec-api36 | the recorder ends while Android's framework is down, before a fresh one starts: 1.16.1's behaviour, not there on this build
-framework_restart_message | jemrec-api37.2 | the recorder ends while Android's framework is down, before a fresh one starts: 1.16.1's behaviour, not there on this build
-both_ears | jemrec-api34 | moving a playing recording from one ear to the other re-opens 267-301 ms behind the sound (silent 409-441 ms), past the -250 ms bound. Khaled's ruling, 2026-12-11: a normal gap when switching between earpiece and speaker, not worth blocking a release over, not to be chased. The bound stays as it is, so the day it changes it shows up again.
+both_ears | jemrec-api34 | moving a playing recording from one ear to the other re-opens 267-301 ms behind the sound (silent 409-441 ms), past the -250 ms bound. Khaled's reason, 2026-12-11: by the time a person presses the earpiece button and lifts the phone to their ear, the quarter second has already gone by, so the gap lands inside the physical movement and is inaudible in practice. He calls it a nice thing, not a defect. The bound stays where it is, so the day it changes it shows up again.
 both_ears | jemrec-api35 | not the trail: it opened again -855 ms from where the sound was, ahead of the sound rather than behind it. Not covered by his ruling on the 267-327 ms switch gap; still to be judged.
-both_ears | jemrec-api36 | the same trail as api34, 267-296 ms behind the sound, past the -250 ms bound. Khaled's ruling, 2026-12-11: normal when switching between earpiece and speaker, not worth blocking a release over; the bound stays.
+both_ears | jemrec-api36 | the same trail as api34, 267-296 ms behind the sound, past the -250 ms bound. Khaled's reason, 2026-12-11: the quarter second has already gone by before the phone reaches the ear, so the gap lands inside the physical movement and is inaudible in practice; a nice thing, not a defect. The bound stays where it is.
 side_capture | jemrec-api34 | the app's own 1 s release budget runs out while a call begins (its line: "it did not let go within 1000 ms"): the capture was released, it was not held open. Known, not blocking, not asked for.
 side_capture | jemrec-api35 | the same as api34: the app's own 1 s release budget runs out while a call begins, the capture released rather than held. Known, not blocking, not asked for.
 

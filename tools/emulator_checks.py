@@ -3498,8 +3498,8 @@ def settings_drift():
 def side_capture():
     """A greeting take - a capture of the recorder's own outside a call's
     recording (its SideCapture) - ended by a call that begins during it,
-    its microphone let go before the call's capture opens, the take kept as
-    far as it got; none started during the call; and the call recorded whole
+    released inside the app's own 1 s budget before the call's capture
+    opens, the take kept as far as it got; none started during the call; and the call recorded whole
     (1.13.1). A second capture beside a call's can cost the call a side
     (CallVault, a OnePlus 12) - never seen on an emulator, so what is checked
     is the order, from the recorder's own lines, and the call's length. The
@@ -3527,7 +3527,10 @@ def side_capture():
                  10, "the take to be ended for the call")
         wait_for(lambda: re.search(r"recording: started at \d+ kbps", capture_log()), 10, "the call's capture to open")
         text = capture_log()
-        assert "did not let go" not in text, f"the take did not let go of the microphone:\n{text[-2000:]}"
+        assert "did not let go" not in text, (
+            "the take ran out the app's own 1 s release budget before the call's capture opened "
+            "(the recorder's line: \"it did not let go within 1000 ms\"); the take was released, "
+            f"not held:\n{text[-2000:]}")
         ended = text.index("recording: the greeting take ended - a call began")
         opened = re.search(r"recording: started at \d+ kbps", text)
         assert opened.start() > ended, f"the call's capture opened before the take ended:\n{text[-2000:]}"
