@@ -5,6 +5,7 @@ import android.net.Uri
 import android.provider.CallLog
 import android.util.Log
 import com.khaledhassan.joseph.capture.CaptureDaemon
+import com.khaledhassan.joseph.recorder.DaemonClient
 import com.khaledhassan.joseph.recordings.Recording
 import kotlinx.coroutines.CancellationException
 
@@ -154,11 +155,24 @@ object CallHistory {
         runCatching { CaptureDaemon.sims(context)?.let { SimNames.remember(context, it.all) } }
             .onFailure { if (it is CancellationException) throw it }
         return Before(
-            CallMatch.pendingRecorded(listing?.names.orEmpty(), listing?.open.orEmpty()),
+            pending(listing),
             CallLedger.read(context),
             withLog,
         )
     }
+
+    /**
+     * The recorder's files not saved yet, from its [listing]: every file it
+     * holds - the finished ones and the one it is still writing
+     * (Listing.held) - with the open one marked so, as [CallMatch.pendingRecorded]
+     * takes them. Its finished names alone left out the call whose recording
+     * was still being written, and the call read "Not recorded", in red,
+     * until the file closed: 1.16.1's port took names for held, and the check
+     * after_call_status read NOT_RECORDED for one to three seconds before
+     * PENDING on all five images (2026-12-11).
+     */
+    internal fun pending(listing: DaemonClient.Listing?): List<CallLedger.Recorded> =
+        CallMatch.pendingRecorded(listing?.held.orEmpty(), listing?.open.orEmpty())
 
     /** Every call the log holds, newest first, matched, with [before] read
      *  before [recordings] and [trashed] were (see [Before]). Blocking: call

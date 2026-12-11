@@ -6,6 +6,7 @@ import com.khaledhassan.joseph.calls.CallHistory.Kind
 import com.khaledhassan.joseph.calls.CallHistory.Logged
 import com.khaledhassan.joseph.calls.CallHistory.Status
 import com.khaledhassan.joseph.calls.CoverageHistory.State
+import com.khaledhassan.joseph.recorder.DaemonClient
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.RecordingStore
 import org.junit.Assert.assertEquals
@@ -573,6 +574,31 @@ class CallHistoryTest {
 
     /** The recorder's name for a call's file begun at [at] (Calls.java). */
     private fun recorderFile(at: Long) = "jemrec_rec_${at}_in.dat"
+
+    /**
+     * A recording the recorder is still writing is a call recorded and not
+     * saved yet, not one not recorded: its list holds the file it is writing
+     * and names it open (Listing.held, Listing.open). Its finished names
+     * alone left the call "Not recorded", in red, until the file closed -
+     * 1.16.1's port took names for held, and the check after_call_status read
+     * NOT_RECORDED for one to three seconds before PENDING (2026-12-11, all
+     * five images).
+     */
+    @Test fun aFileStillBeingWrittenIsACallRecordedAndNotSavedYet() {
+        val writing = recorderFile(t)
+        val pending = CallHistory.pending(DaemonClient.Listing(names = emptyList(), whole = true, open = listOf(writing)))
+        assertEquals(1, pending.size)
+        assertEquals(t, pending.single().startMillis)
+        assertTrue(pending.single().incoming)
+        assertTrue("the file is being written, so it is open", pending.single().open)
+    }
+
+    @Test fun aFinishedFileIsPendingAndNotOpen() {
+        val done = recorderFile(t)
+        val pending = CallHistory.pending(DaemonClient.Listing(names = listOf(done), whole = true))
+        assertEquals(listOf(t), pending.map { it.startMillis })
+        assertEquals(listOf(false), pending.map { it.open })
+    }
 
     /** Every way two sequences' steps can fall among each other, each
      *  sequence's own order kept. */
