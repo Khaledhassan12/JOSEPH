@@ -7648,9 +7648,30 @@ def ask_button():
         else:
             time.sleep(1)
             width, height = (int(v) for v in re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
-            frames = prompt_windows()
+            # The question's window is read from the window list, and a window
+            # that is not the app's can take the screen between the wait above
+            # and that read: on the 12 AVD the phone's own notice about its USB
+            # configuration came up 1 ms after the question's window was
+            # top-resumed, and the read found none of the question's on screen
+            # (2026-12-11, ask_button's only red on 85 of 86). So the windows
+            # are waited for, the notice is answered and waited out - it is the
+            # phone's, not the app's - and only then is their absence a red.
+            def answer_the_notice():
+                if "No data transfer" not in ui():
+                    return
+                if tap("Done"):
+                    print("     (the phone's own notice about its USB configuration answered: it is not the app's)")
+                    time.sleep(1)
+
+            frames = []
+            for _ in range(3):
+                try:
+                    frames = wait_for(lambda: prompt_windows() or None, 5, "the question's window on the screen")
+                    break
+                except TimeoutError:
+                    answer_the_notice()
             point = outside_the_dialog(frames, width, height)
-            where = f"the question's windows {frames or 'none'} on {width}x{height}"
+            where = f"the question's windows {frames or 'none'} on {width}x{height}, {front_activity()} in front"
             if point is None:
                 # No window of the app's holds a point outside the dialog (not
                 # a shape seen yet, 2026-12-09): nothing of the app's is out
