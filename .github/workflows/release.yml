@@ -150,6 +150,14 @@ jobs:
       actions: write
       contents: read
     steps:
+      # The release's own commit, for tools/green_full_run.py below: this job
+      # had no checkout, and a script that was not there would have failed as
+      # "could not tell" and quietly asked for the hour the acceptance exists
+      # to save (2026-12-11).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.decide.outputs.sha }}
+
       - name: Wait for build.yml on this commit
         env:
           GH_TOKEN: ${{ github.token }}
