@@ -14222,9 +14222,12 @@ def main():
                        help="as --changed, for the files listed in LIST, one a line - with no diff to read, so no SDK "
                             "change is seen, and a change to this script takes all its checks")
     which.add_argument("--full", action="store_true", help="every check, on all six AVDs: the weekly run")
-    which.add_argument("--known-reds", nargs="?", const="tools/known_reds.txt", default=None,
-                       help="the release gate over a full run: a failure blocks only where it is neither "
-                            "beside a recorded emulator fault on that image nor in this written list")
+    # Not in `which`: the release gate is what a full run is judged by, so the
+    # two go together (a release's full run passes both; 2026-12-11, three
+    # blocking jobs died in seconds on "not allowed with argument --full").
+    parser.add_argument("--known-reds", nargs="?", const="tools/known_reds.txt", default=None,
+                        help="the release gate over a full run: a failure blocks only where it is neither "
+                             "beside a recorded emulator fault on that image nor in this written list")
     parser.add_argument("--apk", help=f"install this instead of building {SHRUNK_APK}")
     parser.add_argument("--only", help="comma-separated checks to run, e.g. succession,caller_id")
     parser.add_argument("--wipe", action="store_true",
