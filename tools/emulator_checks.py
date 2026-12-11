@@ -4315,19 +4315,23 @@ def raise_to_listen():
         proximity(5)
         wait_for(lambda: ("started", "USAGE_MEDIA") in players(uid), 10,
                  "the loudspeaker as it is lowered after the call")
+        # The recording is about 30 s and the steps before this one take
+        # minutes, so whatever plays here is at or near its end - and a tap
+        # that moves a finished recording reopens it at 0 and leaves it idle,
+        # which is no failure of the app's: its own line at the tap was
+        # "player: opened again at 0 ms" on the 34, 35 and 31 images
+        # (2026-12-11). So it is closed, opened and started from the top here,
+        # and the button is tapped ONCE, at once: tap_until's retries played
+        # the recording out again before the move landed.
+        sh(f"am force-stop {PKG}")
         sh(f"am start -n {PKG}/.MainActivity")
-        # The recording can have run to its end and rewound while the call's
-        # steps went by, and the button then moves a player that is not
-        # playing: the app's own evidence on the 34 AVD, 2026-12-11, was
-        # "player: opened again at 0 ms" at the tap with the recording already
-        # finished, which is no failure of the app's. Playing again first.
-        if not (session_is("PLAYING") and any(state == "started" for state, _ in players(uid))):
-            wait_for(lambda: play_row(STRANGER_OUT, name, seconds), 40, "the recording playing again")
-            wait_for(lambda: session_is("PLAYING"), 15, "the recording playing again")
-            wait_for(lambda: any(state == "started" for state, _ in players(uid)), 15,
-                     "the recording's sound again")
-        tap_until("Playing through the loudspeaker - tap for the earpiece",
-                  "Playing through the earpiece - tap for the loudspeaker", 15, "the player's earpiece button")
+        wait_for(lambda: play_row(STRANGER_OUT, name, seconds), 40, "the recording playing from the top")
+        wait_for(lambda: session_is("PLAYING"), 15, "the recording playing from the top")
+        wait_for(lambda: any(state == "started" for state, _ in players(uid)), 15, "its sound")
+        wait_for(lambda: on_screen("Playing through the loudspeaker - tap for the earpiece"), 15,
+                 "the player's earpiece button on screen")
+        assert tap("Playing through the loudspeaker - tap for the earpiece"), \
+            "the player's earpiece button could not be tapped"
         try:
             wait_for(lambda: ("started", "USAGE_VOICE_COMMUNICATION") in players(uid), 10,
                      "the button to move it to the earpiece")
