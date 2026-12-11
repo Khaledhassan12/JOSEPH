@@ -294,6 +294,41 @@
         android:theme="@style/Theme.JemRec">
 
         <!--
+          WorkManager is not started with the process. Its Startup node is
+          removed here so the configuration it starts with is the app's own
+          (JemRecApp, Configuration.Provider), and that configuration is what
+          keeps a start while the phone is locked alive: WorkManager 2.12.0's
+          ForceStopRunnable reads UserManager.isUserUnlocked() before it
+          touches its database and throws an IllegalStateException when the
+          credential-encrypted storage is not accessible yet, and an
+          initialization exception handler in the configuration is the only
+          thing that turns that throw into a log line.
+
+          Measured, not assumed: on the Android 14 AVD, 2026-12-11 18:54:08,
+          Android restarted CallMonitorService two seconds after a framework
+          restart, WorkManager initialized itself as the process started, and
+          its own runnable killed the process a second later ("WorkManager
+          can't be accessed from direct boot, because credential encrypted
+          storage isn't accessible") while the phone was still locked. Not one
+          frame of the app's was on that stack, so nothing of the app's could
+          catch it.
+
+          Only WorkManager's node goes: the provider itself stays, so anything
+          else on androidx.startup (profileinstaller, the Compose tooling)
+          initializes as it did.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <!--
           The mid-call prompt's full-screen half. Opens for real only where
           no banner can show, or as the screen is turned off under one; the
           rest of the time the system demotes it to a banner, and that

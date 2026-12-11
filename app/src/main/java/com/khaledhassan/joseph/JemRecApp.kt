@@ -4,6 +4,7 @@ import android.app.Application
 import android.util.Log
 import androidx.compose.foundation.ComposeFoundationFlags
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.work.Configuration
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.BackgroundKill
 
@@ -25,7 +26,32 @@ import com.khaledhassan.joseph.recorder.BackgroundKill
  * rather than waiting for the user to open JemRec, which could be days.
  * MainActivity looks again on each open.
  */
-class JemRecApp : Application() {
+class JemRecApp : Application(), Configuration.Provider {
+
+    /**
+     * The configuration WorkManager starts with, which is the app's own
+     * because the manifest removes its Startup node (AndroidManifest.xml).
+     * Left to itself the library initializes at every process start with a
+     * default configuration, and 2.12.0's default carries no initialization
+     * exception handler.
+     *
+     * The handler is the whole point of this property. ForceStopRunnable,
+     * WorkManager's own housekeeping, reads UserManager.isUserUnlocked()
+     * before it touches its database and throws an IllegalStateException
+     * when the phone is still locked. Android restarts Joseph's foreground
+     * service a second or two after a framework restart, before
+     * system_server has restored the unlocked state, so the throw lands on
+     * WorkManager's own executor where nothing of ours can catch it - it
+     * killed the process on the Android 14 AVD, 2026-12-11 18:54:08. Handed
+     * to this handler it is one line in the log, and the keep-alive is armed
+     * by the next start after the unlock.
+     */
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder()
+            .setInitializationExceptionHandler { error ->
+                Log.w("JemRec", "work: WorkManager left uninitialised, the phone is still locked", error)
+            }
+            .build()
 
     @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate() {
