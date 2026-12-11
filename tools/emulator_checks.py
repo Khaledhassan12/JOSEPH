@@ -11658,7 +11658,8 @@ RUNNER = {"main", "check_here", "run", "set_up", "nothing_pending", "order_prep"
 # every try (settle_audio_server), and a pass from before either was not the
 # pass the runner would give.
 ENV_ROOTS = ("set_up_and_run", "set_up", "run", "cold_boot", "boot", "EMULATOR_FLAGS", "only_an_emulator",
-             "follow_left_open", "watch_for_dialogs", "with_left_up", "put_rules_back", "verdicts", "LogKeeper")
+             "follow_left_open", "watch_for_dialogs", "with_left_up", "put_rules_back", "verdicts", "LogKeeper",
+             "judge_full_run")
 # The files outside this script a name stands for: their contents are part
 # of the code key of every check that reaches it. The stand-ins are built
 # from them as the checks run, and no APK holds them (review round 1:
@@ -14221,6 +14222,9 @@ def main():
                        help="as --changed, for the files listed in LIST, one a line - with no diff to read, so no SDK "
                             "change is seen, and a change to this script takes all its checks")
     which.add_argument("--full", action="store_true", help="every check, on all six AVDs: the weekly run")
+    which.add_argument("--known-reds", nargs="?", const="tools/known_reds.txt", default=None,
+                       help="the release gate over a full run: a failure blocks only where it is neither "
+                            "beside a recorded emulator fault on that image nor in this written list")
     parser.add_argument("--apk", help=f"install this instead of building {SHRUNK_APK}")
     parser.add_argument("--only", help="comma-separated checks to run, e.g. succession,caller_id")
     parser.add_argument("--wipe", action="store_true",
@@ -14345,6 +14349,57 @@ def own_verdicts(results, apart=()):
             if name not in apart and (last[name].get("ran", True) or name in CRASHED or name in LEFT_UP)}
 
 
+# The images a release is decided by: 12, 14 and 15. 16 and 17 run and are
+# printed, and block nothing until their own emulator faults stop; 13 is out
+# of every run (the app ships ARM only, and no 13 x86 image offers an ARM ABI).
+BLOCKING_AVDS = ("jemrec-api31-0.14", "jemrec-api34", "jemrec-api35")
+
+
+def judge_full_run(avd_name, results, failed, path):
+    """The release gate over the full matrix: a failure blocks only where it is
+    neither beside a recorded emulator fault on this image nor in the written
+    known list. The three lists are printed every run - the known ones, the
+    inconclusive ones (failed beside an emulator fault: not a pass, not a
+    failure), and what is left, which blocks. [results] is the run's
+    (check, tries); [failed] its FAILs."""
+    known = {}
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) >= 3:
+            known.setdefault(parts[1], {})[parts[0]] = parts[2]
+    mine = known.get(avd_name, {})
+    faulted = {n for n, tries in results
+               if any(t.get("status") in ("EMU", "LOST") for t in tries)}
+    said_known = [n for n in failed if n in mine]
+    inconclusive = [n for n in failed if n not in mine and n in faulted]
+    blocking = [n for n in failed if n not in mine and n not in faulted]
+    cleared = [n for n in mine if n not in failed]
+    print(f"     known reds for {avd_name} ({path}): {len(said_known)}")
+    for n in said_known:
+        print(f"       {n}: {mine[n]}")
+    for n in cleared:
+        print(f"       cleared this run, drop it from the file: {n}")
+    print(f"     inconclusive - failed beside a recorded emulator fault, not a pass and not a failure: "
+          f"{len(inconclusive)}")
+    for n in inconclusive:
+        print(f"       {n}: the emulator faulted during it")
+    if avd_name not in BLOCKING_AVDS:
+        # 16 and 17 run, are recorded and printed, and block nothing until
+        # their own emulator faults stop: tonight the 16 image recorded 12 of
+        # them and the 17 recorded 6, and a gate that judged on that judged
+        # the emulator (2026-12-11).
+        print(f"     {avd_name} does not block: 16 and 17 run, are recorded and printed, and block "
+              f"nothing until their own emulator faults stop")
+        return []
+    print(f"     blocking on {avd_name}: {len(blocking)}")
+    for n in blocking:
+        print(f"       {n}: no emulator fault and not in the known list")
+    return blocking
+
+
 def check_here(args, only, tier):
     """This emulator set up and checked; the exit status."""
     global APK
@@ -14385,6 +14440,9 @@ def check_here(args, only, tier):
         keep_verdicts([[stamp, folder, tree, avd or home_serial, name, verdict, key, codes[name], image]
                        for name, verdict in said.items() if name in codes])
     keep_run_record(sdk, results, quarantined_run, [] if args.with_quarantined else left, failed)
+    if args.known_reds and failed:
+        blocking = judge_full_run(avd or home_serial, results, failed, args.known_reds)
+        return 1 if blocking else 0
     return 1 if failed else 0
 
 

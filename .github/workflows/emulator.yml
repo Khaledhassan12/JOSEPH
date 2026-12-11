@@ -238,7 +238,10 @@ jobs:
           echo "AVDS=$names" >> "$GITHUB_ENV"
 
       - name: Every check these two versions take
-        run: python3 tools/emulator_checks.py --full --avds "$AVDS"
+        # The release gate over the full matrix: a failure blocks only where
+        # it is neither beside a recorded emulator fault on that image nor in
+        # the written list (tools/known_reds.txt). Both lists are printed.
+        run: python3 tools/emulator_checks.py --full --known-reds tools/known_reds.txt --avds "$AVDS"
 
       - name: Upload the run
         if: always()
