@@ -9,6 +9,8 @@
 #
 # Format: check | avd | why. AVDs are the script's own names (AVDS).
 # Started 2026-12-11 from the full matrix on main and the 1.18.3 tag.
+# 2026-12-11: Khaled ruled the earpiece-to-speaker switch gap normal and not to be
+# chased - the reason is on the both_ears lines below.
 
 # --- the app's, with the app worker --------------------------------------
 after_call_status | jemrec-api31-0.14 | a recorded call reads NOT_RECORDED for 1-3 s before PENDING, then RECORDED: the window 1.16.1 fixed, back on this build
@@ -25,11 +27,11 @@ framework_restart_message | jemrec-api31-0.14 | the recorder ends while Android'
 framework_restart_message | jemrec-api34 | the recorder ends while Android's framework is down, before a fresh one starts: 1.16.1's behaviour, not there on this build
 framework_restart_message | jemrec-api36 | the recorder ends while Android's framework is down, before a fresh one starts: 1.16.1's behaviour, not there on this build
 framework_restart_message | jemrec-api37.2 | the recorder ends while Android's framework is down, before a fresh one starts: 1.16.1's behaviour, not there on this build
-both_ears | jemrec-api34 | moving a playing recording re-opens 267-296 ms behind the sound, past the -250 ms bound: the app's trail, kept red on purpose
-both_ears | jemrec-api35 | moving a playing recording re-opens behind the sound, past the -250 ms bound: the app's trail, kept red on purpose
-both_ears | jemrec-api36 | moving a playing recording re-opens 267-296 ms behind the sound, past the -250 ms bound: the app's trail, kept red on purpose
-side_capture | jemrec-api34 | the take's capture does not finish releasing within the app's own 1 s while a call begins (its line: "it did not let go within 1000 ms")
-side_capture | jemrec-api35 | the take's capture does not finish releasing within the app's own 1 s while a call begins (its line: "it did not let go within 1000 ms")
+both_ears | jemrec-api34 | moving a playing recording from one ear to the other re-opens 267-301 ms behind the sound (silent 409-441 ms), past the -250 ms bound. Khaled's ruling, 2026-12-11: a normal gap when switching between earpiece and speaker, not worth blocking a release over, not to be chased. The bound stays as it is, so the day it changes it shows up again.
+both_ears | jemrec-api35 | not the trail: it opened again -855 ms from where the sound was, ahead of the sound rather than behind it. Not covered by his ruling on the 267-327 ms switch gap; still to be judged.
+both_ears | jemrec-api36 | the same trail as api34, 267-296 ms behind the sound, past the -250 ms bound. Khaled's ruling, 2026-12-11: normal when switching between earpiece and speaker, not worth blocking a release over; the bound stays.
+side_capture | jemrec-api34 | the app's own 1 s release budget runs out while a call begins (its line: "it did not let go within 1000 ms"): the capture was released, it was not held open. Known, not blocking, not asked for.
+side_capture | jemrec-api35 | the same as api34: the app's own 1 s release budget runs out while a call begins, the capture released rather than held. Known, not blocking, not asked for.
 
 # --- the tool's own, or not yet judged -----------------------------------
 caller_id | jemrec-api34 | the tool's race: its change to the call-log row lands after the app has saved
@@ -49,7 +51,7 @@ ask_button | jemrec-api36 | the question a banner over it, without the button: n
 allow_this_wifi | jemrec-api37.2 | the header asking to allow this Wi-Fi did not appear: not judged yet
 port_opened_elsewhere | jemrec-api36 | the diag never answered, the check's message is the raw command: the tool's own
 port_opened_elsewhere | jemrec-api37.2 | the diag never answered, the check's message is the raw command: the tool's own
-ringing_gap | jemrec-api35 | not judged yet
+ringing_gap | jemrec-api35 | the saved track is 6.58 s for a 7.46 s call and stops 0.04-1.68 s after the dialling; it passes on api34. Not judged yet, so not written off as normal.
 wireless_between_starts | jemrec-api31-0.14 | the revive did not switch Wireless debugging on: not judged yet (Android 12)
 mdns_silent | jemrec-api31-0.14 | the recorder did not come back with mDNS silent: not judged yet (Android 12)
 usb_mode | jemrec-api31-0.14 | the recorder was not the one to switch it off: not judged yet (Android 12)
