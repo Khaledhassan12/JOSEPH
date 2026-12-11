@@ -180,16 +180,63 @@ jobs:
       # moment - decide made or moved it a job earlier - and the run it starts
       # carries the tag's commit as its head_sha, the release's own.
       #
+      # A RUN THAT ALREADY PROVED THIS COMMIT IS THE PROOF. A release used to
+      # ask for its own full matrix every time and wait for it, even on a
+      # commit a green full run already stood for: three hours for a twenty
+      # minute build (2026-12-11). So a run that exists is taken when it is the
+      # emulator workflow, on this exact commit, dispatched or from the push,
+      # created within 24 hours, with a green full job for each of the three
+      # blocking images - and a run already under way with those three is
+      # waited on rather than duplicated. Only when there is neither is one
+      # asked for (tools/green_full_run.py).
+      #
       # The runs that exist before the ask are listed first, so the run this
       # step waits for is the one it asked for and not an older dispatch on
       # the same commit. A dispatch that fails, or a listing that cannot be
       # read, stops the release: nothing was asked, so nothing was proved.
-      - name: Ask for a full emulator run on this commit
+      - name: A green full emulator run on this commit, or one asked for
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ needs.decide.outputs.sha }}
           TAG: ${{ needs.decide.outputs.tag }}
         run: |
+          # The run this commit already has, if it is the proof. green: taken,
+          # judged by the next step here and now; waiting: the run under way is
+          # waited on; none (1): one is asked for below. Could not tell (3) is
+          # retried and then the ask goes ahead: a fresh run proves the commit
+          # either way, while reading a failed listing as "there is none" costs
+          # the hour this step exists to save, and reading it as "green" would
+          # release on nothing.
+          said=""
+          kind=""
+          for i in $(seq 1 5); do
+            rc=0
+            said=$(python3 tools/green_full_run.py "$SHA") || rc=$?
+            if [ "$rc" -eq 0 ]; then
+              kind=$(printf '%s' "$said" | cut -d' ' -f1)
+              break
+            fi
+            if [ "$rc" -eq 1 ]; then
+              kind=""
+              break
+            fi
+            echo "the emulator runs on $SHA could not be read (try $i); the gate asks for a fresh one"
+            sleep 10
+          done
+          if [ -n "$kind" ]; then
+            id=$(printf '%s' "$said" | cut -d' ' -f2)
+            when=$(printf '%s' "$said" | cut -d' ' -f3)
+            url=$(printf '%s' "$said" | cut -d' ' -f4)
+            if [ "$kind" = "green" ]; then
+              echo "ACCEPTED_RUN=$id" >> "$GITHUB_ENV"
+              echo "the release takes the full emulator run $id on $SHA: it ran at $when, its three blocking images are green, and it is not run again - $url"
+              exit 0
+            fi
+            echo "WAIT_RUN=$id" >> "$GITHUB_ENV"
+            echo "the release waits on the full emulator run $id on $SHA, already under way since $when with the three blocking images - $url"
+            exit 0
+          fi
+
           read_ok=0
           BEFORE=""
           for i in $(seq 1 5); do
@@ -215,6 +262,13 @@ jobs:
           fi
           echo "asked for a full emulator run on $TAG ($SHA)"
 
+      # A RUN ALREADY GREEN IS JUDGED HERE, NOT WAITED FOR: its own conclusion
+      # is the gate's answer, and the three lists it printed are read out of
+      # its log, so the release's output still says what the known reds were,
+      # what was inconclusive beside an emulator fault and what blocked
+      # (2026-12-11). A log that cannot be read here does not stop the release
+      # - the run itself is the proof - it says where the lists are.
+      #
       # The run asked for above, by its own id, waited for up to three hours -
       # a full run is every check on every version, which is hours, and failing
       # a release because a green run was still going would cost a version for
@@ -233,7 +287,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ needs.decide.outputs.sha }}
         run: |
-          asked=""
+          if [ -n "${ACCEPTED_RUN:-}" ]; then
+            echo "the run taken is $ACCEPTED_RUN: https://github.com/$GITHUB_REPOSITORY/actions/runs/$ACCEPTED_RUN"
+            echo "its gate printed these three lists, from its own log:"
+            if ! gh run view "$ACCEPTED_RUN" --repo "$GITHUB_REPOSITORY" --log 2>/dev/null \
+                 | sed -E 's/^[^\t]*\t[^ ]+ //' \
+                 | grep -E '^ {5}(known reds for |inconclusive - |blocking on |[a-z0-9._-]+ does not block:)|^ {7}([a-z0-9_]+: |cleared this run, drop it from the file: )'; then
+              echo "its log could not be read here; the three lists are in the run itself, at the link above."
+            fi
+            exit 0
+          fi
+          asked="${WAIT_RUN:-}"
           waited=0
           blind=0
           while [ -z "$asked" ]; do
