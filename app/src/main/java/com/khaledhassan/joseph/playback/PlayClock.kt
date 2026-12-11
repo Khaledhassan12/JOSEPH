@@ -187,7 +187,8 @@ internal class PlayClock {
     /**
      * Where it is at [nowMs] (elapsedRealtime): by the clock while [playing]
      * and under way, and in step with the player's [reportedMs] - else that,
-     * and the clock goes on from there. Paused, where [pausedAt] had it;
+     * and the clock goes on from there. Paused, where [pausedAt] had it,
+     * whether or not the player's own flag has caught up with the pause;
      * playing but not yet under way, where it starts from, or the player's
      * word if that is further on; sent somewhere ([sentTo]) and not yet under
      * way from there, playing or not, there - or the player's word if that is
@@ -200,6 +201,14 @@ internal class PlayClock {
         place(reportedMs, playing, nowMs).let { if (durationMs > 0) minOf(it, durationMs) else it }
 
     private fun place(reportedMs: Long, playing: Boolean, nowMs: Long): Long {
+        // A pause's place, while nothing has played since it: read as the
+        // player still playing - its own flag lags the pause - the word
+        // below stood in the pause's place, and a move then reopened at the
+        // word, behind it. The player's word at 27,745 ms while the session
+        // held the pause at 59,543, and the move aimed at 27,745: the
+        // Android 12 AVD, 2026-12-11 (raise_to_listen, "paused and moved, it
+        // went 31798 ms back").
+        if (heldMs >= 0 && atMs < 0) return heldMs
         if (!playing) {
             return when {
                 heldMs >= 0 -> heldMs

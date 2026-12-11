@@ -56,6 +56,22 @@ class PlayClockTest {
         assertEquals(227_159, clock.position(227_159, playing = true, nowMs = 8_100, durationMs = 600_000))
     }
 
+    /** The player's own flag lags the pause: read as playing, the pause's
+     *  place still stands, not the word it trails. Read as the word, the
+     *  session held the pause at 59,543 ms while the move reopened at 27,745
+     *  - 31,798 ms back, on the Android 12 AVD, 2026-12-11 (raise_to_listen,
+     *  "paused and moved"). */
+    @Test fun aPauseHoldsItsPlaceWhileThePlayerStillSaysItPlays() {
+        clock.startsFrom(27_000)
+        clock.underWay(atMs = 5_000)
+        clock.pausedAt(reportedMs = 27_745, nowMs = 6_000, durationMs = 600_000)
+        // The pause held it at 28,000; the word is its last step, 255 ms short.
+        assertEquals(28_000, clock.position(27_745, playing = true, nowMs = 6_000, durationMs = 600_000))
+        // And played again it goes on from there, the word having caught up.
+        clock.resumes(reportedMs = 27_745)
+        assertEquals(28_000, clock.position(27_745, playing = true, nowMs = 6_100, durationMs = 600_000))
+    }
+
     @Test fun playedAgainAtOnceItGoesOnFromThePausedPlace() {
         clock.startsFrom(226_900)
         clock.underWay(atMs = 5_000)
