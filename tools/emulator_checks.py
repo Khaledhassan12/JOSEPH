@@ -13140,6 +13140,14 @@ def check_avds(runs, apk, wipe=False):
         except Exception as e:  # every AVD reported, whatever one does
             say(name, f"not checked: {e}")
             summary = f"not checked: {e}"
+            # The boot log with the run: a phone that would not start says why
+            # there and nowhere else, and the run's folder is what is kept.
+            boot_log = os.path.join(tempfile.gettempdir(), f"jemrec-checks-{name}-boot.log")
+            if os.path.exists(boot_log):
+                try:
+                    shutil.copy(boot_log, os.path.join(folder, f"{name}-boot.log"))
+                except OSError as kept_not:
+                    say(name, f"(its boot log not kept: {kept_not})")
         finally:
             try:
                 shut_down(emulator, name)
@@ -13648,10 +13656,15 @@ def main():
     args = parser.parse_args()
     tier, only = args.tier, args.only
     flags = (["--no-retry"] if args.no_retry else []) + (["--with-quarantined"] if args.with_quarantined else [])
-    if args.stills:
+    if args.stills and not args.serial:
         # A picture of the notice, not a run of the checks: the AVDs are booted
         # and set up by the same path a check's are, and each one's own run
-        # photographs the shade and ends green (shade_stills).
+        # photographs the shade and ends green (shade_stills). The outer call
+        # only: a run of one AVD is started by check_avds with --serial, and
+        # read as the outer call it booted a phone of its own, shut its
+        # parent's down to take the port, and called itself again - the first
+        # two stills runs, 2026-12-11, went 30 phones deep and 80 minutes and
+        # took no picture.
         sys.exit(check_avds([(name, ["--stills"], "the standing notice, in the shade")
                              for name in (args.avds or "jemrec-api34").split(",")],
                             args.apk or build_shrunk(), wipe=args.wipe))

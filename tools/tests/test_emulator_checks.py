@@ -2520,6 +2520,23 @@ class TheChipsRow(unittest.TestCase):
         self.assertEqual(["Favourites"], taps)
 
 
+class StillsOfTheNotice(unittest.TestCase):
+    def test_one_avds_own_stills_run_boots_no_phone_of_its_own(self):
+        # check_avds starts each AVD's run with --serial and --stills. Taken
+        # for the outer call, that run booted a phone of its own, shut its
+        # parent's down to take the port, and called itself again: the first
+        # two stills runs (2026-12-11) went thirty phones deep, spent eighty
+        # minutes, and took no picture. So the outer call is the one with no
+        # --serial, and one AVD's own run must never reach check_avds.
+        with unittest.mock.patch.object(sys, "argv", ["emulator_checks.py", "--stills", "--serial",
+                                                     "not-an-emulator", "--apk", "joseph.apk"]), \
+                unittest.mock.patch.object(ec.sys, "stdout", unittest.mock.MagicMock()), \
+                unittest.mock.patch.object(ec, "sh", return_value=""), \
+                unittest.mock.patch.object(ec, "check_avds") as booted:
+            with self.assertRaises(SystemExit):
+                ec.main()
+        self.assertFalse(booted.called, "one AVD's own --stills run booted a phone of its own")
+
 
 if __name__ == "__main__":
     unittest.main()
