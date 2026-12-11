@@ -5366,25 +5366,32 @@ def app_file(path):
     return su(f"cat {APP_DIR}/{path} 2>/dev/null")
 
 
-def switch_history():
-    """The record switch's own history, as the app keeps it (CoverageHistory):
-    (ms, STATE) per change, oldest first. Read as the file it is, not through a
-    diag broadcast - diag clears the log a check keeps, and this is read twice
-    for every check. [] where it cannot be read: no history read is not a
-    history that says nothing changed, and a check is never failed on it."""
+def switch_state():
+    """The record switch as the app's own prefs have it, and its history's
+    newest entry: (on, newest), [on] None where the file could not be read -
+    which is a fact to print, not a silence. A prefs file without the boolean
+    has never had the switch written, which is the app's own default: on.
+    Read as the file it is, not through a diag broadcast, which clears the log
+    a check keeps: this is read twice for every check."""
     try:
         xml = app_file(PREFS)
     except Exception:  # noqa: BLE001 - adb hung, or the app's file is gone with it
-        return []
-    block = re.search(r'<set name="coverage_history">(.*?)</set>', xml, re.S)
-    if not block:
-        return []
-    out = []
-    for entry in re.findall(r"<string>(.*?)</string>", block.group(1)):
-        at, _, state = entry.partition(":")
-        if at.isdigit():
-            out.append((int(at), state))
-    return sorted(out)
+        return None, None
+    if not xml.strip():
+        return None, None
+    m = re.search(r'<boolean name="recorder_enabled" value="(true|false)"', xml)
+    on = True if not m else m.group(1) == "true"
+    newest = None
+    hist = re.search(r'<set name="coverage_history">(.*?)</set>', xml, re.S)
+    if hist:
+        entries = re.findall(r"<string>(.*?)</string>", hist.group(1))
+        if entries:
+            newest = sorted(entries)[-1]
+    return on, newest
+
+
+def said_switch(on):
+    return "on" if on else "off" if on is False else "unread"
 
 
 def adbd_stopped():
@@ -7690,8 +7697,17 @@ def usb_default_lock():
         sh("logcat -c")
         log_before = revive_log()
         tapped = time.monotonic()
+        was_on = switch_state()[0]
         assert tap("Set to No data transfer"), "the card's button is not on screen"
         wait_for(lambda: usb_default_now() == "none", 20, "the default none after the tap", step=1)
+        # The card's button is on the app's own home screen, where the record
+        # switch is: a tap that lands on the switch instead turns recording off
+        # for every check after it, and on the 15 AVD that is what two runs in a
+        # row did (2026-12-09, 2026-12-11: eleven recording checks lost, no line
+        # saying why). Named here, at the tap, where it happens.
+        now_on = switch_state()[0]
+        assert now_on == was_on, (f"the tap for the USB default turned the record switch "
+                                  f"{said_switch(was_on)} -> {said_switch(now_on)}")
         wait_for(lambda: daemon_pid() not in (None, before) and recorder_answers(), 40,
                  "the recorder back after the tap", step=1)
         took = time.monotonic() - tapped
@@ -13735,28 +13751,32 @@ def check_clock(name):
     cleanup runs as for any failure (its try's except). Not read from the
     phone in the handler: that is a read that may itself hang.
 
-    The record switch's history is read before the check and again after it,
-    and any change printed as the check's own fact (switch_history)."""
+    The record switch is read before the check and again after it, and any
+    change - or a read that fails - printed as the check's own fact
+    (switch_state)."""
     def ring(signum, frame):
         raise TimeoutError(f"{name} ran longer than {CHECK_TIMEOUT_S // 60} minutes and was stopped: "
                            f"the step it was at is the last line of its traceback")
     was = signal.signal(signal.SIGALRM, ring)
     signal.setitimer(signal.ITIMER_REAL, CHECK_TIMEOUT_S)
-    before = switch_history()
+    before = switch_state()
     try:
         yield
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, was)
-        # The record switch as the check left it, printed beside the check: the
-        # run can turn it off through the app's diag `switch`, and a run that
-        # did so without saying so left every recording check after it to fail
-        # for it (2026-12-09, the 15 AVD: 14 red, one cause, and no line
-        # anywhere saying when the switch went off).
-        for at, state in switch_history():
-            if (at, state) not in before:
-                print(f"     (the record switch during {name}: {state} at {at}, "
-                      f"by the app's own history)")
+        # The record switch as the check left it, printed beside the check, and
+        # printed as unread rather than not at all: a run that turned recording
+        # off without saying so left every recording check after it to fail for
+        # it, twice (2026-12-09 and 2026-12-11, the 15 AVD), and the first
+        # version of this read the app's coverage history, which the tool's own
+        # direct pref writes never reach, so it printed nothing at all.
+        after = switch_state()
+        if after[0] is None:
+            print(f"     (the record switch could not be read during {name})")
+        elif after[0] != before[0] or after[1] != before[1]:
+            print(f"     (the record switch during {name}: {said_switch(before[0])} -> "
+                  f"{said_switch(after[0])}, its history's newest {after[1] or '(none)'})")
 
 
 def order_prep(check, previous):
