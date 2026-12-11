@@ -202,7 +202,9 @@ jobs:
       # Android 13 could not install the APK in the full run and the answer
       # needed that version alone).
       matrix:
-        avds: ${{ github.event.inputs.avds != '' && fromJSON(format('["{0}"]', github.event.inputs.avds)) || fromJSON('["jemrec-api31-0.14:android-31","jemrec-api34:android-34,jemrec-api35:android-35","jemrec-api36:android-36,jemrec-api37.2:android-37.0"]') }}
+        # A comma list of AVDs asked for becomes one job each, so a release's
+        # three blocking images run in parallel rather than one after another.
+        avds: ${{ github.event.inputs.avds != '' && fromJSON(format('["{0}"]', replace(github.event.inputs.avds, ',', '","'))) || fromJSON('["jemrec-api31-0.14:android-31","jemrec-api34:android-34,jemrec-api35:android-35","jemrec-api36:android-36,jemrec-api37.2:android-37.0"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
