@@ -142,7 +142,8 @@ jobs:
     if: needs.decide.outputs.tag != ''
     runs-on: ubuntu-latest
     permissions:
-      actions: read
+      # write: the gate asks for the full emulator run it judges (below).
+      actions: write
       contents: read
     steps:
       - name: Wait for build.yml on this commit
@@ -162,7 +163,26 @@ jobs:
           echo "::error::build.yml on $SHA did not finish within an hour: not released."
           exit 1
 
-      # The push's emulator run on this commit, when it has one. A run is
+      # THE GATE'S OWN RUN, FULL: since 1.16.1's skip a run that takes
+      # --changed leaves out every check that already passed on the same app
+      # build, check code and Android image - fine for a development run, and
+      # not fine for the one a release is proved by. So the gate asks for a
+      # full run on the release's own commit (--full never skips) and judges
+      # that one; the push's own run is a development run and is not read here.
+      # A dispatch that fails stops the release: nothing was asked, so nothing
+      # was proved.
+      - name: Ask for a full emulator run on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.decide.outputs.sha }}
+        run: |
+          if ! gh workflow run emulator.yml --repo "$GITHUB_REPOSITORY" --ref "$SHA" -f full_run=true; then
+            echo "::error::the full emulator run on $SHA could not be asked for, so nothing proves this release: not released."
+            exit 1
+          fi
+          echo "asked for a full emulator run on $SHA"
+
+      # The full emulator run on this commit. A run is
       # given five minutes to appear: this workflow starts with the same push,
       # and GitHub creates that run a few seconds after. It is waited for up to
       # three hours - a build-config change takes every check on every version,
@@ -178,8 +198,9 @@ jobs:
       # failed lookup is retried for five minutes first, so a blip does not
       # cost a version.
       #
-      # Only the push's run: a workflow_dispatch run on the same commit is a
-      # person's own extra look, not the check that commit had to pass.
+      # The run read here is the one asked for above (workflow_dispatch on
+      # this commit), and any other dispatched run on it: a person's earlier
+      # full look counts as much, and one that failed stops the release.
       - name: The emulator run on this commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -188,7 +209,7 @@ jobs:
           waited=0
           blind=0
           while :; do
-            if runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=push&per_page=100" \
+            if runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=workflow_dispatch&per_page=100" \
                  --jq '[.workflow_runs[] | {id: .id, status: .status, conclusion: .conclusion, url: .html_url}]' 2>&1); then
               count=$(printf '%s' "$runs" | jq 'length' 2>/dev/null || true)
             else
@@ -208,8 +229,8 @@ jobs:
             blind=0
             if [ "$count" -eq 0 ]; then
               if [ "$waited" -ge 300 ]; then
-                echo "No emulator run on $SHA: nothing ran, and a check that never ran blocks no release."
-                exit 0
+                echo "::error::the full emulator run asked for on $SHA never appeared: not released."
+                exit 1
               fi
             else
               said=$(printf '%s' "$runs" | jq -r 'map(.status + "/" + .conclusion) | join(", ")')
