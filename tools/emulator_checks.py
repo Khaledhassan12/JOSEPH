@@ -3665,8 +3665,12 @@ WENT_BACK_MS = -400
 # done right reads.
 LANDED_SHORT_MS = -250
 # A silence the move left past this is a stall of its own, not a move: a
-# second is when PlayClock takes the sound for stalled (MOST_AHEAD_MS).
-SILENT_MS = 1000
+# second is when PlayClock takes the sound for stalled (MOST_AHEAD_MS). That
+# silence is the runner's, not the app's - the new track is made later on a
+# loaded runner than on an idle one (372 ms against 30 on the 16 AVD,
+# 2026-12-01) - so this bound is the loose one. LANDED_SHORT_MS, the distance
+# the sound comes back by, is the app's and stays where it is.
+SILENT_MS = 1500
 
 
 def assert_went_on(skipped, what):
@@ -4276,6 +4280,16 @@ def raise_to_listen():
         wait_for(lambda: ("started", "USAGE_MEDIA") in players(uid), 10,
                  "the loudspeaker as it is lowered after the call")
         sh(f"am start -n {PKG}/.MainActivity")
+        # The recording can have run to its end and rewound while the call's
+        # steps went by, and the button then moves a player that is not
+        # playing: the app's own evidence on the 34 AVD, 2026-12-11, was
+        # "player: opened again at 0 ms" at the tap with the recording already
+        # finished, which is no failure of the app's. Playing again first.
+        if not (session_is("PLAYING") and any(state == "started" for state, _ in players(uid))):
+            wait_for(lambda: play_row(STRANGER_OUT, name, seconds), 40, "the recording playing again")
+            wait_for(lambda: session_is("PLAYING"), 15, "the recording playing again")
+            wait_for(lambda: any(state == "started" for state, _ in players(uid)), 15,
+                     "the recording's sound again")
         tap_until("Playing through the loudspeaker - tap for the earpiece",
                   "Playing through the earpiece - tap for the loudspeaker", 15, "the player's earpiece button")
         try:
