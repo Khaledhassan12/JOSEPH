@@ -4,6 +4,7 @@ import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.UserManager
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
@@ -98,6 +99,15 @@ class DebugNotificationCleaner : NotificationListenerService() {
     }
 
     private fun hideIfDebug(sbn: StatusBarNotification) {
+        // Nothing is decided while the phone is locked. The answer lives in
+        // the app's own storage, which Android keeps out of reach until the
+        // first unlock and, for a second or two, after a framework restart -
+        // and this runs on the system's binder thread, where a throw ends the
+        // process (WorkManager's own on the Android 14 AVD, 2026-12-11
+        // 18:54:08, was the same question asked too late). Nothing is missed
+        // by waiting: the next post, or the listener's rebind after the
+        // unlock, reads the answer then.
+        if (!unlocked(this)) return
         // Checked on every post, not only at bind: a "no" can arrive while
         // this is still bound, and the component being disabled behind it is
         // not instant.
@@ -179,6 +189,13 @@ class DebugNotificationCleaner : NotificationListenerService() {
 
         /** Whether the answer was yes. */
         fun hiding(context: Context): Boolean = Prefs.of(context).getBoolean(KEY_HIDE, false)
+
+        /** Whether the app's own storage can be read: false until the phone's
+         *  first unlock, and again while system_server has not restored that
+         *  state after a framework restart. Asked before anything of the
+         *  app's is read from a place Android may hand a locked process. */
+        fun unlocked(context: Context): Boolean =
+            context.getSystemService(UserManager::class.java)?.isUserUnlocked != false
 
         /** [onChange] with the answer as saved, each time it is saved - by a
          *  screen that has closed since, too. Returns the way to stop (Prefs.watch). */
