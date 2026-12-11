@@ -53,7 +53,7 @@ on:
         type: boolean
         default: false
       avds:
-        description: With full_run, just these AVDs, comma-separated (e.g. jemrec-api33:android-33) - one job, for settling one version's question without paying for five
+        description: A JSON array of AVD names, e.g. ["jemrec-api34","jemrec-api35"] - one job each, for a release's blocking images
         type: string
         default: ""
   schedule:
@@ -145,6 +145,11 @@ jobs:
           CORE_ONLY: ${{ github.event.inputs.core }}
           ASKED_AVDS: ${{ github.event.inputs.avds }}
         run: |
+          # The input is a JSON array of AVD names; the script takes a comma
+          # list. Anything that is not an array is passed through as it came.
+          if [ -n "$ASKED_AVDS" ]; then
+            ASKED_AVDS=$(printf '%s' "$ASKED_AVDS" | jq -r 'if type == "array" then join(",") else . end' 2>/dev/null || printf '%s' "$ASKED_AVDS")
+          fi
           if [ -n "$ONLY" ]; then
             echo "the checks asked for: $ONLY"
             # The two versions unless the run names others: a check that is
