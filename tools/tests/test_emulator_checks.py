@@ -1347,8 +1347,8 @@ class SoundGap(unittest.TestCase):
             ec.assert_went_on((10, -560), "switched")
         with self.assertRaisesRegex(AssertionError, "went 400 ms back"):
             ec.assert_went_on((10, -560, 160), "switched")
-        with self.assertRaisesRegex(AssertionError, "silent 1200 ms"):
-            ec.assert_went_on((10, -1250, 1200), "switched")
+        with self.assertRaisesRegex(AssertionError, "silent 1600 ms"):
+            ec.assert_went_on((10, -1250, 1600), "switched")
         with self.assertRaisesRegex(AssertionError, "skipped"):
             ec.assert_went_on((10, 50, 160), "switched")
 
