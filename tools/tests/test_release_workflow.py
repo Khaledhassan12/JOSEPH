@@ -12,6 +12,7 @@ the tool accepts.
 import importlib.util
 import json
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -58,6 +59,21 @@ class TheReleaseWorkflow(unittest.TestCase):
         self.assertIn("WAIT_RUN", said)
         # Judged by the next step, which reads the three lists out of its log.
         self.assertIn("ACCEPTED_RUN", job("checked") + text().split("  checked:", 1)[1])
+
+    def test_the_lists_are_read_out_of_a_log_gh_writes_one_or_two_fields_before_the_time(self):
+        # gh run view --log writes "<job>\t<step>\t<time> <line>", and a job's
+        # own download writes "<time> <line>". The list lines have to come out
+        # with their indentation intact either way.
+        exprs = re.findall(r"sed -E '([^']+)'", text())
+        mine = [e for e in exprs if r"[^\t]*\t" in e]
+        self.assertEqual(len(mine), 1, exprs)
+        said = ("full (jemrec-api34:android-34)\tEvery check these two versions take\t"
+                "2026-12-11T18:04:40.1234567Z      known reds for jemrec-api34 (tools/known_reds.txt): 2\n"
+                "2026-12-11T18:04:40.1234567Z      blocking on jemrec-api34: 0\n")
+        done = subprocess.run(["sed", "-E", mine[0]], input=said, capture_output=True, text=True)
+        self.assertEqual(done.stdout.splitlines(),
+                         ["     known reds for jemrec-api34 (tools/known_reds.txt): 2",
+                          "     blocking on jemrec-api34: 0"])
 
     def test_could_not_tell_is_never_read_as_none(self):
         # 3 is retried and then the ask goes ahead: the branch that dispatches

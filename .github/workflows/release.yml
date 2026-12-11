@@ -299,7 +299,7 @@ jobs:
             echo "the run taken is $ACCEPTED_RUN: https://github.com/$GITHUB_REPOSITORY/actions/runs/$ACCEPTED_RUN"
             echo "its gate printed these three lists, from its own log:"
             if ! gh run view "$ACCEPTED_RUN" --repo "$GITHUB_REPOSITORY" --log 2>/dev/null \
-                 | sed -E 's/^[^\t]*\t[^ ]+ //' \
+                 | sed -E 's/^([^\t]*\t)?([^\t]*\t)?[0-9]{4}-[0-9]{2}-[0-9]{2}T[^ ]+ //' \
                  | grep -E '^ {5}(known reds for |inconclusive - |blocking on |[a-z0-9._-]+ does not block:)|^ {7}([a-z0-9_]+: |cleared this run, drop it from the file: )'; then
               echo "its log could not be read here; the three lists are in the run itself, at the link above."
             fi
