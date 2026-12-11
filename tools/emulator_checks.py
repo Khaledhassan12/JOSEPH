@@ -14418,13 +14418,19 @@ def own_verdicts(results, apart=()):
 BLOCKING_AVDS = ("jemrec-api31-0.14", "jemrec-api34", "jemrec-api35")
 
 
-def judge_full_run(avd_name, results, failed, path):
+def judge_full_run(avd_name, results, path, quarantined_run=()):
     """The release gate over the full matrix: a failure blocks only where it is
     neither beside a recorded emulator fault on this image nor in the written
     known list. The three lists are printed every run - the known ones, the
     inconclusive ones (failed beside an emulator fault: not a pass, not a
     failure), and what is left, which blocks. [results] is the run's
-    (check, tries); [failed] its FAILs."""
+    (check, tries), and its failures are read here, the way summary counts
+    them: the caller's [failed] is a yes or no, and a gate handed that
+    iterated it and crashed the run it was judging (2026-12-11, the 12
+    image)."""
+    counted = [(n, t) for n, t in results if n not in quarantined_run]
+    said = verdicts(counted)
+    failed = [n for n, _ in counted if said.get(n) == "FAIL"]
     known = {}
     with open(path, encoding="utf-8") as said:
         lines = said.read().splitlines()
@@ -14513,8 +14519,12 @@ def check_here(args, only, tier):
         keep_verdicts([[stamp, folder, tree, avd or home_serial, name, verdict, key, codes[name], image]
                        for name, verdict in said.items() if name in codes])
     keep_run_record(sdk, results, quarantined_run, [] if args.with_quarantined else left, failed)
-    if args.known_reds and failed:
-        blocking = judge_full_run(avd or home_serial, results, failed, args.known_reds)
+    if args.known_reds:
+        # Every run, a green one too: the three lists are what the gate says,
+        # and an image with nothing failed still has to say that its known
+        # reds cleared - the guard that skipped this when nothing failed kept
+        # the lists off every green image (2026-12-11, the 14 and the 15).
+        blocking = judge_full_run(avd or home_serial, results, args.known_reds, quarantined_run)
         return 1 if blocking else 0
     return 1 if failed else 0
 

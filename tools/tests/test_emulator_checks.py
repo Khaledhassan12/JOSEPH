@@ -3073,14 +3073,14 @@ class TheReleaseGate(unittest.TestCase):
     a recorded emulator fault, or never run because the AVD could not be booted
     afresh. The three lists are printed every run."""
 
-    def gate(self, results, failed, known=""):
+    def gate(self, results, known=""):
         folder = tempfile.mkdtemp(prefix="jemrec-known-")
         path = os.path.join(folder, "known_reds.txt")
         with open(path, "w") as out:
             out.write(known)
         said = io.StringIO()
         with contextlib.redirect_stdout(said):
-            blocking = ec.judge_full_run("jemrec-api34", results, failed, path)
+            blocking = ec.judge_full_run("jemrec-api34", results, path)
         return blocking, said.getvalue()
 
     def test_a_check_left_unrun_by_a_failed_boot_is_inconclusive_not_a_red(self):
@@ -3090,7 +3090,7 @@ class TheReleaseGate(unittest.TestCase):
         unrun = [dict(status="FAIL", fault=None, seconds=0.0, message="not run: no boot", ran=False)]
         failed = [dict(status="FAIL", fault=None, seconds=2.0, message="boom", ran=True)]
         results = [("never_ran", unrun), ("really_failed", failed)]
-        blocking, said = self.gate(results, ["never_ran", "really_failed"])
+        blocking, said = self.gate(results)
         self.assertEqual(blocking, ["really_failed"])
         self.assertIn("never_ran: it never ran", said)
         self.assertIn("inconclusive", said)
@@ -3100,12 +3100,12 @@ class TheReleaseGate(unittest.TestCase):
         # crashed, and that verdict is kept (own_verdicts), so it blocks.
         tries = [dict(status="PASS", fault=None, seconds=9.0, message=""),
                  dict(status="FAIL", fault=None, seconds=0.0, message="no boot", ran=False)]
-        blocking, _ = self.gate([("left_up", tries)], ["left_up"])
+        blocking, _ = self.gate([("left_up", tries)])
         self.assertEqual(blocking, ["left_up"])
 
     def test_a_known_red_is_printed_and_does_not_block(self):
         failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
-        blocking, said = self.gate([("both_ears", failed)], ["both_ears"],
+        blocking, said = self.gate([("both_ears", failed)],
                                    "both_ears | jemrec-api34 | the quarter second has gone by\n")
         self.assertEqual(blocking, [])
         self.assertIn("known reds for jemrec-api34", said)
@@ -3113,14 +3113,14 @@ class TheReleaseGate(unittest.TestCase):
 
     def test_a_red_that_is_not_in_the_list_blocks(self):
         failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
-        blocking, said = self.gate([("both_ears", failed)], ["both_ears"],
+        blocking, said = self.gate([("both_ears", failed)],
                                    "both_ears | jemrec-api35 | another image's\n")
         self.assertEqual(blocking, ["both_ears"])
         self.assertIn("blocking on jemrec-api34: 1", said)
 
     def test_a_known_red_that_passed_says_to_drop_it(self):
         blocking, said = self.gate([("both_ears", [dict(status="PASS", fault=None, seconds=1.0, message="",
-                                                        ran=True)])], [],
+                                                        ran=True)])],
                                    "both_ears | jemrec-api34 | the quarter second has gone by\n")
         self.assertEqual(blocking, [])
         self.assertIn("cleared this run, drop it from the file: both_ears", said)
