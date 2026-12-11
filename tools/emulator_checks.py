@@ -12117,6 +12117,21 @@ def back_from_snapshot(what):
 SHRUNK_APK = "app/build/outputs/apk/shrunk/app-shrunk.apk"
 
 
+def build_attempts():
+    """The build's tries, as (quiet, extra arguments): the quiet one first, then
+    - only if it failed - one that asks the repositories again, not quiet.
+
+    The first try resolves the Kotlin Compose plugin over the network on every
+    build here: the restored Gradle cache is metadata and the artifact comes
+    from Maven Central. That fetch fails intermittently, in about seven
+    seconds, before any check runs - the Android 12 job four times out of six
+    today, on different runners, while the 14 and 15 jobs in the same runs
+    built (2026-12-11). A retry is the right shape for a fetch that failed;
+    the second try is not quiet so that what it saw is in the log, and if it
+    fails too the build is a real one and the job says so."""
+    return [(True, []), (False, ["--refresh-dependencies"])]
+
+
 def build_shrunk():
     """The shrunk APK, made from the sources as they are now, and copied for
     this run alone. It is built only when asked for, unlike debug's at every
@@ -12127,10 +12142,14 @@ def build_shrunk():
     cannot change this one's APK under it - reinstall installs it again."""
     try:
         with build_lock():
-            print("building the shrunk APK (./gradlew :app:assembleShrunk)")
-            done = subprocess.run(["./gradlew", "-q", ":app:assembleShrunk"], cwd=ROOT,
-                                  timeout=GRADLE_TIMEOUT_S)
-            if done.returncode != 0:
+            for quiet, again in build_attempts():
+                print("building the shrunk APK (./gradlew :app:assembleShrunk)"
+                      + ("" if quiet else " - again, asking the repositories rather than a cached answer"))
+                done = subprocess.run(["./gradlew", *(["-q"] if quiet else []), *again,
+                                       ":app:assembleShrunk"], cwd=ROOT, timeout=GRADLE_TIMEOUT_S)
+                if done.returncode == 0:
+                    break
+            else:
                 sys.exit("./gradlew :app:assembleShrunk failed")
             run_dir = tempfile.mkdtemp(prefix="jemrec-checks-")
             atexit.register(shutil.rmtree, run_dir, ignore_errors=True)

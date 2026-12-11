@@ -3126,6 +3126,20 @@ class TheReleaseGate(unittest.TestCase):
         self.assertIn("cleared this run, drop it from the file: both_ears", said)
 
 
+class TheShrunkBuild(unittest.TestCase):
+    def test_the_build_is_tried_again_once_when_the_first_fails(self):
+        # The Kotlin Compose plugin comes from Maven Central on every build,
+        # and that fetch fails intermittently before any check runs (the 12
+        # job, 2026-12-11). The second try asks the repositories again and is
+        # not quiet, so a real failure still says why.
+        attempts = ec.build_attempts()
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0], (True, []))
+        quiet, again = attempts[1]
+        self.assertFalse(quiet)
+        self.assertIn("--refresh-dependencies", again)
+
+
 class TheChildRuns(unittest.TestCase):
     def test_the_known_list_goes_to_the_child_that_runs_the_checks(self):
         # Each AVD under --avds runs in a process of its own: a list kept in
