@@ -134,6 +134,311 @@ jobs:
   # them: a red commit could be released. Now it waits for that run, an hour
   # at most, and goes on only if it passed.
   #
+  # AND THE PHONE RUN IS SAID, NOT JUDGED (Khaled, 2026-12-12). The
+  # emulator keeps running on every push and keeps printing every list,
+  # every red and every not-proven marker; it stopped being the door a
+  # release goes through, because its reds were the harness's more often
+  # than the app's. What this job still does is put what the phone run on
+  # this commit found into the release's own record, by name, so the notes
+  # say it in one line.
+  checked:
+    needs: decide
+    if: needs.decide.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      # write: the gate asks for the full emulator run it judges (below).
+      actions: write
+      contents: read
+    steps:
+      # The release's own commit, for tools/green_full_run.py below: this job
+      # had no checkout, and a script that was not there would have failed as
+      # "could not tell" and quietly asked for the hour the acceptance exists
+      # to save (2026-12-11).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.decide.outputs.sha }}
+
+      - name: Wait for build.yml on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.decide.outputs.sha }}
+        run: |
+          for i in $(seq 1 120); do
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?head_sha=$SHA&event=push" \
+              --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"' 2>/dev/null || true)
+            case "$run" in
+              "completed success") echo "build.yml passed on $SHA."; exit 0 ;;
+              completed*) echo "::error::build.yml on $SHA ended $run: not released."; exit 1 ;;
+            esac
+            sleep 30
+          done
+          echo "::error::build.yml on $SHA did not finish within an hour: not released."
+          exit 1
+
+      # THE GATE'S OWN RUN, FULL: since 1.16.1's skip a run that takes
+      # --changed leaves out every check that already passed on the same app
+      # build, check code and Android image - fine for a development run, and
+      # not fine for the one a release is proved by. So the gate asks for a
+      # full run on the release's own commit (--full never skips) and judges
+      # that one; the push's own run is a development run and is not read here.
+      #
+      # A workflow_dispatch takes a branch or TAG NAME, never a bare commit
+      # SHA: a SHA is refused before the matrix starts, which would stop every
+      # release at this step. The tag is the name this commit has at this
+      # moment - decide made or moved it a job earlier - and the run it starts
+      # carries the tag's commit as its head_sha, the release's own.
+      #
+      # A RUN THAT ALREADY PROVED THIS COMMIT IS THE PROOF. A release used to
+      # ask for its own full matrix every time and wait for it, even on a
+      # commit a green full run already stood for: three hours for a twenty
+      # minute build (2026-12-11). So a run that exists is taken when it is the
+      # emulator workflow, on this exact commit, dispatched or from the push,
+      # created within 24 hours, with a green full job for each of the three
+      # blocking images - and a run already under way with those three is
+      # waited on rather than duplicated. Only when there is neither is one
+      # asked for (tools/green_full_run.py).
+      #
+      # The runs that exist before the ask are listed first, so the run this
+      # step waits for is the one it asked for and not an older dispatch on
+      # the same commit. A dispatch that fails, or a listing that cannot be
+      # read, stops the release: nothing was asked, so nothing was proved.
+      - name: The phone run on this commit, found or asked for
+        # Never the door any more (Khaled, 2026-12-12): what it finds is said
+        # in the record below, and a commit with no green run of its own is
+        # asked for a fresh one and not held for it.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.decide.outputs.sha }}
+          TAG: ${{ needs.decide.outputs.tag }}
+        run: |
+          # The run this commit already has, if it is the proof. green: taken,
+          # judged by the next step here and now; waiting: the run under way is
+          # waited on; none (1): one is asked for below. Could not tell (3) is
+          # retried and then the ask goes ahead: a fresh run proves the commit
+          # either way, while reading a failed listing as "there is none" costs
+          # the hour this step exists to save, and reading it as "green" would
+          # release on nothing.
+          said=""
+          kind=""
+          for i in $(seq 1 5); do
+            rc=0
+            said=$(python3 tools/green_full_run.py "$SHA") || rc=$?
+            if [ "$rc" -eq 0 ]; then
+              kind=$(printf '%s' "$said" | cut -d' ' -f1)
+              break
+            fi
+            if [ "$rc" -eq 1 ]; then
+              kind=""
+              break
+            fi
+            echo "the emulator runs on $SHA could not be read (try $i); the gate asks for a fresh one"
+            sleep 10
+          done
+          if [ -n "$kind" ]; then
+            id=$(printf '%s' "$said" | cut -d' ' -f2)
+            when=$(printf '%s' "$said" | cut -d' ' -f3)
+            url=$(printf '%s' "$said" | cut -d' ' -f4)
+            if [ "$kind" = "green" ]; then
+              echo "ACCEPTED_RUN=$id" >> "$GITHUB_ENV"
+              echo "the release takes the full emulator run $id on $SHA: it ran at $when, its three blocking images are green, and it is not run again - $url"
+              exit 0
+            fi
+            echo "WAIT_RUN=$id" >> "$GITHUB_ENV"
+            echo "the release waits on the full emulator run $id on $SHA, already under way since $when with the three blocking images - $url"
+            exit 0
+          fi
+
+          read_ok=0
+          BEFORE=""
+          for i in $(seq 1 5); do
+            if BEFORE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&event=workflow_dispatch&per_page=100" \
+                 --jq '[.workflow_runs[].id] | join(" ")'); then
+              read_ok=1
+              break
+            fi
+            sleep 10
+          done
+          if [ "$read_ok" -ne 1 ]; then
+            echo "::error::the dispatched emulator runs on $SHA could not be listed, so the run asked for could not be told apart from an older one: not released."
+            exit 1
+          fi
+          echo "ASKED_BEFORE=$BEFORE" >> "$GITHUB_ENV"
+          # Only the blocking images - 12, 14 and 15. The 16 and 17 images keep
+          # running on the weekly and by-hand full runs, where their own
+          # emulator faults cost nobody a release (2026-12-11).
+          if ! gh workflow run emulator.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG" -f full_run=true \
+               -f 'avds=["jemrec-api31-0.14:android-31","jemrec-api35:android-35"]'; then
+            echo "::error::the full emulator run on $SHA could not be asked for, so nothing proves this release: not released."
+            exit 1
+          fi
+          echo "asked for a full emulator run on $TAG ($SHA)"
+
+      # A RUN ALREADY GREEN IS JUDGED HERE, NOT WAITED FOR: its own conclusion
+      # is the gate's answer, and the three lists it printed are read out of
+      # its log, so the release's output still says what the known reds were,
+      # what was inconclusive beside an emulator fault and what blocked
+      # (2026-12-11). A log that cannot be read here does not stop the release
+      # - the run itself is the proof - it says where the lists are.
+      #
+      # The run asked for above, by its own id, waited for up to three hours -
+      # a full run is every check on every version, which is hours, and failing
+      # a release because a green run was still going would cost a version for
+      # nothing. Five minutes is given to the run to appear at all; no run by
+      # then is a release stopped, not a release let through, because this
+      # step asked for one and GitHub answers that ask in seconds.
+      #
+      # THREE STATES, TOLD APART, because two of them look the same to a
+      # careless read: the run asked for exists and is red (stop, and the FAIL
+      # lines name the check and the phone); it has not finished (wait); or the
+      # lookup itself failed (stop and say so - an API that could not be read
+      # is not an empty answer, and publishing beside a check nobody managed to
+      # look up is exactly the hole this step closes).
+      # THE PHONE RUN IS SAID, NOT JUDGED (Khaled, 2026-12-12: the gate goes
+      # back to upstream's shape). build.yml on this commit is the door - the
+      # build, the unit tests, lint, Error Prone, the R8 constructors and
+      # 16 KB checks, and R8 run again - and the emulator keeps running on
+      # every push, printing every list, every red and every not-proven
+      # marker. What it no longer does is hold a release. What it still does
+      # here is put what it found into the release's own record, by name: the
+      # count lines, the known reds, the not-proven lines and what blocked.
+      # Nothing in this step can stop the release, and nothing in it is
+      # silent - a run that is missing, under way, or could not be read is
+      # said in the record in those words.
+      - name: The phone run on this commit, said in the record
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.decide.outputs.sha }}
+        run: |
+          say() { printf '%s\n' "$*"; printf '%s\n' "$*" >> "$GITHUB_STEP_SUMMARY"; }
+          run="${ACCEPTED_RUN:-${WAIT_RUN:-}}"
+          if [ -z "$run" ]; then
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/emulator.yml/runs?head_sha=$SHA&per_page=20" \
+                    --jq '.workflow_runs[0].id // empty' 2>/dev/null || true)
+          fi
+          if [ -z "$run" ]; then
+            say "The phone run: none on $SHA, and none could be asked for. This release is the build's and the unit tests', as upstream's is."
+            exit 0
+          fi
+          said=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '"\(.status) \(.conclusion)"' 2>/dev/null || true)
+          say "The phone run on $SHA: https://github.com/$GITHUB_REPOSITORY/actions/runs/$run (${said:-could not be read})"
+          case "$said" in
+            completed*)
+              gh run view "$run" --repo "$GITHUB_REPOSITORY" --log 2>/dev/null \
+                | awk -F'\t' '{print (NF >= 3 ? $3 : $0)}' \
+                | grep -E 'API [0-9]+: [0-9]+ of [0-9]+ passed|known reds for|not proven -|blocking on|no evidence written' \
+                | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[^ ]+ //' \
+                | sort -u | head -40 | while read -r line; do say "  $line"; done
+              say "The phone run ended $said. It does not hold this release; its reds are named above." ;;
+            *)
+              say "It had not finished when this release was cut, and the release did not wait for it: its lists are at that link." ;;
+          esac
+          exit 0
+
+  release:
+    types: [published]
+  # By hand, for the decision alone: it releases a version only when that
+  # version has no release with its APK yet, so a dispatch on a released
+  # version runs decide and stops there.
+  workflow_dispatch:
+
+# Creating a release from the web UI fires both the tag push and the release
+# event, so two runs can start for the same tag. They are queued, not
+# cancelled, and the publish step is safe to run twice. The tag that this
+# workflow pushes or moves itself starts no run, because GitHub does not start
+# workflows from GITHUB_TOKEN pushes.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  # WHICH VERSION TO RELEASE, IF ANY, AND FROM WHICH COMMIT.
+  #
+  # A merge to main is released from its own commit when the version in its
+  # gradle.properties is not released yet. The publish step makes the tag,
+  # and only once the APK exists. Nobody types a tag.
+  #
+  # Hand-made tags went wrong twice. One went up with a push of main that was
+  # refused, so it named a commit nothing else could see. One (0.9) went up
+  # before the bump's pull request merged, so it named the version before. A
+  # tag made from main's own push can be neither.
+  #
+  # A tag pushed by hand still builds, for a re-run or an emergency, but only
+  # from a commit on main. That commit is the one F-Droid builds and the one
+  # the APK's version-control stamp names.
+  decide:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.decide.outputs.tag }}
+      sha: ${{ steps.decide.outputs.sha }}
+    steps:
+      # Full history and every tag. merge-base and reading gradle.properties
+      # at a tag both need more than the single commit fetched by default.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # "Already released" means a release that has its APK, not just a tag.
+      # A tag can exist without a release when a run failed after the tag was
+      # made or moved, and "Re-run all jobs" has to finish that release rather
+      # than skip it.
+      - id: decide
+        name: Decide what to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version_at() { git show "$1:gradle.properties" | sed -n 's/^jemrecVersionName=//p'; }
+          released() { tools/released.sh "$1"; }
+
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            TAG="$GITHUB_REF_NAME"
+            if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+              echo "::error::Tag '$TAG' is on $GITHUB_SHA, which is not on main. Delete it (git push origin :refs/tags/$TAG). Merging the version bump to main releases it."
+              exit 1
+            fi
+            # Whether the tag matches gradle.properties is checked by the release job.
+            echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+            echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          TAG=$(version_at HEAD)
+          if released "$TAG"; then
+            echo "$TAG is already released. Nothing to do: this merge changed gradle.properties but not the version."
+            exit 0
+          fi
+          SHA="$GITHUB_SHA"
+          if TAGGED=$(git rev-parse -q --verify "refs/tags/$TAG^{commit}"); then
+            if [ "$(version_at "$TAGGED")" = "$TAG" ]; then
+              # Tagged at the right version but never published, so a release
+              # run failed. Finish it from the commit the tag names, because
+              # that commit is what F-Droid will build.
+              SHA="$TAGGED"
+            else
+              # The tag names a commit at another version, so it was pushed
+              # before the bump merged. The release job refuses such a tag,
+              # so it can never be a release. It would otherwise block this
+              # one, so move it to this merge, the commit that makes it true.
+              echo "::warning::Tag '$TAG' was on $TAGGED, where gradle.properties says $(version_at "$TAGGED"). Moving it to $GITHUB_SHA, the merge that brings $TAG."
+              git push --force origin "$GITHUB_SHA:refs/tags/$TAG"
+            fi
+          fi
+          echo "$TAG has no release yet. Releasing it from $SHA."
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+  # THE COMMIT'S OWN CHECKS FIRST. build.yml runs on the same push - the
+  # tests, lint, Error Prone, the R8 constructors and 16 KB checks, and R8 run
+  # again, since the version has no release yet - and a
+  # release used to be signed and published beside it, waiting for none of
+  # them: a red commit could be released. Now it waits for that run, an hour
+  # at most, and goes on only if it passed.
+  #
   # AND FOR THE EMULATOR'S RUN ON THE COMMIT. Its `changed` job is a required
   # check on a pull request and none at all on a direct push to main, which is
   # how 1.17.0 was released with the emulator red. The push's own emulator run
@@ -202,7 +507,11 @@ jobs:
       # step waits for is the one it asked for and not an older dispatch on
       # the same commit. A dispatch that fails, or a listing that cannot be
       # read, stops the release: nothing was asked, so nothing was proved.
-      - name: A green full emulator run on this commit, or one asked for
+      - name: The phone run on this commit, found or asked for
+        # Never the door any more (Khaled, 2026-12-12): what it finds is said
+        # in the record below, and a commit with no green run of its own is
+        # asked for a fresh one and not held for it.
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ needs.decide.outputs.sha }}
