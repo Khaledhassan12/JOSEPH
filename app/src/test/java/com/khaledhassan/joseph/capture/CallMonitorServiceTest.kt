@@ -2756,6 +2756,39 @@ class CallMonitorServiceTest {
         }
     }
 
+    /** The call before, the service stood down, then a redial: both files are
+     *  collected, and the two calls are told apart.
+     *
+     *  Measured on the Android 12, 14 and 15 images, 2026-12-12: the file the
+     *  call before left was collected at the redial's end and merged into its
+     *  notice as a second part - "posted for ... (FINE, 2 parts)" - and the
+     *  call before was never told at all. A file whose recording began before
+     *  this call did is that call, and is saved as one. */
+    @Test fun anEarlierCallsFileCollectedAtARedialsEndIsToldAsItsOwnCall() {
+        val before = recfile(start, false)
+        withRecorder(before, SaverFakes.stream(50)) { fakes ->
+            wake("CALL_STARTED", before, incoming = false)
+            // A save ending stands the service down; the recorder's next wake
+            // starts another, which hears only its own start's file.
+            controller.destroy()
+            controller = Robolectric.buildService(CallMonitorService::class.java).create()
+            // The phone's mode back to normal between the calls: this call's
+            // own start (CallMonitorService, phoneOutAtMs).
+            modeListener!!.onModeChanged(android.media.AudioManager.MODE_NORMAL)
+            val redial = recfile(System.currentTimeMillis() + 5_000, false, tag = "_joined")
+            fakes.files[redial] = SaverFakes.stream(50)
+            wake("CALL_STARTED", redial, incoming = false) { putExtra("joined", true) }
+            wake("CALL_ENDED", redial, incoming = false)
+            awaitLog("monitor: recording handled")
+            assertEquals("both files collected", setOf(before, redial), fakes.fetched.toSet())
+            assertEquals("and both saved", 2, fakes.published.size)
+            val after = logs().filter { it.startsWith("aftercall:") }
+            assertEquals("one notice, for the redial", 1, after.count { it.contains("posted for") })
+            assertEquals("the call before told as its own", 1, after.count { it.contains("is an earlier call's") })
+            assertFalse("the two never merged into one call's parts", logs().any { it.contains("2 parts") })
+        }
+    }
+
     @Test fun aSavedCallIsCheckedForMissedCallsAndStandsTheServiceDown() {
         val file = recfile(start, true)
         withRecorder(file, SaverFakes.stream(50)) { fakes ->

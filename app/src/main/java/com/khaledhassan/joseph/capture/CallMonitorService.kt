@@ -1316,15 +1316,28 @@ class CallMonitorService : Service() {
         // before it (CallParts.heardNow): a recorder replaced mid-call, and a
         // service stood down between the two, left a file this one never
         // heard of - and the end is the last chance the call's own save has
-        // at it. A name left over from a call that never ended is asked for
-        // and found gone, which the saver already says and lives with.
-        val others = synchronized(callFiles) {
+        // at it.
+        val named = synchronized(callFiles) {
             (callFiles + CallParts.heardNow(this)).distinct().filter {
                 it != recfile && it != dropped && (endStart == null || DaemonFile.parse(it).start != endStart)
             }
                 .also { callFiles.clear() }
         }
         CallParts.forgetHeard(this)
+        // Of those, the ones whose file began before this call did are another
+        // call's: a call whose end never came - the recorder stopped early, its
+        // end lost - and whose file is named here only because the names are
+        // kept. Such a file is that call, not a part of this one: saved as a
+        // call of its own after this one, so its notice is kept off for the
+        // newer call's (AfterCall.newerShown) as any call collected late is.
+        // Taken as a part of this one, the two were told once, "2 parts", and
+        // the earlier call was never told at all (the Android 12, 14 and 15
+        // images, 2026-12-12).
+        // A name that does not say when it began is not taken for one.
+        val beganHere = phoneOutAtMs ?: 0L
+        val earlierCalls = if (beganHere <= 0) emptyList()
+        else named.filter { (DaemonFile.parse(it).start ?: beganHere) < beganHere }
+        val others = named - earlierCalls.toSet()
         // An alert said silently in the call is heard now (RecorderHealth).
         RecorderHealth.callOver(this)
         // Kicked once the call's own files are saved: its run's reconcile
@@ -1418,6 +1431,12 @@ class CallMonitorService : Service() {
         messageSince = 0L
         launchRecording {
             saveCall(own, incoming, others)
+            // Each earlier call's file told as the call it is, this call's own
+            // notice up first so that one is kept off.
+            earlierCalls.forEach { file ->
+                runCatching { saveCall(file, DaemonFile.parse(file).incoming, emptyList()) }
+                    .onFailure { Log.w(TAG, "monitor: an earlier call's file not saved: $file", it) }
+            }
             // Under the lock a start writes it under: a redial's start in
             // between kept its hold (review round 29).
             standDown.holding { if (heldNow == saving) heldNow = emptySet() }
