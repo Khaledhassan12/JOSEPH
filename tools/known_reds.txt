@@ -23,28 +23,26 @@
 # chased - the reason is on the both_ears lines below.
 
 # --- the app's, with the app worker --------------------------------------
-both_ears | jemrec-api34 | moving a playing recording from one ear to the other re-opens 267-301 ms behind the sound (silent 409-441 ms), past the -250 ms bound. Khaled's reason, 2026-12-11: by the time a person presses the earpiece button and lifts the phone to their ear, the quarter second has already gone by, so the gap lands inside the physical movement and is inaudible in practice. He calls it a nice thing, not a defect. The bound stays where it is, so the day it changes it shows up again.
 both_ears | jemrec-api35 | not the trail: it opened again -855 ms from where the sound was, ahead of the sound rather than behind it. Not covered by his ruling on the 267-327 ms switch gap; still to be judged.
-both_ears | jemrec-api36 | the same trail as api34, 267-296 ms behind the sound, past the -250 ms bound. Khaled's reason, 2026-12-11: the quarter second has already gone by before the phone reaches the ear, so the gap lands inside the physical movement and is inaudible in practice; a nice thing, not a defect. The bound stays where it is.
-side_capture | jemrec-api34 | the app's own 1 s release budget runs out while a call begins (its line: "it did not let go within 1000 ms"): the capture was released, it was not held open. Known, not blocking, not asked for.
 side_capture | jemrec-api35 | the same as api34: the app's own 1 s release budget runs out while a call begins, the capture released rather than held. Known, not blocking, not asked for.
 
+# The lines written for jemrec-api34, jemrec-api36 and jemrec-api37.2 are gone
+# with those images: a red written off on an image nothing runs is dead weight,
+# and dead weight here is how the next person talks themselves into excusing
+# something. Nothing was dropped that belongs to a running image.
+#
+# The one line that carried evidence, app_call_ringing on jemrec-api34, went
+# the same way - that image no longer runs - and its evidence is in the commit
+# that pruned this file: run 48991495414, job 150686873659, 2026-12-12 15:42,
+# "15:42:34.935 400 19064 W AudioFlinger: RecordThread: buffer overflow" on the
+# new call capture's own thread inside that try, nothing delivered for the last
+# 2.46 s of the call, and the same check green six times on that image the same
+# day. The check itself is untouched and still runs on 15.
+#
 # --- proven the environment's -------------------------------------------
-app_call_ringing | jemrec-api34 | the phone's call capture went dead after the switch back from the mixer and delivered nothing for the last 2.46 s of the call; the app saved every packet it was given, so the loss is the capture's, not the app's | run 48991495414, job 150686873659 (2026-12-12, 15:42): "15:42:34.935 400 19064 W AudioFlinger: RecordThread: buffer overflow" on the new call capture's own thread inside that try, then no packet until the call ended at 15:42:37.009; the same check passed six times on the same image that day (01:20, 07:46, 09:48, 11:13, 13:05, 13:51)
 
 # --- the tool's own, or not yet judged -----------------------------------
-caller_id | jemrec-api34 | the tool's race: its change to the call-log row lands after the app has saved
-caller_id | jemrec-api36 | the tool's race: its change to the call-log row lands after the app has saved
-usb_default_lock | jemrec-api34 | "the recording to be saved" failed after the record switch was found off: the tool's own, cause not yet named
-background_playback | jemrec-api34 | the audio track ran short as it played with the screen off and a call holding it: not judged yet
-background_playback | jemrec-api36 | the audio track ran short as it played with the screen off and a call holding it: not judged yet
-background_playback | jemrec-api37.2 | the audio track ran short as it played with the screen off and a call holding it: not judged yet
-ask_button | jemrec-api34 | Ask first to ask: not judged yet
 ask_button | jemrec-api35 | Ask first to ask: not judged yet
-ask_button | jemrec-api36 | the question a banner over it, without the button: not judged yet
-allow_this_wifi | jemrec-api37.2 | the header asking to allow this Wi-Fi did not appear: not judged yet
-port_opened_elsewhere | jemrec-api36 | the diag never answered, the check's message is the raw command: the tool's own
-port_opened_elsewhere | jemrec-api37.2 | the diag never answered, the check's message is the raw command: the tool's own
 ringing_gap | jemrec-api35 | the saved track is 6.58 s for a 7.46 s call and stops 0.04-1.68 s after the dialling; it passes on api34. Not judged yet, so not written off as normal.
 wireless_between_starts | jemrec-api31-0.14 | the revive did not switch Wireless debugging on: not judged yet (Android 12)
 mdns_silent | jemrec-api31-0.14 | the recorder did not come back with mDNS silent: not judged yet (Android 12)
