@@ -30,9 +30,11 @@ import sys
 import time
 from datetime import datetime, timezone
 
-# The images a release is judged on. 16 and 17 run on the weekly and by-hand
-# runs, where their own emulator faults cost nobody a release.
-BLOCKING = ("jemrec-api31-0.14", "jemrec-api34", "jemrec-api35")
+# The images a release is judged on: the two the full run is over (Khaled,
+# 2026-12-12 - the same steps run on every image, so four of them bought
+# nothing). The changed job's own image is not one of them: a release is
+# judged on the full run.
+BLOCKING = ("jemrec-api31-0.14", "jemrec-api35")
 WORKFLOW = "emulator.yml"
 # A full run is hours, so "today's proof" is measured in a day, not in hours:
 # a run that started 23 hours ago on the release's own commit still says what

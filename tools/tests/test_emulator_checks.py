@@ -3434,7 +3434,7 @@ class TheReleaseGate(unittest.TestCase):
             out.write(known)
         said = io.StringIO()
         with contextlib.redirect_stdout(said):
-            blocking = ec.judge_full_run("jemrec-api34", results, path)
+            blocking = ec.judge_full_run("jemrec-api35", results, path)
         return blocking, said.getvalue()
 
     def test_a_check_left_unrun_is_not_proven_and_blocks_the_image(self):
@@ -3449,7 +3449,7 @@ class TheReleaseGate(unittest.TestCase):
         self.assertEqual(blocking, ["really_failed", "never_ran"])
         self.assertIn("never_ran: it never ran", said)
         self.assertIn("not proven", said)
-        self.assertIn("jemrec-api34 is not green: 1 of its checks did not run", said)
+        self.assertIn("jemrec-api35 is not green: 1 of its checks did not run", said)
 
     def test_a_check_that_ran_and_then_could_not_be_booted_after_is_its_own(self):
         # A pass and then a failed boot: the check itself left a call up or
@@ -3462,22 +3462,22 @@ class TheReleaseGate(unittest.TestCase):
     def test_a_known_red_is_printed_and_does_not_block(self):
         failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
         blocking, said = self.gate([("both_ears", failed)],
-                                   "both_ears | jemrec-api34 | the quarter second has gone by\n")
+                                   "both_ears | jemrec-api35 | the quarter second has gone by\n")
         self.assertEqual(blocking, [])
-        self.assertIn("known reds for jemrec-api34", said)
+        self.assertIn("known reds for jemrec-api35", said)
         self.assertIn("both_ears: the quarter second has gone by", said)
 
     def test_a_red_that_is_not_in_the_list_blocks(self):
         failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
         blocking, said = self.gate([("both_ears", failed)],
-                                   "both_ears | jemrec-api35 | another image's\n")
+                                   "both_ears | jemrec-api31-0.14 | another image's\n")
         self.assertEqual(blocking, ["both_ears"])
-        self.assertIn("blocking on jemrec-api34: 1", said)
+        self.assertIn("blocking on jemrec-api35: 1", said)
 
     def test_a_known_red_that_passed_says_to_drop_it(self):
         blocking, said = self.gate([("both_ears", [dict(status="PASS", fault=None, seconds=1.0, message="",
                                                         ran=True)])],
-                                   "both_ears | jemrec-api34 | the quarter second has gone by\n")
+                                   "both_ears | jemrec-api35 | the quarter second has gone by\n")
         self.assertEqual(blocking, [])
         self.assertIn("cleared this run, drop it from the file: both_ears", said)
 

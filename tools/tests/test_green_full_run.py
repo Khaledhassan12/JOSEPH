@@ -26,7 +26,7 @@ gfr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gfr)
 
 NOW = 1765470000.0  # 2026-12-11T15:00:00Z, the day this was written
-THREE = ["jemrec-api31-0.14", "jemrec-api34", "jemrec-api35"]
+BLOCKING = ["jemrec-api31-0.14", "jemrec-api35"]
 
 
 def at(hours_ago, base=NOW):
@@ -41,9 +41,9 @@ def run(id=1, event="workflow_dispatch", status="completed", conclusion="success
                 html_url=f"https://github.com/o/r/actions/runs/{id}")
 
 
-def jobs(avds=THREE, conclusion="success", status="completed"):
+def jobs(avds=BLOCKING, conclusion="success", status="completed"):
     made = [dict(name="changed", status=status, conclusion=conclusion)]
-    images = {"jemrec-api31-0.14": "android-31", "jemrec-api34": "android-34", "jemrec-api35": "android-35"}
+    images = {"jemrec-api31-0.14": "android-31", "jemrec-api35": "android-35"}
     for avd in avds:
         made.append(dict(name=f"full ({avd}:{images[avd]})", status=status, conclusion=conclusion))
     return made
@@ -80,11 +80,11 @@ class WhatCounts(unittest.TestCase):
         # green push run alone never proves a release.
         kind, why = self.judge(run(event="push"), [dict(name="changed", status="completed", conclusion="success")])
         self.assertIsNone(kind)
-        for avd in THREE:
+        for avd in BLOCKING:
             self.assertIn(avd, why)
 
-    def test_two_of_the_three_images_is_not(self):
-        kind, why = self.judge(run(), jobs(avds=THREE[:2]))
+    def test_one_of_the_two_images_is_not(self):
+        kind, why = self.judge(run(), jobs(avds=BLOCKING[:1]))
         self.assertIsNone(kind)
         self.assertIn("jemrec-api35", why)
 
@@ -93,9 +93,9 @@ class WhatCounts(unittest.TestCase):
         its[2]["conclusion"] = "failure"
         kind, why = self.judge(run(), its)
         self.assertIsNone(kind)
-        self.assertIn("jemrec-api34", why)
+        self.assertIn("jemrec-api35", why)
 
-    def test_a_run_under_way_with_the_three_is_waited_on(self):
+    def test_a_run_under_way_with_them_is_waited_on(self):
         self.assertEqual(self.judge(run(status="in_progress", conclusion=None),
                                     jobs(conclusion=None, status="in_progress")), ("waiting", ""))
 

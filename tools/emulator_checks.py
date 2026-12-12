@@ -14766,10 +14766,10 @@ def own_verdicts(results, apart=()):
             if name not in apart and (last[name].get("ran", True) or name in CRASHED or name in LEFT_UP)}
 
 
-# The images a release is decided by: 12, 14 and 15. 16 and 17 run and are
-# printed, and block nothing until their own emulator faults stop; 13 is out
-# of every run (the app ships ARM only, and no 13 x86 image offers an ARM ABI).
-BLOCKING_AVDS = ("jemrec-api31-0.14", "jemrec-api34", "jemrec-api35")
+# The images a release is decided by: Android 12 and Android 15, the two the
+# full run is over (Khaled, 2026-12-12). An image no longer run cannot block:
+# 14 was one of the three until the matrix was cut to two.
+BLOCKING_AVDS = ("jemrec-api31-0.14", "jemrec-api35")
 
 
 def judge_full_run(avd_name, results, path, quarantined_run=()):
