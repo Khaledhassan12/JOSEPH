@@ -3508,6 +3508,31 @@ class TheChildRuns(unittest.TestCase):
         self.assertEqual(ec.child_flags(args), ["--no-retry", "--with-quarantined"])
 
 
+class TheQuestionsDialogClosed(unittest.TestCase):
+    """How ask_button reads the question's dialog being closed.
+
+    Not from "RecordPromptActivity is not resumed": `dumpsys activity
+    activities` still carries a finished activity's ResumedActivity line in
+    the task being removed, so on the 31 image (2026-12-12) the dialog closed
+    by the app's own request at 16:19:35.501 and the check went on reading it
+    as in front for its whole 10 s wait, and went red on a dialog that had
+    closed."""
+
+    def test_the_close_is_read_from_the_windows(self):
+        source = inspect.getsource(ec.ask_button)
+        self.assertEqual(source.count('wait_for(lambda: not prompt_windows(), 10'), 2)
+        # The two waits that watch the dialog close no longer ask the activity
+        # dump; the one that watches it open may.
+        self.assertNotIn('wait_for(lambda: not in_front("RecordPromptActivity")', source)
+
+    def test_the_question_s_windows_are_read_from_the_window_dump(self):
+        # What prompt_windows reads, and what makes it say the dialog is gone.
+        source = inspect.getsource(ec.prompt_windows)
+        self.assertIn("dumpsys window windows", source)
+        self.assertIn('"isOnScreen=true" not in block or "isVisible=true" not in block', source)
+        self.assertIn("return sorted(frames", source)
+
+
 class TheReadinessGate(unittest.TestCase):
     """The nine probes a phone answers before any check runs (2026-12-12:
     every run that day found one or two different checks red, and nearly all

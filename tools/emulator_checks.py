@@ -7917,7 +7917,13 @@ def ask_button():
                 assert count(r"user declined") == 0 and count(r"on-demand recording started") == 0, \
                     "the question's window up and already answered"
                 sh("input keyevent KEYCODE_BACK")
-                wait_for(lambda: not in_front("RecordPromptActivity"), 10,
+                # The dialog's own window gone, not "RecordPromptActivity is
+                # not resumed": the activity dump still carried the finished
+                # dialog's ResumedActivity line in the task being removed, and
+                # the check read it as in front for its whole wait while
+                # Android had already finished the dialog (2026-12-12, the 31
+                # image: wm_finish_activity, app-request, 16:19:35.501).
+                wait_for(lambda: not prompt_windows(), 10,
                          f"Back to close the question's dialog, no window of the app's outside it ({where})")
                 assert not phone_idle(), f"the call ended with the question's dialog closed ({where})"
                 assert count(r"user declined") == 0 and count(r"on-demand recording started") == 0, \
@@ -7927,7 +7933,8 @@ def ask_button():
                             f"Back closed it, and the call went on with nothing recorded ({front_activity()} in front)")
             else:
                 sh(f"input tap {point[0]} {point[1]}")
-                wait_for(lambda: not in_front("RecordPromptActivity"), 10,
+                # The window gone, not the resumed line: see above.
+                wait_for(lambda: not prompt_windows(), 10,
                          f"the question's dialog closed by a tap outside it at {point[0]},{point[1]} ({where})")
                 assert not phone_idle(), f"the call ended with the question's dialog closed ({where})"
                 assert count(r"user declined") == 0 and count(r"on-demand recording started") == 0, \
