@@ -47,6 +47,18 @@ class TheWorkflowItself(unittest.TestCase):
         self.assertIn("/dev/kvm", text)
 
 
+    def test_both_jobs_run_on_a_pinned_image(self):
+        # `ubuntu-latest` moves under a run: the SDK, the system images and
+        # the kernel's KVM all come from the image, and a run that changed
+        # them without a line saying so is a run whose reds are not the
+        # app's (2026-12-12).
+        jobs = re.findall(r"^  (changed|full):\n(.*?)(?=^  \w|\Z)", workflow(), re.M | re.S)
+        self.assertEqual({"changed", "full"}, {name for name, _ in jobs})
+        for name, body in jobs:
+            self.assertIn("runs-on: ubuntu-24.04", body, f"{name} is not pinned to an image")
+            self.assertNotIn("runs-on: ubuntu-latest", body, f"{name} still says ubuntu-latest")
+
+
 class TheAvdsItMakes(unittest.TestCase):
     def setUp(self):
         self.avds = made_avds(workflow())

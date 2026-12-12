@@ -28,8 +28,9 @@ this script booted, with the same APK (apk_key), code and image
 Where more than two AVDs have checks left, those whose code passed nowhere
 yet run first on two of them, and a failure there ends the run
 (first_stage). --avds boots each
-AVD named from nothing (EMULATOR_FLAGS: -no-snapshot, 4 GB, no boot
-animation, no cameras, no window, no crash-report question), with --wipe its
+AVD named from nothing (EMULATOR_FLAGS: -no-snapshot, acceleration
+required, software rendering, 4 GB, no boot animation, no cameras, no
+window, no crash-report question), with --wipe its
 data wiped too, two at a time, checks it, shuts it down, and ends with a line
 for each; --serial checks an emulator already up. Each run keeps a folder of
 its own in app/build/emulator-checks: the output, the logcat and the radio
@@ -352,7 +353,13 @@ then the try goes ahead, said.
 One during which JemRec crashed or stopped responding - the app, natively
 too, or its recorder - fails whatever a try after it does (CRASHED): a rerun
 is for the emulator's faults, not the app's. A call a check left up is ended
-before the next and fails that check (LEFT_UP), in HISTORY too. Setting JemRec
+before the next and fails that check (LEFT_UP), in HISTORY too. Before any of
+it, the phone answers nine readiness probes in order (readiness: adb's
+transport, both boot properties, the package manager's own path, the activity
+and package services, System UI's pid, no ANR window, the load below the
+cores); the first still wrong after its timeout refuses the phone as the
+device's fault (DeviceNotReady) and no check runs on it, because a check read
+or tapped before the phone is ready says nothing about the app. Setting JemRec
 up, before any check, is tried once more on a fresh boot. An emulator that
 ends - crashed, or ended by its own hang detector - is booted afresh and the
 check under way run on it, the Mac's crash report named (GONE, LOST). A check
@@ -11990,7 +11997,7 @@ RUNNER = {"main", "check_here", "run", "set_up", "nothing_pending", "order_prep"
 # pass the runner would give.
 ENV_ROOTS = ("set_up_and_run", "set_up", "run", "cold_boot", "boot", "EMULATOR_FLAGS", "only_an_emulator",
              "follow_left_open", "watch_for_dialogs", "with_left_up", "put_rules_back", "verdicts", "LogKeeper",
-             "judge_full_run")
+             "judge_full_run", "readiness")
 # The files outside this script a name stands for: their contents are part
 # of the code key of every check that reaches it. The stand-ins are built
 # from them as the checks run, and no APK holds them (review round 1:
@@ -12585,7 +12592,20 @@ SETTLE_TIMEOUT_S = 3 * 60
 # whether to send it - every boot, until it is answered (both AVDs waited out
 # the boot timeout so on 2026-11-18). Never sent, never asked (the
 # emulator's own -help); boot() still says so at once if one asks anyway.
-EMULATOR_FLAGS = ["-no-snapshot", "-memory", "4096", "-no-boot-anim", "-camera-back", "none", "-camera-front", "none",
+# -gpu software: rendering on the CPU, chosen rather than left to `auto`.
+# Three of the ten crash reports to 2026-11-18 were the GPU renderer's own
+# (gfxstream's cleanupProcGLObjects), and `auto` decides from the host's
+# driver and the AVD's metrics - a decision that differs run to run and is
+# not what any check looks at. "software" is the emulator's own mode name for
+# the most suitable software backend (its -gpu modes, "Configure graphics
+# acceleration"); swiftshader_indirect, the older spelling, is deprecated in
+# emulator 36.4.9.
+# -accel on: acceleration required. Without it the emulator falls back to
+# software CPU emulation, silently, and every check times out - the failure
+# the workflow's /dev/kvm line was written for; now the emulator itself
+# refuses to start (its -accel modes, "on").
+EMULATOR_FLAGS = ["-no-snapshot", "-accel", "on", "-gpu", "software", "-memory", "4096", "-no-boot-anim",
+                  "-camera-back", "none", "-camera-front", "none",
                   "-no-window", "-crash-report-mode", "never", "-no-audio"]
 
 
@@ -14790,9 +14810,153 @@ def judge_full_run(avd_name, results, path, quarantined_run=()):
     return blocking + inconclusive
 
 
+# --- is the phone ready to be checked ---------------------------------------------
+
+class DeviceNotReady(RuntimeError):
+    """The phone failed the readiness gate: a fault of the emulator or the
+    runner, not of the app. No check runs on it, and the run says so."""
+
+
+def service_found(said, name):
+    """Whether `service check [name]` found the service.
+    Its miss reads "Service activity: not found", which carries the word
+    "found": a look for "found" matches the service that is missing, so the
+    answer is read past the colon (the trap the research found)."""
+    said = said.replace("\r", "").strip()
+    if not said:
+        return False
+    _, _, answer = said.partition(":")
+    answer = answer.strip()
+    return bool(answer) and not answer.lower().startswith("not found")
+
+
+def prop_is_one(said):
+    """A getprop's value, "1", with the CR an adb shell's getprop carries
+    taken off (the second trap): "1\r" is not "1"."""
+    return said.replace("\r", "").strip() == "1"
+
+
+def anr_window(dump):
+    """The line of an "Application Not Responding" window in a `dumpsys
+    window` dump, or "". Android's own ANR dialog sits over everything and
+    takes the taps of whatever check is running under it."""
+    for line in dump.replace("\r", "").splitlines():
+        low = line.lower()
+        if "application not responding" in low or "appnotresponding" in low:
+            return " ".join(line.split())
+    return ""
+
+
+def load_below_cores(said):
+    """(the one-minute load, the cores) from `cat /proc/loadavg; nproc`, or
+    (None, None) for an answer that is not both."""
+    parts = said.replace("\r", "").split()
+    if len(parts) < 6:
+        return None, None
+    try:
+        return float(parts[0]), int(parts[-1])
+    except ValueError:
+        return None, None
+
+
+def readiness(say=print):
+    """The nine probes, in order, before any check: the phone answering adb,
+    its boot finished, its package and activity services up, System UI
+    running, no ANR window over the screen, and its load below its cores.
+    Each is asked for up to its own timeout - a phone a second past its boot
+    answers some of them late - and the first still wrong ends the gate with
+    what it answered and what that means. The seconds it took, said.
+
+    A phone that fails them is the emulator's or the runner's, not the app's:
+    every run on 2026-12-12 before this gate found one or two different
+    checks red, and nearly all of them were the harness - a screen read
+    before System UI was up, a tap before the phone answered, a capture
+    started before the audio server ran. The checks it did run then proved
+    nothing about the app, and their reds were chased one at a time. So the
+    gate refuses the phone instead, and no check runs on it."""
+    began = time.monotonic()
+
+    def asked(label, meaning, timeout, probe, waited=1):
+        end = time.monotonic() + timeout
+        while True:
+            try:
+                ok, last = probe()
+            except Exception as e:  # adb hung, or went: the phone's, not a check's
+                ok, last = False, f"(not read: {e})"
+            if ok:
+                say(f"     ready: {label}")
+                return
+            if time.monotonic() >= end:
+                say(f"     the phone is not ready: {label} - {meaning}")
+                say(f"       what it answered in {timeout} s: {last or '(nothing)'}")
+                raise DeviceNotReady(f"the readiness gate: {label} - {meaning} "
+                                     f"(it answered: {last or 'nothing'}). No check ran: "
+                                     f"this is a device fault, not the app's")
+            time.sleep(waited)
+
+    def transport():
+        said = adb("get-state").replace("\r", "").strip()
+        return said == "device", said or "(no answer)"
+
+    def prop(name):
+        def probe():
+            said = sh(f"getprop {name}")
+            return prop_is_one(said), said.replace("\r", "").strip() or "(empty)"
+        return probe
+
+    def path_android():
+        said = sh("pm path android")
+        return "package:" in said, said.replace("\r", "").strip() or "(empty)"
+
+    def service(name):
+        def probe():
+            said = sh(f"service check {name}")
+            return service_found(said, name), said.replace("\r", "").strip() or "(empty)"
+        return probe
+
+    def system_ui():
+        said = sh("pidof com.android.systemui")
+        return said.strip().isdigit(), said.replace("\r", "").strip() or "(no pid)"
+
+    def no_anr():
+        said = anr_window(sh("dumpsys window"))
+        return not said, said or "no ANR window"
+
+    def load():
+        said = sh("cat /proc/loadavg; nproc")
+        one, cores = load_below_cores(said)
+        if one is None:
+            return False, said.replace("\r", "").strip() or "(empty)"
+        return one < cores, f"load {one} on {cores} cores"
+
+    asked("adb's transport to the phone", "adb cannot reach the phone: nothing can be read from it",
+          60, transport, waited=2)
+    asked("dev.bootcomplete", "the phone's boot has not finished: everything below is still starting",
+          120, prop("dev.bootcomplete"))
+    asked("sys.boot_completed", "the phone's boot has not finished: everything below is still starting",
+          120, prop("sys.boot_completed"))
+    asked("pm path android", "the package manager does not know Android itself: nothing can be installed",
+          60, path_android)
+    asked("service check activity", "the activity service is not up: no screen can be started or read",
+          60, service("activity"))
+    asked("service check package", "the package service is not up: the app cannot be installed",
+          60, service("package"))
+    asked("pidof com.android.systemui", "System UI is not running: no window, notification or dialog "
+          "the checks read", 60, system_ui)
+    asked("no ANR window", "an app's \"Application Not Responding\" dialog is up: it takes the taps "
+          "of every check under it", 30, no_anr)
+    asked("the load below the cores", "something on the phone is still using every core: every wait "
+          "and every screen read is late", 120, load, waited=5)
+    say(f"     the phone is ready: the nine probes, in order, {time.monotonic() - began:.0f} s")
+    return time.monotonic() - began
+
+
 def check_here(args, only, tier):
     """This emulator set up and checked; the exit status."""
     global APK
+    # Before the build and before any check: a phone that fails the nine
+    # probes is refused here, said as the device's fault, and no check runs.
+    readiness()
     watch_for_dialogs()
     APK = args.apk or build_shrunk()
     key, codes = run_keys(APK)

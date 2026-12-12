@@ -77,7 +77,11 @@ jobs:
   # job's business - this one is the gate, and it says which checks it ran.
   changed:
     if: ${{ !startsWith(github.head_ref, 'dependabot/gradle/') }}
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: the checks were measured against this image
+    # and the SDK, the system images and the kernel's KVM it comes with, and
+    # `latest` moves under a run without a line here to say so. A pin that
+    # ages is a line to change, not a run that changes its mind.
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -200,7 +204,7 @@ jobs:
   # still report.
   full:
     if: ${{ github.event_name == 'schedule' || github.event.inputs.full_run == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned for the same reason as the changed job's
     timeout-minutes: 350
     strategy:
       fail-fast: false

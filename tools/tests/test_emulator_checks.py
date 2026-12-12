@@ -11,8 +11,11 @@ import contextlib
 import datetime
 import gzip
 import importlib.util
+import inspect
 import io
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -3503,6 +3506,69 @@ class TheChildRuns(unittest.TestCase):
     def test_without_a_list_the_flags_are_the_run_s_own(self):
         args = types.SimpleNamespace(no_retry=True, with_quarantined=True, known_reds=None)
         self.assertEqual(ec.child_flags(args), ["--no-retry", "--with-quarantined"])
+
+
+class TheReadinessGate(unittest.TestCase):
+    """The nine probes a phone answers before any check runs (2026-12-12:
+    every run that day found one or two different checks red, and nearly all
+    of them were the harness - a phone read or tapped before it was ready)."""
+
+    def test_a_service_that_is_missing_does_not_read_as_found(self):
+        # "Service activity: not found" carries the word "found": a grep for
+        # it matches the service that is missing (the trap the research
+        # found).
+        self.assertFalse(ec.service_found("Service activity: not found\n", "activity"))
+        self.assertFalse(ec.service_found("", "activity"))
+        self.assertTrue(ec.service_found("Service activity: ActivityManager: [android.app.IActivityManager]\n",
+                                         "activity"))
+        self.assertTrue(ec.service_found("Service package: [android.content.pm.IPackageManager]\r\n", "package"))
+
+    def test_a_getprops_one_is_read_without_its_carriage_return(self):
+        # An adb shell's getprop answers "1\r\n", and "1\r" is not "1".
+        self.assertTrue(ec.prop_is_one("1\r\n"))
+        self.assertTrue(ec.prop_is_one("1\n"))
+        self.assertFalse(ec.prop_is_one("0\r\n"))
+        self.assertFalse(ec.prop_is_one("\r\n"))
+
+    def test_an_anr_dialog_is_read_from_the_window_dump(self):
+        dump = ("  Window #1 Window{1 u0 com.khaledhassan.joseph/com.khaledhassan.joseph.Main}:\n"
+                "  Window #2 Window{2 u0 Application Not Responding: com.khaledhassan.joseph}:\n")
+        self.assertIn("Application Not Responding", ec.anr_window(dump))
+        self.assertEqual("", ec.anr_window("  Window #1 Window{1 u0 com.x/com.x.Main}:\n"))
+        self.assertIn("AppNotRespondingDialog",
+                      ec.anr_window("  Window{3 u0 com.android.server.am.AppNotRespondingDialog}:\n"))
+
+    def test_the_load_is_read_below_the_cores(self):
+        self.assertEqual((0.42, 4), ec.load_below_cores("0.42 0.51 0.55 1/812 12345\n4\n"))
+        self.assertEqual((None, None), ec.load_below_cores("garbage"))
+        self.assertEqual((None, None), ec.load_below_cores(""))
+
+    def test_the_nine_probes_are_asked_in_order(self):
+        # Order matters: a phone that has not booted cannot answer for its
+        # services, and its load means nothing until System UI is up.
+        source = inspect.getsource(ec.readiness)
+        asked = re.findall(r'asked\(("(?:[^"\\]|\\.)*")', source)
+        self.assertEqual([json.loads(a) for a in asked],
+                         ["adb's transport to the phone", "dev.bootcomplete", "sys.boot_completed",
+                          "pm path android", "service check activity", "service check package",
+                          "pidof com.android.systemui", "no ANR window", "the load below the cores"])
+
+    def test_every_probe_says_what_its_failure_means(self):
+        source = inspect.getsource(ec.readiness)
+        for label in ("adb's transport to the phone", "dev.bootcomplete", "pm path android",
+                      "service check activity", "pidof com.android.systemui", "no ANR window",
+                      "the load below the cores"):
+            i = source.index(f'asked("{label}"')
+            following = source[i:i + 400]
+            self.assertRegex(following, r'asked\("[^"]+",\s*\n?\s*"[^"]{20,}"',
+                             f"{label} has no failure meaning beside it")
+        self.assertIn("this is a device fault, not the app's", source)
+
+    def test_a_phone_that_fails_is_refused_before_the_build_and_before_any_check(self):
+        source = inspect.getsource(ec.check_here)
+        self.assertLess(source.index("readiness()"), source.index("build_shrunk()"))
+        self.assertLess(source.index("readiness()"), source.index("set_up_and_run("))
+        self.assertTrue(issubclass(ec.DeviceNotReady, RuntimeError))
 
 
 if __name__ == "__main__":
