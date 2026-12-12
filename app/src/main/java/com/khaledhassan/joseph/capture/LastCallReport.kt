@@ -14,7 +14,7 @@ import com.khaledhassan.joseph.system.ThisPhone
  * Copy a report, on Diagnostics: this phone, the settings that decide how a
  * call is recorded - Phone calls in mono among them since 1.13
  * (issue #145) - and, since 1.17.1, whether any is left out: that calls were
- * missing by Whose calls to record took a question and four days to find
+ * missing by Whose calls to keep took a question and four days to find
  * (issue #186). Then the recorder's own account of the last call it
  * recorded (the daemon's CallReport) - which way it was recorded, how loud
  * each side came out, what was playing - and, since 1.12, of the last call in

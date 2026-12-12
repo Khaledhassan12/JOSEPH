@@ -6,7 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Whose calls to record, for a number that can belong to several contacts, or
+/** Whose calls to keep, for a number that can belong to several contacts, or
  *  to none, and when the chosen contacts could not be read. */
 class CallRulesContactsTest {
 

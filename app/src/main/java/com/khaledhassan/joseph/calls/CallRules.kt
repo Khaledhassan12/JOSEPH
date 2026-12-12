@@ -12,7 +12,7 @@ import androidx.core.net.toUri
 import com.khaledhassan.joseph.Prefs
 
 /**
- * Whose calls to record: all of them unless the user narrows it down. "Whose
+ * Whose calls to keep: all of them unless the user narrows it down. "Whose
  * calls to keep" until 1.17.1: a mark on a recording is to keep it from
  * auto-delete, and this was taken for the same (issue #186).
  *
@@ -91,7 +91,7 @@ object CallRules {
     }
 
     /**
-     * Whose calls to record, for [number], while its call rings or is dialled
+     * Whose calls to keep, for [number], while its call rings or is dialled
      * (CallTracker): true if kept - or no rules - false if left out, null
      * when it cannot be told: no call log or contacts, or the lookup failed.
      */
