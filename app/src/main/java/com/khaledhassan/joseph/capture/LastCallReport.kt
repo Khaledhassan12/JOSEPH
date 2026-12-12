@@ -2,36 +2,78 @@ package com.khaledhassan.joseph.capture
 
 import android.content.Context
 import com.khaledhassan.joseph.answering.AnsweringMachine
+import com.khaledhassan.joseph.calls.CallLogLookup
+import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.CallTracking
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.recordings.MonoCallsSetting
+import com.khaledhassan.joseph.recordings.RecordingMode
 import com.khaledhassan.joseph.system.ThisPhone
 
 /**
  * Copy a report, on Diagnostics: this phone, the settings that decide how a
  * call is recorded - Phone calls in mono among them since 1.13
- * (issue #145) - and the recorder's own account of the last call it
+ * (issue #145) - and, since 1.17.1, whether any is left out: that calls were
+ * missing by Whose calls to record took a question and four days to find
+ * (issue #186). Then the recorder's own account of the last call it
  * recorded (the daemon's CallReport) - which way it was recorded, how loud
  * each side came out, what was playing - and, since 1.12, of the last call in
- * a switched-on messenger it did not take, and why (NotTaken). For a report on GitHub about a call
- * that came out wrong on a phone the developer does not have: a Galaxy M34's
+ * a switched-on messenger it did not take, and why (NotTaken). For a report
+ * on GitHub about a call that came out wrong on a phone the developer does not have: a Galaxy M34's
  * Wi-Fi call came out with one side (issue #37), and nothing on the phone
  * could say why. Nothing about calls or people goes in: the recorder's part
- * names no number and no one, and this part only the phone and its settings.
+ * names no number and no one, and this part only the phone and its settings:
+ * whether any calls are left out, never whose, nor how many contacts are in
+ * the list.
  */
 object LastCallReport {
 
-    fun text(context: Context, appVersion: String, recorder: String?, simCheck: String? = null): String = text(
-        appVersion = appVersion,
-        phone = ThisPhone.phone,
-        android = ThisPhone.android,
-        messengerApps = VoipApps.enabled(context).sorted(),
-        tracking = CallTracking.enabled(context),
-        answering = AnsweringMachine.enabled(context),
-        monoCalls = MonoCallsSetting.of(context),
-        recorder = recorder,
-        simCheck = simCheck,
-    )
+    /** Reads the chosen contacts: not on the main thread. */
+    fun text(context: Context, appVersion: String, recorder: String?, simCheck: String? = null): String {
+        val automatic = RecordingMode.of(context) == RecordingMode.AUTOMATIC
+        return text(
+            appVersion = appVersion,
+            phone = ThisPhone.phone,
+            android = ThisPhone.android,
+            automatic = automatic,
+            whoseCalls = whoseCalls(
+                automatic = automatic,
+                contacts = CallRules.contacts(context),
+                otherNumbers = CallRules.otherNumbers(context),
+                chosen = { CallRules.chosen(context).size },
+                allowed = CallLogLookup.granted(context) && CallLogLookup.photosGranted(context),
+            ),
+            messengerApps = VoipApps.enabled(context).sorted(),
+            tracking = CallTracking.enabled(context),
+            answering = AnsweringMachine.enabled(context),
+            monoCalls = MonoCallsSetting.of(context),
+            recorder = recorder,
+            simCheck = simCheck,
+        )
+    }
+
+    /**
+     * Whose calls to keep, as the report says it: "every call" and "no
+     * call" where Settings' row says so (rulesSummary), by the same rule
+     * (CallRules.lets). [allowed]: Joseph may read the call log and the
+     * contacts, which the rules wait for. Pure.
+     */
+    internal fun whoseCalls(
+        automatic: Boolean,
+        contacts: CallRules.Contacts,
+        otherNumbers: Boolean,
+        chosen: () -> Int,
+        allowed: Boolean,
+    ): String = when {
+        !automatic -> "asks about each"
+        contacts == CallRules.Contacts.ALL && otherNumbers -> "every call"
+        !allowed -> "every call (no call log or contacts access)"
+        else -> when (CallRules.lets(contacts, otherNumbers, chosen())) {
+            CallRules.Lets.ALL -> "every call"
+            CallRules.Lets.SOME -> "some left out"
+            CallRules.Lets.NONE -> "no call"
+        }
+    }
 
     /** Pure: the report from what was read. [recorder]: the recorder's
      *  part, null when it could not be had. */
@@ -39,6 +81,8 @@ object LastCallReport {
         appVersion: String,
         phone: String,
         android: String,
+        automatic: Boolean,
+        whoseCalls: String,
         messengerApps: List<String>,
         tracking: Boolean,
         answering: Boolean,
@@ -49,7 +93,9 @@ object LastCallReport {
         appendLine("Joseph $appVersion - call report")
         appendLine(ThisPhone.line(phone, android))
         appendLine(
-            "Settings: messenger calls " + (messengerApps.joinToString(", ").ifEmpty { "off" }) +
+            "Settings: automatic recording " + (if (automatic) "on" else "off") +
+                "; whose calls to keep: " + whoseCalls +
+                "; messenger calls " + (messengerApps.joinToString(", ").ifEmpty { "off" }) +
                 "; exact call tracking " + (if (tracking) "on" else "off") +
                 "; answering machine " + (if (answering) "on" else "off") +
                 // The setting, worded as its neighbours are: "phone calls in

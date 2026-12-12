@@ -55,6 +55,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.withContext
 
 /**
  * The app's one view model, for every screen: the state they draw (UiState),
@@ -241,7 +242,8 @@ class MainViewModel @JvmOverloads constructor(
             val sims = CaptureDaemon.sims(app)
             sims?.let { com.khaledhassan.joseph.calls.SimNames.remember(app, it.all) }
             val check = com.khaledhassan.joseph.calls.CallHistory.simCheck(app, sims?.all?.map { it.first })
-            val text = LastCallReport.text(app, appVersion(app), CaptureDaemon.callReport(app), check)
+            val recorder = CaptureDaemon.callReport(app)
+            val text = withContext(Dispatchers.IO) { LastCallReport.text(app, appVersion(app), recorder, check) }
             reportToClipboard(app, "Joseph call report", text)
         }
     }
