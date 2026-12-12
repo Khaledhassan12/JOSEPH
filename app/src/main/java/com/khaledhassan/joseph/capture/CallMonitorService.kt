@@ -344,6 +344,16 @@ class CallMonitorService : Service() {
     @Volatile
     private var phoneOutAtMs = 0L
 
+    /** When this call began, by the clock the recorder names its files by:
+     *  the phone's mode last left a call before its first start was heard, or
+     *  Telecom's list emptied ([phoneOutAtMs], [telecomOutAtMs]). Read at the
+     *  start, not at the end: the end is the mode leaving this call, which
+     *  would read later than every file of it. A file collected at the end
+     *  that began before this is an earlier call's, not a part of this one
+     *  (onCallEnded). */
+    @Volatile
+    private var callBeganAtMs = 0L
+
     /** When a call was last taken up - a start, or one with none counted:
      *  Telecom's list emptied after it ([telecomOutAtMs]) ends that call. */
     @Volatile
@@ -804,7 +814,10 @@ class CallMonitorService : Service() {
         // no mode change, cannot be told from it, and an answer carried
         // records a call nobody was asked about.
         val revived = callInProgress && lostRecorder && app != null && app == callApp && callStarts == startsAtLoss + 1
-        if (!callInProgress) callFiles.clear()
+        if (!callInProgress) {
+            callFiles.clear()
+            callBeganAtMs = maxOf(phoneOutAtMs, telecomOutAtMs)
+        }
         // A start of a call of its own while one is up - a new file, or none,
         // not joined - is a new call whose predecessor's end never came (its
         // wake lost): that call's files are its own, left to a reconcile, not
@@ -826,6 +839,7 @@ class CallMonitorService : Service() {
                 kickOwed = true
             }
             callFiles.clear()
+            callBeganAtMs = maxOf(phoneOutAtMs, telecomOutAtMs)
         }
         callApp = app
         if (!recfile.isNullOrBlank() && recfile !in callFiles) callFiles += recfile
@@ -1334,10 +1348,15 @@ class CallMonitorService : Service() {
         // the earlier call was never told at all (the Android 12, 14 and 15
         // images, 2026-12-12).
         // A name that does not say when it began is not taken for one.
-        val beganHere = phoneOutAtMs ?: 0L
+        val beganHere = callBeganAtMs
         val earlierCalls = if (beganHere <= 0) emptyList()
         else named.filter { (DaemonFile.parse(it).start ?: beganHere) < beganHere }
         val others = named - earlierCalls.toSet()
+        // Not parts of this call: noted alone, as a start of a call of its own
+        // while one is up leaves the call before's (onCallStarted) - a call,
+        // no short recording - and saved after this call's own, each told as
+        // the call it is, this call's notice up first so the earlier one's is
+        // kept off (AfterCall.newerShown).
         // An alert said silently in the call is heard now (RecorderHealth).
         RecorderHealth.callOver(this)
         // Kicked once the call's own files are saved: its run's reconcile
@@ -1431,8 +1450,7 @@ class CallMonitorService : Service() {
         messageSince = 0L
         launchRecording {
             saveCall(own, incoming, others)
-            // Each earlier call's file told as the call it is, this call's own
-            // notice up first so that one is kept off.
+            if (earlierCalls.isNotEmpty()) CallParts.note(this@CallMonitorService, earlierCalls, alone = true)
             earlierCalls.forEach { file ->
                 runCatching { saveCall(file, DaemonFile.parse(file).incoming, emptyList()) }
                     .onFailure { Log.w(TAG, "monitor: an earlier call's file not saved: $file", it) }

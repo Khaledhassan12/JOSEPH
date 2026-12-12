@@ -2730,6 +2730,42 @@ class CallMonitorServiceTest {
         }
     }
 
+    /** The call's own two parts, though a mode left a call before it: a
+     *  recorder lost mid-call and brought back (the wifi-return and
+     *  incoming-join passes) leaves two files of one call, and the earlier
+     *  call's end reading (phoneOutAtMs) is the mode leaving - which is this
+     *  call's own end, later than every file of it. Read at the end, it split
+     *  a healthy call in two: "the call's notice not told of its two parts",
+     *  the Android 31 and 36 images, 2026-12-12. */
+    @Test fun aCallsTwoPartsAreOneCallThoughAModeLeftBeforeIt() {
+        // The call before ended by the mode: a reading to be read at this
+        // call's start, not at its end.
+        modeListener!!.onModeChanged(android.media.AudioManager.MODE_NORMAL)
+        // Begun after that reading, as a recorder's file for this call is.
+        val began = System.currentTimeMillis() + 50
+        val first = recfile(began, false)
+        withRecorder(first, SaverFakes.stream(50)) { fakes ->
+            wake("CALL_STARTED", first, incoming = false)
+            // The recorder killed mid-call, and one back: a joined part.
+            val joined = recfile(began + 20_000, false, tag = "_joined")
+            fakes.files[joined] = SaverFakes.stream(50)
+            wake("CALL_STARTED", joined, incoming = false) { putExtra("joined", true) }
+            // The call's own end: the phone's mode leaves it, and the recorder
+            // says the end - the order a real hang-up comes in, which is what
+            // made the end's reading later than every file of the call. A
+            // moment on, so the clock has passed the call's first file.
+            Thread.sleep(120)
+            modeListener!!.onModeChanged(android.media.AudioManager.MODE_NORMAL)
+            wake("CALL_ENDED", joined, incoming = false)
+            awaitLog("monitor: recording handled")
+            assertEquals("both of the call's files collected", setOf(first, joined), fakes.fetched.toSet())
+            assertEquals("and saved as one call's", 2, fakes.published.size)
+            assertTrue("told as one call's two parts", logged("2 parts"))
+            assertFalse("no second call made of it",
+                logs().any { it.startsWith("aftercall:") && it.contains("is an earlier call's") })
+        }
+    }
+
     /** A call whose recorder was replaced mid-call, and whose service was
      *  stood down between the two: the file the first recorder named is
      *  still the call's, and the call's end asks for it.
