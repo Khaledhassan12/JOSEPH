@@ -1387,7 +1387,8 @@ def exact(name_part):
         began += f" (Android's call audio {android:.2f} s after the answer)"
     assert own <= LATE_START_S, (f"the recording began {own:.2f} s after the call's audio"
                                  f" (Android's own {android:.2f} s after the answer)")
-    assert abs(seconds + lost + late - talk) <= 0.15, f"{seconds:.2f} s saved{gone}{began} for {talk:.2f} s of call"
+    assert abs(seconds + lost + late - talk) <= 0.15, (f"{seconds:.2f} s saved{gone}{began} for {talk:.2f} s of call"
+                                                       + capture_overflow_beside())
     return f"{name}: {seconds:.2f} s{gone}{began} for {talk:.2f} s answered" + (f" ({agreed})" if lost else "")
 
 
@@ -7697,6 +7698,27 @@ def in_front(activity):
     """Whether [activity] is the one resumed: "topResumedActivity=" since
     Android 13, "ResumedActivity: " on 12 (its AVD, 2026-11-24)."""
     return re.search(rf"esumedActivity[=:].*{activity}", sh("dumpsys activity activities")) is not None
+
+
+def capture_overflow_beside():
+    """", and AudioFlinger's record thread overflowed at HH:MM:SS.mmm" when
+    the phone's own log has the capture's record thread overflowing inside
+    this try, else "". Printed beside the verdict so who lost the audio is
+    read from the red rather than looked up in logcat (2026-12-12, the 34
+    image: app_call_ringing's 2.46 s was a RecordThread overflow after the
+    switch back to the call capture, and the verdict read as the app losing
+    audio). A message only: no bound and no verdict is changed by it."""
+    # The try's own window, not the whole buffer: the 34 image logs
+    # RecordThread overflows in runs that pass - 12 of them in the run whose
+    # app_call_ringing passed at 13:51 (2026-12-12) - so a line from another
+    # check would blame the wrong one.
+    if not KEEPER:
+        return ""
+    said = [line for line in KEEPER.since()["logcat"] if "RecordThread: buffer overflow" in line]
+    if not said:
+        return ""
+    parts = said[-1].split()
+    return f"; and AudioFlinger's record thread overflowed at {parts[1] if len(parts) > 1 else 'a time not read'}"
 
 
 def front_activity():

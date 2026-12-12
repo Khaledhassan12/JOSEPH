@@ -3508,6 +3508,49 @@ class TheChildRuns(unittest.TestCase):
         self.assertEqual(ec.child_flags(args), ["--no-retry", "--with-quarantined"])
 
 
+class TheCaptureOverflowSaid(unittest.TestCase):
+    """Who lost the audio, printed beside the verdict.
+
+    The 34 image's app_call_ringing (2026-12-12) read as the app losing
+    2.46 s of a call that the phone's own log shows the capture's record
+    thread overflowing under; the red made the reader open logcat to find
+    out whose it was. The message carries it now, and nothing else changes:
+    no bound and no verdict."""
+
+    def with_window(self, lines):
+        keeper = unittest.mock.Mock()
+        keeper.since.return_value = {"logcat": lines, "radio": []}
+        return unittest.mock.patch.object(ec, "KEEPER", keeper)
+
+    def test_the_overflow_and_its_time_are_said(self):
+        with self.with_window(["12-12 15:42:34.935   400 19064 W AudioFlinger: RecordThread: buffer overflow"]):
+            self.assertEqual("; and AudioFlinger's record thread overflowed at 15:42:34.935",
+                             ec.capture_overflow_beside())
+
+    def test_a_try_without_it_says_nothing(self):
+        with self.with_window([]):
+            self.assertEqual("", ec.capture_overflow_beside())
+        with self.with_window(["12-12 15:42:35.001 400 19064 W AudioFlinger: something else"]):
+            self.assertEqual("", ec.capture_overflow_beside())
+
+    def test_only_the_trys_own_window_is_read(self):
+        # The 34 image logs RecordThread overflows in runs that pass - 12 of
+        # them in the run whose app_call_ringing passed at 13:51 - so the
+        # helper must never read the whole buffer: the try's window, or
+        # nothing.
+        with unittest.mock.patch.object(ec, "adb", side_effect=AssertionError("read the whole buffer")):
+            with self.with_window([]):
+                self.assertEqual("", ec.capture_overflow_beside())
+            with unittest.mock.patch.object(ec, "KEEPER", None):
+                self.assertEqual("", ec.capture_overflow_beside())
+
+    def test_the_verdict_carries_it_and_nothing_else_changes(self):
+        source = inspect.getsource(ec.exact)
+        self.assertIn('+ capture_overflow_beside()', source)
+        # The bound the verdict is read against is untouched.
+        self.assertIn("assert abs(seconds + lost + late - talk) <= 0.15", source)
+
+
 class TheQuestionsDialogClosed(unittest.TestCase):
     """How ask_button reads the question's dialog being closed.
 
