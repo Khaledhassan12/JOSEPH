@@ -1,0 +1,1 @@
+Jitsi Meet and Microsoft Teams calls can be recorded too, both sides, each switched on under Messenger calls on Android 14 or newer. A call you make right after Android restarts itself is left alone instead of being hung up, its microphone on. Copy a report now says whether any calls are left out by Whose calls to keep.
