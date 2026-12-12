@@ -3459,13 +3459,33 @@ class TheReleaseGate(unittest.TestCase):
         blocking, _ = self.gate([("left_up", tries)])
         self.assertEqual(blocking, ["left_up"])
 
-    def test_a_known_red_is_printed_and_does_not_block(self):
+    def test_a_known_red_with_its_evidence_is_printed_and_does_not_block(self):
         failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
         blocking, said = self.gate([("both_ears", failed)],
-                                   "both_ears | jemrec-api35 | the quarter second has gone by\n")
+                                   "both_ears | jemrec-api35 | the quarter second has gone by"
+                                   " | run 48991495414: the earpiece switch opened -267 ms behind the sound\n")
         self.assertEqual(blocking, [])
         self.assertIn("known reds for jemrec-api35", said)
         self.assertIn("both_ears: the quarter second has gone by", said)
+        self.assertIn("evidence: run 48991495414: the earpiece switch opened -267 ms behind the sound", said)
+
+    def test_a_known_red_without_its_evidence_blocks_and_says_so(self):
+        # The file held nine reds nobody had looked into, and being listed
+        # excused them: that is the gate lying in the one place main told
+        # Khaled it would not (2026-12-12).
+        failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
+        blocking, said = self.gate([("both_ears", failed)],
+                                   "both_ears | jemrec-api35 | not judged yet\n")
+        self.assertEqual(blocking, ["both_ears"])
+        self.assertIn("written in the known list without evidence - these block: 1", said)
+        self.assertIn("both_ears: in the known list with no evidence written - no evidence written", said)
+
+    def test_evidence_that_is_only_blank_is_no_evidence(self):
+        failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
+        blocking, said = self.gate([("both_ears", failed)],
+                                   "both_ears | jemrec-api35 | not judged yet | \n")
+        self.assertEqual(blocking, ["both_ears"])
+        self.assertIn("no evidence written", said)
 
     def test_a_red_that_is_not_in_the_list_blocks(self):
         failed = [dict(status="FAIL", fault=None, seconds=1.0, message="boom", ran=True)]
@@ -3477,7 +3497,8 @@ class TheReleaseGate(unittest.TestCase):
     def test_a_known_red_that_passed_says_to_drop_it(self):
         blocking, said = self.gate([("both_ears", [dict(status="PASS", fault=None, seconds=1.0, message="",
                                                         ran=True)])],
-                                   "both_ears | jemrec-api35 | the quarter second has gone by\n")
+                                   "both_ears | jemrec-api35 | the quarter second has gone by"
+                                   " | run 1: the sound was -267 ms behind\n")
         self.assertEqual(blocking, [])
         self.assertIn("cleared this run, drop it from the file: both_ears", said)
 

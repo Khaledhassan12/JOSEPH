@@ -14774,7 +14774,12 @@ BLOCKING_AVDS = ("jemrec-api31-0.14", "jemrec-api35")
 
 def judge_full_run(avd_name, results, path, quarantined_run=()):
     """The release gate over the full matrix: an image is green only when
-    every check either passed or is a written known red. A failure beside a
+    every check either passed or is a written known red with its evidence.
+    A red written without evidence is not a known red: it blocks, and the
+    line says "no evidence written" beside it (2026-12-12, Khaled's rule that
+    a red proven to be the environment's does not hold a release, and main's
+    that the proof is what makes the difference - the file held nine reds
+    nobody had looked into, and being listed excused them). A failure beside a
     recorded emulator fault, or a check a failed boot left unrun, is not
     proven - the fault explains it and does not excuse it - so it blocks the
     image exactly as a red does, and the job says so in those words with the
@@ -14798,7 +14803,9 @@ def judge_full_run(avd_name, results, path, quarantined_run=()):
             continue
         parts = [p.strip() for p in line.split("|")]
         if len(parts) >= 3:
-            known.setdefault(parts[1], {})[parts[0]] = parts[2]
+            # why, and the evidence that proves it - the fourth field. A line
+            # with three is kept as a red nobody has proved: it blocks.
+            known.setdefault(parts[1], {})[parts[0]] = (parts[2], parts[3] if len(parts) > 3 else "")
     mine = known.get(avd_name, {})
     # Beside a recorded emulator fault, or never run at all: a check a failed
     # boot left unrun (BootFailed, ran False) says nothing about the app, and
@@ -14808,13 +14815,19 @@ def judge_full_run(avd_name, results, path, quarantined_run=()):
                if any(t.get("status") in ("EMU", "LOST") for t in tries)
                or not any(t.get("ran", True) for t in tries)}
     tries_of = dict(results)
-    said_known = [n for n in failed if n in mine]
+    said_known = [n for n in failed if n in mine and mine[n][1]]
+    unproven = [n for n in failed if n in mine and not mine[n][1]]
     inconclusive = [n for n in failed if n not in mine and n in faulted]
-    blocking = [n for n in failed if n not in mine and n not in faulted]
+    blocking = [n for n in failed if n not in said_known and n not in faulted]
     cleared = [n for n in mine if n not in failed]
     print(f"     known reds for {avd_name} ({path}): {len(said_known)}")
     for n in said_known:
-        print(f"       {n}: {mine[n]}")
+        print(f"       {n}: {mine[n][0]}")
+        print(f"         evidence: {mine[n][1]}")
+    if unproven:
+        print(f"     written in the known list without evidence - these block: {len(unproven)}")
+        for n in unproven:
+            print(f"       {n}: {mine[n][0]}")
     for n in cleared:
         print(f"       cleared this run, drop it from the file: {n}")
     print(f"     not proven - failed beside a recorded emulator fault, or never run: {len(inconclusive)} "
@@ -14834,7 +14847,10 @@ def judge_full_run(avd_name, results, path, quarantined_run=()):
         return []
     print(f"     blocking on {avd_name}: {len(blocking)}")
     for n in blocking:
-        print(f"       {n}: no emulator fault and not in the known list")
+        if n in mine and not mine[n][1]:
+            print(f"       {n}: in the known list with no evidence written - no evidence written")
+        else:
+            print(f"       {n}: no emulator fault and not in the known list")
     if inconclusive:
         print(f"     {avd_name} is not green: {len(inconclusive)} of its checks did not run, or failed beside "
               f"an emulator fault, and neither proves anything about the app. The run is cut again.")

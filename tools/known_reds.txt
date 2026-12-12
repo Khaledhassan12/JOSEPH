@@ -1,13 +1,23 @@
-# The checks that are already red, by check and by AVD, with why. The release
-# gate refuses on NEW failures only: a red named here, on the AVD named here,
-# is printed every run and does not fail the release; any other red does, and
-# so does one of these on an AVD it is not named for.
+# The checks that are already red, by check and by AVD, with why and with the
+# evidence that proves it. The release gate refuses on NEW failures only: a red
+# named here, on the AVD named here, WITH ITS EVIDENCE, is printed every run
+# with that evidence beside it and does not fail the release; any other red
+# does, and so does one of these on an AVD it is not named for.
+#
+# THE FOURTH FIELD IS REQUIRED (Khaled's rule, 2026-12-12: a red proven to be
+# the environment's does not hold a release, and a red nobody has looked into
+# does). A line without it - or with it blank - is not a known red: the gate
+# prints "no evidence written" beside it and it blocks, exactly as an unlisted
+# red does. Do not write evidence for a check nobody has read the log of: write
+# the check, the image, the run and the one line that proves it, or leave the
+# field empty and let it block.
 #
 # A check that goes green is printed as "cleared this run, drop it from the
 # file" and no longer fails anything - delete its line then. Nothing here is a
 # tolerance: the bounds the checks hold the app to are unchanged.
 #
-# Format: check | avd | why. AVDs are the script's own names (AVDS).
+# Format: check | avd | why | evidence (the run, and the line that proves it).
+# AVDs are the script's own names (AVDS).
 # Started 2026-12-11 from the full matrix on main and the 1.18.3 tag.
 # 2026-12-11: Khaled ruled the earpiece-to-speaker switch gap normal and not to be
 # chased - the reason is on the both_ears lines below.
@@ -18,6 +28,9 @@ both_ears | jemrec-api35 | not the trail: it opened again -855 ms from where the
 both_ears | jemrec-api36 | the same trail as api34, 267-296 ms behind the sound, past the -250 ms bound. Khaled's reason, 2026-12-11: the quarter second has already gone by before the phone reaches the ear, so the gap lands inside the physical movement and is inaudible in practice; a nice thing, not a defect. The bound stays where it is.
 side_capture | jemrec-api34 | the app's own 1 s release budget runs out while a call begins (its line: "it did not let go within 1000 ms"): the capture was released, it was not held open. Known, not blocking, not asked for.
 side_capture | jemrec-api35 | the same as api34: the app's own 1 s release budget runs out while a call begins, the capture released rather than held. Known, not blocking, not asked for.
+
+# --- proven the environment's -------------------------------------------
+app_call_ringing | jemrec-api34 | the phone's call capture went dead after the switch back from the mixer and delivered nothing for the last 2.46 s of the call; the app saved every packet it was given, so the loss is the capture's, not the app's | run 48991495414, job 150686873659 (2026-12-12, 15:42): "15:42:34.935 400 19064 W AudioFlinger: RecordThread: buffer overflow" on the new call capture's own thread inside that try, then no packet until the call ended at 15:42:37.009; the same check passed six times on the same image that day (01:20, 07:46, 09:48, 11:13, 13:05, 13:51)
 
 # --- the tool's own, or not yet judged -----------------------------------
 caller_id | jemrec-api34 | the tool's race: its change to the call-log row lands after the app has saved
