@@ -359,7 +359,9 @@ transport, both boot properties, the package manager's own path, the activity
 and package services, System UI's pid, no ANR window, the load below the
 cores); the first still wrong after its timeout refuses the phone as the
 device's fault (DeviceNotReady) and no check runs on it, because a check read
-or tapped before the phone is ready says nothing about the app. Setting JemRec
+or tapped before the phone is ready says nothing about the app. The ANR
+window alone is asked twice - a fresh boot and one more pass, both said - and
+only the second pass failing refuses the phone. Setting JemRec
 up, before any check, is tried once more on a fresh boot. An emulator that
 ends - crashed, or ended by its own hang detector - is booted afresh and the
 check under way run on it, the Mac's crash report named (GONE, LOST). A check
@@ -14876,7 +14878,9 @@ def readiness(say=print):
     gate refuses the phone instead, and no check runs on it."""
     began = time.monotonic()
 
-    def asked(label, meaning, timeout, probe, waited=1):
+    def asked(label, meaning, timeout, probe, waited=1, refuse=True):
+        """[probe] until it is right or [timeout] s: True when it is right,
+        and with [refuse] the gate ends here when it is not."""
         end = time.monotonic() + timeout
         while True:
             try:
@@ -14885,8 +14889,11 @@ def readiness(say=print):
                 ok, last = False, f"(not read: {e})"
             if ok:
                 say(f"     ready: {label}")
-                return
+                return True
             if time.monotonic() >= end:
+                if not refuse:
+                    say(f"     {label}: not cleared in {timeout} s ({last or 'nothing'})")
+                    return False
                 say(f"     the phone is not ready: {label} - {meaning}")
                 say(f"       what it answered in {timeout} s: {last or '(nothing)'}")
                 raise DeviceNotReady(f"the readiness gate: {label} - {meaning} "
@@ -14943,8 +14950,23 @@ def readiness(say=print):
           60, service("package"))
     asked("pidof com.android.systemui", "System UI is not running: no window, notification or dialog "
           "the checks read", 60, system_ui)
-    asked("no ANR window", "an app's \"Application Not Responding\" dialog is up: it takes the taps "
-          "of every check under it", 30, no_anr)
+    # The ANR window, asked twice. A System UI that stops answering in the
+    # first minute of a CI boot is the emulator settling, and refusing the
+    # whole run for it would cost exactly the runs this gate exists to
+    # protect; a phone whose fresh boot still shows it is not ready. One
+    # fresh boot and one more pass, as setting up gets, and both passes are
+    # in the job's output so which one answered is read, not inferred
+    # (main, 2026-12-12).
+    anr_means = ("an app's \"Application Not Responding\" dialog is up: it takes the taps of every "
+                 "check under it")
+    if not asked("no ANR window (first pass)", anr_means, 60, no_anr, waited=2, refuse=False):
+        say("     the ANR window did not clear in 60 s: the phone booted afresh, and the probe asked again")
+        try:
+            cold_boot()
+        except Exception as e:  # the fresh boot the probe asked for, failed
+            raise DeviceNotReady(f"the readiness gate: no ANR window, and the fresh boot it asked for "
+                                 f"failed ({e}). No check ran: this is a device fault, not the app's")
+        asked("no ANR window (second pass, after a fresh boot)", anr_means, 60, no_anr, waited=2)
     asked("the load below the cores", "something on the phone is still using every core: every wait "
           "and every screen read is late", 120, load, waited=5)
     say(f"     the phone is ready: the nine probes, in order, {time.monotonic() - began:.0f} s")

@@ -3551,18 +3551,40 @@ class TheReadinessGate(unittest.TestCase):
         self.assertEqual([json.loads(a) for a in asked],
                          ["adb's transport to the phone", "dev.bootcomplete", "sys.boot_completed",
                           "pm path android", "service check activity", "service check package",
-                          "pidof com.android.systemui", "no ANR window", "the load below the cores"])
+                          "pidof com.android.systemui", "no ANR window (first pass)",
+                          "no ANR window (second pass, after a fresh boot)",
+                          "the load below the cores"])
 
     def test_every_probe_says_what_its_failure_means(self):
         source = inspect.getsource(ec.readiness)
         for label in ("adb's transport to the phone", "dev.bootcomplete", "pm path android",
-                      "service check activity", "pidof com.android.systemui", "no ANR window",
+                      "service check activity", "pidof com.android.systemui",
                       "the load below the cores"):
             i = source.index(f'asked("{label}"')
             following = source[i:i + 400]
             self.assertRegex(following, r'asked\("[^"]+",\s*\n?\s*"[^"]{20,}"',
                              f"{label} has no failure meaning beside it")
+        # The ANR probe's meaning is the same for both passes, so it is held
+        # in one name and passed twice.
+        self.assertIn("anr_means = (", source)
+        self.assertIn("Application Not Responding", source)
+        self.assertEqual(source.count(", anr_means,"), 2)
         self.assertIn("this is a device fault, not the app's", source)
+
+    def test_the_anr_window_is_asked_twice_before_it_refuses_the_phone(self):
+        # A System UI ANR inside the first minute of a CI boot is the
+        # emulator settling, and refusing the run for it would cost the runs
+        # the gate exists to protect (main, 2026-12-12). One fresh boot, one
+        # more pass, both in the output, and only the second failure refuses.
+        source = inspect.getsource(ec.readiness)
+        first = source.index('asked("no ANR window (first pass)"')
+        self.assertIn("refuse=False", source[first:first + 200])
+        self.assertIn("cold_boot()", source[first:source.index('asked("no ANR window (second pass')])
+        self.assertIn('asked("no ANR window (second pass, after a fresh boot)"', source)
+        # 60 s a pass, not the 30 a probe that is not retried gets.
+        self.assertRegex(source[first:first + 120], r'"no ANR window \(first pass\).*?60, no_anr')
+        second = source.index('asked("no ANR window (second pass')
+        self.assertRegex(source[second:second + 160], r'"no ANR window \(second pass.*?60, no_anr')
 
     def test_a_phone_that_fails_is_refused_before_the_build_and_before_any_check(self):
         source = inspect.getsource(ec.check_here)
