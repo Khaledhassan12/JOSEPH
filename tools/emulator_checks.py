@@ -6498,6 +6498,29 @@ def new_messengers():
         shutil.rmtree(workdir, ignore_errors=True)
 
 
+# What Settings' Check Updates sheet says when the phone has no network: it
+# cannot check, and it says to be online (the 31 image, 2026-12-12).
+OFFLINE_ANSWER = "Could not check for updates. Make sure you are online and try again."
+
+
+def online_now():
+    """Whether the phone has a network that reaches the internet: a ping of
+    the host the app itself asks, which needs both a route and the name
+    resolved. Wi-Fi connected is not the same thing - an AVD can be connected
+    with nothing behind it - and this is the state newest_version's sheet
+    turns on."""
+    return sh("ping -c 1 -W 2 api.github.com >/dev/null 2>&1; echo $?").strip() == "0"
+
+
+def sheet_answers_for(online):
+    """What the Check Updates sheet may say, in the phone's state: with a
+    network, a version to install or that there is none; without one, that it
+    cannot check and to be online. The check asserts against the state the
+    phone is in, so it proves the sheet behaves in that state rather than
+    depending on the runner happening to have a network (2026-12-12)."""
+    return ("Install Joseph", "You have the newest version") if online else (OFFLINE_ANSWER,)
+
+
 def newest_version():
     """Settings' About shows the installed version - as the package says it -
     and Check Updates opens its sheet, which answers with a version to
@@ -6513,12 +6536,20 @@ def newest_version():
     scroll_to("Check Updates")
     assert on_screen("Joseph version") and on_screen(version), f"JemRec version {version} not shown"
 
-    def answered():
-        return any(on_screen(w) for w in ("Install Joseph", "You have the newest version", "Try again"))
+    # The phone's state read first, and the sheet's answer asserted against
+    # it: a mismatch is the app's, whichever way round.
+    online = online_now()
+    state = "the phone had a network" if online else "the phone had no network"
+    answers = sheet_answers_for(online)
 
-    tap_until("Check Updates", answered, 20, "the Check Updates sheet's answer")
+    def answered():
+        return any(on_screen(w) for w in answers)
+
+    tap_until("Check Updates", answered, 20, f"the Check Updates sheet's answer, {state}")
     sh("input keyevent KEYCODE_BACK")
-    return f"JemRec version {version}; the Check Updates sheet answered"
+    return (f"JemRec version {version}; {state}, and the sheet answered "
+            + ("with a version to install, or that there is none" if online
+               else "that it could not check and to be online"))
 
 
 def the_developer():

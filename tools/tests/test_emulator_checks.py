@@ -1664,6 +1664,33 @@ class StopTheApp(unittest.TestCase):
         self.assertIn("twice", str(error))
 
 
+class TheSheetInThePhonesState(unittest.TestCase):
+    """newest_version reads the phone's connectivity first and asserts the
+    Check Updates sheet's answer against it: offline the sheet must say it
+    cannot check and to be online, online it must give a version or say there
+    is none. A mismatch is the app's either way (the 31 image, 2026-12-12,
+    answered "Could not check for updates..." and the check knew only three
+    answers)."""
+
+    def test_offline_the_sheet_must_say_it_cannot_check(self):
+        self.assertEqual((ec.OFFLINE_ANSWER,), ec.sheet_answers_for(False))
+        self.assertIn("Could not check for updates", ec.OFFLINE_ANSWER)
+        self.assertIn("online", ec.OFFLINE_ANSWER)
+
+    def test_online_the_sheet_must_answer_with_a_version(self):
+        self.assertEqual(("Install Joseph", "You have the newest version"),
+                         ec.sheet_answers_for(True))
+
+    def test_the_two_states_do_not_share_an_answer(self):
+        self.assertEqual(set(), set(ec.sheet_answers_for(True)) & set(ec.sheet_answers_for(False)))
+
+    def test_the_phones_network_is_read_from_its_own_ping(self):
+        with unittest.mock.patch.object(ec, "sh", lambda command: "0"):
+            self.assertTrue(ec.online_now())
+        with unittest.mock.patch.object(ec, "sh", lambda command: "1"):
+            self.assertFalse(ec.online_now())
+
+
 class AllowanceTakenBack(unittest.TestCase):
     """_forget_wifi_allowed takes the Wi-Fi's allowance back with
     system_server stopped; a step after that which fails puts Android's list
