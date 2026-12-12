@@ -6536,20 +6536,30 @@ def newest_version():
     scroll_to("Check Updates")
     assert on_screen("Joseph version") and on_screen(version), f"JemRec version {version} not shown"
 
-    # The phone's state read first, and the sheet's answer asserted against
-    # it: a mismatch is the app's, whichever way round.
-    online = online_now()
-    state = "the phone had a network" if online else "the phone had no network"
-    answers = sheet_answers_for(online)
+    # The sheet's answer first, then the phone's state as the answer needs it.
+    # A version to install, or that there is none, is the phone having reached
+    # GitHub: that is the proof, and a ping is not asked for it - the 31 and
+    # 34 images answered "You have the newest version" while a ping of
+    # api.github.com from the same phone failed (2026-12-12), so a probe that
+    # says no network is no evidence of none. Only the sheet saying it cannot
+    # check is read against the probe, and that is the one case where the
+    # answer and the state must agree.
 
     def answered():
-        return any(on_screen(w) for w in answers)
+        for w in sheet_answers_for(True) + sheet_answers_for(False):
+            if on_screen(w):
+                return w
+        return None
 
-    tap_until("Check Updates", answered, 20, f"the Check Updates sheet's answer, {state}")
+    answer = tap_until("Check Updates", answered, 20, "the Check Updates sheet's answer")
     sh("input keyevent KEYCODE_BACK")
-    return (f"JemRec version {version}; {state}, and the sheet answered "
-            + ("with a version to install, or that there is none" if online
-               else "that it could not check and to be online"))
+    if answer == OFFLINE_ANSWER:
+        assert not online_now(), ("the sheet said it could not check while the phone answered a "
+                                  f"ping: {answer!r}")
+        how = "the phone had no network, and the sheet said it could not check and to be online"
+    else:
+        how = f"the phone reached GitHub, and the sheet answered {answer!r}"
+    return f"JemRec version {version}; {how}"
 
 
 def the_developer():

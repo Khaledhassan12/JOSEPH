@@ -1676,6 +1676,11 @@ class TheSheetInThePhonesState(unittest.TestCase):
         self.assertEqual((ec.OFFLINE_ANSWER,), ec.sheet_answers_for(False))
         self.assertIn("Could not check for updates", ec.OFFLINE_ANSWER)
         self.assertIn("online", ec.OFFLINE_ANSWER)
+        # A ping that fails is no evidence of no network: the 31 and 34 images
+        # answered "You have the newest version" while a ping of api.github.com
+        # from the same phone failed (2026-12-12). The sheet's own answer is
+        # what proves the phone reached GitHub; only its "cannot check" is
+        # read against the probe.
 
     def test_online_the_sheet_must_answer_with_a_version(self):
         self.assertEqual(("Install Joseph", "You have the newest version"),
