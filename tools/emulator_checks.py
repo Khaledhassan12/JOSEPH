@@ -14681,11 +14681,15 @@ BLOCKING_AVDS = ("jemrec-api31-0.14", "jemrec-api34", "jemrec-api35")
 
 
 def judge_full_run(avd_name, results, path, quarantined_run=()):
-    """The release gate over the full matrix: a failure blocks only where it is
-    neither beside a recorded emulator fault on this image nor in the written
-    known list. The three lists are printed every run - the known ones, the
-    inconclusive ones (failed beside an emulator fault: not a pass, not a
-    failure), and what is left, which blocks. [results] is the run's
+    """The release gate over the full matrix: an image is green only when
+    every check either passed or is a written known red. A failure beside a
+    recorded emulator fault, or a check a failed boot left unrun, is not
+    proven - the fault explains it and does not excuse it - so it blocks the
+    image exactly as a red does, and the job says so in those words with the
+    count (2026-12-12: the 35 image, 25 of 86 passed and 58 inconclusive,
+    was read as a green and would have satisfied a release). The lists are
+    printed every run - the known ones, the not-proven ones, and what is
+    left, which blocks. [results] is the run's
     (check, tries), and its failures are read here, the way summary counts
     them: the caller's [failed] is a yes or no, and a gate handed that
     iterated it and crashed the run it was judging (2026-12-11, the 12
@@ -14721,8 +14725,9 @@ def judge_full_run(avd_name, results, path, quarantined_run=()):
         print(f"       {n}: {mine[n]}")
     for n in cleared:
         print(f"       cleared this run, drop it from the file: {n}")
-    print(f"     inconclusive - failed beside a recorded emulator fault, not a pass and not a failure: "
-          f"{len(inconclusive)}")
+    print(f"     not proven - failed beside a recorded emulator fault, or never run: {len(inconclusive)} "
+          f"(not a pass: a check that did not run proves nothing, and the fault explains it, it does not "
+          f"excuse it)")
     for n in inconclusive:
         never = not any(t.get("ran", True) for t in tries_of.get(n, []))
         print(f"       {n}: " + ("it never ran: the emulator could not be booted afresh and set up" if never
@@ -14738,7 +14743,10 @@ def judge_full_run(avd_name, results, path, quarantined_run=()):
     print(f"     blocking on {avd_name}: {len(blocking)}")
     for n in blocking:
         print(f"       {n}: no emulator fault and not in the known list")
-    return blocking
+    if inconclusive:
+        print(f"     {avd_name} is not green: {len(inconclusive)} of its checks did not run, or failed beside "
+              f"an emulator fault, and neither proves anything about the app. The run is cut again.")
+    return blocking + inconclusive
 
 
 def check_here(args, only, tier):

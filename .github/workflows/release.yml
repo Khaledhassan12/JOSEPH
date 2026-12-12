@@ -353,6 +353,18 @@ jobs:
             fi
             case "$said" in
               "completed success")
+                # An image whose checks did not all run is not a pass, whatever
+                # the job's own conclusion says: the gate fails such a run
+                # itself (judge_full_run), and this reads its log for the
+                # marker too, so a green from an older emulator_checks.py on
+                # this tag cannot satisfy a release either (2026-12-12: the 35
+                # image, 25 of 86 passed and 58 inconclusive, job green).
+                if gh run view "$asked" --repo "$GITHUB_REPOSITORY" --log 2>/dev/null | grep -q "not proven"; then
+                  gh run view "$asked" --repo "$GITHUB_REPOSITORY" --log 2>/dev/null \
+                    | grep "not proven" | head -10 || true
+                  echo "::error::the full emulator run $asked on $SHA ended green, but an image's checks did not all run - the lines above say which and how many: not released. Cut the release again when a run proves every image."
+                  exit 1
+                fi
                 echo "The full emulator run $asked on $SHA passed."
                 exit 0 ;;
               completed*)

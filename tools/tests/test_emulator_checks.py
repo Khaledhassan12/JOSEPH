@@ -3402,17 +3402,19 @@ class TheReleaseGate(unittest.TestCase):
             blocking = ec.judge_full_run("jemrec-api34", results, path)
         return blocking, said.getvalue()
 
-    def test_a_check_left_unrun_by_a_failed_boot_is_inconclusive_not_a_red(self):
-        # The 15 image, 2026-12-11: 25 of 86 passed, then the AVD could not be
-        # booted afresh and every check after it was "not run". That is the
-        # emulator's, and a gate that called it a red refused on nothing.
+    def test_a_check_left_unrun_is_not_proven_and_blocks_the_image(self):
+        # The 35 image, 2026-12-12: 25 of 86 passed, 58 inconclusive beside an
+        # emulator that could not be booted afresh, and the job called it
+        # green. A check that did not run proves nothing: it blocks now, and
+        # the image is said not to be green.
         unrun = [dict(status="FAIL", fault=None, seconds=0.0, message="not run: no boot", ran=False)]
         failed = [dict(status="FAIL", fault=None, seconds=2.0, message="boom", ran=True)]
         results = [("never_ran", unrun), ("really_failed", failed)]
         blocking, said = self.gate(results)
-        self.assertEqual(blocking, ["really_failed"])
+        self.assertEqual(blocking, ["really_failed", "never_ran"])
         self.assertIn("never_ran: it never ran", said)
-        self.assertIn("inconclusive", said)
+        self.assertIn("not proven", said)
+        self.assertIn("jemrec-api34 is not green: 1 of its checks did not run", said)
 
     def test_a_check_that_ran_and_then_could_not_be_booted_after_is_its_own(self):
         # A pass and then a failed boot: the check itself left a call up or
