@@ -7624,14 +7624,14 @@ def ask_button():
         wait_log(r"asking whether to record", 15, "Ask first to ask without the button")
         time.sleep(2)
         assert button_up() is None, "the button shown with its permission taken back"
-        wait_for(lambda: in_front("InCallActivity"), 10, "the call's own screen in front")
+        wait_past_the_phone_notice(lambda: in_front("InCallActivity"), 10, "the call's own screen in front")
         wait_for(question_banners, 10, "the question a banner over it, without the button")
         sh("input keyevent KEYCODE_SLEEP")
         time.sleep(3)
         sh("input keyevent KEYCODE_WAKEUP")
         try:
-            wait_for(lambda: in_front("RecordPromptActivity") or escalation_refused(), 10,
-                     "the question's window, the screen put off under its banner")
+            wait_past_the_phone_notice(lambda: in_front("RecordPromptActivity") or escalation_refused(), 10,
+                                       "the question's window, the screen put off under its banner")
         except TimeoutError:
             # Refused where Android should not refuse it: said as such, not
             # as a wait that ran out (review round 2 of 1.13.3).
@@ -7656,20 +7656,12 @@ def ask_button():
             # (2026-12-11, ask_button's only red on 85 of 86). So the windows
             # are waited for, the notice is answered and waited out - it is the
             # phone's, not the app's - and only then is their absence a red.
-            def answer_the_notice():
-                if "No data transfer" not in ui():
-                    return
-                if tap("Done"):
-                    print("     (the phone's own notice about its USB configuration answered: it is not the app's)")
-                    time.sleep(1)
-
             frames = []
-            for _ in range(3):
-                try:
-                    frames = wait_for(lambda: prompt_windows() or None, 5, "the question's window on the screen")
-                    break
-                except TimeoutError:
-                    answer_the_notice()
+            try:
+                wait_past_the_phone_notice(lambda: bool(prompt_windows()), 10, "the question's window on the screen")
+                frames = prompt_windows()
+            except TimeoutError:
+                frames = []
             point = outside_the_dialog(frames, width, height)
             where = f"the question's windows {frames or 'none'} on {width}x{height}, {front_activity()} in front"
             if point is None:
@@ -10748,6 +10740,33 @@ def no_battery_question():
     sh(f"cmd deviceidle whitelist +{PKG}")
     assert on_the_allow_list(), (f"the app is not on the phone's device-idle allow list, and the check needs it there: "
                                 f"{sh('cmd deviceidle whitelist').strip() or '(the list is empty)'}")
+
+
+def wait_past_the_phone_notice(condition, seconds, what):
+    """[condition] waited for while the phone's own notice about its USB
+    configuration - "Setting Default USB configuration to No data transfer",
+    which a locked Android 12 puts up when it cuts USB data for the lock - is
+    answered and waited out.
+
+    It is the phone's, not the app's, and on the 12 image it took the screen
+    from under two of ask_button's steps in one run: the call's screen never
+    came to the front, and the question's window was top-resumed for one
+    millisecond and then paused behind it (2026-12-11, 83 of 86). Anything
+    else on the screen is left alone, and the notice is answered at most three
+    times, so a screen it keeps coming back to is a red and not a loop."""
+    end = time.monotonic() + seconds
+    answered = 0
+    while True:
+        if condition():
+            return
+        if answered < 3 and "No data transfer" in ui():
+            if tap("Done"):
+                answered += 1
+                print("     (the phone's own notice about its USB configuration answered: it is not the app's)")
+                continue
+        if time.monotonic() >= end:
+            raise TimeoutError(what)
+        time.sleep(0.5)
 
 
 def unlock_the_phone():
