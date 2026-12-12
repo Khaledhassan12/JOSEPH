@@ -15,16 +15,15 @@
 # reads an emulator's Android version from its AVD's name, so a name made here
 # that it does not know runs no check, and one made on another version's image
 # runs a phone's checks on the wrong phone. tools/tests/test_emulator_workflow.py
-# holds this file to that table, to the two versions --changed picks, and to
-# the five --full must cover.
+# holds this file to that table, to the one image --changed runs, and to the
+# two --full covers.
 #
 # Two jobs, and what they are for:
-#   changed - what a change takes, on the two versions --changed picks, on
-#             every push to main and every pull request (about a quarter of an
-#             hour): the gate a change goes through.
-#   full    - every check, on all five versions, weekly and by hand: two
-#             versions to a job and the last on its own, so each ends well
-#             inside the six hours a job has.
+#   changed - what a change takes, on one image (Android 15), on every push to
+#             main and every pull request (about a quarter of an hour): the
+#             gate a change goes through.
+#   full    - every check, on Android 12 and Android 15, weekly and by hand:
+#             one image to a job.
 #
 # IT BLOCKS A MERGE. Since 2026-12-08 main requires `changed`: a pull request
 # cannot merge until this job is green on it. A direct push to main is still
@@ -119,13 +118,19 @@ jobs:
       # /data: the app's packaging meeting an image with no ARM, not the build,
       # the disk or the AVD. The version stays in the script's table (AVDS)
       # with the reason in NO_IMAGE, and 12 and 14 either side of it cover it.
-      - name: The five AVDs
+      # One image, not a matrix: the gate builds once and checks one phone.
+      # Android 15 is the one, because every check can actually run there -
+      # 12 has no copy of a call's audio before Android 14, so its call-audio
+      # checks report that instead of checking anything. Khaled's call,
+      # 2026-12-12: the same steps run on every image, so paying for a second
+      # one on every push buys nothing; a change is judged where the most can
+      # run.
+      - name: The AVD this job runs
         run: |
           yes | sdkmanager --licenses > /dev/null
           sdkmanager --install "emulator" "platform-tools"
           names=""
-          for pair in jemrec-api31-0.14:android-31 jemrec-api34:android-34 \
-                      jemrec-api35:android-35 jemrec-api36:android-36 jemrec-api37.2:android-37.0; do
+          for pair in jemrec-api35:android-35; do
             name=${pair%%:*}; image=${pair##*:}
             sdkmanager --install "system-images;$image;google_apis;x86_64"
             echo no | avdmanager create avd -n "$name" -k "system-images;$image;google_apis;x86_64" \
@@ -161,11 +166,11 @@ jobs:
             # The two versions unless the run names others: a check that is
             # red only on one of the other three has to be settleable without
             # paying for every check on that version.
-            python3 tools/emulator_checks.py --avds "${ASKED_AVDS:-jemrec-api31-0.14,jemrec-api37.2}" --only "$ONLY"
+            python3 tools/emulator_checks.py --avds "${ASKED_AVDS:-jemrec-api35}" --only "$ONLY"
             exit
           fi
           if [ "$CORE_ONLY" = "true" ]; then
-            python3 tools/emulator_checks.py --core
+            python3 tools/emulator_checks.py --avds "${ASKED_AVDS:-jemrec-api35}" --core
             exit
           fi
           # A push names the commit main moved from; a pull request is read
@@ -183,11 +188,11 @@ jobs:
             # than hold a merge for hours - and the change still reaches every
             # check in the weekly run.
             echo "a change the script takes every check for: the core here, every check in the weekly run"
-            python3 tools/emulator_checks.py --core
+            python3 tools/emulator_checks.py --avds "${ASKED_AVDS:-jemrec-api35}" --core
             exit
           fi
           echo "the change since $BASE"
-          python3 tools/emulator_checks.py --changed "$BASE"
+          python3 tools/emulator_checks.py --avds "${ASKED_AVDS:-jemrec-api35}" --changed "$BASE"
 
       - name: Upload the run
         if: always()
@@ -198,20 +203,19 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-  # Every check on every version, two versions to a job: the weekly run, and
-  # one a person starts. Each job makes its own two AVDs and takes its own
-  # part of the pick, so a version that fails names itself and the other four
-  # still report.
+  # Every check on both images, one image to a job: the weekly run, and one a
+  # person starts. Each job makes its own AVD, so an image that fails names
+  # itself and the other still reports.
   full:
     if: ${{ github.event_name == 'schedule' || github.event.inputs.full_run == 'true' }}
     runs-on: ubuntu-24.04  # pinned for the same reason as the changed job's
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      # The weekly run's own three pairs, or the one a person names: a single
-      # version's question is settled with one job, not six (2026-12-09,
-      # Android 13 could not install the APK in the full run and the answer
-      # needed that version alone).
+      # The two images the run is over - Android 12 and 15 - or the ones a
+      # person names: a single version's question is settled with one job,
+      # not two (2026-12-09, Android 13 could not install the APK in the full
+      # run and the answer needed that version alone).
       matrix:
         # A comma list of AVDs asked for becomes one job each, so a release's
         # three blocking images run in parallel rather than one after another.
@@ -220,7 +224,7 @@ jobs:
         # after another on one runner. Read with fromJSON and nothing else - a
         # replace() in an expression is no GitHub function, and it fails the
         # whole workflow at dispatch time (2026-12-11).
-        avds: ${{ github.event.inputs.avds != '' && fromJSON(github.event.inputs.avds) || fromJSON('["jemrec-api31-0.14:android-31","jemrec-api34:android-34,jemrec-api35:android-35","jemrec-api36:android-36,jemrec-api37.2:android-37.0"]') }}
+        avds: ${{ github.event.inputs.avds != '' && fromJSON(github.event.inputs.avds) || fromJSON('["jemrec-api31-0.14:android-31","jemrec-api35:android-35"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -235,7 +239,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           test -e /dev/kvm || { echo "::error::no /dev/kvm on this runner: the emulator would run without hardware acceleration, and every check would time out"; exit 1; }
 
-      - name: This job's two AVDs
+      - name: This job's AVD
         run: |
           yes | sdkmanager --licenses > /dev/null
           sdkmanager --install "emulator" "platform-tools"
@@ -255,7 +259,7 @@ jobs:
           done
           echo "AVDS=$names" >> "$GITHUB_ENV"
 
-      - name: Every check these two versions take
+      - name: Every check this image takes
         # The release gate over the full matrix: a failure blocks only where
         # it is neither beside a recorded emulator fault on that image nor in
         # the written list (tools/known_reds.txt). Both lists are printed.

@@ -77,25 +77,38 @@ class TheAvdsItMakes(unittest.TestCase):
                             f"{name} is Android {sdk} to the script, made from {image}")
 
     def test_the_changed_run_is_what_the_script_picks(self):
-        # Which versions a change takes is the script's decision (spread,
-        # pick), read from the change itself: the workflow asks for --changed
-        # with the commit main moved from, and does not name versions of its
-        # own. A change the script takes every check for - itself, the build,
-        # a manifest - is capped to the core here, because every check on
-        # every version is the weekly run's job and hours of a merge's time.
+        # Which checks a change takes is the script's decision (spread, pick),
+        # read from the change itself: the workflow asks for --changed with
+        # the commit main moved from. Which phone it runs on is Khaled's call,
+        # 2026-12-12: one image, not a matrix, so the workflow names it - and
+        # a name the script does not know would fail the job on a name rather
+        # than on a check, so it is held to the script's own table here.
         text = workflow()
         changed = text.split("\n  changed:")[1].split("\n  full:")[0]
         self.assertIn('--changed "$BASE"', changed)
-        self.assertIn("python3 tools/emulator_checks.py --core", changed)
+        self.assertIn("--core", changed)
+        self.assertIn("--avds", changed)
+        named = set()
+        for line in changed.splitlines():
+            if "emulator_checks.py" in line and "--avds" in line:
+                for name, _ in made_avds(line):
+                    named.add(name)
+                for name in re.findall(r"ASKED_AVDS:-([a-z0-9.\-]+)", line):
+                    named.add(name)
+        self.assertTrue(named, "the changed job names no AVD")
+        self.assertEqual(set(), named - set(ec.AVDS.values()),
+                         f"AVDs the script does not know: {sorted(named - set(ec.AVDS.values()))}")
+        self.assertEqual(1, len(named), f"the changed job is one image, not a matrix: {sorted(named)}")
         # The base a push is read against is the commit main moved from: read
         # against main's tip it is the commit itself, and every change would
         # fall back to the core checks.
         self.assertIn("github.event.before", changed)
 
-    def test_the_full_run_covers_every_version_once(self):
-        # --full is every check on every version the script can run: a matrix
-        # that leaves one out is a full run that is not one, and a version
-        # named twice is a job wasted.
+    def test_the_full_run_is_the_two_images_once_each(self):
+        # Khaled cut the matrix himself, 2026-12-12: the same steps run on
+        # every image, so four of them bought nothing. The full run is
+        # Android 12 and Android 15, one job each - and no other image, so a
+        # matrix that creeps back is caught here.
         matrix = re.search(r"matrix:\s*\n(.*?)\n\s{4}steps:", workflow(), re.S)
         self.assertIsNotNone(matrix, "no matrix in the workflow")
         text = matrix.group(1)
@@ -105,8 +118,8 @@ class TheAvdsItMakes(unittest.TestCase):
         for line in sdk_lists:
             for name, _ in made_avds(line):
                 sdks.append(ec.SDK_OF[name])
-        self.assertEqual(sorted(ec.SDKS), sorted(sdks),
-                         f"the full matrix covers {sorted(sdks)}, not {sorted(ec.SDKS)}")
+        self.assertEqual(["31", "35"], sorted(sdks), f"the full matrix covers {sorted(sdks)}")
+        self.assertEqual(2, len(sdks), f"one job to an image: {sorted(sdks)}")
 
 
 if __name__ == "__main__":
