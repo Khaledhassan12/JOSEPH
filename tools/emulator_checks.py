@@ -1659,6 +1659,33 @@ echo "saved by then: $(logcat -d -s JemRec:V 2>/dev/null | grep 'save: wrote' | 
 echo "changed: $(content query --uri content://call_log/calls --where "date>=$start" 2>&1 | tail -1)"
 '''
 
+# The change made in the same start that first finds the row: an update loop,
+# one `content` start a try, so that the row is changed by the start that sees
+# it rather than by a second one after a query. Two starts cost about 6 s on
+# the 34 AVD, and the app saved 1 to 2 s before the change landed there, on
+# all three tries (2026-12-12: "the change landed 12 to 14 s after the row's
+# own date", each with the app's save line already there). Its answer decides
+# only where it changed something: where it says nothing that can be read as
+# a change, the query-then-update above is the one that lands it (the 31 and
+# 17 AVDs, run 48383480973), and both run side by side, so neither can make
+# the other's work moot.
+LOGGED_AS_FIRST_SH = '''\
+start="$1"
+bind="$2"
+i=0
+while [ "$i" -lt 400 ]; do
+  out=$(content update --uri content://call_log/calls --bind "$bind" --where "date>=$start" 2>&1)
+  case "$out" in
+    *"Updated 0 rows"*) ;;
+    *"Updated "*) echo "changed at: $(date +%s)"; echo "updated: $out"; break ;;
+  esac
+  i=$((i + 1))
+  sleep 0.05
+done
+'''
+LOGGED_AS_FIRST_PATH = "/data/local/tmp/jemrec-logged-as-first.sh"
+LOGGED_AS_FIRST_OUT = "/data/local/tmp/jemrec-logged-as-first.out"
+
 # How many calls logged_as makes again when the row did not carry the change
 # when the app looked: two, the cap set on 2026-12-09.
 LOGGED_AS_RETRIES = 2
@@ -1680,6 +1707,15 @@ def _app_no_entry():
         if "save: the call log has no entry for the call at" in line:
             return line.strip()
     return None
+
+
+def _which_first(saved_by_then):
+    """Which came first, the row's change or the app's save, from the app's
+    own save line found at the change: that line's presence is the ordering
+    fact, never the clocks (logcat's and the phone's differ on these AVDs)."""
+    if saved_by_then:
+        return f", having saved already when the row was changed: {saved_by_then}"
+    return ", after the row was changed"
 
 
 def _after_the_row(seen_at, changed):
@@ -1715,12 +1751,23 @@ def _logged_as_once(number, bind, name_part, attempt, tries):
             local = f.name
         try:
             adb("push", local, LOGGED_AS_SH_PATH, check=True, timeout=SLOW_ADB_S)
+            with tempfile.NamedTemporaryFile("w", suffix=".sh", delete=False) as f:
+                f.write(LOGGED_AS_FIRST_SH)
+                first_local = f.name
+            try:
+                adb("push", first_local, LOGGED_AS_FIRST_PATH, check=True, timeout=SLOW_ADB_S)
+            finally:
+                os.unlink(first_local)
         finally:
             os.unlink(local)
         # Watching before the call, so that the row is changed the moment
-        # Android writes it. The last try's record removed first, or the wait
-        # below would read it as this try's.
-        sh(f"rm -f {LOGGED_AS_OUT}")
+        # Android writes it - by the update loop, whose start that finds the
+        # row changes it in the same start, and by the query-then-update that
+        # says what the row held. The last try's records removed first, or
+        # the wait below would read one as this try's.
+        sh(f"rm -f {LOGGED_AS_OUT} {LOGGED_AS_FIRST_OUT}")
+        adb("shell", f"nohup sh {LOGGED_AS_FIRST_PATH} {start}000 '{bind}' "
+                     f"> {LOGGED_AS_FIRST_OUT} 2>&1 </dev/null & echo watching")
         adb("shell", f"nohup sh {LOGGED_AS_SH_PATH} {start}000 '{bind}' "
                      f"> {LOGGED_AS_OUT} 2>&1 </dev/null & echo watching")
         dial(number, ring_s=2, talk_s=4)
@@ -1741,11 +1788,14 @@ def _logged_as_once(number, bind, name_part, attempt, tries):
         value = bind.split(":", 2)[2]
         print(f"     try {attempt} of {tries}: the change landed "
               f"{_after_the_row(seen_at, changed)}")
+        first_at = re.search(r"changed at: (\d+)", sh(f"cat {LOGGED_AS_FIRST_OUT}") or "")
+        if first_at:
+            print(f"     try {attempt} of {tries}: the update loop's change landed "
+                  f"{_after_the_row(first_at.group(1), changed)}")
         print(f"     try {attempt} of {tries}: {said.get('updated') or '(nothing said)'}; "
               f"the row then: {changed}")
         _, _, name = saved()
-        print(f"     try {attempt} of {tries}: the app saved {name}"
-              + (f", having saved already when the row was changed: {saved_by_then}" if saved_by_then else ""))
+        print(f"     try {attempt} of {tries}: the app saved {name}" + _which_first(saved_by_then))
         if name_part in name:
             return exact(name_part)
         # Named by the number: which of the two it was, the row and the app's
@@ -3832,6 +3882,15 @@ def session_read_fresh(wait_s=8.0):
     return read
 
 
+def too_late_to_tap(seconds, position, margin_ms=3_000):
+    """Whether a recording has too little left in it to be moved by a tap: a
+    tap that moves a finished recording reopens it at 0 and leaves it idle -
+    the app's own line on the 34, 35 and 31 images, 2026-12-11 - and nothing
+    of the button's is judged by that. [position], where the player is now;
+    [margin_ms], what the tap itself needs."""
+    return seconds * 1000 - position < margin_ms
+
+
 def reopen_aim(before):
     """Where the reopen after [before] (a session_read) aimed against where
     the session said the sound was then, in ms: its log line's position less
@@ -4301,6 +4360,53 @@ def raise_to_listen():
     seconds, name = played_recording()
     sh("logcat -c")
     uid = app_uid()
+    button = "Playing through the loudspeaker - tap for the earpiece"
+
+    def tapped_from_the_top():
+        """The player's earpiece button tapped once, on a recording with room
+        left in it, and how long the screen read that found it took.
+
+        A read costs what it costs - 13.8 s on the 34 AVD, 2026-12-12,
+        against a 30 s recording - so the room left is read from the player
+        itself after the read, and a recording near its end is started again
+        from the top rather than tapped (too_late_to_tap): the app reopens a
+        finished one at 0 and leaves it idle, which is no move of the
+        button's, and the run that tapped one failed a healthy app. The tap
+        uses the screen the label was found in, so it pays for no second
+        read."""
+        for attempt in (1, 2):
+            sh(f"am force-stop {PKG}")
+            sh(f"am start -n {PKG}/.MainActivity")
+            wait_for(lambda: play_row(STRANGER_OUT, name, seconds), 40, "the recording playing from the top")
+            wait_for(lambda: session_is("PLAYING"), 15, "the recording playing from the top")
+            wait_for(lambda: any(state == "started" for state, _ in players(uid)), 15, "its sound")
+            at = time.monotonic()
+            dump = wait_for(lambda: (lambda d: d if on_screen(button, d) else None)(ui()), 15,
+                            "the player's earpiece button on screen")
+            read_s = time.monotonic() - at
+            now = session_read()
+            position = now["position"] if now else seconds * 1000
+            if too_late_to_tap(seconds, position):
+                print(f"     (the recording had {seconds * 1000 - position:.0f} ms left after a "
+                      f"{read_s:.1f} s screen read: from the top again rather than tapping a finished one)")
+                continue
+            assert tap(button, dump), "the player's earpiece button could not be tapped"
+            try:
+                wait_for(lambda: ("started", "USAGE_VOICE_COMMUNICATION") in players(uid), 10,
+                         "the button to move it to the earpiece")
+            except TimeoutError:
+                # What the players read when the button's move is not the
+                # earpiece: the app keeping the loudspeaker and the read
+                # missing the move look the same in a red (2026-12-09, the 15
+                # and the 16 AVDs), and only the usages tell them apart.
+                print(f"     (the button's move: the players read {players(uid)}; "
+                      f"the screen read took {read_s:.1f} s)")
+                raise
+            return read_s
+        raise AssertionError(
+            f"the button was not tapped twice, the recording near its end both times: "
+            f"{seconds * 1000 - position:.0f} ms of {seconds * 1000:.0f} left after a {read_s:.1f} s screen read")
+
     try:
         proximity(5)
         sh(f"am start -n {PKG}/.MainActivity")
@@ -4375,25 +4481,7 @@ def raise_to_listen():
         # (2026-12-11). So it is closed, opened and started from the top here,
         # and the button is tapped ONCE, at once: tap_until's retries played
         # the recording out again before the move landed.
-        sh(f"am force-stop {PKG}")
-        sh(f"am start -n {PKG}/.MainActivity")
-        wait_for(lambda: play_row(STRANGER_OUT, name, seconds), 40, "the recording playing from the top")
-        wait_for(lambda: session_is("PLAYING"), 15, "the recording playing from the top")
-        wait_for(lambda: any(state == "started" for state, _ in players(uid)), 15, "its sound")
-        wait_for(lambda: on_screen("Playing through the loudspeaker - tap for the earpiece"), 15,
-                 "the player's earpiece button on screen")
-        assert tap("Playing through the loudspeaker - tap for the earpiece"), \
-            "the player's earpiece button could not be tapped"
-        try:
-            wait_for(lambda: ("started", "USAGE_VOICE_COMMUNICATION") in players(uid), 10,
-                     "the button to move it to the earpiece")
-        except TimeoutError:
-            # What the players read when the button's move is not the earpiece:
-            # the app keeping the loudspeaker and the read missing the move look
-            # the same in a red (2026-12-09, the 15 and the 16 AVDs), and only
-            # the usages tell them apart.
-            print(f"     (the button's move: the players read {players(uid)})")
-            raise
+        tapped_from_the_top()
         # Paused, moved back by the button, played: it goes on from where the
         # pause left it. Read once the sound has run 4 s, so the player's own
         # word has had its say over the clock (above), against where the
@@ -4414,16 +4502,7 @@ def raise_to_listen():
         # whole file (31,798 and 31,160 ms on the 12 AVD, 30,732 on the 14,
         # its pause 350 ms from the end of a 30,732 ms recording, 2026-12-11).
         if held > seconds * 1000 - 3_000:
-            sh(f"am force-stop {PKG}")
-            sh(f"am start -n {PKG}/.MainActivity")
-            wait_for(lambda: play_row(STRANGER_OUT, name, seconds), 40, "the recording playing from the top")
-            wait_for(lambda: session_is("PLAYING"), 15, "the recording playing from the top")
-            wait_for(lambda: on_screen("Playing through the loudspeaker - tap for the earpiece"), 15,
-                     "the player's earpiece button on screen")
-            assert tap("Playing through the loudspeaker - tap for the earpiece"), \
-                "the player's earpiece button could not be tapped"
-            wait_for(lambda: ("started", "USAGE_VOICE_COMMUNICATION") in players(uid), 10,
-                     "the button to move it to the earpiece")
+            tapped_from_the_top()
             paused = pause_it()
             held = paused["position"]
             assert held <= seconds * 1000 - 3_000, (
@@ -4683,9 +4762,12 @@ def process_death():
     return f"{ended}: back on Settings, and Back to the Calls tab"
 
 
-def tap_node(found):
-    """Tap the middle of the first node on screen that [found] picks."""
-    for node in re.findall(r"<node [^>]*>", ui()):
+def tap_node(found, dump=None):
+    """Tap the middle of the first node on screen that [found] picks - in
+    [dump], a screen already read, or a new one. A read costs what it costs
+    (13.8 s on the 34 AVD, 2026-12-12), so a tap that means to land where a
+    label was just found does not pay for a second one."""
+    for node in re.findall(r"<node [^>]*>", dump if dump is not None else ui()):
         if found(node):
             x1, y1, x2, y2 = bounds(node)
             sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
@@ -4703,9 +4785,10 @@ def bounds(node):
     return tuple(int(v) for v in re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
 
 
-def tap(label):
-    """Tap the first node whose text or content description is [label]."""
-    return tap_node(lambda node: label in labels(node))
+def tap(label, dump=None):
+    """Tap the first node whose text or content description is [label] - in
+    [dump], a screen already read, or a new one."""
+    return tap_node(lambda node: label in labels(node), dump)
 
 
 def tap_id(resource_id):
@@ -6788,7 +6871,15 @@ def framework_restart_message():
                             in text), "the end of the call Telecom had not taken confirmed, though not by the SIMs' look"
             else:
                 assert hung == "the message's call hung up", f"the fresh recorder's hang-up: {hung}"
-            wait_for(phone_idle, 15, "the phone idle after the call's end")
+            # The phone's own call tracker reads idle late after a framework
+            # restart: Telecom had the call DISCONNECTING at the hang-up, its
+            # disconnect reached TelephonyConnectionService 8 s later, and
+            # GsmCdmaCallTracker read "old=OFFHOOK new=IDLE" 30 s after the
+            # hang-up (the 35 AVD, 2026-12-12), where a phone that has not
+            # restarted reads idle at once. 15 s read that as a call left up;
+            # the phone's own word is waited for, at 45 s - 15 s past the 30
+            # measured, for a runner slower than that one.
+            wait_for(phone_idle, 45, "the phone idle after the call's end")
         text = sh("cat /data/local/tmp/jemrec-capture.out")
         assert re.search(r"answer: the microphone muted again \(found (?:muted|unmuted)\) -> ", text), \
             "the fresh recorder never muted the microphone again"

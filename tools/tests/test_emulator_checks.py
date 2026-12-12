@@ -1404,6 +1404,118 @@ class FreshSessionWord(unittest.TestCase):
         self.assertIn("2400 ms before the read", said.getvalue())
 
 
+class TheTapsScreen(unittest.TestCase):
+    """A tap made on a screen already read: the read costs what it costs
+    (13.8 s on the 34 AVD, 2026-12-12, against a 30 s recording), so the tap
+    of raise_to_listen's button pays for one, not two."""
+
+    SCREEN = """<?xml version='1.0' encoding='UTF-8'?>
+<hierarchy>
+  <node text="" content-desc="Playing through the loudspeaker - tap for the earpiece" bounds="[40,1800][1040,1900]" />
+  <node text="Something else" bounds="[0,0][10,10]" />
+</hierarchy>
+"""
+
+    def test_it_taps_the_label_in_the_screen_it_was_given(self):
+        tapped = []
+        with unittest.mock.patch.object(ec, "ui", side_effect=AssertionError("the screen was read again")), \
+                unittest.mock.patch.object(ec, "sh", lambda command: tapped.append(command)):
+            self.assertTrue(ec.tap("Playing through the loudspeaker - tap for the earpiece", self.SCREEN))
+        self.assertEqual(["input tap 540 1850"], tapped)
+
+    def test_without_a_screen_it_reads_one(self):
+        with unittest.mock.patch.object(ec, "ui", lambda: self.SCREEN), \
+                unittest.mock.patch.object(ec, "sh", lambda command: None):
+            self.assertTrue(ec.tap("Playing through the loudspeaker - tap for the earpiece"))
+
+    def test_a_label_not_there_is_no_tap(self):
+        tapped = []
+        with unittest.mock.patch.object(ec, "sh", lambda command: tapped.append(command)):
+            self.assertFalse(ec.tap("Nothing of the sort", self.SCREEN))
+        self.assertEqual([], tapped)
+
+
+class TooLateToTap(unittest.TestCase):
+    """raise_to_listen's guard: a recording near its end is started again
+    from the top rather than tapped - the app reopens a finished one at 0 and
+    leaves it idle, which is no move of the button's (the 34, 35 and 31
+    images, 2026-12-11; and the 34's run of 2026-12-12, where the screen read
+    that found the button took 13.8 s of a 30 s recording)."""
+
+    def test_a_recording_with_room_left_is_tapped(self):
+        self.assertFalse(ec.too_late_to_tap(30.1, 20_000))
+
+    def test_a_recording_near_its_end_is_not(self):
+        self.assertTrue(ec.too_late_to_tap(30.1, 28_000))
+
+    def test_the_margin_is_what_the_tap_needs(self):
+        # 30.1 s recording: 3,100 ms left at 27,000 ms.
+        self.assertFalse(ec.too_late_to_tap(30.1, 27_000, margin_ms=3_000))
+        self.assertTrue(ec.too_late_to_tap(30.1, 27_000, margin_ms=5_000))
+
+
+class WhichCameFirst(unittest.TestCase):
+    """number_names' line: the app's own save line found at the change says
+    which came first, never the clocks (logcat's and the phone's differ on
+    these AVDs)."""
+
+    def test_the_app_had_saved(self):
+        said = ec._which_first("12-12 07:37:31.713 I JemRec  : save: wrote 230 packets")
+        self.assertIn("having saved already when the row was changed", said)
+        self.assertIn("save: wrote 230 packets", said)
+
+    def test_the_change_came_first(self):
+        self.assertEqual(", after the row was changed", ec._which_first(""))
+
+
+class TheRowChangedAtOnce(unittest.TestCase):
+    """logged_as' update loop: the row is changed by the start that first finds
+    it, so that the change is not a second `content` start behind a query -
+    two of them cost about 6 s, and the app saved 1 to 2 s before the change
+    landed on the 34 AVD (2026-12-12)."""
+
+    def run_it(self, answers):
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = os.path.join(tmp, "bin")
+            os.mkdir(bin_dir)
+            counter = os.path.join(tmp, "calls")
+            with open(counter, "w") as f:
+                f.write("0")
+            with open(os.path.join(bin_dir, "content"), "w") as f:
+                f.write("#!/bin/sh\n"
+                        "n=$(cat " + counter + ")\n"
+                        "n=$((n + 1))\n"
+                        "echo $n > " + counter + "\n"
+                        "case $n in\n" + answers + "\nesac\n")
+            os.chmod(os.path.join(bin_dir, "content"), 0o755)
+            for name, body in (("date", "#!/bin/sh\necho 1700000000\n"), ("sleep", "#!/bin/sh\n")):
+                with open(os.path.join(bin_dir, name), "w") as f:
+                    f.write(body)
+                os.chmod(os.path.join(bin_dir, name), 0o755)
+            script = os.path.join(tmp, "first.sh")
+            with open(script, "w") as f:
+                f.write(ec.LOGGED_AS_FIRST_SH)
+            env = dict(os.environ, PATH=bin_dir + ":" + os.environ["PATH"])
+            done = subprocess.run(["sh", script, "1700000000000", "name:s:NIST"],
+                                  capture_output=True, text=True, env=env)
+            with open(counter) as f:
+                calls = int(f.read().strip())
+            return done, calls
+
+    def test_the_start_that_finds_the_row_changes_it(self):
+        done, calls = self.run_it("1|2) echo 'Updated 0 rows' ;;\n    3) echo 'Updated 1 rows' ;;")
+        self.assertEqual(3, calls, "the loop did not stop in the start that changed the row")
+        self.assertIn("changed at: 1700000000", done.stdout)
+        self.assertIn("Updated 1 rows", done.stdout)
+
+    def test_an_answer_that_is_no_change_is_polled_on(self):
+        # "Updated 0 rows" until the cap: no change said, so the
+        # query-then-update beside it is the one that decides.
+        done, calls = self.run_it("*) echo 'Updated 0 rows' ;;")
+        self.assertEqual(400, calls)
+        self.assertNotIn("changed at:", done.stdout)
+
+
 class AllowanceTakenBack(unittest.TestCase):
     """_forget_wifi_allowed takes the Wi-Fi's allowance back with
     system_server stopped; a step after that which fails puts Android's list
