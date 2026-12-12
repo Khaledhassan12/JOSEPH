@@ -3788,12 +3788,57 @@ def sound_gap(dump, old, uid):
     return None
 
 
+# How old the session's own word may be to move the aim on from it: while it
+# plays, the session's position is where the sound was at its last update,
+# moved on since (session_read), and Media3 sends one every 3 s
+# (MediaSessionImpl's DEFAULT_SESSION_POSITION_UPDATE_DELAY_MS). A read taken
+# soon after a start carries the first one - position 0 at the moment the
+# player was told to play, the sound beginning a few hundred ms later - and
+# the aim moves that word on over the wall clock, so a move made before the
+# next update reads off by that start-up lag: raise_to_listen on the Android
+# 12 AVD, 2026-12-12, "opened again 71 ms from where the sound was" - the
+# app's own line 1851 ms against 1780 ms from the session's first word, its
+# decoder made 390 ms after it opened.
+SESSION_WORD_MS = 600
+
+
+def session_word_stale(read, max_age_ms=SESSION_WORD_MS):
+    """Whether [read]'s position is too old to move on from: while it plays,
+    the session's word is where the sound was at its last update, and how far
+    past that is, is a guess. Not while paused - there the position does not
+    move, so the last word holds - and not when the dump gave no update
+    time."""
+    if not read or read.get("state") != "PLAYING":
+        return False
+    if not read.get("updated") or read.get("now") is None:
+        return False
+    return read["now"] - read["updated"] > max_age_ms
+
+
+def session_read_fresh(wait_s=8.0):
+    """session_read, waited for a word the player itself refreshed
+    (session_word_stale), so that a move is measured from where the sound
+    was, not from where a stale word put it. What it used is said, so a
+    capture shows what the aim was computed from; a word still old at the
+    end of [wait_s] is used as it is, and said as old."""
+    read = session_read()
+    deadline = time.time() + wait_s
+    while session_word_stale(read) and time.time() < deadline:
+        time.sleep(0.25)
+        read = session_read()
+    if read and read.get("updated") and read.get("now") is not None:
+        print(f"     (the session's word: {read['state']}, {read['raw']} ms at its update, "
+              f"{read['now'] - read['updated']:.0f} ms before the read)")
+    return read
+
+
 def reopen_aim(before):
     """Where the reopen after [before] (a session_read) aimed against where
     the session said the sound was then, in ms: its log line's position less
     the session's at the line's elapsed time - moved on at its speed while it
-    played. The first such line after [before] was read, by its time: a move
-    may clear the log first."""
+    played, from a word the player itself refreshed (session_read_fresh). The
+    first such line after [before] was read, by its time: a move may clear
+    the log first."""
     def line():
         for m in re.finditer(r"player: opened again at (\d+) ms, elapsed (\d+)", log()):
             if int(m.group(2)) > before["now"]:
@@ -3819,10 +3864,14 @@ def skipped_across(move, settle_s=4.0):
     after the move, past the session's next update (every 3 s while
     playing); each read's time is its own dump's. And the silence between
     the old player and the new one, from the audio service's own log
-    (sound_gap), or None: a late start is no going back."""
+    (sound_gap), or None: a late start is no going back. The session is read
+    once it has a word of its own to be read from (session_read_fresh)."""
     uid = app_uid()
     old = jemrec_players_started(uid)
-    before = session_read()
+    # The word the aim moves on from: one the player itself refreshed, so a
+    # move made soon after a start is not read against a start-up position
+    # (session_read_fresh).
+    before = session_read_fresh()
     assert before, "no media session of JemRec's to read"
     move()
     aim = reopen_aim(before)

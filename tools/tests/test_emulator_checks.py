@@ -1354,6 +1354,56 @@ class SoundGap(unittest.TestCase):
             ec.assert_went_on((10, 50, 160), "switched")
 
 
+class FreshSessionWord(unittest.TestCase):
+    """The session word a move is measured from: Media3's first one after a
+    start is position 0 at the moment the player was told to play, the sound
+    beginning a few hundred ms later, and a move made before the next update
+    is read against it - raise_to_listen on the Android 12 AVD, 2026-12-12,
+    71 ms off."""
+
+    def read(self, state="PLAYING", raw=1851, updated=1_000_000, now=1_000_200):
+        return {"state": state, "position": raw, "raw": raw, "updated": updated,
+                "now": now, "speed": 1.0, "title": ""}
+
+    def test_a_word_the_player_refreshed(self):
+        self.assertFalse(ec.session_word_stale(self.read(now=1_000_200)))
+        self.assertFalse(ec.session_word_stale(self.read(now=1_000_600)))
+
+    def test_a_word_from_before_the_sound_began(self):
+        # Its first, 2.4 s old at the move: what the aim was moved on from.
+        self.assertTrue(ec.session_word_stale(self.read(now=1_002_400)))
+
+    def test_a_paused_word_holds(self):
+        self.assertFalse(ec.session_word_stale(self.read(state="PAUSED", now=1_100_000)))
+
+    def test_no_update_time_is_no_age(self):
+        self.assertFalse(ec.session_word_stale(self.read(updated=0)))
+        self.assertFalse(ec.session_word_stale(None))
+
+    def test_it_waits_for_a_fresh_word(self):
+        stale, fresh = self.read(now=1_002_400), self.read(now=1_000_200)
+        reads = [stale, stale, fresh]
+        with unittest.mock.patch.object(ec, "session_read", lambda: reads.pop(0)), \
+                unittest.mock.patch.object(ec.time, "sleep", lambda s: None), \
+                contextlib.redirect_stdout(io.StringIO()) as said:
+            self.assertIs(ec.session_read_fresh(), fresh)
+        self.assertIn("PLAYING, 1851 ms at its update, 200 ms before the read", said.getvalue())
+
+    def test_an_old_word_is_used_and_said_as_old(self):
+        stale = self.read(now=1_002_400)
+        clock = [0.0]
+
+        def tick(step):
+            clock[0] += step
+
+        with unittest.mock.patch.object(ec, "session_read", lambda: stale), \
+                unittest.mock.patch.object(ec.time, "time", lambda: clock[0]), \
+                unittest.mock.patch.object(ec.time, "sleep", tick), \
+                contextlib.redirect_stdout(io.StringIO()) as said:
+            self.assertIs(ec.session_read_fresh(wait_s=2.0), stale)
+        self.assertIn("2400 ms before the read", said.getvalue())
+
+
 class AllowanceTakenBack(unittest.TestCase):
     """_forget_wifi_allowed takes the Wi-Fi's allowance back with
     system_server stopped; a step after that which fails puts Android's list
