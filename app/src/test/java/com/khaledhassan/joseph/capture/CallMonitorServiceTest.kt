@@ -2730,6 +2730,32 @@ class CallMonitorServiceTest {
         }
     }
 
+    /** A call whose recorder was replaced mid-call, and whose service was
+     *  stood down between the two: the file the first recorder named is
+     *  still the call's, and the call's end asks for it.
+     *
+     *  Measured on the Android 12 AVD, 2026-12-12 02:05:05: the end asked the
+     *  recorder for the joined file alone, the other waited in the recorder's
+     *  folder for a reconcile - and a reconcile is shut while the phone's
+     *  audio mode still reads as a call, which there it did for 2 min 13 s. */
+    @Test fun aFileHeardBeforeTheServiceStoodDownIsCollectedAtTheCallsEnd() {
+        val first = recfile(start, false)
+        val joined = recfile(start + 20_000, false, tag = "_joined")
+        withRecorder(first, SaverFakes.stream(50)) { fakes ->
+            fakes.files[joined] = SaverFakes.stream(50)
+            wake("CALL_STARTED", first, incoming = false)
+            // A save ending stands the service down; the recorder's next wake
+            // starts another, which hears only its own start's file.
+            controller.destroy()
+            controller = Robolectric.buildService(CallMonitorService::class.java).create()
+            wake("CALL_STARTED", joined, incoming = false) { putExtra("joined", true) }
+            wake("CALL_ENDED", joined, incoming = false)
+            awaitLog("monitor: recording handled")
+            assertEquals("both of the call's files asked for", setOf(first, joined), fakes.fetched.toSet())
+            assertEquals("and both saved", 2, fakes.published.size)
+        }
+    }
+
     @Test fun aSavedCallIsCheckedForMissedCallsAndStandsTheServiceDown() {
         val file = recfile(start, true)
         withRecorder(file, SaverFakes.stream(50)) { fakes ->

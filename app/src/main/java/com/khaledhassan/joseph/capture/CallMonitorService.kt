@@ -829,6 +829,10 @@ class CallMonitorService : Service() {
         }
         callApp = app
         if (!recfile.isNullOrBlank() && recfile !in callFiles) callFiles += recfile
+        // Named where it outlives this instance: the end's save may be
+        // another's, and a file only this one heard of was one the end never
+        // asked for (CallParts.heard).
+        recfile?.takeIf { it.isNotBlank() }?.let { CallParts.heard(this, it) }
         heldNow = callFiles.toSet()
         // Two files: the call's parts, noted now for any collector - a
         // reconcile between the call's end and its recorder's (review
@@ -1308,12 +1312,19 @@ class CallMonitorService : Service() {
         // recorder as it stopped it, and named so (Commands' skip). Fetched,
         // it was gone (2026-11-29, the Android 17 AVD).
         if (!dropped.isNullOrBlank()) Log.i(TAG, "monitor: $dropped left out by the rules, deleted by the recorder")
+        // This instance's names, and every one a recorder gave for this call
+        // before it (CallParts.heardNow): a recorder replaced mid-call, and a
+        // service stood down between the two, left a file this one never
+        // heard of - and the end is the last chance the call's own save has
+        // at it. A name left over from a call that never ended is asked for
+        // and found gone, which the saver already says and lives with.
         val others = synchronized(callFiles) {
-            callFiles.filter {
+            (callFiles + CallParts.heardNow(this)).distinct().filter {
                 it != recfile && it != dropped && (endStart == null || DaemonFile.parse(it).start != endStart)
             }
                 .also { callFiles.clear() }
         }
+        CallParts.forgetHeard(this)
         // An alert said silently in the call is heard now (RecorderHealth).
         RecorderHealth.callOver(this)
         // Kicked once the call's own files are saved: its run's reconcile

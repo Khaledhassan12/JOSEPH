@@ -37,6 +37,36 @@ internal object CallParts {
 
     fun contains(context: Context, recfile: String): Boolean = groups(context).any { recfile in it }
 
+    private const val HEARD = "call_files_heard"
+
+    /** A file a recorder named for the call under way. Kept out of the
+     *  service's own memory on purpose: the instance that meets the call's
+     *  end need not be the one that heard the name. A save finishing stands
+     *  the service down, and the recorder's next wake starts another - which
+     *  then knows only the file its own start named, and the call's end
+     *  asks the recorder for that one alone. What the other was left to was
+     *  a reconcile, and a reconcile is shut while the phone's audio mode
+     *  still reads as a call: on the Android 12 AVD, 2026-12-12, the part of
+     *  a call whose recorder was replaced waited 2 min 13 s in the
+     *  recorder's folder, and was collected only when a fresh daemon start
+     *  ran a reconcile that found the mode normal. */
+    @Synchronized
+    fun heard(context: Context, recfile: String) {
+        val now = Prefs.of(context).getStringSet(HEARD, emptySet()).orEmpty()
+        if (recfile in now) return
+        Prefs.of(context).edit { putStringSet(HEARD, now + recfile) }
+    }
+
+    /** The names recorders gave for the call under way, this process's or
+     *  the one before it. */
+    fun heardNow(context: Context): Set<String> = Prefs.of(context).getStringSet(HEARD, emptySet()).orEmpty()
+
+    /** The call those names were given for is over: its end has them. */
+    @Synchronized
+    fun forgetHeard(context: Context) {
+        Prefs.of(context).edit { remove(HEARD) }
+    }
+
     /** The groups with no file on the recorder ([listed], known whole) go. */
     @Synchronized
     fun prune(context: Context, listed: Collection<String>) {
