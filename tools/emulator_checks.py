@@ -577,6 +577,37 @@ def diag(op, *extra, wait=60):
 TURN_ON_LATER_S = 300
 
 
+# What `am` answers while Android's activity service is not there to carry
+# a broadcast: the framework restarting, its services coming back one by one.
+FRAMEWORK_DOWN = "Can't find service: activity"
+
+
+def diag_when_up(op, *extra, wait_s=90):
+    """diag(op, ...), waited for Android's activity service to carry it.
+
+    A broadcast is the framework's to take, and after a restart its services
+    come back one by one: framework_restart_reads failed on its monitor
+    broadcast, sent once the fresh recorder was up, with `am` answering
+    "cmd: Can't find service: activity" - the emulator's own System ANR
+    recorded beside it, the System UI 285 s gone (the 36 AVD, 2026-12-12).
+    Waited for, and said in the line: a broadcast that fails for anything
+    else, or still fails at the end of [wait_s], is the check's and is
+    raised as it was."""
+    at = time.time()
+    while True:
+        try:
+            said = diag(op, *extra)
+        except Exception as e:
+            if FRAMEWORK_DOWN not in str(e) or time.time() > at + wait_s:
+                raise
+            time.sleep(1)
+            continue
+        waited = time.time() - at
+        if waited > 1:
+            print(f"     (diag {op} waited {waited:.0f} s for Android's activity service to come back)")
+        return said
+
+
 def diag_cut_off(op, *extra):
     """A diag op that takes adbd down with it - all debugging off, or a
     revive that restarts it for Start without Wi-Fi's port - sent without
@@ -744,8 +775,27 @@ def reach():
     return False
 
 
+def adb_answering(what, wait_s=90):
+    """Waited for this adb to answer again, and said how long it took.
+
+    `adb usb` and `adb tcpip` restart adbd on these AVDs, and a command sent
+    in the gap fails "adb: device offline" - the phone's adbd, not the app's
+    (port_opened_elsewhere reddened the 31 AVD twice on two runs, 2026-12-12,
+    the second inside connect_app's `diag connect`). Waited for, at [wait_s],
+    and printed: an adb that never comes back is still a failure, and the
+    check after the wait is the one that says what the app did."""
+    at = time.time()
+    wait_for(adb_ready, wait_s, what, step=1)
+    waited = time.time() - at
+    if waited > 1:
+        print(f"     ({what}: adb answered again after {waited:.0f} s)")
+    return waited
+
+
 def connect_app():
-    """The app's own ADB session, to the emulator's adbd on 5555."""
+    """The app's own ADB session, to the emulator's adbd on 5555 - an adb
+    still coming back from an adbd restart waited for first (adb_answering)."""
+    adb_answering("the app's session with adbd on 5555")
     if "connected" not in diag("connect", "--ei", "port", "5555"):
         raise RuntimeError("the app could not connect to adbd on 5555")
 
@@ -6635,7 +6685,7 @@ def framework_restart_reads():
         # its save, and logcat's buffer lost the save's line to Android's
         # start within 10 s on the Android 12 AVD (2026-12-07; the kept
         # stream had it).
-        diag("monitor")
+        diag_when_up("monitor")
         parts_collected(closed.group(1), text, "the call's parts before and after the framework's stop to be saved")
         saved_now = sorted(set(sh(f"ls {RECORDINGS}/").split()) - files_before)
         own = f"{file_stamp(closed.group(1))}_in_"
@@ -9373,6 +9423,28 @@ def _audio_server_restart(talk_s):
               f"its longest silence after {longest * level_s:.1f} s")
 
 
+def stop_the_app(wait_s=20):
+    """JemRec force-stopped, and its process seen down - the app's process
+    stopped again once if Android starts one for a job already in flight when
+    the stop landed ("am_proc_start ... service {SystemJobService}" 101 ms
+    after it, JobScheduler's own "Job didn't exist in JobStore" beside it, the
+    34 AVD, 2026-12-12). Returns the seconds the process took to go down and
+    how many stops that took: a force-stopped app that a kick brings back is
+    what the caller means to test, and a job Android had already started is
+    not a kick."""
+    for stopping in (1, 2):
+        sh(f"am force-stop {PKG}")
+        sh("pkill -f '[c]om.jemcik.jemrec.shell.Main'")
+        at = time.monotonic()
+        try:
+            wait_for(lambda: not sh(f"pidof {PKG}").split(), wait_s, "")
+            return time.monotonic() - at, stopping
+        except TimeoutError:
+            continue
+    raise AssertionError("the app's process came back after a force-stop, twice: "
+                         "Android started it for a job in flight both times")
+
+
 def battery_restricted():
     """JemRec held back by Android's own battery rules, as stock Android can
     hold any app: the user's Battery setting "Restricted" (its appop,
@@ -9672,8 +9744,18 @@ def battery_restricted():
         # The state this does not claim to survive, asserted so a check that
         # passed by the wrong route cannot: force-stopped, no kick brings it
         # back.
-        sh(f"am force-stop {PKG}")
-        sh("pkill -f '[c]om.jemcik.jemrec.shell.Main'")
+        # Really stopped first: a job already in flight when the stop landed
+        # starts the app's process again - "am_proc_start ... service
+        # {SystemJobService}" 101 ms after the stop, JobScheduler's own "Job
+        # didn't exist in JobStore" beside it, and the app then brought its
+        # recorder up itself (12:16:40.881, 12:16:46.913 and 12:16:50.530 on
+        # the 34 AVD, 2026-12-12) - which the wait below would read as a kick
+        # bringing it back. Stopped again once that job has had its say, and
+        # the process seen down, said, before the 25 s that says no kick does.
+        went_down, stops = stop_the_app()
+        if stops > 1 or went_down > 2:
+            print(f"     (the app's process was up after the force-stop, a job in flight; "
+                  f"down {went_down:.0f} s later, in {stops} stop(s), before the kick was tried)")
         try:
             wait_for(recorder_answers, 25, "")
             raise AssertionError("the recorder came back after a force-stop: a kick did not bring it")

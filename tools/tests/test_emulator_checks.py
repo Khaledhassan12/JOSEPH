@@ -1516,6 +1516,154 @@ class TheRowChangedAtOnce(unittest.TestCase):
         self.assertNotIn("changed at:", done.stdout)
 
 
+class DiagWhenUp(unittest.TestCase):
+    """A diag broadcast waited for Android's activity service: after a
+    framework restart the services come back one by one, and `am` answers
+    "cmd: Can't find service: activity" until it does - framework_restart_reads
+    failed on its monitor broadcast that way on the 36 AVD, 2026-12-12, with
+    the emulator's own System ANR recorded beside it."""
+
+    DOWN = ("adb shell am broadcast -n com.khaledhassan.joseph/.diag.SpikeReceiver --es op monitor: "
+            "cmd: Can't find service: activity")
+
+    def run_it(self, failures=0, error=None, wait_s=90):
+        calls = []
+
+        def diag(op, *extra, **kwargs):
+            calls.append(op)
+            if len(calls) <= failures:
+                raise RuntimeError(error or self.DOWN)
+            return f"diag[{op}] <<<"
+
+        clock = [0.0]
+
+        def sleep(step):
+            clock[0] += step
+
+        with unittest.mock.patch.object(ec, "diag", diag), \
+                unittest.mock.patch.object(ec.time, "sleep", sleep), \
+                unittest.mock.patch.object(ec.time, "time", lambda: clock[0]), \
+                contextlib.redirect_stdout(io.StringIO()) as said:
+            try:
+                return ec.diag_when_up("monitor", wait_s=wait_s), calls, said.getvalue(), None
+            except Exception as e:
+                return None, calls, said.getvalue(), e
+
+    def test_it_waits_and_says_so(self):
+        said, calls, out, error = self.run_it(failures=3)
+        self.assertIsNone(error)
+        self.assertEqual("diag[monitor] <<<", said)
+        self.assertEqual(["monitor"] * 4, calls)
+        self.assertIn("waited 3 s for Android's activity service to come back", out)
+
+    def test_a_broadcast_that_works_does_not_wait(self):
+        said, calls, out, error = self.run_it()
+        self.assertEqual("diag[monitor] <<<", said)
+        self.assertEqual(["monitor"], calls)
+        self.assertNotIn("waited", out)
+
+    def test_another_failure_is_the_checks_own(self):
+        said, calls, out, error = self.run_it(failures=5, error="the diag broadcast was not taken - am said: nothing")
+        self.assertIsInstance(error, RuntimeError)
+        self.assertEqual(1, len(calls), "a failure that is not the framework's was tried again")
+        self.assertNotIn("waited", out)
+
+    def test_it_gives_up_at_the_wait_it_was_given(self):
+        said, calls, out, error = self.run_it(failures=10_000, wait_s=5)
+        self.assertIsInstance(error, RuntimeError)
+        self.assertIn("Can't find service: activity", str(error))
+        self.assertLessEqual(len(calls), 7)
+
+
+class AdbAnswering(unittest.TestCase):
+    """An adb that is offline is the phone's adbd, not the app's: waited for
+    before a broadcast goes through it (port_opened_elsewhere reddened the 31
+    AVD twice on two runs, 2026-12-12)."""
+
+    def run_it(self, answers):
+        seen = []
+
+        def adb_ready():
+            seen.append(True)
+            return answers.pop(0)
+
+        clock = [0.0]
+
+        def sleep(step):
+            clock[0] += step
+
+        with unittest.mock.patch.object(ec, "adb_ready", adb_ready), \
+                unittest.mock.patch.object(ec.time, "sleep", sleep), \
+                unittest.mock.patch.object(ec.time, "time", lambda: clock[0]), \
+                contextlib.redirect_stdout(io.StringIO()) as said:
+            waited = ec.adb_answering("the app's session with adbd on 5555")
+        return waited, seen, said.getvalue()
+
+    def test_an_adb_that_is_up_is_not_waited_for(self):
+        waited, seen, out = self.run_it([True])
+        self.assertEqual(0.0, waited)
+        self.assertEqual(1, len(seen))
+        self.assertNotIn("adb answered again", out)
+
+    def test_an_adb_that_is_offline_is_waited_for_and_said(self):
+        waited, seen, out = self.run_it([False, False, False, True])
+        self.assertGreater(waited, 1)
+        self.assertEqual(4, len(seen))
+        self.assertIn("the app's session with adbd on 5555: adb answered again after", out)
+
+
+class StopTheApp(unittest.TestCase):
+    """A force-stopped app that a kick brings back is the check's subject; a
+    job Android had already started is not a kick (battery_restricted, the 34
+    AVD, 2026-12-12: the process started 101 ms after the stop)."""
+
+    def run_it(self, down_after):
+        """[down_after]: how many waits of the process being up before it is
+        seen down; None means never."""
+        stops = []
+        waits = [0]
+
+        def sh(command):
+            if command.startswith("am force-stop"):
+                stops.append(command)
+                return ""
+            if down_after is None:
+                return "25527"
+            return "25527" if waits[0] < down_after else ""
+
+        def wait_for(what, timeout, said, **kwargs):
+            waits[0] += 1
+            if down_after is None or waits[0] <= down_after:
+                raise TimeoutError("")
+            return True
+
+        with unittest.mock.patch.object(ec, "sh", sh), \
+                unittest.mock.patch.object(ec, "wait_for", wait_for), \
+                unittest.mock.patch.object(ec.time, "monotonic", lambda: 0.0):
+            try:
+                return ec.stop_the_app(), stops, None
+            except AssertionError as e:
+                return None, stops, e
+
+    def test_a_process_already_down_is_one_stop(self):
+        (went_down, stops_taken), stops, error = self.run_it(down_after=0)
+        self.assertIsNone(error)
+        self.assertEqual(1, stops_taken)
+        self.assertEqual(1, len(stops))
+
+    def test_a_job_that_starts_it_again_is_stopped_once_more(self):
+        (went_down, stops_taken), stops, error = self.run_it(down_after=1)
+        self.assertIsNone(error)
+        self.assertEqual(2, stops_taken)
+        self.assertEqual(2, len(stops))
+
+    def test_a_process_that_never_stays_down_is_a_failure(self):
+        found, stops, error = self.run_it(down_after=None)
+        self.assertIsNone(found)
+        self.assertIsInstance(error, AssertionError)
+        self.assertIn("twice", str(error))
+
+
 class AllowanceTakenBack(unittest.TestCase):
     """_forget_wifi_allowed takes the Wi-Fi's allowance back with
     system_server stopped; a step after that which fails puts Android's list
@@ -2883,8 +3031,17 @@ class Versioned(unittest.TestCase):
             source = f.read()
         tree = ast.parse(source)
         funcs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+        # A function's own lines, cut once from the split source:
+        # ast.get_source_segment splits the whole file for every function it
+        # is asked about, and on a loaded runner that took this test past the
+        # run's own limit (2026-12-12, a 14k-line file and 300 functions).
+        lines = source.splitlines(keepends=True)
+
+        def segment(node):
+            return "".join(lines[node.lineno - 1:node.end_lineno])
+
         reads = {name for name, node in funcs.items()
-                 if "ro.build.version.sdk" in ast.get_source_segment(source, node)} - ec.RUNNER
+                 if "ro.build.version.sdk" in segment(node)} - ec.RUNNER
         # Every function a check names, called or handed on - a reader
         # passed to wait_for as a callback reads all the same (review round 1
         # of 1.13.3).
