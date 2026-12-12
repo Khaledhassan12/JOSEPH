@@ -63,14 +63,19 @@ class TheReleaseWorkflow(unittest.TestCase):
     def test_the_lists_are_read_out_of_a_log_gh_writes_one_or_two_fields_before_the_time(self):
         # gh run view --log writes "<job>\t<step>\t<time> <line>", and a job's
         # own download writes "<time> <line>". The list lines have to come out
-        # with their indentation intact either way.
-        exprs = re.findall(r"sed -E '([^']+)'", text())
-        mine = [e for e in exprs if r"[^\t]*\t" in e]
-        self.assertEqual(len(mine), 1, exprs)
+        # with their indentation intact either way: awk drops the job and step
+        # columns where they are there, and sed the timestamp after them.
+        awk = re.search(r"awk -F'\\t' '([^']*)'", text())
+        self.assertIsNotNone(awk, "the job and step columns are no longer dropped with awk")
+        sed = re.search(r"sed -E '([^']+)'", text())
+        self.assertIsNotNone(sed, "the timestamp is no longer stripped with sed -E")
         said = ("full (jemrec-api34:android-34)\tEvery check these two versions take\t"
                 "2026-12-11T18:04:40.1234567Z      known reds for jemrec-api34 (tools/known_reds.txt): 2\n"
                 "2026-12-11T18:04:40.1234567Z      blocking on jemrec-api34: 0\n")
-        done = subprocess.run(["sed", "-E", mine[0]], input=said, capture_output=True, text=True)
+        cut = subprocess.run(["awk", "-F", "\t", awk.group(1)], input=said,
+                             capture_output=True, text=True)
+        done = subprocess.run(["sed", "-E", sed.group(1)], input=cut.stdout,
+                              capture_output=True, text=True)
         self.assertEqual(done.stdout.splitlines(),
                          ["     known reds for jemrec-api34 (tools/known_reds.txt): 2",
                           "     blocking on jemrec-api34: 0"])
