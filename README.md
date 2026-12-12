@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/d5503485-3c3f-4040-95e5-c1597a72ec03
 
 ## Why Joseph
 
-- **Both sides of every call.** Phone calls, plus WhatsApp, Telegram, Viber, Google Meet, Instagram, Messenger, imo, Google Voice, Zoom and WeChat calls on Android 14 or newer.
+- **Both sides of every call.** Phone calls, plus WhatsApp, Telegram, Viber, Google Meet, Instagram, Messenger, imo, Google Voice, Zoom, WeChat, Jitsi Meet and Microsoft Teams calls on Android 14 or newer.
 - **No root, no computer, no second app.** The phone pairs with its own Wireless debugging and sets itself up in a few minutes.
 - **Your recordings never leave your phone.** No account, no cloud, no analytics. Two reads go out and nothing else: *Check Updates* asks this project's GitHub Releases for a newer version, and the same background look fetches the developer's short messages, so Joseph can tell you something without shipping a release.
 - **It tells you when something is wrong.** A silent recording, a recorder that is down or a call that went unrecorded each get a notification.
@@ -178,7 +178,7 @@ https://github.com/user-attachments/assets/73644c5b-4ac5-4fef-b319-7a7830e370ef
 | **Record every call, or be asked** | Automatic mode records every call; ask-first records nothing until you tap Record - in a notification, or on a button over the call's screen that stays until you answer it or the call ends. About 12 MB an hour, or smaller or larger in Settings → Saving → Quality. A Quick Settings tile turns recording on and off, and a long press on it opens Joseph. → [more](docs/ARCHITECTURE.md#recording-and-being-asked) |
 | **Start at the answer** | Exact call tracking cuts the ringing, skips calls nobody answered, and splits call waiting into one recording per call. → [more](docs/ARCHITECTURE.md#exact-call-tracking) |
 | **Keep only the calls you want** | All your contacts, all but some, only some, or none - and other numbers on their own switch. → [more](docs/ARCHITECTURE.md#whose-calls-to-keep) |
-| **Messenger calls** | WhatsApp, Telegram, Viber, Google Meet, Instagram, Messenger, imo, Google Voice, Zoom and WeChat calls and meetings, both sides, each switched on separately, with the caller's name from the app's notification. Android 14+. → [more](docs/ARCHITECTURE.md#messenger-calls) |
+| **Messenger calls** | WhatsApp, Telegram, Viber, Google Meet, Instagram, Messenger, imo, Google Voice, Zoom, WeChat, Jitsi Meet and Microsoft Teams calls and meetings, both sides, each switched on separately, with the caller's name from the app's notification. Android 14+. → [more](docs/ARCHITECTURE.md#messenger-calls) |
 | **See every call** | The Calls tab is your call log, each call with its recording - or, if there is none, why. Search either list, or narrow it with a tap. Each call says which SIM it went through, with the carrier's logo for Vodafone, Orange, WE and e&: on a phone with one SIM or several, on any make. Joseph matches the call's SIM to the names the recorder lists; if it cannot tell which SIM it was, the row shows no label rather than a wrong one, and *Copy a report* in Diagnostics then has a "SIM check" line (counts and the last four characters of each id) to send. Small motion makes the lists feel alive: recording cards lift when pressed, Calls rows slide in, the red dot pulses while a call is recorded, the tab pill slides, and the favourites star bounces. → [more](docs/ARCHITECTURE.md#the-calls-tab) |
 | **Name files your way** | By date and time, with the caller, with the phone number for a program that sorts them, or the way Honor's Phone app plays them from its call history. → [more](docs/ARCHITECTURE.md#file-names) |
 | **Play, keep, clean up** | A call plays as its waveform, to see where people talk, with both sides in both ears - one earbud is enough - and plays on with the screen off, under the phone's media controls; held to your ear, it moves to the earpiece and the screen goes dark, as in a call. A keep mark, a 30-day Recently deleted, and auto-delete for old or very short ones. → [more](docs/ARCHITECTURE.md#playing-in-the-background) |
@@ -214,11 +214,12 @@ where any file manager or music app can open them - or in a folder you choose.
 | | Phone calls | Messenger calls |
 | --- | :---: | :---: |
 | **Android 12 and 13** | ✓ | — Android does not allow it; Settings lists every supported app, dimmed, with its real icon |
-| **Android 14 and newer** | ✓ | ✓ WhatsApp, Telegram, Viber, Google Meet, Instagram, Messenger, imo, Google Voice, Zoom, WeChat |
+| **Android 14 and newer** | ✓ | ✓ WhatsApp, Telegram, Viber, Google Meet, Instagram, Messenger, imo, Google Voice, Zoom, WeChat, Jitsi Meet, Microsoft Teams |
 
 Google Meet was tested on the Honor: calls both ways and a meeting. Signal,
-Instagram and Messenger take the same path as the other messengers and have
-not been measured here.
+Instagram, imo, Messenger, Zoom, WeChat, Jitsi Meet and Microsoft Teams take the
+same path as the other messengers and have not been measured here; Google
+Voice was tested by a user on a Pixel.
 Developer options and Wireless debugging are on every Android phone, though the
 menu they live in differs by make; Joseph names the right path for yours.
 OPPO, OnePlus and realme phones on their own systems (ColorOS, OxygenOS,
