@@ -171,6 +171,10 @@ class LogLinesTest {
             // ours (review r11c, L2).
             "Process:",
             "Timestamp:",
+            // AudioFlinger's own word for its capture thread overflowing,
+            // read beside a red by the capture's overflow line (2026-12-12,
+            // the 34 image): Android's, not ours.
+            "RecordThread: buffer overflow",
         )
 
         /** The text of [LITERALS]' pieces, joined as Python joins them. */
