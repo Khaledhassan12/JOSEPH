@@ -5,53 +5,33 @@ import android.util.Log
 import androidx.compose.foundation.ComposeFoundationFlags
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.work.Configuration
-import com.khaledhassan.joseph.language.Strings
+import androidx.work.WorkManager
 import com.khaledhassan.joseph.recorder.BackgroundKill
+import com.khaledhassan.joseph.system.WorkAfterUnlock
 
 /**
- * What runs at every start of JemRec's process, whatever started it: first,
- * on the main thread, Compose's switch for its text fields (onCreate); then,
- * on a thread of its own, the notification channels NotificationHealth
- * reads, the heartbeat from before 1.2 renewed
+ * What runs at every start of Joseph's process, whatever started it: first,
+ * on the main thread, Compose's switch for its text fields and WorkManager
+ * (onCreate); then, on a thread of its own, the notification channels
+ * NotificationHealth reads, the heartbeat from before 1.2 renewed
  * (RecorderKeepAlive.renewOldHeartbeat), Share's stale copies swept
  * (ShareCopies), the Battery setting Restricted said (BatteryHealth), the
  * Default USB configuration at risk said (UsbDefault) - and first the
  * background-stop check (BackgroundKill.checkOwnRecords), because a stopped
- * JemRec is often started again with no activity at all. Measured on the
+ * Joseph is often started again with no activity at all. Measured on the
  * Honor (2026-10-25): a Force stop, and within a second Android had
- * started JemRec again for its notification listener - the start record read
+ * started Joseph again for its notification listener - the start record read
  * SERVICE, COLD, wasForceStopped=true - and the stopped flag was already
  * clear when read, before the daemon's once-a-minute look could see it. The
  * process that knows it began stopped is that one, so it looks at once,
- * rather than waiting for the user to open JemRec, which could be days.
+ * rather than waiting for the user to open Joseph, which could be days.
  * MainActivity looks again on each open.
  */
 class JemRecApp : Application(), Configuration.Provider {
 
-    /**
-     * The configuration WorkManager starts with, which is the app's own
-     * because the manifest removes its Startup node (AndroidManifest.xml).
-     * Left to itself the library initializes at every process start with a
-     * default configuration, and 2.12.0's default carries no initialization
-     * exception handler.
-     *
-     * The handler is the whole point of this property. ForceStopRunnable,
-     * WorkManager's own housekeeping, reads UserManager.isUserUnlocked()
-     * before it touches its database and throws an IllegalStateException
-     * when the phone is still locked. Android restarts Joseph's foreground
-     * service a second or two after a framework restart, before
-     * system_server has restored the unlocked state, so the throw lands on
-     * WorkManager's own executor where nothing of ours can catch it - it
-     * killed the process on the Android 14 AVD, 2026-12-11 18:54:08. Handed
-     * to this handler it is one line in the log, and the keep-alive is armed
-     * by the next start after the unlock.
-     */
+    /** Asked for once, as WorkManager is first used (onCreate). */
     override val workManagerConfiguration: Configuration
-        get() = Configuration.Builder()
-            .setInitializationExceptionHandler { error ->
-                Log.w("JemRec", "work: WorkManager left uninitialised, the phone is still locked", error)
-            }
-            .build()
+        get() = WorkAfterUnlock.configuration(this)
 
     @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate() {
@@ -64,7 +44,7 @@ class JemRecApp : Application(), Configuration.Provider {
         // after a turn the keyboard was down: on the Honor after 2 turns of
         // 2, on the 17 AVD after 4 of 12 (the 12 AVD: none of 8); with
         // 1.13.5's field, none of 12 on the 17 AVD (2026-12-04). The wait
-        // fixed a keyboard asked for before its window was focused. JemRec
+        // fixed a keyboard asked for before its window was focused. Joseph
         // asks that early as MainActivity is made anew for a turn - and,
         // inferred, for other changes that make its window anew, such as dark
         // mode or the font size: Android notes the keyboard whenever it does
@@ -95,16 +75,17 @@ class JemRecApp : Application(), Configuration.Provider {
         // relaunch.
         ComposeFoundationFlags.isTextFieldWaitWindowFocusForInputSessionEnabled = false
         super.onCreate()
-        Strings.init(this)
-        // The home-screen widgets redraw when a recording is saved or removed,
-        // and when the theme changes (JosephWidgets.keepFresh).
-        com.khaledhassan.joseph.widget.JosephWidgets.keepFresh(this)
+        // WorkManager, begun at every start as its own initializer did until
+        // 1.17.2 (the manifest takes that out): its first step puts Joseph's
+        // jobs back where Android has lost them. With the configuration
+        // above, which that initializer would not ask for.
+        WorkManager.getInstance(this)
         // Off the main thread: binder calls, and a call's wake may be what
         // started this process.
         val app = this
         Thread({
             runCatching { BackgroundKill.checkOwnRecords(app, "at process start") }
-                .onFailure { Log.w("JemRec", "backgroundkill: start check failed", it) }
+                .onFailure { Log.w("Joseph", "backgroundkill: start check failed", it) }
             // The channels NotificationHealth checks there from the start,
             // as Android's guide has it ("safe to call this code when
             // starting an app"): one made only when first used cannot be
@@ -114,45 +95,24 @@ class JemRecApp : Application(), Configuration.Provider {
             runCatching {
                 com.khaledhassan.joseph.calls.AfterCall.ensureChannels(app)
                 com.khaledhassan.joseph.calls.RecordPrompt.ensureChannel(app)
-            }.onFailure { Log.w("JemRec", "notifications: channels not made at start", it) }
+            }.onFailure { Log.w("Joseph", "notifications: channels not made at start", it) }
             // The heartbeat from before 1.2, put anew without waiting for
             // the app to be opened (RecorderKeepAlive.renewOldHeartbeat).
             runCatching { com.khaledhassan.joseph.capture.RecorderKeepAlive.renewOldHeartbeat(app) }
-                .onFailure { Log.w("JemRec", "keepalive: the old heartbeat not renewed at start", it) }
+                .onFailure { Log.w("Joseph", "keepalive: the old heartbeat not renewed at start", it) }
             // Share's stale copies of calls, also on a phone no longer set
             // up, where no keep-alive runs (ShareCopies).
             runCatching { com.khaledhassan.joseph.recordings.ShareCopies.sweep(app) }
-                .onFailure { Log.w("JemRec", "shares: stale copies not swept at start", it) }
+                .onFailure { Log.w("Joseph", "shares: stale copies not swept at start", it) }
             // The Battery setting Restricted, said once while it lasts: a
             // start of the process is then rare, and home is not seen
             // between calls (BatteryHealth).
             runCatching { com.khaledhassan.joseph.system.BatteryHealth.tellIfRestricted(app) }
-                .onFailure { Log.w("JemRec", "battery: Restricted not said at start", it) }
+                .onFailure { Log.w("Joseph", "battery: Restricted not said at start", it) }
             // The Default USB configuration that stops the recorder at every
             // lock, the same way, from the recorder's last answer (UsbDefault).
             runCatching { com.khaledhassan.joseph.system.UsbDefault.tellIfAtRisk(app) }
-                .onFailure { Log.w("JemRec", "usb default: not said at start", it) }
-            // Check Updates: the APK of the version now running has done its
-            // job and goes (UpdateInstall.tidyUp), and the look that happens
-            // without the app being opened is armed (UpdateCheckWorker). Both
-            // idempotent, and the look is a no-op while the switch is off.
-            runCatching { com.khaledhassan.joseph.update.UpdateInstall.tidyUp(app) }
-                .onFailure { Log.w("JemRec", "update: the installed APK not cleared", it) }
-            runCatching {
-                com.khaledhassan.joseph.update.UpdateNotice.ensureChannel(app)
-                com.khaledhassan.joseph.update.UpdateCheckWorker.arm(app)
-            }.onFailure { Log.w("JemRec", "update: the check not scheduled", it) }
-            // A look now, so a release published since the last one is
-            // announced as Joseph starts, not at the job's next turn. Only
-            // with the switch on and the last look more than a few minutes
-            // old; a phone offline gets a failed look and nothing else.
-            runCatching {
-                if (com.khaledhassan.joseph.update.UpdateStore.automatic(app) &&
-                    com.khaledhassan.joseph.update.UpdateCheck.due(app)
-                ) {
-                    com.khaledhassan.joseph.update.UpdateCheck.run(app, notify = true)
-                }
-            }.onFailure { Log.w("JemRec", "update: the look at start failed", it) }
+                .onFailure { Log.w("Joseph", "usb default: not said at start", it) }
         }, "jemrec-startcheck").start()
     }
 }

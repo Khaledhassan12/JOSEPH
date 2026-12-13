@@ -296,15 +296,13 @@
         android:theme="@style/Theme.JemRec">
 
         <!--
-          WorkManager is not started with the process. Its Startup node is
-          removed here so the configuration it starts with is the app's own
-          (JemRecApp, Configuration.Provider), and that configuration is what
-          keeps a start while the phone is locked alive: WorkManager 2.12.0's
-          ForceStopRunnable reads UserManager.isUserUnlocked() before it
-          touches its database and throws an IllegalStateException when the
-          credential-encrypted storage is not accessible yet, and an
-          initialization exception handler in the configuration is the only
-          thing that turns that throw into a log line.
+          WorkManager's own start, taken out: JemRecApp starts it, with a
+          configuration that lets Joseph be started a moment before Android
+          has unlocked the phone (WorkAfterUnlock, since 1.17.2). WorkManager
+          2.12.0's ForceStopRunnable reads UserManager.isUserUnlocked() before
+          it touches its database and ends the process when the
+          credential-encrypted storage is not open yet, which is where a start
+          just after a framework restart lands.
 
           Measured, not assumed: on the Android 14 AVD, 2026-12-11 18:54:08,
           Android restarted CallMonitorService two seconds after a framework
@@ -313,7 +311,9 @@
           can't be accessed from direct boot, because credential encrypted
           storage isn't accessible") while the phone was still locked. Not one
           frame of the app's was on that stack, so nothing of the app's could
-          catch it.
+          catch it - and a handler that caught it would hide a job database
+          that is really broken, so WorkManager's first step is kept and run
+          once the user is unlocked instead (WorkAfterUnlock).
 
           Only WorkManager's node goes: the provider itself stays, so anything
           else on androidx.startup (profileinstaller, the Compose tooling)
@@ -598,7 +598,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
-
 
         <!--
           Telecom binds this, a non-UI in-call service, for the length of each
