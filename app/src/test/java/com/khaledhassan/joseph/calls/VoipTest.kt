@@ -64,6 +64,15 @@ class VoipTest {
         assertEquals("messenger", FileNames.parse("20261020_203501_in_messenger.ogg")?.app)
     }
 
+    /** Khaled, 2026-12-13: an app on the list shows its real icon whether or
+     *  not it is installed, and never a letter. The art is the rule and this
+     *  is the enforcement: an app added without it - by hand or by an upstream
+     *  merge - fails the build here instead of reaching a phone as a letter. */
+    @Test fun everyAppOnTheListCarriesItsRealIcon() {
+        val bare = VoipApps.KNOWN.filter { it.iconRes == null && it.fallbackIconRes == null }.map { it.pkg }
+        assertEquals("apps on the list with no icon art: $bare", emptyList<String>(), bare)
+    }
+
     @Test fun anIncomingMeetCallIsIncomingThoughItsNotesNameTwoPeople() {
         // As the Honor stored them, 2026-10-26: the ring 7 s before the
         // recording named the caller, the in-call notification their account.

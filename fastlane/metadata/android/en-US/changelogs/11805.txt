@@ -1,0 +1,1 @@
+Every app on the Messenger calls list shows its own icon now, installed or not: Jitsi Meet and Microsoft Teams no longer fall back to a grey tile with a letter. If an app is ever added without its icon, the build stops before it reaches a phone.

@@ -1351,10 +1351,15 @@ fun MessengerCallsScreen(state: UiState, vm: MainViewModel, modifier: Modifier =
 }
 
 /**
- * The installed app's own icon, so each switch is recognisable at a glance.
- * An app that is not installed has no icon to read: it gets its first letter
- * on a quiet tile of the same size, rather than a blank square that reads as
- * broken (Khaled's report, 2026-12-02: nine dimmed apps, nine dark squares).
+ * The app's own icon, so each switch is recognisable at a glance. Every app on
+ * VoipApps' list ships its real launcher art, so one that is not installed
+ * still shows its icon rather than a blank square (Khaled's report, 2026-12-02:
+ * nine dimmed apps, nine dark squares) - and never a letter, his ask of
+ * 2026-12-13: the icon shows whether or not the app is installed.
+ *
+ * The letter tile below is the last resort, for a package the list does not
+ * know. A known app should never reach it, and VoipTest fails the build when
+ * one is ever added without art.
  */
 @Composable
 private fun AppIcon(app: VoipApps.App) {

@@ -131,8 +131,8 @@ object VoipApps {
         App("com.google.android.apps.googlevoice", "Google Voice", "gvoice", fallbackIconRes = R.drawable.ic_real_googlevoice),
         App("us.zoom.videomeetings", "Zoom", "zoom", note = R.string.voip_note_zoom, fallbackIconRes = R.drawable.ic_real_zoom),
         App("com.tencent.mm", "WeChat", "wechat", note = R.string.voip_note_wechat, fallbackIconRes = R.drawable.ic_real_wechat),
-        App("org.jitsi.meet", "Jitsi Meet", "jitsi", callerIn = CallerIn.NOWHERE),
-        App("com.microsoft.teams", "Microsoft Teams", "teams", callerIn = CallerIn.TITLE),
+        App("org.jitsi.meet", "Jitsi Meet", "jitsi", fallbackIconRes = R.drawable.ic_real_jitsi, callerIn = CallerIn.NOWHERE),
+        App("com.microsoft.teams", "Microsoft Teams", "teams", fallbackIconRes = R.drawable.ic_real_teams, callerIn = CallerIn.TITLE),
     )
 
     /*
