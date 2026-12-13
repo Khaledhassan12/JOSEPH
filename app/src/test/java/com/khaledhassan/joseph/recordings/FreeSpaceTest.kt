@@ -29,14 +29,14 @@ class FreeSpaceTest {
     @After fun putItBack() = run { FreeSpace.room = room }
 
     @Test fun aPhoneWithRoomIsNotTold() {
-        FreeSpace.room = { 5L * 1024 * 1024 * 1024 }
+        FreeSpace.room = { 250L * 1024 * 1024 }
         assertFalse(FreeSpace.low(context))
         FreeSpace.warnIfLow(context)
         assertTrue("a phone with room was told", posted().isEmpty())
     }
 
     @Test fun aPhoneWithNoRoomIsToldWhenACallStarts() {
-        FreeSpace.room = { 100L * 1024 * 1024 }
+        FreeSpace.room = { 150L * 1024 * 1024 }
         assertTrue(FreeSpace.low(context))
         FreeSpace.warnIfLow(context)
         assertEquals(1, posted().size)

@@ -27,8 +27,9 @@ internal object FreeSpace {
     private const val TAG = "JemRec"
 
     /** Below this a call is at risk: an hour of Opus is about 60 MB, so this
-     *  is several hours of calls, said before the last of them is lost. */
-    const val LOW_BYTES = 500L * 1024 * 1024
+     *  is a couple of hours of calls, said before the last of them is lost.
+     *  Khaled's number, 2026-12-13: under 200 MB. */
+    const val LOW_BYTES = 200L * 1024 * 1024
 
     private const val LOW_SPACE_ID = 43
 
