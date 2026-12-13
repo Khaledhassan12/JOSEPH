@@ -5,14 +5,11 @@ import android.util.Log
 import androidx.compose.foundation.ComposeFoundationFlags
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.work.Configuration
-import androidx.work.WorkManager
 import com.khaledhassan.joseph.recorder.BackgroundKill
-import com.khaledhassan.joseph.system.WorkAfterUnlock
 
 /**
  * What runs at every start of Joseph's process, whatever started it: first,
- * on the main thread, Compose's switch for its text fields and WorkManager
- * (onCreate); then, on a thread of its own, the notification channels
+ * on the main thread, Compose's switch for its text fields (onCreate); then, on a thread of its own, the notification channels
  * NotificationHealth reads, the heartbeat from before 1.2 renewed
  * (RecorderKeepAlive.renewOldHeartbeat), Share's stale copies swept
  * (ShareCopies), the Battery setting Restricted said (BatteryHealth), the
@@ -29,9 +26,39 @@ import com.khaledhassan.joseph.system.WorkAfterUnlock
  */
 class JemRecApp : Application(), Configuration.Provider {
 
-    /** Asked for once, as WorkManager is first used (onCreate). */
+    /**
+     * The configuration WorkManager starts with, which is the app's own
+     * because the manifest removes its Startup node (AndroidManifest.xml).
+     * Left to itself the library initializes at every process start with a
+     * default configuration, and 2.12.0's default carries no initialization
+     * exception handler.
+     *
+     * The handler is the whole point of this property. ForceStopRunnable,
+     * WorkManager's own housekeeping, reads UserManager.isUserUnlocked()
+     * before it touches its database and throws an IllegalStateException
+     * when the credential-encrypted storage is not open yet.
+     *
+     * DELIBERATE DIVERGENCE FROM UPSTREAM 1.17.2. Upstream's answer to the
+     * same crash is WorkAfterUnlock: WorkManager's own first step is kept and
+     * run once the user is unlocked, on the argument that a handler hides a
+     * job database that is really broken and leaves the jobs gone until the
+     * next start. That argument is sound, and a merge with upstream will
+     * offer it again. It is not taken here: on 2026-12-13 the emulator could
+     * not settle it - framework_restart_message never ran, because the
+     * harness's own `am broadcast ... .diag.SpikeReceiver` timed out in setup
+     * three runs running, on the 14 and the 15 image alike - and this fix is
+     * the one measured on the crash itself (Android 14 AVD, 2026-12-11
+     * 18:54:08, see the manifest). A proven fix beats an unproven better one
+     * on an app whose point is not losing a call. At the next merge: do not
+     * resolve this hunk toward upstream's WorkAfterUnlock without a green
+     * framework_restart_message on the 14 image and Khaled's word.
+     */
     override val workManagerConfiguration: Configuration
-        get() = WorkAfterUnlock.configuration(this)
+        get() = Configuration.Builder()
+            .setInitializationExceptionHandler { error ->
+                Log.w("Joseph", "work: WorkManager left uninitialised, the phone is still locked", error)
+            }
+            .build()
 
     @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate() {
@@ -75,11 +102,6 @@ class JemRecApp : Application(), Configuration.Provider {
         // relaunch.
         ComposeFoundationFlags.isTextFieldWaitWindowFocusForInputSessionEnabled = false
         super.onCreate()
-        // WorkManager, begun at every start as its own initializer did until
-        // 1.17.2 (the manifest takes that out): its first step puts Joseph's
-        // jobs back where Android has lost them. With the configuration
-        // above, which that initializer would not ask for.
-        WorkManager.getInstance(this)
         // Off the main thread: binder calls, and a call's wake may be what
         // started this process.
         val app = this

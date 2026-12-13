@@ -157,10 +157,10 @@ class FrozenNamesTest {
             ".widget.RecordingsWidget",
             ".widget.StatsWidget",
             ".widget.StatusWidget",
-            // A library's own, named to take WorkManager's start out of it
-            // (WorkAfterUnlock, AndroidManifest.xml). Its authority is the
-            // application id's, so the name it is declared under is the one
-            // the merged manifest keeps.
+            // A library's own, named to take WorkManager's initializer out
+            // of it (AndroidManifest.xml, JemRecApp's WorkManager
+            // configuration). Its authority is the application id's, so the
+            // name it is declared under is the one the merged manifest keeps.
             "androidx.startup.InitializationProvider",
         )
 
