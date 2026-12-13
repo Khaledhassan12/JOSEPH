@@ -7087,8 +7087,11 @@ def unlocking_start():
             assert state == "RUNNING_UNLOCKING", "Android unlocked with storaged paused: this check no longer makes the case"
             held_at = time.monotonic()
             started = wait_for(app_pid, 25, "JemRec started while Android was unlocking", step=0.1)
-            wait_log(r"work: the phone is not unlocked yet; kept until it is", 5,
-                     "JemRec to keep WorkManager's work - started, it crashed or never asked")
+            # Joseph's own answer, not upstream's WorkAfterUnlock (see
+            # JemRecApp's note on the divergence): the throw from
+            # ForceStopRunnable becomes this line, and the process lives.
+            wait_log(r"work: WorkManager left uninitialised, the phone is still locked", 5,
+                     "JemRec to catch WorkManager's start - started, it crashed or never asked")
             by = started_by(started)
             left = before & jobs()
             assert not left, f"JobScheduler still has JemRec's jobs {sorted(left)}: this check no longer makes the case"
@@ -7110,7 +7113,6 @@ def unlocking_start():
         finally:
             storaged("CONT")
         wait_for(lambda: user_state() == "RUNNING_UNLOCKED", 30, "Android unlocked")
-        wait_log(r"work: the phone is unlocked; what was kept is done now", 15, "JemRec to see the unlock")
         wait_for(lambda: before <= jobs(), 60, f"JemRec's jobs back ({', '.join(sorted(before))})")
         # A crash, not whether the process is still there: the 12 AVD ends it
         # 2 to 3 s after the unlock, one cached process too many ("empty #17").
