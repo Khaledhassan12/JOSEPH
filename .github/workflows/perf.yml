@@ -36,21 +36,24 @@ jobs:
 
       - name: The AVD, and the emulator up
         run: |
+          EMU="$ANDROID_HOME/emulator/emulator"
+          ADB="$ANDROID_HOME/platform-tools/adb"
           yes | sdkmanager --licenses > /dev/null
           sdkmanager --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          test -x "$EMU" || { echo "::error::no emulator binary at $EMU"; ls "$ANDROID_HOME"; exit 1; }
           echo no | avdmanager create avd -n perf -k "system-images;android-35;google_apis;x86_64" -d pixel_6 --force
           echo "hw.keyboard=yes" >> "$HOME/.android/avd/perf.avd/config.ini"
-          nohup emulator -avd perf -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > /tmp/emu.log 2>&1 &
-          adb wait-for-device
+          nohup "$EMU" -avd perf -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > /tmp/emu.log 2>&1 &
+          timeout 420 "$ADB" wait-for-device || { echo "::error::the emulator never came up"; tail -40 /tmp/emu.log; exit 1; }
           for i in $(seq 1 120); do
-            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
+            [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
             sleep 2
           done
-          adb shell settings put global window_animation_scale 0
-          adb shell settings put global transition_animation_scale 0
-          adb shell settings put global animator_duration_scale 0
-          adb shell input keyevent 82
-          echo "booted: $(adb shell getprop ro.build.version.sdk)"
+          "$ADB" shell settings put global window_animation_scale 0
+          "$ADB" shell settings put global transition_animation_scale 0
+          "$ADB" shell settings put global animator_duration_scale 0
+          "$ADB" shell input keyevent 82
+          echo "booted: $("$ADB" shell getprop ro.build.version.sdk)"
 
       - name: Build both, same build type
         run: |
@@ -68,6 +71,7 @@ jobs:
 
       - name: Measure both on the same phone
         run: |
+          PATH="$ANDROID_HOME/platform-tools:$PATH"
           PKG=com.khaledhassan.joseph
           measure() {
             label=$1; apk=$2
