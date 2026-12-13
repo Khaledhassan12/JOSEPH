@@ -259,6 +259,18 @@ jobs:
           done
           echo "AVDS=$names" >> "$GITHUB_ENV"
 
+      # The shrunk build, through the retry build.yml's steps use: the Kotlin
+      # Compose plugin is fetched over the network on every build here, and
+      # that fetch failed twice in a row on 2026-12-13 before any check could
+      # run (run 49077178696, the 14 image, "could not resolve plugin
+      # artifact org.jetbrains.kotlin.plugin.compose...2.4.21"). The checks
+      # build the APK themselves (emulator_checks.build_shrunk, which retries
+      # the same fetch once); this step puts the plugin in the cache through
+      # the retry that only retries that fetch, so the one place a network
+      # blip could end a whole run is not left to the checks' single retry.
+      - name: The build, through the retry the other workflows use
+        run: tools/gradle_retry.sh :app:assembleShrunk
+
       - name: Every check this image takes
         # The release gate over the full matrix: a failure blocks only where
         # it is neither beside a recorded emulator fault on that image nor in
