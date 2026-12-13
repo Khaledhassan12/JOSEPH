@@ -11954,22 +11954,21 @@ FILE_TAGS = [
     # library every check starts the recorder through. Its lint rules, the
     # tag's hashes and the licence texts run on no phone.
     ("libadb/src/main/*", ("full",)),
-    ("libadb/lint.xml", ("core",)), ("libadb/UPSTREAM.sha256", ("core",)), ("libadb/COPYING", ("core",)),
-    # What no check runs: the core checks alone.
-    ("tools/*", ("core",)), ("docs/*", ("core",)), ("fastlane/*", ("core",)), (".gitignore", ("core",)),
-    # The messages' schema and its runbook (1.18): pasted into a dashboard,
-    # nothing here compiles them.
-    ("supabase/*", ("core",)),
-    (".github/*", ("core",)), ("*.md", ("core",)), ("*LICENSE*", ("core",)), ("shellprobe/*", ("core",)),
-    ("app/src/main/assets/licenses/*", ("core",)),
+    ("libadb/lint.xml", ()), ("libadb/UPSTREAM.sha256", ()), ("libadb/COPYING", ()),
     # What reaches neither the APK nor a check, and so runs none: the docs
     # and the site, the notes, the store's texts and pictures, GitHub's
     # forms and workflows, the tools no check reads (this script is mapped
     # above; it imports none of them). On 2026-12-12 an Ideas form and an
     # FAQ entry booted the Android 12 AVD for four core checks of an APK
     # they had not changed.
+    # The licence texts the app shows, from its assets: in the APK, though
+    # no check reads them. Before *.md and *LICENSE* below, which take nothing.
+    ("app/src/main/assets/licenses/*", ("core",)),
     ("tools/*", ()), ("docs/*", ()), ("fastlane/*", ()), (".gitignore", ()),
     (".github/*", ()), ("*.md", ()), ("*LICENSE*", ()), ("shellprobe/*", ()),
+    # The messages' schema and its runbook (1.18): pasted into a dashboard,
+    # nothing here compiles them.
+    ("supabase/*", ()),
     # The probes the messenger checks build their stand-in calls from.
     ("shellserver/probe/*", ("messenger", "call")),
     # The daemon. Its protocol files are held both ways by their own unit
