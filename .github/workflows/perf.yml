@@ -59,8 +59,8 @@ jobs:
         run: |
           BASE="${{ github.event.inputs.base_ref }}"
           git worktree add /tmp/base "$BASE"
-          ( cd /tmp/base && ./gradlew --no-daemon :app:assembleDevDebug -q )
-          ./gradlew --no-daemon :app:assembleDevDebug -q
+          ( cd /tmp/base && ./gradlew --no-daemon :app:assembleDebug -q )
+          ./gradlew --no-daemon :app:assembleDebug -q
           base_apk=$(find /tmp/base/app/build/outputs/apk -name '*.apk' | head -1)
           head_apk=$(find app/build/outputs/apk -name '*.apk' | head -1)
           echo "BASE_APK=$base_apk" >> "$GITHUB_ENV"
