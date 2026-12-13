@@ -39,6 +39,7 @@ import com.khaledhassan.joseph.recorder.ReviveLog
 import com.khaledhassan.joseph.recordings.AfterSave
 import com.khaledhassan.joseph.recordings.CallParts
 import com.khaledhassan.joseph.recordings.DaemonFile
+import com.khaledhassan.joseph.recordings.FreeSpace
 import com.khaledhassan.joseph.recordings.LostMessages
 import com.khaledhassan.joseph.recordings.RecordingLibrary
 import com.khaledhassan.joseph.recordings.RecordingSaver
@@ -766,6 +767,9 @@ class CallMonitorService : Service() {
     }
 
     private fun onCallStarted(recfile: String?, incoming: Boolean, app: String?, joined: Boolean = false) {
+        // A phone with no room left ends the recorder's file where it stands:
+        // said before this call can be the one (FreeSpace).
+        FreeSpace.warnIfLow(this)
         callStarts++
         // A recorder started again mid-call joins the call this service has:
         // the same call, its Ask first answer kept. Any other start is a call

@@ -1353,4 +1353,6 @@
     <string name="developer_history_note">What each version brought, newest first.</string>
     <string name="developer_credits_label">Thankfully The Developers</string>
     <string name="developer_credits_names">Kha Led Hassan\nTAJ AI ASSISTANT</string>
+    <string name="freespace_the_phone_is_low_on_space">The phone is low on space</string>
+    <string name="freespace_a_recording_may_be_cut_short">A recording can be cut short while the phone is this full. Free some space before your next call.</string>
 </resources>

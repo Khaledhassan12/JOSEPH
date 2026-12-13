@@ -1389,4 +1389,6 @@
     <string name="developer_history_note">كل إصدار جاب إيه، الأحدث الأول.</string>
     <string name="developer_credits_label">شكرًا للمطورين</string>
     <string name="developer_credits_names">Kha Led Hassan\nTAJ AI ASSISTANT</string>
+    <string name="freespace_the_phone_is_low_on_space">مساحة الموبايل على وشك تخلص</string>
+    <string name="freespace_a_recording_may_be_cut_short">التسجيل ممكن يتقطع والموبايل فيه مساحة قليلة زي كده. فضّي شوية مساحة قبل المكالمة الجاية.</string>
 </resources>
