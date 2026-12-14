@@ -367,8 +367,10 @@ switches that would record nothing.
 An app can refuse to let its calls be recorded, and Android honours that;
 Joseph does not try to get round it. Your side comes from the microphone
 without the call app's echo cancellation, so on speakerphone the other person
-is heard on your side as well. Joseph never takes the microphone from the call:
-if Android ever silences the app's own, Joseph lets go of its own at once.
+is heard on your side as well. Where the phone gives your side quietly, Joseph
+raises it, by up to 18 dB, but never while the other person talks; **Copy a
+report** says by how much. Joseph never takes the microphone from the call: if
+Android ever silences the app's own, Joseph lets go of its own at once.
 
 These are not phone calls, so their recordings are in Recordings, marked with
 the app's icon, and not in the Calls tab. Whose calls to keep does not apply to
@@ -1081,10 +1083,11 @@ everything still works, with the time as each recording's headline.
   asks for, and Copy a report which way the last call was recorded.
 - **Diagnostics** — whether the recorder is running, a self-test that proves a
   call would be recorded, a way to start the recorder by hand, and **Copy a
-  report**: this phone and how its last call was recorded — which way, how loud
-  each side came out, what was playing — and, if the last call in a messenger
-  you switched on was not recorded, why, with no numbers or names in it. It is
-  what a bug report wants.
+  report**: this phone, whether your settings leave any calls out, and how its
+  last call was recorded — which way, how loud each side came out and how much
+  your side was raised, where the call was heard, what was playing — and, if
+  the last call in a messenger you switched on was not recorded, why, with no
+  numbers or names in it. It is what a bug report wants.
 - **Start fresh** — hands back the permissions you allowed (Android 13 and
   later; on 12 Android lets no app do that, and says where to), turns Wireless
   debugging off, forgets the pairing and stops the recorder, so setup runs
