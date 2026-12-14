@@ -35,6 +35,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import java.util.Collections
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * The player, Share and the log, as the view model runs them - pinned
@@ -76,6 +78,9 @@ class PlaybackAndShareTest : ScreenTest() {
 
     @After fun noStandIns() {
         listening?.cancel()
+        // Waited for: a collect still running at the next test's start threw
+        // into it (PairingServiceTest, 2026-12-14).
+        runBlocking { withTimeoutOrNull(10_000) { listening?.join() } }
         Recordings.override = null
         Waveforms.override = null
         convertToM4a = Transcoder::toM4a

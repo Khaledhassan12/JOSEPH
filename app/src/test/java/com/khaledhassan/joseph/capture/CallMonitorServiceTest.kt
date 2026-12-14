@@ -108,6 +108,11 @@ class CallMonitorServiceTest {
             work.end { controller.destroy() }
         } finally {
             listening.cancel()
+            // Waited for, as its own coroutine: one still collecting at the
+            // next test's start threw into it (PairingServiceTest, 2026-12-14).
+            kotlinx.coroutines.runBlocking {
+                kotlinx.coroutines.withTimeoutOrNull(10_000) { listening.coroutineContext[kotlinx.coroutines.Job]?.join() }
+            }
             com.khaledhassan.joseph.recordings.RecordingSaver.reconcileOwed = false
             CallMonitorService.telecomOutAtMs = 0L
             CallMonitorService.messageSince = 0L

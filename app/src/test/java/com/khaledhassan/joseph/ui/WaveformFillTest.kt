@@ -19,6 +19,9 @@ import org.robolectric.annotation.ConscryptMode
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * The waveform fill-in asked again at the moment a run of it ends: the list
@@ -36,6 +39,12 @@ class WaveformFillTest {
 
     @After fun noStandIns() {
         scope.cancel()
+        // A cancelled coroutine runs on to its next suspension point: one that
+        // read a string after the next test's application had taken this one's
+        // place threw into that test instead (PairingServiceTest's "uncaught
+        // exceptions before the test started", 2026-12-14). Waited for here,
+        // it cannot.
+        runBlocking { withTimeoutOrNull(10_000) { scope.coroutineContext[Job]?.join() } }
         Waveforms.override = null
     }
 
