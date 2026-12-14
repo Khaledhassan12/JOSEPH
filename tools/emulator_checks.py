@@ -7204,6 +7204,17 @@ def unlocking_start():
         finally:
             storaged("CONT")
         wait_for(lambda: user_state() == "RUNNING_UNLOCKED", 30, "Android unlocked")
+        # The jobs come back the way Joseph's own start puts them back, not
+        # WorkManager's: upstream 1.17.2 defers its first step to the unlock
+        # (WorkAfterUnlock), which this fork does not ship: JemRecApp hands
+        # that throw to a handler, and its own KDoc says the keep-alive is
+        # armed by the next start after the unlock (DELIBERATE DIVERGENCE
+        # FROM UPSTREAM 1.17.2, 2026-12-13). So the open below is the
+        # recovery being tested, not a workaround: on the 12 image the check
+        # waited sixty seconds for jobs his design arms a start later,
+        # 2026-12-15.
+        sh(f"am start -W -n {PKG}/.MainActivity")
+        sh("input keyevent KEYCODE_HOME")
         wait_for(lambda: before <= jobs(), 60, f"JemRec's jobs back ({', '.join(sorted(before))})")
         # A crash, not whether the process is still there: the 12 AVD ends it
         # 2 to 3 s after the unlock, one cached process too many ("empty #17").
