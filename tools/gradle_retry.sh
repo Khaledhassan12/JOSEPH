@@ -45,7 +45,8 @@ while : ; do
     exit "$status"
   fi
   attempt=$((attempt + 1))
-  wait_s=$([ "$attempt" -eq 2 ] && echo 15 || echo 45)
+  # The waits, overridable so a test of this file does not spend a minute asleep.
+  wait_s=$([ "$attempt" -eq 2 ] && echo "${RETRY_WAIT_1:-15}" || echo "${RETRY_WAIT_2:-45}")
   echo "::warning::the plugin fetch failed (above); trying again in ${wait_s}s, asking the repositories rather than a cached answer"
   sleep "$wait_s"
 done

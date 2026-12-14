@@ -19,14 +19,16 @@ SCRIPT = os.path.join(ROOT, "tools", "gradle_retry.sh")
 WORKFLOW = os.path.join(ROOT, ".github", "workflows", "build.yml")
 
 # A ./gradlew that says what it was asked, and fails the way the runner's did
-# when asked to: the plugin not found on the first try (FAIL_FIRST), on every
-# try (FAIL_EVERY), or a build failure of its own (FAIL_BUILD).
+# when asked to: the plugin not found on the first try (FAIL_FIRST), on the
+# first two (FAIL_TWICE), on every try (FAIL_EVERY), or a build failure of its
+# own (FAIL_BUILD).
 GRADLEW = """#!/bin/sh
 here=$(dirname "$0")
 echo "$@" >> "$here/calls.txt"
 n=$(wc -l < "$here/calls.txt")
 notfound="Plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.21'] was not found in any of the following sources:"
-if [ -n "${FAIL_EVERY:-}" ] || { [ -n "${FAIL_FIRST:-}" ] && [ "$n" = 1 ]; }; then
+if [ -n "${FAIL_EVERY:-}" ] || { [ -n "${FAIL_FIRST:-}" ] && [ "$n" = 1 ]; } \
+   || { [ -n "${FAIL_TWICE:-}" ] && [ "$n" -le 2 ]; }; then
   echo "$notfound" >&2
   exit 1
 fi
@@ -62,6 +64,9 @@ class TheRetryItself(unittest.TestCase):
         full = dict(os.environ)
         full.pop("FAIL_FIRST", None)
         full.pop("FAIL_EVERY", None)
+        full.pop("FAIL_TWICE", None)
+        full["RETRY_WAIT_1"] = "0"
+        full["RETRY_WAIT_2"] = "0"
         full.pop("FAIL_BUILD", None)
         full.update(env)
         return subprocess.run(["sh", SCRIPT, "test", "--tests", "*Foo*"],
@@ -92,10 +97,20 @@ class TheRetryItself(unittest.TestCase):
                          "a build failure was tried again: a retry may not turn a red step green")
         self.assertIn("compileDebugKotlin", done.stdout)
 
-    def test_a_fetch_that_fails_twice_is_a_failure(self):
+    def test_a_fetch_that_fails_twice_is_tried_a_third_time(self):
+        # One retry was not enough on 2026-12-14: the second try failed in
+        # three seconds too, a fetch answered by nothing rather than by a no.
+        done = self.run_it(FAIL_TWICE="1")
+        self.assertEqual(0, done.returncode, done.stdout + done.stderr)
+        self.assertEqual(3, len(self.calls_made()))
+        self.assertEqual(2, done.stdout.count("::warning::the plugin fetch failed"))
+
+    def test_a_fetch_that_never_answers_is_a_failure(self):
         done = self.run_it(FAIL_EVERY="1")
         self.assertEqual(1, done.returncode)
-        self.assertEqual(2, len(self.calls_made()))
+        self.assertEqual(3, len(self.calls_made()),
+                         "three tries, then the step fails: a retry may not turn a red step green")
+        self.assertIn("::error::the plugin fetch failed three times", done.stdout)
 
 
 if __name__ == "__main__":
