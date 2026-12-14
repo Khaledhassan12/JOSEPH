@@ -65,8 +65,7 @@ class TheRetryItself(unittest.TestCase):
         full.pop("FAIL_FIRST", None)
         full.pop("FAIL_EVERY", None)
         full.pop("FAIL_TWICE", None)
-        full["RETRY_WAIT_1"] = "0"
-        full["RETRY_WAIT_2"] = "0"
+        full["RETRY_WAITS"] = "0 0 0 0"
         full.pop("FAIL_BUILD", None)
         full.update(env)
         return subprocess.run(["sh", SCRIPT, "test", "--tests", "*Foo*"],
@@ -108,9 +107,9 @@ class TheRetryItself(unittest.TestCase):
     def test_a_fetch_that_never_answers_is_a_failure(self):
         done = self.run_it(FAIL_EVERY="1")
         self.assertEqual(1, done.returncode)
-        self.assertEqual(3, len(self.calls_made()),
-                         "three tries, then the step fails: a retry may not turn a red step green")
-        self.assertIn("::error::the plugin fetch failed three times", done.stdout)
+        self.assertEqual(5, len(self.calls_made()),
+                         "five tries, then the step fails: a retry may not turn a red step green")
+        self.assertIn("::error::the plugin fetch failed on every try", done.stdout)
 
 
 if __name__ == "__main__":
