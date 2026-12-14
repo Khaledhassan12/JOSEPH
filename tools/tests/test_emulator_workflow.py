@@ -47,6 +47,18 @@ class TheWorkflowItself(unittest.TestCase):
         self.assertIn("/dev/kvm", text)
 
 
+    def test_the_gate_runs_only_the_image_it_made(self):
+        # The changed job builds and boots jemrec-api35 alone. A dispatch that
+        # names another image (one version's question, a release's blocking
+        # images) is the full job's, and handing that name to the script made
+        # the gate red for a run that never asked it to check there: "no such
+        # AVD: jemrec-api31-0.14 (there are: jemrec-api35)", 2026-12-15, run
+        # 49417673720. The guard that keeps the name to this job's own image.
+        body = re.search(r"^  changed:\n(.*?)(?=^  full:|\Z)", workflow(), re.M | re.S).group(1)
+        self.assertIn('if [ "$ASKED_AVDS" != "jemrec-api35" ]; then', body,
+                      "the changed job takes any AVD a dispatch names, including ones it never made")
+        self.assertIn('ASKED_AVDS=""', body, "the guard does not clear the name")
+
     def test_both_jobs_run_on_a_pinned_image(self):
         # `ubuntu-latest` moves under a run: the SDK, the system images and
         # the kernel's KVM all come from the image, and a run that changed

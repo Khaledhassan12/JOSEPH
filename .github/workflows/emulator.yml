@@ -160,6 +160,18 @@ jobs:
             # A name:image pair is the full job's form; the script wants the
             # name alone.
             ASKED_AVDS=$(printf '%s' "$ASKED_AVDS" | jq -r 'if type == "array" then map(split(":")[0]) | join(",") else . end' 2>/dev/null || printf '%s' "$ASKED_AVDS")
+            # This job builds and boots one image, the gate's (jemrec-api35).
+            # A dispatch that names others - one version's question, or a
+            # release's blocking images - is the full job's business, and the
+            # script rightly refuses an AVD this job never made: that was the
+            # gate red for a dispatch that never asked it to run there
+            # (2026-12-15, run 49417673720, "no such AVD: jemrec-api31-0.14
+            # (there are: jemrec-api35)"). What is not this job's is left to
+            # the job that makes it.
+            if [ "$ASKED_AVDS" != "jemrec-api35" ]; then
+              echo "the checks asked for on $ASKED_AVDS: not this job's image, the full job's - the gate runs its own"
+              ASKED_AVDS=""
+            fi
           fi
           if [ -n "$ONLY" ]; then
             echo "the checks asked for: $ONLY"
