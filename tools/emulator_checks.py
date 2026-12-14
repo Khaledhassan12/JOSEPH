@@ -7117,7 +7117,12 @@ def unlocking_start():
     def jobs():
         """The ids of JemRec's jobs JobScheduler holds: WorkManager gives a
         work the one it had when it puts it back."""
-        return set(re.findall(r"JOB \S+/(\d+): .*com\.jemcik\.jemrec/androidx\.work\.impl\.background\.systemjob",
+        # The app's own package, not the recorder's: WorkManager's job is
+        # Joseph's component (as the report reads it further down). This line
+        # kept upstream's package name and so found no job at all, which is
+        # why unlocking_start waited sixty seconds for one and failed on the
+        # Android 12 image, 2026-12-14.
+        return set(re.findall(r"JOB \S+/(\d+): .*" + re.escape(PKG) + r"/androidx\.work\.impl\.background\.systemjob",
                               sh(f"dumpsys jobscheduler {PKG}")))
 
     def settled():
