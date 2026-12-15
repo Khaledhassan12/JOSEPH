@@ -6701,11 +6701,12 @@ def new_messengers():
 OFFLINE_ANSWER = "Could not check for updates. Make sure you are online and try again."
 
 # The exceptions a request to GitHub dies of when the phone's own network is
-# what failed. The sheet's "could not check" is the network's answer when the
+# what failed - IOException first, the one the app's request throws for a
+# connection reset or a stream cut off, and the ones under it. The sheet's "could not check" is the network's answer when the
 # request died of one of these, and the app's own when it died of anything
 # else (a body that is not JSON, a parse of nothing) - which is the case the
 # check is for.
-NETWORK_FAILURES = {"UnknownHostException", "ConnectException", "SocketTimeoutException",
+NETWORK_FAILURES = {"IOException", "UnknownHostException", "ConnectException", "SocketTimeoutException",
                     "ConnectTimeoutException", "NoRouteToHostException"}
 
 
