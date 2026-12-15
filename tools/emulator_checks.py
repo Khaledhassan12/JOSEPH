@@ -1116,6 +1116,16 @@ def set_up(apk):
     # other than Memo, whose words the checks read (review, 2026-11-18).
     set_prefs(off_mode=None, look="MEMO", light_dark="PHONE")
     su("rm -f /data/local/tmp/jemrec-fill")
+    # And the Wi-Fi a check cut short left switched off: several checks turn it
+    # off on purpose (wifi_on(False)) and turn it back on in their `finally`,
+    # and Android keeps the off across a cold boot - so every boot after it
+    # waited sixty seconds for a Wi-Fi that was never coming and the run ended
+    # there (api35, 2026-12-15, run 49457910805: two fresh boots, "Wi-Fi
+    # connected, to allow it" both times, and 60 checks never run). Put on
+    # before the wait, as the bluetooth above is put off.
+    if "Wi-Fi is disabled" in sh("dumpsys wifi | grep -m1 'Wi-Fi is'"):
+        print("     the Wi-Fi was switched off: on again, as a check's `finally` leaves it")
+        wifi_on(True)
     allow_wifi()
     start_recorder()
 
@@ -6077,7 +6087,14 @@ def allow_wifi():
     questions had stacked up from repeated switch-ons
     (tmp/wd-off-between-starts, 0a). allow_this_wifi and start_without_wifi
     take the allowance back for their own part, and give it again."""
-    wait_wifi_connected(what="Wi-Fi connected, to allow it")
+    try:
+        wait_wifi_connected(what="Wi-Fi connected, to allow it")
+    except TimeoutError:
+        # What it was doing for the sixty seconds, in the failure itself: the
+        # line the phone has (or has not) about its Wi-Fi, which is what says
+        # whether it was off, or on and finding nothing.
+        print("     its Wi-Fi: " + (sh("dumpsys wifi | grep -m1 'Wi-Fi is'").strip() or "(nothing said)"))
+        raise
     if not _wifi_allowed():
         sh("settings put global adb_wifi_enabled 1")
 
