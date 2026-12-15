@@ -6645,6 +6645,14 @@ def new_messengers():
 # cannot check, and it says to be online (the 31 image, 2026-12-12).
 OFFLINE_ANSWER = "Could not check for updates. Make sure you are online and try again."
 
+# The exceptions a request to GitHub dies of when the phone's own network is
+# what failed. The sheet's "could not check" is the network's answer when the
+# request died of one of these, and the app's own when it died of anything
+# else (a body that is not JSON, a parse of nothing) - which is the case the
+# check is for.
+NETWORK_FAILURES = {"UnknownHostException", "ConnectException", "SocketTimeoutException",
+                    "ConnectTimeoutException", "NoRouteToHostException"}
+
 
 def online_now():
     """Whether the phone has a network that reaches the internet: a ping of
@@ -6694,12 +6702,25 @@ def newest_version():
                 return w
         return None
 
+    failed_before = len(re.findall(r"update: no answer from GitHub - ", log()))
     answer = tap_until("Check Updates", answered, 20, "the Check Updates sheet's answer")
     sh("input keyevent KEYCODE_BACK")
     if answer == OFFLINE_ANSWER:
-        assert not online_now(), ("the sheet said it could not check while the phone answered a "
-                                  f"ping: {answer!r}")
-        how = "the phone had no network, and the sheet said it could not check and to be online"
+        # What the phone's state is for the app is the app's own request, not
+        # a ping taken after it: on api35, 2026-12-15, the sheet said it could
+        # not check, the app logged "update: no answer from GitHub -
+        # UnknownHostException", and a ping of the same host answered - the
+        # name resolved again a second after the request had failed - so the
+        # check failed a phone that had been right. The line the request
+        # itself logged is read instead, and only a network's exception is
+        # the network's.
+        failed = re.findall(r"update: no answer from GitHub - (\w+)", log())[failed_before:]
+        assert failed, ("the sheet said it could not check and the app's own request logged no "
+                        f"failure: {answer!r} has nothing behind it")
+        assert failed[-1] in NETWORK_FAILURES, (
+            f"the sheet said it could not check, and the app's request died of {failed[-1]}, "
+            "which is not the network's")
+        how = f"the app's own request to GitHub failed ({failed[-1]}), and the sheet said it could not check"
     else:
         how = f"the phone reached GitHub, and the sheet answered {answer!r}"
     return f"JemRec version {version}; {how}"

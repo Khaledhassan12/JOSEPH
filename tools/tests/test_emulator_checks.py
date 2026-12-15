@@ -1755,12 +1755,17 @@ class StopTheApp(unittest.TestCase):
 
 
 class TheSheetInThePhonesState(unittest.TestCase):
-    """newest_version reads the phone's connectivity first and asserts the
-    Check Updates sheet's answer against it: offline the sheet must say it
-    cannot check and to be online, online it must give a version or say there
-    is none. A mismatch is the app's either way (the 31 image, 2026-12-12,
-    answered "Could not check for updates..." and the check knew only three
-    answers)."""
+    """newest_version asserts the Check Updates sheet's answer against the
+    phone's state: offline the sheet must say it cannot check and to be
+    online, online it must give a version or say there is none. A mismatch is
+    the app's either way (the 31 image, 2026-12-12, answered "Could not check
+    for updates..." and the check knew only three answers).
+
+    "Offline" is the app's own failed request, read from the line it logs,
+    not a ping taken after the answer: on api35, 2026-12-15, the sheet said it
+    could not check, the app logged UnknownHostException, and a ping of the
+    same host answered a second later - the check failed a phone that had been
+    right."""
 
     def test_offline_the_sheet_must_say_it_cannot_check(self):
         self.assertEqual((ec.OFFLINE_ANSWER,), ec.sheet_answers_for(False))
@@ -1778,6 +1783,19 @@ class TheSheetInThePhonesState(unittest.TestCase):
 
     def test_the_two_states_do_not_share_an_answer(self):
         self.assertEqual(set(), set(ec.sheet_answers_for(True)) & set(ec.sheet_answers_for(False)))
+
+    def test_the_offline_answer_is_judged_on_the_apps_own_request(self):
+        source = inspect.getsource(ec.newest_version)
+        self.assertIn("update: no answer from GitHub - ", source,
+                      "the offline answer is not read against the app's own request")
+        self.assertIn("NETWORK_FAILURES", source)
+        self.assertNotIn("online_now()", source,
+                         "the sheet's answer is still judged on a ping taken after it")
+        for name in ("UnknownHostException", "ConnectException", "SocketTimeoutException"):
+            self.assertIn(name, ec.NETWORK_FAILURES)
+        # Not the app's own failures: those are the bug the check is for.
+        for name in ("JSONException", "NullPointerException", "IllegalStateException"):
+            self.assertNotIn(name, ec.NETWORK_FAILURES)
 
     def test_the_phones_network_is_read_from_its_own_ping(self):
         with unittest.mock.patch.object(ec, "sh", lambda command: "0"):
