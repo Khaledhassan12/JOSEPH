@@ -12,12 +12,15 @@
 # earlier. tools/emulator_checks.py's build_attempts() tries the build again
 # for the same reason; this is that retry for the workflow's own steps.
 #
-# FIVE TRIES, WAITING IN BETWEEN (2026-12-14, again at 21:54): one retry was
-# not enough, and neither were three - that run's three attempts failed inside
-# eighty seconds while another runner built the same commit at the same time,
-# so a minute or two of a runner that cannot reach the repositories should
-# cost the run a few minutes, not the night's checks. The waits grow, and the
-# first try uses the cache as it is while the retries ask the repositories.
+# SEVEN TRIES, WAITING IN BETWEEN (2026-12-14, again at 21:54, and again on
+# 2026-12-15): one retry was not enough, and neither were three - that run's
+# three attempts failed inside eighty seconds while another runner built the
+# same commit at the same time - nor were five, which spent five minutes
+# failing on run 49462008560's api35 job while the same commit built on the
+# other image of the same run. A runner that cannot reach the repositories
+# for a few minutes should cost the run those minutes, not the night's
+# checks: the waits grow to about twelve minutes, and the first try uses the
+# cache as it is while the retries ask the repositories.
 #
 # ONLY that failure is tried again. Any other failure ends here with its own
 # status, so a retry cannot turn a red step green: what the last try answers
@@ -27,7 +30,7 @@ set -u
 out=$(mktemp)
 trap 'rm -f "$out"' EXIT
 
-waits=${RETRY_WAITS:-"15 45 90 120"}
+waits=${RETRY_WAITS:-"15 45 90 120 180 240"}
 attempt=1
 while : ; do
   if [ "$attempt" -eq 1 ]; then
