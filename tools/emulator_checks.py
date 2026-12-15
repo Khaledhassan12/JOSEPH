@@ -15444,8 +15444,24 @@ def readiness(say=print):
             raise DeviceNotReady(f"the readiness gate: no ANR window, and the fresh boot it asked for "
                                  f"failed ({e}). No check ran: this is a device fault, not the app's")
         asked("no ANR window (second pass, after a fresh boot)", anr_means, 60, no_anr, waited=2)
-    asked("the load below the cores", "something on the phone is still using every core: every wait "
-          "and every screen read is late", 120, load, waited=5)
+    # The load, asked as the ANR window is. A cold boot on a CI runner has the
+    # phone's own work - the media scan, the first-run setup - using every
+    # core for minutes, and refusing the whole run for that costs exactly the
+    # runs this gate exists to protect: on 2026-12-15 run 49421005588's api31
+    # job the gate refused at "load 5.49 on 2 cores" 120 s in, and no check
+    # ran at all. Given longer, and then one fresh boot and one more pass,
+    # both said. A phone whose fresh boot still has no core to spare is
+    # refused as before.
+    load_means = ("something on the phone is still using every core: every wait "
+                  "and every screen read is late")
+    if not asked("the load below the cores (first pass)", load_means, 180, load, waited=5, refuse=False):
+        say("     the load did not come below the cores: the phone booted afresh, and the probe asked again")
+        try:
+            cold_boot()
+        except Exception as e:  # the fresh boot the probe asked for, failed
+            raise DeviceNotReady(f"the readiness gate: the load below the cores, and the fresh boot it "
+                                 f"asked for failed ({e}). No check ran: this is a device fault, not the app's")
+        asked("the load below the cores (second pass, after a fresh boot)", load_means, 120, load, waited=5)
     say(f"     the phone is ready: the nine probes, in order, {time.monotonic() - began:.0f} s")
     return time.monotonic() - began
 

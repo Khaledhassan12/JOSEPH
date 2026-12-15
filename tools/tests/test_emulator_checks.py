@@ -3729,13 +3729,13 @@ class TheReadinessGate(unittest.TestCase):
                           "pm path android", "service check activity", "service check package",
                           "pidof com.android.systemui", "no ANR window (first pass)",
                           "no ANR window (second pass, after a fresh boot)",
-                          "the load below the cores"])
+                          "the load below the cores (first pass)",
+                          "the load below the cores (second pass, after a fresh boot)"])
 
     def test_every_probe_says_what_its_failure_means(self):
         source = inspect.getsource(ec.readiness)
         for label in ("adb's transport to the phone", "dev.bootcomplete", "pm path android",
-                      "service check activity", "pidof com.android.systemui",
-                      "the load below the cores"):
+                      "service check activity", "pidof com.android.systemui"):
             i = source.index(f'asked("{label}"')
             following = source[i:i + 400]
             self.assertRegex(following, r'asked\("[^"]+",\s*\n?\s*"[^"]{20,}"',
@@ -3745,6 +3745,17 @@ class TheReadinessGate(unittest.TestCase):
         self.assertIn("anr_means = (", source)
         self.assertIn("Application Not Responding", source)
         self.assertEqual(source.count(", anr_means,"), 2)
+        # The load's too, and for the same reason: a cold boot on a loaded
+        # runner keeps the phone's own work on every core for minutes, so it
+        # is given longer and then one fresh boot and a second pass, as the
+        # ANR window is (2026-12-15, run 49421005588: the api31 job refused at
+        # "load 5.49 on 2 cores" and no check ran).
+        self.assertIn("load_means = (", source)
+        self.assertEqual(source.count(", load_means,"), 2)
+        self.assertIn("cold_boot()", source)
+        # Both meanings are real sentences, not names of nothing.
+        self.assertRegex(source, r'load_means = \("[^"]{40,}"')
+        self.assertRegex(source, r'anr_means = \("an app')
         self.assertIn("this is a device fault, not the app's", source)
 
     def test_the_anr_window_is_asked_twice_before_it_refuses_the_phone(self):
