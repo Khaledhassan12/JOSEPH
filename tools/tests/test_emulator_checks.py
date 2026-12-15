@@ -3628,11 +3628,19 @@ class TheShrunkBuild(unittest.TestCase):
         # job, 2026-12-11). The second try asks the repositories again and is
         # not quiet, so a real failure still says why.
         attempts = ec.build_attempts()
-        self.assertEqual(len(attempts), 2)
-        self.assertEqual(attempts[0], (True, []))
-        quiet, again = attempts[1]
-        self.assertFalse(quiet)
-        self.assertIn("--refresh-dependencies", again)
+        # Four tries now, the first quiet and on the cache, the rest asking
+        # the repositories again and further apart: one retry was not enough
+        # on 2026-12-15 (run 49502533413's gate failed both tries inside a
+        # minute, the same commit's push gate having built six minutes before).
+        self.assertEqual(len(attempts), 4)
+        self.assertEqual(attempts[0], (True, [], 0))
+        waits = []
+        for quiet, again, wait in attempts[1:]:
+            self.assertFalse(quiet)
+            self.assertIn("--refresh-dependencies", again)
+            waits.append(wait)
+        self.assertEqual(waits, sorted(waits), "the waits do not grow")
+        self.assertGreaterEqual(sum(waits), 120)
 
 
 class TheChildRuns(unittest.TestCase):

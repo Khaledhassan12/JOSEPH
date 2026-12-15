@@ -13013,18 +13013,23 @@ SHRUNK_APK = "app/build/outputs/apk/shrunk/app-shrunk.apk"
 
 
 def build_attempts():
-    """The build's tries, as (quiet, extra arguments): the quiet one first, then
-    - only if it failed - one that asks the repositories again, not quiet.
+    """The build's tries, as (quiet, extra arguments, seconds to wait before
+    it): the quiet one first, then - only if it failed - ones that ask the
+    repositories again, not quiet, a little further apart each time.
 
     The first try resolves the Kotlin Compose plugin over the network on every
     build here: the restored Gradle cache is metadata and the artifact comes
     from Maven Central. That fetch fails intermittently, in about seven
     seconds, before any check runs - the Android 12 job four times out of six
     today, on different runners, while the 14 and 15 jobs in the same runs
-    built (2026-12-11). A retry is the right shape for a fetch that failed;
-    the second try is not quiet so that what it saw is in the log, and if it
-    fails too the build is a real one and the job says so."""
-    return [(True, []), (False, ["--refresh-dependencies"])]
+    built (2026-12-11). One retry was not enough on 2026-12-15: the run
+    49502533413 gate failed both tries inside a minute while the same
+    commit's push gate built six minutes earlier, so the tries now span about
+    three minutes - a runner's outage rather than the night's checks. The
+    retries are not quiet so that what they saw is in the log, and if the
+    last fails the build is a real one and the job says so."""
+    return [(True, [], 0), (False, ["--refresh-dependencies"], 15),
+            (False, ["--refresh-dependencies"], 45), (False, ["--refresh-dependencies"], 90)]
 
 
 def build_shrunk():
@@ -13037,9 +13042,12 @@ def build_shrunk():
     cannot change this one's APK under it - reinstall installs it again."""
     try:
         with build_lock():
-            for quiet, again in build_attempts():
+            for quiet, again, wait in build_attempts():
                 print("building the shrunk APK (./gradlew :app:assembleShrunk)"
-                      + ("" if quiet else " - again, asking the repositories rather than a cached answer"))
+                      + ("" if quiet else " - again, asking the repositories rather than a cached answer"
+                         + (f", {wait} s on" if wait else "")))
+                if wait:
+                    time.sleep(wait)
                 done = subprocess.run(["./gradlew", *(["-q"] if quiet else []), *again,
                                        ":app:assembleShrunk"], cwd=ROOT, timeout=GRADLE_TIMEOUT_S)
                 if done.returncode == 0:
