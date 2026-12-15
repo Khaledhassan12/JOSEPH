@@ -13646,6 +13646,15 @@ FAULTS = {
     # under it a CFI check failing, 4 of 23 in a run (2026-11-30), or a pure
     # virtual call, 1 of 26 in the next.
     "audioserver_patchtrack": "the emulator's audio server crashed in PatchTrack::getNextBuffer",
+    # The server gone with no tombstone kept: Android's own "AudioFlinger
+    # server died!" from every process that had it open, which comes only
+    # when audioserver is no longer there. On api31, 2026-12-15, run
+    # 49482526135, background_playback failed with the playhead stuck for a
+    # second ("at +1 to +4 s: [0, 525, 1535, 2555] ms past 1560") and eight
+    # of those lines in the same second, and the two checks after it could
+    # not read a screen at all - the phone, not the app, and no tombstone
+    # for the frame that names it (audioserver_patchtrack).
+    "audioserver_died": "the emulator's audio server died",
     # adb's shell stopped answering with the emulator still up: on the Android
     # 16 AVD, 2026-11-29, in port_other_used, every command after it hung its
     # full timeout for the rest of the run.
@@ -13743,6 +13752,20 @@ def audioserver_patchtrack(lines, failed_at=None):
     AUDIOSERVER_BEFORE_S before [failed_at] (a logcat time) when given - or
     None."""
     found = [entry[:18] for entry in lines if PATCHTRACK.search(entry)]
+    if failed_at is not None:
+        found = [at for at in found if 0 <= _ms(at, failed_at) <= AUDIOSERVER_BEFORE_S * 1000]
+    return found[-1] if found else None
+
+
+AUDIOSERVER_DIED = re.compile(r"AudioFlinger server died")
+
+
+def audioserver_died(lines, failed_at=None):
+    """The time the audio server died among logcat lines - the "AudioFlinger
+    server died!" Android writes in every process that had it open - one
+    within AUDIOSERVER_BEFORE_S before [failed_at] (a logcat time) when
+    given, or None."""
+    found = [entry[:18] for entry in lines if AUDIOSERVER_DIED.search(entry)]
     if failed_at is not None:
         found = [at for at in found if 0 <= _ms(at, failed_at) <= AUDIOSERVER_BEFORE_S * 1000]
     return found[-1] if found else None
@@ -14007,6 +14030,11 @@ def _emulator_fault(error):
         # window names almost any failure on 17 (AUDIOSERVER_BEFORE_S).
         if LOGCAT_STAMP.match(now + " "):
             at = audioserver_patchtrack(window["logcat"], now)
+            if at:
+                return "audioserver_patchtrack", f"{FAULTS['audioserver_patchtrack']} ({at})"
+            died = audioserver_died(window["logcat"], now)
+            if died:
+                return "audioserver_died", f"{FAULTS['audioserver_died']} ({died})"
     if at:
         return "audioserver_patchtrack", f"{FAULTS['audioserver_patchtrack']} ({at})"
     if SYSTEM_ANR_AT is not None and time.monotonic() - SYSTEM_ANR_AT < SYSTEM_ANR_S:
@@ -14105,7 +14133,7 @@ def repair(fault):
             return True
         boot_afresh("a call the modem kept did not end")
         return False
-    if fault == "audioserver_patchtrack":
+    if fault in ("audioserver_patchtrack", "audioserver_died"):
         wait_for(lambda: sh("pidof audioserver").strip(), 30, "the audio server back after its crash")
         print(f"     ({fresh_audio_server()})")
         return True

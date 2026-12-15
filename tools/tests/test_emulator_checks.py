@@ -1081,6 +1081,19 @@ class AudioServer(unittest.TestCase):
         self.assertIsNone(ec.audioserver_patchtrack(lines, "11-29 17:01:00.000"))
         self.assertIsNone(ec.audioserver_patchtrack(lines, "11-29 16:58:00.000"))
 
+    def test_a_server_that_died_with_no_tombstone(self):
+        # api31, 2026-12-15, run 49482526135: no crash frame to name, only
+        # Android's own word from every process that had the server open.
+        lines = ["12-15 07:43:41.710  1572  3453 W AudioSystem: AudioFlinger server died!",
+                 "12-15 07:43:41.711   826   846 W AudioSystem: AudioFlinger server died!",
+                 "12-15 07:44:19.602 24098 24098 I JemRec  : netrevive: Wi-Fi is back"]
+        self.assertEqual(ec.audioserver_died(lines, "12-15 07:43:52.000"), "12-15 07:43:41.711")
+        self.assertIsNone(ec.audioserver_died(lines, "12-15 07:45:30.000"))
+        self.assertIsNone(ec.audioserver_died(["12-15 07:43:41.710  1 1 I Nothing: at all"], None))
+        # Named as the emulator's, and repaired as its crash is.
+        self.assertIn("audioserver_died", ec.FAULTS)
+        self.assertIn('fault in ("audioserver_patchtrack", "audioserver_died")', inspect.getsource(ec.repair))
+
 
 class PassWithAFault(unittest.TestCase):
     """A try that passed with the audio server's crash where it may have
