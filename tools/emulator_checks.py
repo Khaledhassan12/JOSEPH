@@ -10337,7 +10337,18 @@ def battery_restricted():
                   f"down {went_down:.0f} s later, in {stops} stop(s), before the kick was tried)")
         try:
             wait_for(recorder_answers, 25, "")
-            raise AssertionError("the recorder came back after a force-stop: a kick did not bring it")
+            # Who brought it back, in the failure itself: Android's own record
+            # of the activity start names the caller's uid, and a force-stopped
+            # app cannot be started by a job - so a caller here is the
+            # harness's own or the recorder's, not a kick (api35, 2026-12-15,
+            # run 49482526135: "START u0 {...MainActivity} ... from uid 2000"
+            # 1.2 s after the stop, and stop_the_app had killed the recorder).
+            starts = [line.strip() for line in
+                      sh("logcat -d -s ActivityTaskManager:I | grep 'START u0'").splitlines()
+                      if PKG in line]
+            raise AssertionError("the recorder came back after a force-stop: a kick did not bring it"
+                                 + (f" (the last start of it: {starts[-1]})" if starts
+                                    else " (no start of it in the log since the stop)"))
         except TimeoutError:
             pass
         said.append("force-stopped, no kick brought it back")
