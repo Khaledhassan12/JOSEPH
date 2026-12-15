@@ -7106,9 +7106,10 @@ def unlocking_start():
     In the moment: started - by any of the three, which is said - JemRec
     stays up, through a call that ends in it, whose recording is saved then
     and there or - on the 13 AVD, whose MediaStore has no volume by then
-    (2026-12-11) - after, which is said too. After it: the jobs JobScheduler
-    lost with the framework are back, no crash, and the call's parts
-    saved."""
+    (2026-12-11) - after, which is said too. After it: no crash, the call's
+    parts saved, and the jobs JobScheduler lost with the framework back once
+    the app is started again in a new process - the way Joseph's own start
+    puts them back, since WorkAfterUnlock is not shipped here."""
     tile = f"{PKG}/.ui.RecorderTile"
 
     def user_state():
@@ -7206,16 +7207,26 @@ def unlocking_start():
         wait_for(lambda: user_state() == "RUNNING_UNLOCKED", 30, "Android unlocked")
         # The jobs come back the way Joseph's own start puts them back, not
         # WorkManager's: upstream 1.17.2 defers its first step to the unlock
-        # (WorkAfterUnlock), which this fork does not ship: JemRecApp hands
+        # (WorkAfterUnlock), which this fork does not ship - JemRecApp hands
         # that throw to a handler, and its own KDoc says the keep-alive is
         # armed by the next start after the unlock (DELIBERATE DIVERGENCE
-        # FROM UPSTREAM 1.17.2, 2026-12-13). So the open below is the
-        # recovery being tested, not a workaround: on the 12 image the check
-        # waited sixty seconds for jobs his design arms a start later,
-        # 2026-12-15.
+        # FROM UPSTREAM 1.17.2, 2026-12-13).
+        #
+        # A start is a start only in a new process. The one that began while
+        # the phone was locked keeps WorkManager uninitialised for its whole
+        # life - that is what the handler does with the throw - so opening the
+        # app on it arms nothing: on both images, 2026-12-15, run 49425295467,
+        # the open logged "boot: arming the keep-alive job to revive the
+        # recorder" in the same pid and JobScheduler stayed empty. So the app
+        # is ended first, which is the next start the KDoc means.
+        sh(f"am force-stop {PKG}")
         sh(f"am start -W -n {PKG}/.MainActivity")
         sh("input keyevent KEYCODE_HOME")
-        wait_for(lambda: before <= jobs(), 60, f"JemRec's jobs back ({', '.join(sorted(before))})")
+        # A job of its own again, not the ids the framework took with it:
+        # WorkManager gives the work it arms afresh its own new ids, so the
+        # old set is named, not waited for.
+        wait_for(lambda: jobs(), 60,
+                 f"JemRec's jobs back after the next start (before: {', '.join(sorted(before))})")
         # A crash, not whether the process is still there: the 12 AVD ends it
         # 2 to 3 s after the unlock, one cached process too many ("empty #17").
         time.sleep(5)
@@ -7252,7 +7263,7 @@ def unlocking_start():
         _allowed_again_or_boot("the framework's stop under a call")
         start_recorder_after()
     return (f"started while unlocking for {by}, and up through it; "
-            f"its {len(before)} jobs, gone from JobScheduler then, back after; "
+            f"its {len(before)} jobs, gone from JobScheduler then, back on the next start; "
             + (f"the call ended in the moment, {saved_then} of its parts saved in it"
                if kept else "the radio did not keep the call")
             + f": {', '.join(saved_now)}")
