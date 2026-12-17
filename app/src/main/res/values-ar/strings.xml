@@ -564,9 +564,9 @@
     <string name="pairingservice_paired_i_could_not_connect">اتقرن! مقدرتش أتصل في الوقت. افتح Joseph علشان تخلّص، وهيقولك أنهي مفتاح تشغّله. مش لازم تقرن تاني.</string>
     <string name="pairingservice_paired_in_developer_options_turn">اتقرن! من خيارات المطوّر شغّل تصحيح USB والتصحيح اللاسلكي، بأي ترتيب. هتصل أول ما الاتنين يشتغلوا.</string>
     <string name="pairingservice_paired_starting_the_recorder">اتقرن. بنشغّل المسجّل…</string>
-    <string name="pairingservice_paired_usb_debugging_switched_itself">اتقرن! تصحيح USB قفل لوحده، شغّله تاني (فوق التصحيح اللاسلكي بكام صف). هتصل أول ما يشتغل.</string>
-    <string name="pairingservice_paired_wireless_debugging_is_off">اتقرن! التصحيح اللاسلكي مقفول، شغّله تاني، وتصحيح USB كمان لو مش شغّال. هتصل أول ما يشتغل.</string>
-    <string name="pairingservice_paired_wireless_debugging_switched_itself">اتقرن! التصحيح اللاسلكي قفل لوحده، شغّله تاني. هتصل أول ما يشتغل.</string>
+    <string name="pairingservice_paired_usb_debugging_switched_itself">اتقرن! تصحيح USB قفل لوحده، شغّله تاني (فوق التصحيح اللاسلكي بكام صف). بحاول أتصل في نفس الوقت…</string>
+    <string name="pairingservice_paired_wireless_debugging_is_off">اتقرن! التصحيح اللاسلكي مقفول، شغّله تاني، وتصحيح USB كمان لو مش شغّال. بحاول أتصل في نفس الوقت…</string>
+    <string name="pairingservice_paired_wireless_debugging_switched_itself">اتقرن! التصحيح اللاسلكي قفل لوحده، شغّله تاني. بحاول أتصل في نفس الوقت…</string>
     <string name="pairingservice_pairing_did_not_finish_in">الاقتران ماخلصش في الوقت. افتح النافذة تاني علشان تاخد كود جديد وجرّب تاني.</string>
     <string name="pairingservice_pairing_failed_reopen_the_dialog">الاقتران فشل. افتح النافذة تاني علشان تاخد كود جديد وجرّب تاني.</string>
     <string name="pairingservice_pairing_state">بنقرن…</string>
@@ -927,7 +927,7 @@
     <string name="setup_they_are_on_already">شغّالة من قبل كده</string>
     <string name="setup_they_let_joseph_show_you_when">الأذونات دي بتخلّي Joseph يعرّفك لما مكالمة بتتسجّل، ويلاقي التسجيلات اللي عملها قبل كده. ومبيستخدمش الميكروفون أبدًا.</string>
     <string name="setup_this_phone_can_stop_apps_in">التليفون ده ممكن يوقّف التطبيقات في الخلفية علشان يوفّر البطارية. لو وقّف Joseph، ممكن مكالمة تعدّي من غير تسجيل لحد ما تفتح التطبيق تاني.</string>
-    <string name="setup_this_phone_does_not_tell_joseph">التليفون ده مش بيقول لـ Joseph لو خيارات المطوّر شغّالة. لو هي شغّالة، كمّل.</string>
+    <string name="setup_this_phone_does_not_tell_joseph">بعض التليفونات مش بتقول لـ Joseph لو خيارات المطوّر شغّالة. لو هي شغّالة والكارت ده لسه موجود، كمّل.</string>
     <string name="setup_this_phone_will_not_let">الموبايل ده مش هيخلّي Joseph يخلّص الإعداد لحد ما مفتاح كمان يتشغّل، في خيارات المطوّر برضه: %1$s. سيبه كده بعد كده.</string>
     <string name="setup_this_sounds_technical_it_is_not">الكلام ده شكله تقني. بس هو مش كده، ومفيش حاجة في تليفونك هتتغيّر.</string>
     <string name="setup_try_again">جرّب تاني</string>

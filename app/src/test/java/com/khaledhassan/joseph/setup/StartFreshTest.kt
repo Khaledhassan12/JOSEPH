@@ -9,6 +9,7 @@ import com.khaledhassan.joseph.recorder.DebugSwitchesOff
 import com.khaledhassan.joseph.recorder.OffMode
 import com.khaledhassan.joseph.recorder.NetworkRevive
 import com.khaledhassan.joseph.recorder.RecorderSwitch
+import com.khaledhassan.joseph.system.GlobalSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -65,6 +66,9 @@ class StartFreshTest {
         RecorderSwitch.set(context, false)
         DebugSwitchesOff.switchOff(context)
         assertEquals(0, TestPhone.get(context, TestPhone.DEV))
+        // And the user's word that Developer options are on (#208), which a
+        // new setup asks for again.
+        Setup.confirmDeveloperOptions(context)
 
         // A revive holds the recorder's lock, probing a recorder that is not
         // there (about 2.4 s)...
@@ -84,6 +88,7 @@ class StartFreshTest {
         assertFalse(Setup.isComplete(context))
         assertEquals(1, TestPhone.get(context, TestPhone.DEV))
         assertTrue(DebugSwitchesOff.switchedOff(context).isEmpty())
+        assertFalse(GlobalSettings.userSaysOn(context))
     }
 
     @Test fun aStartFreshAsksTheRecorderToQuitOnlyOnceARevivesStartIsDone() = runBlocking {

@@ -562,9 +562,9 @@
     <string name="pairingservice_paired_i_could_not_connect">Paired! I could not connect in time. Reopen Joseph to finish - it will say which switch to turn on. No need to pair again.</string>
     <string name="pairingservice_paired_in_developer_options_turn">Paired! In Developer options turn on USB debugging and Wireless debugging - any order. I connect the moment both are on.</string>
     <string name="pairingservice_paired_starting_the_recorder">Paired. Starting the recorder…</string>
-    <string name="pairingservice_paired_usb_debugging_switched_itself">Paired! USB debugging switched itself off - turn it on again (a couple of rows above Wireless debugging). I connect the moment it is on.</string>
-    <string name="pairingservice_paired_wireless_debugging_is_off">Paired! Wireless debugging is off - turn it on again, and USB debugging too if it is not on. I connect the moment it is on.</string>
-    <string name="pairingservice_paired_wireless_debugging_switched_itself">Paired! Wireless debugging switched itself off - turn it on again. I connect the moment it is on.</string>
+    <string name="pairingservice_paired_usb_debugging_switched_itself">Paired! USB debugging switched itself off - turn it on again (a couple of rows above Wireless debugging). Connecting meanwhile…</string>
+    <string name="pairingservice_paired_wireless_debugging_is_off">Paired! Wireless debugging is off - turn it on again, and USB debugging too if it is not on. Connecting meanwhile…</string>
+    <string name="pairingservice_paired_wireless_debugging_switched_itself">Paired! Wireless debugging switched itself off - turn it on again. Connecting meanwhile…</string>
     <string name="pairingservice_pairing_did_not_finish_in">Pairing did not finish in time. Reopen the dialog for a fresh code and try again.</string>
     <string name="pairingservice_pairing_failed_reopen_the_dialog">Pairing failed. Reopen the dialog for a fresh code and try again.</string>
     <string name="pairingservice_pairing_state">Pairing…</string>
@@ -925,7 +925,7 @@
     <string name="setup_they_are_on_already">They are on already</string>
     <string name="setup_they_let_joseph_show_you_when">They let Joseph show you when a call is being recorded, and find recordings it made before. It never uses your microphone.</string>
     <string name="setup_this_phone_can_stop_apps_in">This phone can stop apps in the background to save power. If it stops Joseph, a call can go unrecorded until you open the app again.</string>
-    <string name="setup_this_phone_does_not_tell_joseph">This phone does not tell Joseph whether Developer options are on. If they are, carry on.</string>
+    <string name="setup_this_phone_does_not_tell_joseph">Some phones do not tell Joseph when Developer options are on. If yours are on and this card is still here, carry on.</string>
     <string name="setup_this_phone_will_not_let">This phone will not let Joseph finish setting up until one more switch is on, in Developer options too: %1$s. Leave it that way afterwards.</string>
     <string name="setup_this_sounds_technical_it_is_not">This sounds technical. It is not, and nothing about your phone changes.</string>
     <string name="setup_try_again">Try again</string>

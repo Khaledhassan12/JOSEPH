@@ -205,7 +205,9 @@ class PairingService : Service() {
     }
 
     /**
-     * Watch both switches and connect the moment both are on.
+     * Watch both switches, say which is off, and try a connect whenever
+     * Wireless debugging is on - USB debugging is asked for but not waited
+     * on (see the loop).
      *
      * Returns false at the deadline, [WAIT_MS] after the run began, or where
      * no whole try fits before it - so the user has 114 s of the 150, less
@@ -236,8 +238,8 @@ class PairingService : Service() {
     ): Boolean {
         val deadline = runStart + WAIT_MS
         while (now() < deadline) {
-            // UNKNOWN where Android 17 hides USB debugging: never waited on,
-            // only mentioned, because the reading would never change.
+            // UNKNOWN where the phone may hide USB debugging (Android 17, or
+            // the user's word, GlobalSettings.mayHide): only mentioned.
             val usb = Setup.usbDebugging(app)
             val usbOff = usb == GlobalSettings.Reading.OFF
             val wd = Setup.wirelessDebuggingOn(app)
@@ -245,6 +247,7 @@ class PairingService : Service() {
                 usbOff && !wd -> say(
                     Strings.get(R.string.pairingservice_paired_in_developer_options_turn)
                 )
+                // Tried meanwhile (below), so not "the moment it is on".
                 usbOff -> say(
                     Strings.get(R.string.pairingservice_paired_usb_debugging_switched_itself)
                 )
@@ -254,18 +257,31 @@ class PairingService : Service() {
                 !wd -> say(
                     Strings.get(R.string.pairingservice_paired_wireless_debugging_switched_itself)
                 )
-                else -> {
-                    say(
-                        if (usb == GlobalSettings.Reading.UNKNOWN) {
-                            Strings.get(R.string.pairingservice_paired_connecting_if_this_takes)
-                        } else {
-                            Strings.get(R.string.pairingservice_paired_connecting)
-                        }
-                    )
-                    if (!timeForATry(now(), deadline)) return false
-                    if (tryBefore(deadline, now(), connect)) {
-                        return true
+                else -> say(
+                    if (usb == GlobalSettings.Reading.UNKNOWN) {
+                        Strings.get(R.string.pairingservice_paired_connecting_if_this_takes)
+                    } else {
+                        Strings.get(R.string.pairingservice_paired_connecting)
                     }
+                )
+            }
+            // A try whenever Wireless debugging reads on, whatever USB
+            // debugging reads - as Setup.step does when JemRec is opened.
+            // USB debugging read off is still said, as on the Honor Wireless
+            // debugging holds only with it on (Setup.usbDebugging), but no
+            // longer waited on: a phone that hides it before Android 17,
+            // whose user never saw the Developer options card, would read
+            // off here for the whole wait and never connect (#208's plan,
+            // worked out from the code). The words still ask for it there,
+            // during a try that lands where Wireless debugging holds
+            // (inferred, not measured). Where it
+            // really is off, a try fails and the loop goes round as before,
+            // or lands while Wireless debugging is up - and finish() then
+            // turns USB debugging on itself (the shield).
+            if (wd) {
+                if (!timeForATry(now(), deadline)) return false
+                if (tryBefore(deadline, now(), connect)) {
+                    return true
                 }
             }
             delay(POLL_MS)
