@@ -81,7 +81,8 @@ class SetupReportTest {
 
     @Test fun beforeAnyConnectAndAfterAFailedLastStep() {
         val text = report(emptyList(), finishFailed = "Android would not let Joseph change debugging settings.")
-        assertEquals("Last step failed: Android would not let Joseph change debugging settings.", text.lines()[4])
+        // The read line comes before it since 1.18.3.
+        assertEquals("Last step failed: Android would not let Joseph change debugging settings.", text.lines()[5])
         assertEquals("Connects: none yet", text.lines().last())
     }
 

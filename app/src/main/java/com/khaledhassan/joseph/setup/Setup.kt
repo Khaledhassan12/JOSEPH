@@ -378,7 +378,11 @@ object Setup {
      * tapping Allow; refused here, nothing breaks and the recordings list
      * still offers it later.
      */
-    val ASK_PERMISSIONS = RUNTIME_PERMISSIONS + AudioAccess.PERMISSIONS
+    // A getter, not a value: AudioAccess's own initialiser reads a string
+    // resource, which a plain JVM test has none of, and this object's
+    // initialiser must not depend on that (1.18.3's DeveloperOptionsReadingTest).
+    val ASK_PERMISSIONS: Array<String>
+        get() = RUNTIME_PERMISSIONS + AudioAccess.PERMISSIONS
 
     fun missingRuntimePermissions(context: Context): List<String> =
         RUNTIME_PERMISSIONS.filter {
@@ -984,8 +988,8 @@ object Setup {
      * the list it read having been setup's (RUNTIME_PERMISSIONS) since
      * READ_PHONE_STATE went from it.
      */
-    internal val HANDED_BACK: List<String> =
-        (RUNTIME_PERMISSIONS.toList() + com.khaledhassan.joseph.calls.CallLogLookup.PERMISSIONS + com.khaledhassan.joseph.capture.AudioAccess.PERMISSIONS).distinct()
+    internal val HANDED_BACK: List<String>
+        get() = (RUNTIME_PERMISSIONS.toList() + com.khaledhassan.joseph.calls.CallLogLookup.PERMISSIONS + com.khaledhassan.joseph.capture.AudioAccess.PERMISSIONS).distinct()
 
     /** Of [HANDED_BACK], those [granted] says the app holds. Pure. */
     internal fun toHandBack(granted: (String) -> Boolean): List<String> = HANDED_BACK.filter(granted)
