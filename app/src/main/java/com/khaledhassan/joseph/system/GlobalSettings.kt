@@ -5,7 +5,7 @@ import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import androidx.core.content.edit
-import com.jemcik.jemrec.Prefs
+import com.khaledhassan.joseph.Prefs
 
 /**
  * The Settings.Global switches this app lives by, read and written in one

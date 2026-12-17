@@ -450,7 +450,7 @@ class ReviveSequenceTest {
      *  written on at every revive: there is no telling whether it drifted. */
     @Test fun setUpTheShieldIsWrittenWhereUsbDebuggingMayBeHidden() = runTest {
         val phone = FakePhone().apply {
-            usb = com.jemcik.jemrec.system.GlobalSettings.Reading.UNKNOWN
+            usb = com.khaledhassan.joseph.system.GlobalSettings.Reading.UNKNOWN
             recorder = DaemonClient.Answer(2, "1a2b3c4d")
         }
         assertTrue(revive(phone).first)
