@@ -173,9 +173,10 @@ object DebugSwitchesOff {
      *  to open. */
     private const val RECORDER_GOING_MS = 10_000L
 
-    /** The looks [lookAgainWhilePending] takes, and how far apart: the first
-     *  well after the recorder's writes have landed, the last before a user
-     *  switching USB debugging on themselves has had time to give up on it. */
+    /** The readings [dropNoteWhenTheOffLanded] takes, and how far apart: the
+     *  first well after the recorder's writes have landed, the last before a
+     *  user switching USB debugging on themselves has had time to give up on
+     *  it. */
     private const val LOOK_AGAIN_MS = 5_000L
     private const val LOOKS_AGAIN = 4
 
@@ -293,7 +294,7 @@ object DebugSwitchesOff {
             ReviveLog.note(context, "debugging off: the recorder says ${reply ?: "nothing"}")
             notePending(context, reply?.kind == OffReply.Kind.AFTER_CALL || reply?.kind == OffReply.Kind.NOW)
             if (reply?.kind == OffReply.Kind.NOW) afterOffNow(context)
-            if (reply?.kind == OffReply.Kind.AFTER_CALL) lookAgainWhilePending(context)
+            if (reply?.kind == OffReply.Kind.AFTER_CALL) dropNoteWhenTheOffLanded(context)
             if (reply == null) writeDebuggingOff(context)
         } else if (DebugSwitch.WIRELESS_DEBUGGING in switching) {
             RecorderLifecycle.write(context, GlobalSettings.ADB_WIFI_ENABLED, false)
@@ -394,23 +395,35 @@ object DebugSwitchesOff {
     }
 
     /**
-     * A look again, a few times over the next seconds, while an off the
-     * recorder took for after the call is still pending. The app's own look
-     * can arrive before the recorder's writes do - the USB watch runs as the
-     * switch changes, and the recorder writes it a moment later - and then
-     * the note of the off waited for the next keep-alive, minutes away, with
-     * the user's own USB debugging switched on meanwhile reading as the off
-     * left undone (1.18.4's off_after_call, 2026-12-18). Each look is a
-     * trigger's ([RecorderLifecycle.admit]), so it takes the recorder's lock
-     * and writes no switch itself; the note gone, the looks stop.
+     * The note of an off the recorder took for after the call, dropped as
+     * soon as the off is seen to have landed. The app's own look can arrive
+     * before the recorder's writes do - the USB watch runs as the switch
+     * changes, the recorder writes it a moment later - and the note then
+     * waited for the next keep-alive, minutes away, with the user's own USB
+     * debugging switched on meanwhile reading as the off left undone
+     * (1.18.4's off_after_call, 2026-12-18).
+     *
+     * Only the reading, and only where it is exact: USB debugging off says
+     * the off landed, whatever the recorder did, and the note goes as it
+     * would on any look ([offLeftUndone]'s DROP). Read on, or not at all
+     * (GlobalSettings.mayHide), nothing here is a look: the recorder is not
+     * asked and no switch is written, so this cannot tell an off that landed
+     * from one left undone and leaves both to the next look.
      */
-    private fun lookAgainWhilePending(context: Context) {
+    private fun dropNoteWhenTheOffLanded(context: Context) {
         val app = context.applicationContext
         LOOKING_AGAIN.launch {
             repeat(LOOKS_AGAIN) {
                 delay(LOOK_AGAIN_MS)
-                if (!Prefs.of(app).getBoolean(KEY_OFF_PENDING, false)) return@launch
-                withContext(Dispatchers.IO) { RecorderLifecycle.admit(app, Trigger.REVIVE) }
+                val landed = runCatching {
+                    if (!Prefs.of(app).getBoolean(KEY_OFF_PENDING, false)) return@launch
+                    withContext(Dispatchers.IO) { GlobalSettings.read(app, GlobalSettings.ADB_ENABLED) } ==
+                        GlobalSettings.Reading.OFF
+                }.getOrDefault(false)
+                if (landed) {
+                    runCatching { Prefs.of(app).edit { remove(KEY_OFF_PENDING) } }
+                    return@launch
+                }
             }
         }
     }
