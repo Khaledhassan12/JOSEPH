@@ -413,16 +413,19 @@ object DebugSwitchesOff {
     private fun dropNoteWhenTheOffLanded(context: Context) {
         val app = context.applicationContext
         LOOKING_AGAIN.launch {
-            repeat(LOOKS_AGAIN) {
+            repeat(LOOKS_AGAIN) { attempt ->
                 delay(LOOK_AGAIN_MS)
-                val landed = runCatching {
+                val usb = runCatching {
                     if (!Prefs.of(app).getBoolean(KEY_OFF_PENDING, false)) return@launch
-                    withContext(Dispatchers.IO) { GlobalSettings.read(app, GlobalSettings.ADB_ENABLED) } ==
-                        GlobalSettings.Reading.OFF
-                }.getOrDefault(false)
-                if (landed) {
+                    withContext(Dispatchers.IO) { GlobalSettings.read(app, GlobalSettings.ADB_ENABLED) }
+                }.getOrNull() ?: return@launch
+                if (usb == GlobalSettings.Reading.OFF) {
                     runCatching { Prefs.of(app).edit { remove(KEY_OFF_PENDING) } }
+                    ReviveLog.note(app, "debugging off: USB debugging reads off; the note of the off is gone")
                     return@launch
+                }
+                if (usb == GlobalSettings.Reading.ON && attempt == 0) {
+                    ReviveLog.note(app, "debugging off: USB debugging still reads on; the off has not landed yet")
                 }
             }
         }
