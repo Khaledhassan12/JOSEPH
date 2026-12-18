@@ -7,12 +7,7 @@ import com.khaledhassan.joseph.Prefs
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.recorder.DaemonClient.OffReply
 import com.khaledhassan.joseph.system.GlobalSettings
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
@@ -173,16 +168,7 @@ object DebugSwitchesOff {
      *  to open. */
     private const val RECORDER_GOING_MS = 10_000L
 
-    /** The readings [dropNoteWhenTheOffLanded] takes, and how far apart: the
-     *  first well after the recorder's writes have landed, the last before a
-     *  user switching USB debugging on themselves has had time to give up on
-     *  it. */
-    private const val LOOK_AGAIN_MS = 5_000L
-    private const val LOOKS_AGAIN = 4
 
-    /** Where those looks run: the app's, not a screen's, and off the main
-     *  thread, where a look may ask the recorder. */
-    private val LOOKING_AGAIN = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     fun mode(context: Context): OffMode =
         Prefs.of(context).getString(KEY_MODE, null)
@@ -294,7 +280,6 @@ object DebugSwitchesOff {
             ReviveLog.note(context, "debugging off: the recorder says ${reply ?: "nothing"}")
             notePending(context, reply?.kind == OffReply.Kind.AFTER_CALL || reply?.kind == OffReply.Kind.NOW)
             if (reply?.kind == OffReply.Kind.NOW) afterOffNow(context)
-            if (reply?.kind == OffReply.Kind.AFTER_CALL) dropNoteWhenTheOffLanded(context)
             if (reply == null) writeDebuggingOff(context)
         } else if (DebugSwitch.WIRELESS_DEBUGGING in switching) {
             RecorderLifecycle.write(context, GlobalSettings.ADB_WIFI_ENABLED, false)
@@ -395,40 +380,26 @@ object DebugSwitchesOff {
     }
 
     /**
-     * The note of an off the recorder took for after the call, dropped as
-     * soon as the off is seen to have landed. The app's own look can arrive
-     * before the recorder's writes do - the USB watch runs as the switch
-     * changes, the recorder writes it a moment later - and the note then
-     * waited for the next keep-alive, minutes away, with the user's own USB
-     * debugging switched on meanwhile reading as the off left undone
-     * (1.18.4's off_after_call, 2026-12-18).
+     * The note of an off the recorder took for after the call, dropped once
+     * the off is seen to have landed: USB debugging reads off, so it landed,
+     * whatever the recorder did, and the note goes as it would on any look
+     * ([offLeftUndone]'s DROP).
      *
-     * Only the reading, and only where it is exact: USB debugging off says
-     * the off landed, whatever the recorder did, and the note goes as it
-     * would on any look ([offLeftUndone]'s DROP). Read on, or not at all
-     * (GlobalSettings.mayHide), nothing here is a look: the recorder is not
-     * asked and no switch is written, so this cannot tell an off that landed
-     * from one left undone and leaves both to the next look.
+     * Read on, or not at all (GlobalSettings.mayHide), nothing here is a
+     * look: the recorder is not asked and no switch is written, so an off
+     * that landed and one left undone stay told apart by the next look as
+     * they always were. The USB watch calls this as USB debugging changes -
+     * the recorder's own write is the change that lands it, and the watch's
+     * look can have run before that write did, which left the note for the
+     * next keep-alive, minutes away, with the user's own USB debugging
+     * switched on meanwhile reading as the off left undone (1.18.4's
+     * off_after_call, 2026-12-18).
      */
-    private fun dropNoteWhenTheOffLanded(context: Context) {
-        val app = context.applicationContext
-        LOOKING_AGAIN.launch {
-            repeat(LOOKS_AGAIN) { attempt ->
-                delay(LOOK_AGAIN_MS)
-                val usb = runCatching {
-                    if (!Prefs.of(app).getBoolean(KEY_OFF_PENDING, false)) return@launch
-                    withContext(Dispatchers.IO) { GlobalSettings.read(app, GlobalSettings.ADB_ENABLED) }
-                }.getOrNull() ?: return@launch
-                if (usb == GlobalSettings.Reading.OFF) {
-                    runCatching { Prefs.of(app).edit { remove(KEY_OFF_PENDING) } }
-                    ReviveLog.note(app, "debugging off: USB debugging reads off; the note of the off is gone")
-                    return@launch
-                }
-                if (usb == GlobalSettings.Reading.ON && attempt == 0) {
-                    ReviveLog.note(app, "debugging off: USB debugging still reads on; the off has not landed yet")
-                }
-            }
-        }
+    internal fun dropNoteWhenTheOffHasLanded(context: Context) {
+        if (!Prefs.of(context).getBoolean(KEY_OFF_PENDING, false)) return
+        if (GlobalSettings.read(context, GlobalSettings.ADB_ENABLED) != GlobalSettings.Reading.OFF) return
+        Prefs.of(context).edit { remove(KEY_OFF_PENDING) }
+        ReviveLog.note(context, "debugging off: USB debugging reads off; the note of the off is gone")
     }
 
     /**
