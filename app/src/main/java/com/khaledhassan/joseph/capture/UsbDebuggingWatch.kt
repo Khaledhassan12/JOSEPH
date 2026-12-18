@@ -10,7 +10,6 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.khaledhassan.joseph.recorder.Admit
-import com.khaledhassan.joseph.recorder.DebugSwitchesOff
 import com.khaledhassan.joseph.recorder.RecorderLifecycle
 import com.khaledhassan.joseph.recorder.ReviveLog
 import com.khaledhassan.joseph.recorder.Trigger
@@ -73,10 +72,6 @@ class UsbDebuggingWatch(
         // this run still holds the name: KEEP would see it and arm nothing, and
         // REPLACE would cancel this run.
         arm(applicationContext, ExistingWorkPolicy.APPEND_OR_REPLACE)
-        // An off the recorder took for after the call, its own write landing
-        // now: the note of it goes as soon as USB debugging reads off, which
-        // this look can have been too early for (1.18.4's off_after_call).
-        DebugSwitchesOff.dropNoteWhenTheOffHasLanded(applicationContext)
         // Not set up; or JemRec switched USB debugging off itself, by the
         // user's choice - and an off still pending sees here that the
         // recorder finished it.
