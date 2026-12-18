@@ -6601,7 +6601,7 @@ def debugging_off_hidden():
 # from tmp/adbd-hidden-usb's reproduction (2026-12-16), whose stand-in lived
 # through adbd's stop on the 17 AVD.
 USER_ON = r"""OUT=/data/local/tmp/jemrec_user_on.txt
-PREFS=/data/data/com.jemcik.jemrec/shared_prefs/jemrec.xml
+PREFS=__APP_DIR__/shared_prefs/jemrec.xml
 now() { cut -d' ' -f1 /proc/uptime; }
 secs() { cut -d. -f1 /proc/uptime; }
 : > $OUT
@@ -6639,7 +6639,9 @@ def _user_on(after_s, watch_s):
     with adbd, and the check would wait out its time for an adb that never
     comes back."""
     with tempfile.NamedTemporaryFile("w", suffix=".sh", delete=False) as f:
-        f.write(USER_ON)
+        # The app's own directory, not upstream's package name: the note the
+        # stand-in reads is this app's (1.18.4's off_after_call).
+        f.write(USER_ON.replace("__APP_DIR__", APP_DIR))
     adb("push", f.name, USER_ON_PATH, check=True, timeout=SLOW_ADB_S)
     su(f"rm -f {USER_ON_OUT}")
     sh(f"su 0 setsid sh {USER_ON_PATH} {after_s} {watch_s} </dev/null >/dev/null 2>&1 &")

@@ -4086,6 +4086,27 @@ class TheReadinessGate(unittest.TestCase):
         self.assertLess(source.index("readiness()"), source.index("set_up_and_run("))
         self.assertTrue(issubclass(ec.DeviceNotReady, RuntimeError))
 
+class TheUsersStandIn(unittest.TestCase):
+    """USER_ON, the check's stand-in for the user switching USB debugging on
+    themselves: it reads the note of the off from the app's own preferences,
+    which are this app's, not upstream's package (1.18.4's off_after_call)."""
+
+    def test_it_reads_the_notes_of_this_apps_own_preferences(self):
+        self.assertIn("PREFS=__APP_DIR__/shared_prefs/jemrec.xml", ec.USER_ON)
+        self.assertNotIn("com.jemcik", ec.USER_ON)
+
+    def test_the_directory_is_the_apps_own(self):
+        written = {}
+        with unittest.mock.patch.object(ec.tempfile, "NamedTemporaryFile") as made:
+            made.return_value.__enter__.return_value.write.side_effect = lambda text: written.__setitem__("script", text)
+            with unittest.mock.patch.object(ec, "adb"), unittest.mock.patch.object(ec, "sh"), \
+                 unittest.mock.patch.object(ec, "su", return_value="1 groups 0::/"), \
+                 unittest.mock.patch.object(ec, "wait_for", return_value="1 groups 0::/"):
+                ec._user_on(20, 30)
+        self.assertIn(ec.APP_DIR, written["script"])
+        self.assertNotIn("__APP_DIR__", written["script"])
+
+
 
 if __name__ == "__main__":
     unittest.main()
