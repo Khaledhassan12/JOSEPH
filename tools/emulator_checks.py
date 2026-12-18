@@ -6725,6 +6725,12 @@ def _off_after_call_once(api, hidden):
     set_prefs(off_mode="ALL_DEBUGGING_OFF")
     sh("settings put global development_settings_enabled 1")
     sh("settings put global adb_wifi_enabled 0")
+    # The user's word taken back for the plain case: a phone that tells the
+    # truth has none, and a setup's end run earlier in the run while
+    # Developer options read 0 marks the phone as hiding them (Setup's end,
+    # 1.18.3), which would have the plain case read every 0 as unknown and
+    # fail on a phone that is not hiding anything (2026-12-18).
+    set_prefs(setup_dev_options_confirmed=None)
     if hidden:
         diag("hidesettings", "--ez", "on", "true")
         set_prefs(setup_dev_options_confirmed=True)
