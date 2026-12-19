@@ -113,7 +113,7 @@ private fun outcomeMark(call: CallHistory.Call): ImageVector? = when (call.statu
     Status.SKIPPED, Status.TOO_SHORT, Status.RECORDING_OFF, Status.ASK_FIRST, Status.NO_RECORDING -> CallIcons.NotRecorded
     Status.GREETING_HANGUP, Status.HUNG_UP_BY_YOU, Status.TEST_CALL -> messageIcon
     Status.IN_TRASH, Status.DELETED -> Icons.Filled.Delete
-    Status.RECORDED, Status.PENDING, Status.NOT_CONNECTED -> null
+    Status.RECORDED, Status.PENDING, Status.NOT_CONNECTED, Status.OUT_OF_REACH -> null
 }
 
 /** What became of the call, in a few words, with how long it was where it
@@ -136,6 +136,7 @@ private fun statusWords(call: CallHistory.Call): String = when (call.status) {
     Status.TEST_CALL -> Strings.get(R.string.callrows_answering_machine_test)
     Status.IN_TRASH -> Strings.get(R.string.callrows_in_recently_deleted)
     Status.DELETED -> Strings.get(R.string.callrows_recording_deleted)
+    Status.OUT_OF_REACH -> Strings.get(R.string.callrows_recording_out_of_reach)
     Status.SKIPPED -> Strings.get(R.string.callrows_left_out_by_your_rules)
     Status.TOO_SHORT -> Strings.get(R.string.callrows_too_short)
     Status.PENDING -> Strings.get(R.string.callrows_recorded_not_saved_yet)

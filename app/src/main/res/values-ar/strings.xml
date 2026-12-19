@@ -344,6 +344,7 @@
     <string name="callrows_greeting_could_not_play">الترحيب ماشتغلش</string>
     <string name="callrows_hung_up_during_the_greeting">قفل أثناء الترحيب</string>
     <string name="callrows_in_recently_deleted">في المحذوفات مؤخرًا</string>
+    <string name="callrows_recording_out_of_reach">التسجيل مش في متناول إيدك</string>
     <string name="callrows_incoming">واردة</string>
     <string name="callrows_left_out_by_your_rules">مستبعدة بقواعدك</string>
     <string name="callrows_missed">فايتة</string>
@@ -492,6 +493,7 @@
 
     <!-- mainviewmodel -->
     <string name="mainviewmodel_that_recording_is_no_longer">التسجيل ده مابقاش موجود</string>
+    <string name="mainviewmodel_could_not_reach_the_folder_that">Joseph مش قادر يوصل للفولدر اللي فيه التسجيل ده</string>
 
     <!-- memoheader -->
     <string name="memoheader_answering_machine_on">الرد الآلي شغّال</string>

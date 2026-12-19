@@ -38,6 +38,7 @@ import com.khaledhassan.joseph.setup.Setup
 import com.khaledhassan.joseph.system.ShellGrant
 import com.khaledhassan.joseph.ui.theme.Look
 import com.khaledhassan.joseph.ui.theme.Looks
+import com.khaledhassan.joseph.recordings.PlacesAnswered
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -329,7 +330,8 @@ internal class Reading(
             // save inside this reading then reads as not saved yet or saved,
             // never as deleted (CallHistory.Before).
             val before = if (callsTab) CallHistory.before(app) else null
-            val (recordings, trashed) = RecordingLibrary.read(app)
+            val library = RecordingLibrary.read(app)
+            val (recordings, trashed) = library
             // Only while the tab is up: it is the call log and a contacts
             // lookup per number, and nobody is looking at it otherwise. Null
             // when not read, so this reading leaves alone a list a later one
@@ -344,7 +346,7 @@ internal class Reading(
             // else the address book's - the same rule a recording's row draws
             // by, so the Favourites chip on both tabs narrows to the same
             // calls.
-            val calls = before?.let { b -> Favourites.onto(app, CallHistory.load(app, b, recordings, trashed)) }
+            val calls = before?.let { b -> Favourites.onto(app, CallHistory.load(app, b, recordings, trashed, library.answered)) }
             val callsRead = calls != null && before?.withLog == true
             // Before the lists reach the screen, so no row shows a colour and
             // then changes it; and given only in Multitrack, the one look that
@@ -366,12 +368,15 @@ internal class Reading(
             // to the frame that shows the list (Khaled's performance pass,
             // 2026-12-07). Pure, so nothing of it changes.
             val mergeGroups = MergeCandidates.groups(recordings)
-            Lists(recordings, trashed, calls, colours, callsRead, mergeGroups) to settings
+            Lists(recordings, trashed, library.answered, calls, colours, callsRead, mergeGroups) to settings
         }
         val (lists, settings) = reading
 
         if (generation < applied) return
         applied = generation
+        // The row playing, as the list before this one had it: where it was
+        // saved, should this list not have it (Playback.listRead).
+        val wasPlaying = state.value.let { now -> now.recordings.firstOrNull { it.name == now.playingName } }
         state.update { now ->
             asSaved(app, settings.fold(now) { s, put -> put(s) }).copy(
                 recordings = lists.recordings,
@@ -381,6 +386,7 @@ internal class Reading(
                 // what is one call.
                 mergeGroups = lists.mergeGroups,
                 trashed = lists.trashed,
+                placesAnswered = lists.answered,
                 calls = lists.calls ?: now.calls,
                 callerColours = lists.colours,
                 connected = AdbTransport.lastKnownConnected,
@@ -394,7 +400,7 @@ internal class Reading(
             }
         }
         answer.reload()
-        playback.listRead(lists.recordings)
+        playback.listRead(lists.recordings, lists.answered, wasPlaying)
         fill.start()
     }
 
@@ -403,6 +409,8 @@ internal class Reading(
     private class Lists(
         val recordings: List<Recording>,
         val trashed: List<Recording>,
+        /** Which places answered. */
+        val answered: PlacesAnswered,
         val calls: List<CallHistory.Call>?,
         val colours: Map<String, Int>,
         /** [calls] read from the call log, the permission held. */

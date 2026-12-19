@@ -20,6 +20,7 @@ import com.khaledhassan.joseph.playback.PlayThrough
 import com.khaledhassan.joseph.playback.PlaybackRules
 import com.khaledhassan.joseph.playback.SessionPlayer
 import com.khaledhassan.joseph.playback.SoundPosition
+import com.khaledhassan.joseph.recordings.PlacesAnswered
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.Waveforms
 import kotlinx.coroutines.CoroutineScope
@@ -330,11 +331,16 @@ internal class Playback(
      * The list just read: a recording gone from it stops - deleted from its
      * notification, auto-deleted - as a deleted call does not play on. The
      * list holds every recording (only drawing it is paged), so one playing
-     * on from before the screen opened is in it.
+     * on from before the screen opened is in it. Only where its place
+     * answered ([answered], by [was], the row the list before had for it;
+     * every place where none did): one playing may be there still (1.19's
+     * lows, E1), and one place silent says nothing of the others (1.19.1's
+     * review).
      */
-    fun listRead(recordings: List<Recording>) {
+    fun listRead(recordings: List<Recording>, answered: PlacesAnswered = PlacesAnswered(), was: Recording? = null) {
         state.value.playingName?.let { name ->
-            if (recordings.none { it.name == name }) stopPlayback()
+            val gone = if (was?.name == name) answered.answered(was.location) else answered.all
+            if (gone && recordings.none { it.name == name }) stopPlayback()
         }
         // A recording that played on while the screen was away gets its
         // waveform once the list it is in has arrived: the session can name

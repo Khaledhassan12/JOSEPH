@@ -344,6 +344,7 @@
     <string name="callrows_greeting_could_not_play">Greeting could not play</string>
     <string name="callrows_hung_up_during_the_greeting">Hung up during the greeting</string>
     <string name="callrows_in_recently_deleted">In Recently deleted</string>
+    <string name="callrows_recording_out_of_reach">Recording out of reach</string>
     <string name="callrows_incoming">Incoming</string>
     <string name="callrows_left_out_by_your_rules">Left out by your rules</string>
     <string name="callrows_missed">Missed</string>
@@ -490,6 +491,7 @@
 
     <!-- mainviewmodel -->
     <string name="mainviewmodel_that_recording_is_no_longer">that recording is no longer there</string>
+    <string name="mainviewmodel_could_not_reach_the_folder_that">Joseph could not reach the folder that holds that recording</string>
 
     <!-- memoheader -->
     <string name="memoheader_answering_machine_on">Answering machine on</string>

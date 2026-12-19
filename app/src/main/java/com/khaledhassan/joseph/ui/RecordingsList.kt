@@ -446,7 +446,6 @@ internal class RecordingsList(
                 // Whatever Android wants confirmed is not moved yet - its own
                 // dialog comes next - so it is counted as asked, not as failed.
                 trash.report(
-                    still.size,
                     result,
                     done = { Strings.get(R.string.recordingslist_moved_to_recently_deleted, it) },
                     couldNot = { Strings.get(R.string.recordingslist_could_not_move, it) },

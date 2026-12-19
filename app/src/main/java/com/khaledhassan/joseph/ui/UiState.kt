@@ -11,6 +11,7 @@ import com.khaledhassan.joseph.recorder.OffMode
 import com.khaledhassan.joseph.recordings.FileNames
 import com.khaledhassan.joseph.recordings.MergeCandidates
 import com.khaledhassan.joseph.recordings.MergePlan
+import com.khaledhassan.joseph.recordings.PlacesAnswered
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.RecordingQuality
 import com.khaledhassan.joseph.setup.Setup
@@ -305,6 +306,9 @@ data class UiState(
     val callsNarrowing: CallsNarrowing = CallsNarrowing(),
     /** What is in Recently deleted, soonest to go first. See Trash. */
     val trashed: List<Recording> = emptyList(),
+    /** Which places recordings are in answered the last reading: where
+     *  one did not, a recording in neither list may be there still. */
+    val placesAnswered: PlacesAnswered = PlacesAnswered(),
     /** Which tab of the home screen is showing. */
     val homeTab: HomeTab = HomeTab.RECORDINGS,
     /** The call log, matched to recordings. Read only while the Calls tab is
@@ -446,4 +450,7 @@ data class UiState(
      *  until worked out, or for one that cannot be - the plain scrubber then. */
     val waveform: List<Float>? = null,
     val log: String = "",
-)
+) {
+    /** Whether every place answered the last reading. */
+    val everyPlaceAnswered: Boolean get() = placesAnswered.all
+}

@@ -23,13 +23,14 @@ this one is - or to check that it does what it says.
   [coming back without you](#coming-back-without-you) ·
   [settings kept in step](#settings-kept-in-step) ·
   [Wireless debugging, only to start](#wireless-debugging-only-to-start) ·
+  [finding Wireless debugging's port](#finding-wireless-debuggings-port) ·
   [stopped in the background](#stopped-in-the-background) ·
   [a phone that dies mid-call](#a-phone-that-dies-mid-call)
 - The features: [recording and being asked](#recording-and-being-asked) ·
   [the button over calls](#the-button-over-calls) ·
   [quality and size](#quality-and-size) ·
   [exact call tracking](#exact-call-tracking) ·
-  [whose calls to keep](#whose-calls-to-keep) · [file names](#file-names) ·
+  [whose calls to record](#whose-calls-to-record) · [file names](#file-names) ·
   [messenger calls](#messenger-calls) ·
   [messenger apps read from their code](#messenger-apps-read-from-their-code) ·
   [phone calls through the mixer](#phone-calls-that-play-through-the-mixer) ·
@@ -123,7 +124,7 @@ a few seconds after the last call. Both go through one saver, and what each
 does after a save is one table, so where the two differ it is written down:
 only the call service tells you at once of a recording that came out empty or
 could not be saved; only a later collection keeps trying a file that fails,
-and keeps it: time never ends it, as the recorder's copy is the call's only one. What stops a save for days, the storage full or the folder gone, is the user's to mend, and a day on a notice says so (*Recordings waiting to be saved*). At most 50 such files are kept, a count as the recorder cannot say how large its files are; past that the oldest are removed from the recorder, with a notice that says so. The missed-call check runs after both: after a
+and gives it up after a week, deleting the recorder's copy. The missed-call check runs after both: after a
 call the call service saved, and after each of the keep-alive's collections.
 
 - A recording is noted as saved before the recorder's copy is deleted, so a
@@ -388,7 +389,7 @@ recorder read stdout and stderr together, whatever the exit, and took that
 line for the setting: the off-Wi-Fi shield set out to turn USB debugging
 back on (its line, on both emulators). Read from the code, not produced:
 exact call tracking's permission was written again, a write that failed
-too with the service gone, and Keep JemRec paired's put-back took such an
+too with the service gone, and Keep Joseph paired's put-back took such an
 error for a timeout someone else had set: it forgot its own record and
 left Android's pairing timeout off. Now a read is its
 stdout, and only after an exit 0 within 10 s (5 s for the missed-call
@@ -493,21 +494,6 @@ is Wi-Fi (`NetworkRevive.onWifi`); the same emulator, with port 5555 blocked
 for the app so that only Wireless debugging over that Wi-Fi could do it, had
 the recorder back.
 
-When the phone kills the app instead, the daemon is what is left running, and
-it brings the app back. `KillWatch` looks every minute at Android's record of
-the app's exits; a kill by the system that cost something (the app working, or
-left stopped) wakes the app's call service with `am start-foreground-service`,
-as a call's start does, and that wake starts the standing service
-(`ReadyService`) again, where Joseph is set up and on, and shows the warning
-about the phone's setting. It does not bring the app back after the user's own
-Force stop (not counted as a kill), when Joseph is Off, or when the daemon is
-itself dead (nothing is then watching: the keep-alive jobs and the next open
-are what remain). It can come up to a minute after the kill, the look being
-every minute. A frozen app is not a case it needs: the wake is started by the
-system from the shell and does not depend on the app running; whether a given
-maker's ROM lets that start through is measured only on the Honor (kill, then
-the warning at once), not on every phone.
-
 When the daemon does die — a reboot kills it outright, unplugging the phone
 from a computer can (see the next section), and the system reclaims it
 eventually — it has to be started again, and starting it is the one operation
@@ -582,7 +568,7 @@ in case a build denied apps the read, which prints the same empty line - no
 phone was seen so, and AOSP's sepolicy lets apps read both properties
 (`adbd_config_prop` in `app.te`, `default_prop` in `coredomain.te`). The
 merge cost two faults (1.11's review, rounds 1 and 2): a getprop that timed
-out read as no port set, and the switch opened JemRec's number over a port
+out read as no port set, and the switch opened Joseph's number over a port
 someone else had set; and an empty property after the app was killed
 mid-ask let the ask's note stand for an open port for the rest of the boot.
 Now a value read decides whose port it is: a property that does not answer
@@ -590,7 +576,7 @@ in getprop's 2 s leaves the port as it is, neither opened nor closed, and
 only there do this boot's notes stand in for it; a note a value read denies -
 no port set, closed, or someone else's - is forgotten by the next revive,
 under its lock. After an open, a property that does not answer, or is still
-empty, leaves a connection taken on JemRec's own number to say it opened: CallVault takes the property as a positive signal only, having read
+empty, leaves a connection taken on Joseph's own number to say it opened: CallVault takes the property as a positive signal only, having read
 it still unset 2 s after an arm that had landed, on a booting OnePlus 12
 (`LoopbackArmWait`, 1561721). The
 property is read as `adbd` reads it: `service.adb.tcp.port`, and where that
@@ -688,7 +674,9 @@ port of a connection 45 seconds earlier, each turned away within 2 ms, and as
 two refusals in a row mean a lost pairing, the header said Pair again - whose
 tap forgets a pairing that works. A refusal with the switch read off is now
 taken for nothing advertised (`RecorderHealth.meant`), and the header asks to
-allow the Wi-Fi.
+allow the Wi-Fi. Since 1.9 such a port is checked by `adbd`'s own answer
+first and never counted as a refusal ([Finding Wireless debugging's
+port](#finding-wireless-debuggings-port)).
 Measured on the Android 12 emulator, 2026-10-28, with port 5555 blocked for
 the app so that nothing but Wireless debugging could start the recorder:
 before, with Joseph open, each revive asked again over it (and, by the code,
@@ -707,7 +695,7 @@ does not say Joseph's number is not repeated until the next boot, and the switch
 as for a close after which it still does, which leaves the port Joseph's to
 show, open until a restart (an ask lost on a connection that had just died);
 a slow `adbd` is not taken for that, and where the property does not answer,
-or is still empty, a connection taken on JemRec's own number is. The reconnect after a change switches
+or is still empty, a connection taken on Joseph's own number is. The reconnect after a change switches
 Wireless debugging back on where `adbd`'s restart left it off: on the Honor,
 2026-10-28, it read 0 after one open of the port and 1 after another. Start
 fresh closes it, over the port itself, under the recorder's lock, read back
@@ -779,10 +767,11 @@ same property. Joseph leaves that port alone, with the switch off or on, since
 it is not Joseph's to close or move. But
 the port is just as open to every network, and Joseph uses it: off Wi-Fi a
 revive connects on it, turning off with *Turn all debugging off* asks
-nothing, and On comes back anywhere. Since 1.10 the switch's line says so ("Debugging port
-5555 is open to any network the phone joins. A computer or another app opened
-it..."), as *When Joseph is off*, the header and the question already did,
-since all of them go by the property.
+nothing, and On comes back anywhere. Since 1.10 the switch's line says so
+(since 1.14 "Port 5555 is not Joseph's: open to any network until a restart",
+or with debugging off "...not Joseph's. Debugging opens it until a restart"),
+as *When Joseph is off*, the header and the question already did, since all
+of them go by the property.
 Before 1.10 it gave the plain off text, as if the port were shut. Found
 while answering discussion #144, and measured on the Honor, 2026-11-26: after
 `adb tcpip 5555`, *When Joseph is off* said "Back on: anywhere" while
@@ -1000,7 +989,7 @@ cars.
 **With a PIN, pattern or password, and a data mode as Developer options'
 *Default USB configuration*, every lock and every unlock can stop the
 recorder. Since 1.7 Joseph says so, and sets it to *No data transfer* with one
-tap.** [Issue #131](https://github.com/Khaledhassan12/JOE/issues), a Redmi
+tap.** [Issue #131](https://github.com/jemcik/Joseph/issues/131), a Redmi
 Note 9S (MIUI 14, Android 12) on 1.2.1: calls while the phone was locked went
 unrecorded; with no screen lock, or with MacroDroid opening Joseph at each
 incoming call, they were recorded. Not measured on a Xiaomi; what follows
@@ -1190,7 +1179,7 @@ recording carries on with Wi-Fi off, on mobile data, anywhere.
 ends - a crash, its watchdog, a "soft reboot" - init starts zygote again, and
 with it the audio server, the camera server, media, netd and wificond
 (`onrestart restart`, AOSP system/core `rootdir/init.zygote64.rc`). Every
-app's process ends with it, JemRec's too, and is started again as Android
+app's process ends with it, Joseph's too, and is started again as Android
 comes back. The recorder is not: started by the shell, not by zygote, it
 runs on. The app, back with the framework, finds it answering and keeps
 it.
@@ -1200,7 +1189,7 @@ it.
 audio mode listeners and the messenger watch with its AudioService - and
 nothing registered them again. On the Android 12 and 17 emulators, with the
 framework stopped and started under a running recorder, a call rang for 7 s
-afterwards and the recorder logged nothing, while JemRec looked fine
+afterwards and the recorder logged nothing, while Joseph looked fine
 throughout (2026-12-07).
 
 **Now the recorder starts a fresh copy of itself** (`FrameworkRestart`,
@@ -1525,36 +1514,56 @@ on:
   recorder's first state.
 
 **Joseph may be started before the phone is unlocked again.** Android
-unlocks the user afresh as its framework comes back, and it starts an app
-that is not `directBootAware` a step earlier than WorkManager will work:
-WorkManager, since 2.12.0, reads `UserManager.isUserUnlocked()` in its first
-step (`ForceStopRunnable`) and throws before it touches its database, where
-nothing catches it. Three things start Joseph in that moment - the
-recorder's wake, Telecom's bind for a call the radio kept, and SystemUI's of
-the Quick Settings tile - so until 1.17.2 each of them could end the process,
-measured on the 16 emulator (below) and met by chance by the full run of
-2026-12-11 in `framework_restart_reads`.
+unlocks the user afresh as its framework comes back - by itself, PIN or not:
+the storage key has not left the kernel (`CE storage for users [0] is
+already unlocked`, the 16 emulator, 2026-12-11) - and goes from
+RUNNING_UNLOCKING to RUNNING_UNLOCKED, 62 to 1,079 ms apart in some 70
+unlocks in the logs kept from runs on all six Android versions. It starts an
+app that is not `directBootAware` from the first of the two on, its storage
+open by then (`ComputerEngine.updateFlags`, `isUserUnlockingOrUnlocked`),
+and three things start Joseph right there: the recorder's wake, Telecom's
+bind for a call the radio kept, and SystemUI's of the Quick Settings tile.
+WorkManager, since 2.12.0 (Joseph's since 0.25.3), works only from the
+second: its first step in a process throws before that (`ForceStopRunnable`:
+"WorkManager can't be accessed from direct boot"; 2.11.2 has no such look),
+where nothing catches it. WorkManager started itself in every process of
+Joseph's, so until 1.17.2 each of the three crashed it - measured on the 16
+emulator with the moment held long (below), the tile twice in five seconds
+and with Android's crash dialog - and the full run of 2026-12-11 met it by
+chance, in `framework_restart_reads`.
 
-Joseph's own answer, and the one it ships, is an initialization exception
-handler in the configuration WorkManager starts with (`JemRecApp`,
-`Configuration.Provider`; its own startup node is out of the manifest, the
-way Android's guide has it, "Custom WorkManager configuration"): the throw
-becomes a log line and the process lives, measured on the Android 14 AVD,
-2026-12-11 18:54:08, where the app had no frame on the crashing stack and so
-nothing of its own could have caught it.
+Now Joseph starts WorkManager (`JosephApp`; its own start is out of the
+manifest, the way Android's guide has it, "Custom WorkManager
+configuration"), and where the user is not unlocked yet gives it an executor
+that keeps what it is given until `ACTION_USER_UNLOCKED` (`WorkAfterUnlock`,
+`HeldTasks`). All WorkManager does of its own goes through that executor, in
+order: so the first step still comes first, with it the jobs JobScheduler
+lost with the framework, and what Joseph asked for meanwhile after it. At
+any other start its configuration is the one it makes itself. Nothing is
+caught: an exception handler that only logs (AMARadio 9df5953, its issue
+177) or an executor that catches whatever is thrown (ShizukuPlus 48c1001,
+issue 176) would hide a job database that is really broken too, and after
+the handler WorkManager leaves the rest of that step undone, so the jobs
+would stay gone until Joseph's next start (read in 2.12.0's sources). Nor
+does the recorder wait for the unlock before it wakes Joseph: the tile and
+Telecom would not. ShizuCallRecorder (0205f73) and BCR (8c80dc6) have no
+WorkManager, and CallVault (a19f55b) has 2.10.0, from before the look.
 
-**This is a deliberate divergence from upstream 1.17.2**, whose answer is
-`WorkAfterUnlock`: keep WorkManager's own first step and run it once the user
-is unlocked, on the argument that a handler hides a job database that is
-really broken and leaves the jobs gone until the next start. That argument is
-sound, and a merge with upstream will offer it again. It was not taken
-because the emulator could not settle it on 2026-12-13: `framework_restart_message`
-never ran - the harness's own `am broadcast ... .diag.SpikeReceiver` timed out
-in setup three runs running, on the 14 and the 15 image alike - and the
-handler is the fix measured on the crash itself. A proven fix beats an
-unproven better one on an app whose point is not losing a call. **At the next
-merge:** do not resolve this toward `WorkAfterUnlock` without a green
-`framework_restart_message` on the Android 14 image and Khaled's word.
+`unlocking_start` holds the moment by pausing `storaged`, which Android's
+unlock waits for. On the shrunk 1.17.1 the 16 emulator's Joseph crashed in
+it; with this, on all six emulators (2026-12-11), it stays up, its jobs -
+none left in JobScheduler meanwhile - back after the unlock. The check tells
+them by their JobScheduler ids, which WorkManager keeps when it puts a work
+back but not across a periodic work's run: after a run it cancels the work
+in every scheduler and schedules it anew (2.12's Schedulers and
+SystemJobScheduler), so the jobs due within the check are run before it -
+the heartbeat, due while the unlock was held, ran at it on the 12 and 16
+emulators and came back under a new id (2026-12-16). A call that ends in the
+moment is saved there and then, but on the 13: no MediaStore volume yet
+there ("Volume external_primary not found"), nor Joseph's own folder, so the
+recorder keeps its copy and Joseph's first look after the unlock saves it.
+Google's own Phone app crashed there on the 17 image, on the same words of
+WorkManager's.
 
 ## Coming back without you
 
@@ -1653,7 +1662,7 @@ restarts or the next setup's start finds it; the log says the stop did not
 land (read from the code; a known limit, review of 2026-12-08).
 
 **In the release build, from 0.5 to 0.25.2, no one-time run ran**
-([#69](https://github.com/Khaledhassan12/JOE/issues)): not the restart's, not
+([#69](https://github.com/jemcik/Joseph/issues/69)): not the restart's, not
 Wi-Fi's, not the USB debugging watch, not the cable's fallback. The cable's
 own revive, the heartbeat and an open of the app were left. Before each
 one-time run WorkManager builds, by reflection, the small object that merges
@@ -1690,13 +1699,13 @@ messenger apps, call tracking, quality, Phone calls in mono, the greeting and
 the answering machine - is sent to it once, when the user changes it or a
 recorder starts, and a send can fail: the recorder's eight sessions all
 taken, its reply read past the app's 3 s. Until 1.14 nothing sent it again,
-so an Off lost that way left the recorder recording calls with JemRec off
+so an Off lost that way left the recorder recording calls with Joseph off
 until a setting changed or a recorder started afresh (1.13.5's review, low 3;
 read from the code, not seen on a phone).
 
 Since 1.14 (`SettingsSync`) the recorder says each setting it holds in its
 watch reply, in the form the app sends it, and every revive that finds the
-current recorder up - the keep-alive's runs every 15 minutes, JemRec on or
+current recorder up - the keep-alive's runs every 15 minutes, Joseph on or
 off - and every self-test sends again what differs: one round trip when
 nothing does. Each goes by the same call the user's own change makes, which
 reads the setting as it sends, one send at a time - the mode's sends under
@@ -1705,7 +1714,7 @@ undone by an older reading. The user's own sends outlive the screen they
 were made on: one waiting behind a revive's is still made when the screen
 is closed (1.14's review round 2, A L1). A failed send of the messenger
 apps, call tracking, quality, mono or the answering machine says the
-recorder will pick it up at JemRec's next check, usually within 15 minutes.
+recorder will pick it up at Joseph's next check, usually within 15 minutes.
 With the answering machine off, the greeting is only dropped where the app
 has none, never sent: one the recorder could not take would be read and
 sent again, up to 2.9 MB, at every run, for a machine that plays it to no
@@ -1824,7 +1833,7 @@ not counted too. With the screen off, or Joseph held back by the phone, the
 note's time was not measured.
 
 **Whose it is.** The app notes that Joseph switched Wireless debugging on
-(`NetworkRevive.noteJemRecs`): a start's switch-on from off, a switch off and
+(`NetworkRevive.noteJosephs`): a start's switch-on from off, a switch off and
 on from off (after a cable, or Allow this Wi-Fi's), and setup's end, where the user switched it on to
 pair. One found on is the user's - for a computer, or another app - and stays
 on, a start's off and on included. The note goes when the recorder answers
@@ -1862,7 +1871,10 @@ revive, 9.95-10.03, 9.92-10.01 and 10.28-10.33 s. The four seconds a revive
 gives `adbd` after a switch-on (`ADBD_SETTLE_MS`) stay: without them mDNS
 hands out the port of the last switch-on - a new one each time - and on the
 Android 16 emulator two of five connects got nowhere in 25 s; after them,
-all fifteen switch-ons on 16 and 17 connected at once. Nothing else changed
+all fifteen switch-ons on 16 and 17 connected at once. Since 1.9 an old port
+no longer fails a connect ([Finding Wireless debugging's
+port](#finding-wireless-debuggings-port)); the four seconds stay for `adbd`
+to come up, not measured shorter. Nothing else changed
 that was measured. No notification is posted for Wireless debugging being on:
 on the Honor, with a computer's cable in (off the cable not read), "Wireless
 debugging connected" only while a start's session is open, as in AOSP (`showAdbConnectedNotification`: "Show when at least one
@@ -1915,7 +1927,7 @@ switch-on after a reboot, or a restart of the framework, asks again. Measured
 on the 12 AVD (2026-12-08; on the AVD only): allowed always, then a plain
 reboot - the error logged, the network gone from Android's file 4 s later,
 and the switch-on asked at once; and allowed, then two framework restarts,
-asked again. Paired computers, JemRec among them, are kept: re-read from
+asked again. Paired computers, Joseph among them, are kept: re-read from
 `adb_keys` (`addUserKeysToKeyStore`).
 
 Not measured: a phone where Wireless debugging off with USB debugging on stops
@@ -2170,7 +2182,7 @@ each only on a phone that has such a screen (none on a Pixel):
 
   Since 1.17.3 each of the app's two reads, when it throws, is tried again 200
   ms later, three reads at most
-  ([`BackgroundKill.readRetried`](../app/src/main/java/com/jemcik/jemrec/recorder/BackgroundKill.kt)).
+  ([`BackgroundKill.readRetried`](../app/src/main/java/com/khaledhassan/joseph/recorder/BackgroundKill.kt)).
   Android 15 and later hand out their live start records, not copies, and
   write the reply after letting go of their lock, while the newest - this
   start's own - is still being stamped (`AppStartInfoTracker.getStartInfo`;
@@ -2283,7 +2295,7 @@ each only on a phone that has such a screen (none on a Pixel):
   only when the app was opened, seven minutes on. Instead the warning goes up
   the moment Joseph runs at all - two reads of the clock, a second apart in
   intent, found minutes apart - and the finished restart then updates it with
-  the whole time, if JemRec is kept awake still. Measured on the Honor after that change (2026-10-25): frozen
+  the whole time, if Joseph is kept awake still. Measured on the Honor after that change (2026-10-25): frozen
   three seconds after the unplug, the warning went up 3.5 minutes in, on the
   lock screen, waking it; the recorder was back half a minute later, and the
   notification read "about 4 min". (Before it, the same freeze showed nothing
@@ -2381,32 +2393,6 @@ below, and Android's App Standby Buckets page. A first measurement,
 
 The release check `battery_restricted` keeps each of these so.
 
-### A foreground service the app may not start, and the recorder that may
-
-Android refuses a foreground service started from the background (Android 12's
-ForegroundServiceStartNotAllowedException), and the standing notice is started
-from exactly such a place: a revive that finds Joseph already off stands down
-and refreshes it (`RecorderLifecycle.standDown`), and a background kill's wake
-does the same. Where the service is already running there is no start and no
-refusal - it is refreshed in place - so this is the case of a notice that is not
-running at all: after a reboot that never reached the app (a vendor's
-auto-launch off, above), or a kill that took the service with it.
-
-The recorder is the way back, and it is the app's own way already: it runs as
-shell, and shell may start a foreground service from the background - the same
-`cmd activity start-foreground-service` a call's service is woken with
-(Wakes.notice). So a refused start asks the recorder (`ReadyService.start`,
-`DaemonClient.postNotice`, the wire's COMMAND_NOTICE), and the recorder starts
-the notice itself. The reply says whether its `cmd` exited 0. A phone with no
-recorder, or a recorder older than the command, answers nothing, and the notice
-then waits for the next thing that starts it the ordinary way: the next app
-open, the next call, or the next boot that reaches the app.
-
-Measured on the AVDs? Not yet. What is known is the shape: the same `cmd`
-through the same `Child.run` starts the recording service on a call on every
-version the checks run on, which is why the notice borrows it rather than a new
-mechanism.
-
 ## A phone that dies mid-call
 
 A battery that runs out, a crash or a forced restart in the middle of a call
@@ -2484,7 +2470,8 @@ of their own.
 
 ## Recording, and being asked
 
-Automatic mode records every call from the moment it goes off-hook. Ask-first
+Automatic mode records every call from the moment it goes off-hook, but for
+any that [*Whose calls to record*](#whose-calls-to-record) leaves out. Ask-first
 mode records **nothing** until you tap Record on the start-of-call notification,
 so a declined call is never written to disk — the setting means what it says,
 and the cost is the few seconds before the tap. Until the call ends, the call's
@@ -2536,7 +2523,7 @@ the phone's two speakers, its owner's voice came from one and the other
 person's from the other (2026-10-27). One call of ten checked on 2026-10-20
 had nearly all its sound on one channel, both voices in it; why is not known.
 On a Pixel with Android 17 both channels carry the same mix (reported in
-[issue #20](https://github.com/Khaledhassan12/JOE/issues), 2026-10-27, not
+[issue #20](https://github.com/jemcik/Joseph/issues/20), 2026-10-27, not
 measured here). Splitting such a call would take two captures at once, the
 call's uplink and downlink, which other recorders report working only on some
 phones; it is not built. Played in Joseph, the two sides are heard in both
@@ -2586,7 +2573,7 @@ other apps", at its lowest importance while it is up.
   it back; with no recorder to, it stays allowed and unused, and Joseph says so.
   Taken back on Android's page, it is never allowed again but by the switch,
   which stays on and says the button is not shown, until it is switched off -
-  and which stays in Settings while it is on in Record every call too, its
+  and which stays in Settings while it is on in automatic mode too, its
   permission still held. Start fresh has the recorder take it back, if one is up.
 - **What it says.** *Record* and a cross, which is *Not now*; *Starting* from a
   Record until the recorder answers, *Recording* for three seconds from then,
@@ -2640,7 +2627,7 @@ which Android 14 asks of a sender, and Android blocks the start ("Without BAL
 hardening this activity start would be allowed!"). The question stays posted,
 to be answered from its notification. Seen on the Android 14 emulator, whose
 image is UE1A.230829.050 (`ask_button`, 2026-11-30), with the overlay
-permission taken back: JemRec itself may start a window from the background
+permission taken back: Joseph itself may start a window from the background
 only with it. Fixed in 14 QPR1 (AOSP commit 17f7c255, "Opt in systemui for
 BAL", from android-14.0.0_r16); the same step opens the window on 15, 16 and
 17. Nothing in the app can stand in: Android 14 lets the app that made the
@@ -2765,7 +2752,7 @@ way each phone call went, when it was answered, and when it ended. With that:
   a call nobody answered is not saved at all.
 - **Call waiting gives one recording per call**, each from where it was
   answered; while one is on hold, its stretch goes to the other.
-- **Whose calls to keep decides before recording** - see below.
+- **Whose calls to record decides before recording** - see below.
 - **The end of a call reaches the app directly**, a second way to collect the
   recording beside the daemon's own.
 - **Apps' own calls are told to the recorder** (1.13.5), which then needs no
@@ -2810,7 +2797,7 @@ first. Over Wi-Fi Calling on a Pixel 11 Pro XL (Android 17) the capture gave
 nothing while an outgoing call rang, so counting from the dialling put the
 answer past the last packet: a call that rang for 32 seconds and lasted 20.5
 was deleted as having no audio
-([issue #40](https://github.com/Khaledhassan12/JOE/issues)), and a call longer
+([issue #40](https://github.com/jemcik/Joseph/issues/40)), and a call longer
 than its ringing would have lost its start without a word. Each packet now
 goes where its own time - which the recorder writes beside it - says it was
 captured, wherever the capture lost more than half a second; Android's times
@@ -2833,11 +2820,22 @@ counted that much too long - 0.08 to 0.18 seconds on the Android 13 emulator,
 where `ringing_gap` failed for it (2026-11-29). The messenger copy, whose
 chunks are counted rather than read off a clock, keeps the encoder's time.
 
-## Whose calls to keep
+## Whose calls to record
 
-Settings can narrow down which calls are kept: your contacts - all, all but
-some, only some, or none - and, separately, other numbers: ones not in your
-contacts, and hidden ones. Nothing is narrowed until you choose.
+Settings can narrow down which calls are recorded: your contacts - all, all
+but some, only some, or none - and, separately, other numbers: ones not in
+your contacts, and hidden ones. Nothing is narrowed until you choose.
+
+It was *Whose calls to keep* until 1.17.1, a name from 0.12, when every call
+was recorded and one left out was deleted as it ended. But *keep* is also the
+bookmark's word, for a recording auto-delete never takes, and the row above
+said *Record every call*: a user took it for a way past auto-delete, and the
+calls it left out were never recorded
+([#186](https://github.com/jemcik/Joseph/issues/186)). CallVault renamed its
+own for not saying what it does (47bc2db7, 2026-11-03); ShizuCallRecorder,
+BCR and Samsung's Phone all say *record* (read 2026-12-11). The switch above
+it is *Automatic recording* since, and Memo's header says *Automatic*, where
+both said *every call*.
 
 With exact call tracking, Joseph knows who a call is with while it still rings
 or is being dialled, and a call your choice leaves out is not recorded at all.
@@ -2851,11 +2849,16 @@ the calls your choice keeps are saved.
 Without it, who a call is with is known only once it has ended: the call-state
 callback carries no number, by design. So every call is recorded, and as it
 ends Joseph reads the call log: a call your choice leaves out is deleted from
-the recorder there and then, before it is ever saved. Either way, if Joseph
-cannot tell who it was, the recording is kept - it can be deleted later, and a
-lost one cannot be made again. In ask-first mode a call
-you tap Record on is always kept. This needs the call-log and contacts
+the recorder there and then, before it is ever saved. Either way, if the
+lookup fails, or the log has no entry for the call, the recording is kept - it
+can be deleted later, and a lost one cannot be made again. A hidden number is
+no failure: it is a number not in your contacts. This needs the call-log and contacts
 permissions, to tell who a call was with.
+
+Ask-first mode asks about every call, whoever it is with, and a call you tap
+Record on is always kept: your choice decides there only whom the answering
+machine answers, and both the row and its screen say so (1.17.1 - until then
+the row could warn in red that no call would be kept, with each asked about).
 
 One recording can hold two calls - call waiting - and the rules may leave
 out one and keep the other. The call left out is noted in the ledger (the
@@ -2874,7 +2877,7 @@ capped review, reproduced in RecordingSaverTest).
 - **With the caller** - `20261020_165705_out_Priya Raman.ogg`.
 - **With the phone number** - `20261020_165705_out_+447700900123.ogg`: the
   number even for a contact, for a program that sorts the files by who the
-  call was with ([#71](https://github.com/Khaledhassan12/JOE/issues)). That
+  call was with ([#71](https://github.com/jemcik/Joseph/issues/71)). That
   place in the name holds a number or nothing, never a name. It is written
   with its country code, read in the country the call log gives each call
   (`UA` on all 178 calls on the Honor, 2026-11-01) - else the one the phone's
@@ -2945,16 +2948,16 @@ database of its own, and nothing in it is open to another app.
 
 ## Messenger calls
 
-WhatsApp, Telegram, Signal, Viber, Instagram, Messenger, imo, Google Voice,
-Zoom, WeChat, Jitsi Meet and Microsoft Teams calls can be recorded too (imo,
-Google Voice, Zoom and WeChat came from the original JemRec in 1.12, and Jitsi
-Meet and Microsoft Teams in 1.17; Settings shows a reason under an app
-whose own code may stop a recording), both sides, each app switched on separately in Settings - and
+WhatsApp, Telegram, Signal, Viber, imo, Messenger, Google Voice, Zoom,
+WeChat, Jitsi Meet and Microsoft Teams calls can be recorded too, both sides,
+each app switched on separately in Settings - and Google Meet's calls and
+meetings, though Meet reaches the recorder another way (below). Nothing is
+recorded from any of them until you do.
 
 Each build of an app is an app of its own to Android, and has to be named in
 the manifest's `<queries>` or Android 11 and later hide it from Joseph.
 Telegram from telegram.org is `org.telegram.messenger.web`, and Settings called
-it not installed until 1.0 ([#93](https://github.com/Khaledhassan12/JOE/issues));
+it not installed until 1.0 ([#93](https://github.com/jemcik/Joseph/issues/93));
 Telegram's source builds a beta as `org.telegram.messenger.beta` too
 (`applicationIdSuffix` ".web" in `TMessagesProj_AppStandalone`, ".beta" in
 `TMessagesProj_AppHockeyApp`, read 2026-11-14). Settings lists them as
@@ -3005,7 +3008,7 @@ the other.
 - **Not phone calls.** Android's call log has no messenger calls - Google
   Meet's are in it, and Joseph leaves them out (below) - so their recordings
   are in Recordings, marked with the app's icon, and not in the Calls tab.
-  *Whose calls to keep* does not apply to them: the app's switch is the rule.
+  *Whose calls to record* does not apply to them: the app's switch is the rule.
 - **Who called.** Only the app's own call notification says. *Show who
   called* reads it, with notification access, which Android grants to all
   notifications. Joseph keeps the caller's name, the time and whether the call
@@ -3031,17 +3034,17 @@ the other.
 Tested on an Honor (MagicOS 11, Android 17) with Viber, Telegram and WhatsApp,
 both directions: both sides recorded, the caller named, and the other person
 heard the call throughout; and with Google Meet, calls both ways and a meeting
-(below). Signal and Instagram take the same path and have not been measured here; nor have imo,
+(below). Signal takes the same path and has not been tested yet; nor have imo,
 Messenger, Zoom, WeChat, Jitsi Meet and Microsoft Teams, read from their code
 (below). Google Voice was tested by a user on a Pixel (#95).
 
 ## Messenger apps read from their code
 
 imo, Messenger, Google Voice, Zoom and WeChat came in 1.12, asked for by their
-users ([#151](https://github.com/jemcik/JemRec/discussions/151),
-[#135](https://github.com/jemcik/JemRec/discussions/135),
-[#95](https://github.com/jemcik/JemRec/discussions/95),
-[#99](https://github.com/jemcik/JemRec/discussions/99); WeChat outside GitHub).
+users ([#151](https://github.com/jemcik/Joseph/discussions/151),
+[#135](https://github.com/jemcik/Joseph/discussions/135),
+[#95](https://github.com/jemcik/Joseph/discussions/95),
+[#99](https://github.com/jemcik/Joseph/discussions/99); WeChat outside GitHub).
 None was installed on the Honor or the release AVDs: each was read from its own
 APK on 2026-11-28 - imo, imo HD, imo Lite, Zoom and WeChat from the developers'
 own downloads, Messenger and Google Voice from APKMirror, each signature checked
@@ -3089,8 +3092,8 @@ recorder's rule needs - communication mode, the app playing
   feature does was not read. Its call notification titles the contact, and a
   group call "Voice Call", which the name rule keeps as the caller.
 
-Jitsi Meet ([#172](https://github.com/jemcik/JemRec/discussions/172)) and Microsoft
-Teams ([#163](https://github.com/jemcik/JemRec/discussions/163)) came in 1.17, read
+Jitsi Meet ([#172](https://github.com/jemcik/Joseph/discussions/172)) and Microsoft
+Teams ([#163](https://github.com/jemcik/Joseph/discussions/163)) came in 1.17, read
 the same way on 2026-12-10 and not installed here either: Jitsi from its source
 (jitsi-meet 7cf47c2), Teams from its APK (APKMirror's, its SHA-256 and
 Microsoft's signature checked; llvm-objdump for the native engine).
@@ -3212,7 +3215,7 @@ read that once, and a call whose mode changed afterwards stayed where the first
 answer put it: one that turned "communication" only after the off-hook, or was
 handed over between mobile and Wi-Fi, lost the other person from then on. A
 Galaxy M34 (Exynos, Android 16) recorded a Wi-Fi call with its owner's voice
-alone ([issue #37](https://github.com/Khaledhassan12/JOE/issues), 2026-10-26) -
+alone ([issue #37](https://github.com/jemcik/Joseph/issues/37), 2026-10-26) -
 not measured there, but it is what this would do on that phone: Samsung's
 Exynos audio code turns a call capture outside the in-call mode into an
 ordinary microphone capture (the open SLSI `audio_hw.c`, read 2026-10-27). Now
@@ -3235,7 +3238,7 @@ way is asked again every second. Whatever Android will not answer, the call
 stays as 0.23 recorded it.
 
 **An app's call in front, not Telecom's yes alone** (1.13.4,
-[issue #159](https://github.com/jemcik/JemRec/issues/159)). A Samsung on
+[issue #159](https://github.com/jemcik/Joseph/issues/159)). A Samsung on
 Android 17 saved a Wi-Fi call as digital silence: the call started in mode 2,
 turned "communication", and stayed on the call capture as "another app's
 call", with only the SIM call in Telecom's list. Samsung's Wi-Fi calls start
@@ -3434,7 +3437,7 @@ your voice levelled, and the copy of their side comes levelled by their phone
 and the app. Up to 1.17 the recorder put your side in the file as it came.
 
 On a POCO F1 (custom ROM, Android 15,
-[#198](https://github.com/jemcik/JemRec/issues/198)) the owner's voice was hard
+[#198](https://github.com/jemcik/Joseph/issues/198)) the owner's voice was hard
 to hear in WhatsApp, Telegram and Messenger calls, the other person loud: its
 report had your side at -30.3 dB over a WhatsApp call on the speaker (3
 seconds in, its one look), their side at -22.6 dB. The Honor did the opposite: counting in a WhatsApp
@@ -3609,7 +3612,7 @@ side silent, as it came with their tone playing.
 ## The other side's level
 
 1.18 raised your side to -25 dBFS, and the reporter of
-[#198](https://github.com/jemcik/JemRec/issues/198) answered that it was
+[#198](https://github.com/jemcik/Joseph/issues/198) answered that it was
 still low (2026-12-13): an outgoing Messenger call on the POCO's speaker,
 your side raised by +6.0 dB on average and +15.4 at most, your voice in at
 -28.9 dB, while their side read -17.9 dB over the whole call. So your speech
@@ -4213,8 +4216,8 @@ a messenger call's (`MicLevel`, above): your side raised where it comes quiet,
 theirs brought toward it, read by read (`CallSides`, run by `CallCapture`).
 
 - **Not where the two channels are one signal.** A Pixel gives one mix of
-  both sides in both channels ([#20](https://github.com/jemcik/JemRec/issues/20)),
-  the OnePlus of [#145](https://github.com/jemcik/JemRec/issues/145) only its
+  both sides in both channels ([#20](https://github.com/jemcik/Joseph/issues/20)),
+  the OnePlus of [#145](https://github.com/jemcik/Joseph/issues/145) only its
   owner's voice in both: levelled as two, one signal would only be moved
   apart. Nothing is changed until a second of sound has come; then the two
   are taken for one signal by *Copy a report*'s own rule - the same sample in
@@ -4265,7 +4268,7 @@ Listened to beside a video at the same volume, every recording sounded quiet
 BS.1770): the Honor's 6 latest phone calls came in at -15.5 to -22.5 LUFS,
 its 6 latest WhatsApp calls at -17.4 to -23.9; a Redmi Note 10T's report gave
 its mono capture at -32.9 dB, pauses included
-([discussion #74](https://github.com/jemcik/JemRec/discussions/74)).
+([discussion #74](https://github.com/jemcik/Joseph/discussions/74)).
 AES TD1008 (2021) recommends -18 LUFS for speech streams
 ([AES](https://aes.org/?p=31628)); YouTube turns a louder video down, never
 up, by a mastering engineer's reading of its *Stats for nerds*
@@ -4439,6 +4442,18 @@ read the capture as it came.
   (`max_gain_change_db_per_second`), and falls at once. On the three calls
   above the fall rate changed nothing (2 or 6 dB a second, or at once): the
   measure never fell faster, and the sharpest drops were the limiter's.
+  A known limit (the user's choice, 2026-12-18): in an often silent call, a
+  run of gated speech as long as the stretch that sets the noise (6 s with
+  no 120 ms pause, above) is taken for its noise, and the raise goes within
+  about 40 ms and stays off while that run is in the 30 s window -
+  simulated only; the Honor's calls gated 54 ways never held it 6 dB under
+  the target. WebRTC's AGC2 caps its fall at 6 dB a second as well as its
+  rise, and its noise floor rises at most halfway at the end of each 5 s
+  (`noise_level_estimator.cc`), which - read from its code, not measured -
+  slows such a fall without stopping it; ShizuCallRecorder's ducking takes
+  its raise away within about 1.6 ms (`PcmVadDuckingProcessor.kt`,
+  d292812; both read 2026-12-18). Telling speech from noise there needs a
+  voice detector, which Joseph does not have.
 - **No true peak past -2 dBTP where it raises** - neither channel, nor the
   two mixed as Joseph plays both sides in both ears ((L + R) / sqrt 2,
   `BothEars`). EBU Tech 3344 asks for a -2 dBTP limiter before the encoder,
@@ -4524,7 +4539,7 @@ A phone call's capture (`VOICE_CALL`) is asked for in stereo at 48 kHz, and
 what comes back is up to the phone's audio hardware: the Honor keeps the two
 sides apart, a Pixel gives one mix in both channels (two channels, above). A
 OnePlus Nord CE 2 Lite (Snapdragon 695, OxygenOS 14, Android 14) gave only its
-owner's voice ([issue #145](https://github.com/jemcik/JemRec/issues/145),
+owner's voice ([issue #145](https://github.com/jemcik/Joseph/issues/145),
 2026-11-27). In its report the two channels had the same level, the same peak
 and the same share of exact zeros: one signal, copied into both.
 
@@ -4539,7 +4554,7 @@ the phone says the same: "Tx on left channel and Rx on right channel"
 both sides should be there. The phone's own build of that HAL is closed.
 
 **Other recorders.**
-- **ShizuCallRecorder** asked for the call capture the way JemRec does, through
+- **ShizuCallRecorder** asked for the call capture the way Joseph does, through
   scrcpy at 48 kHz stereo. It lost the other person on a OnePlus Nord CE 5G (on
   loudspeaker, its issue #57) and a Galaxy S20+ (earpiece and Bluetooth, #130).
   Its 2.0 asks for 16 kHz mono instead, and both users then had both sides
@@ -4560,14 +4575,14 @@ switch for its answering machine (discussion #74, 2026-12-01 to 2026-12-04):
 - In stereo, "the greeting playback and recording did not work correctly";
   with the switch on, callers heard the greeting, and a message was saved
   "with a duration matching the caller's message"
-  ([2026-12-01](https://github.com/jemcik/JemRec/discussions/74#discussioncomment-20039966)). A report of such a call
-  ([1.13.3, 2026-12-02](https://github.com/jemcik/JemRec/discussions/74#discussioncomment-20074321)) shows the capture in mono at 16 kHz
+  ([2026-12-01](https://github.com/jemcik/Joseph/discussions/74#discussioncomment-20039966)). A report of such a call
+  ([1.13.3, 2026-12-02](https://github.com/jemcik/Joseph/discussions/74#discussioncomment-20074321)) shows the capture in mono at 16 kHz
   and -32.9 dB, the greeting played into the call, and 28 s recorded.
 - With the switch on, the messages hold the caller's voice
-  ([2026-12-04](https://github.com/jemcik/JemRec/discussions/74#discussioncomment-20123354)).
+  ([2026-12-04](https://github.com/jemcik/Joseph/discussions/74#discussioncomment-20123354)).
 - With it off, a call answered by hand recorded both voices: the report shows
   48 kHz stereo, one signal in both channels, 100% of the sound
-  ([2026-12-04](https://github.com/jemcik/JemRec/discussions/74#discussioncomment-20123362)).
+  ([2026-12-04](https://github.com/jemcik/Joseph/discussions/74#discussioncomment-20123362)).
 
 So on that phone stereo records a call answered by hand, and fails a call the
 answering machine takes. Why is in its audio HAL, which is closed. In Android
@@ -4577,7 +4592,7 @@ lineage-22.2-caf-sm8350, read 2026-12-04) the capture's channel count goes to
 the DSP as "Voc Rec Config", with nothing tied to the mute or to in-call
 music. A message the owner called "still completely silent", and that day's
 test call, which said INCONCLUSIVE, came without saying how the switch was set
-([2026-12-03](https://github.com/jemcik/JemRec/discussions/74#discussioncomment-20094068)). A stereo WAV put in the greeting's place by hand
+([2026-12-03](https://github.com/jemcik/Joseph/discussions/74#discussioncomment-20094068)). A stereo WAV put in the greeting's place by hand
 played distorted: the greeting is kept as raw 16-bit mono PCM at 48 kHz
 (`Greeting`), so a stereo file plays at half speed. The switch sets only how
 the call is captured: the answering machine and its greeting's playback never
@@ -4767,7 +4782,7 @@ are not in Telecom, where the recorder answers from. Whether they could be is
 [a spike of its own](VOIP-ANSWER-SPIKE.md).
 
 **The app decides who; the recorder decides when.** While a call rings, Joseph's
-call tracker knows who it is and applies *Whose calls to keep*. Anything it
+call tracker knows who it is and applies *Whose calls to record*. Anything it
 cannot be sure of means no answer: a caller it cannot identify, another call
 already up, roaming, recording switched off. So does a messenger or meeting
 call in progress, which the tracker does not judge - since 1.13.5 Telecom
@@ -5343,9 +5358,28 @@ the play mark and plays on a tap, like the Recordings tab. A call without a
 recording says why, where Joseph knows:
 
 - **In Recently deleted**, or **Recording deleted** - recorded, then deleted.
-  The second is known for a week.
-- **Left out by your rules** - a call *Whose calls to keep* left out. Also
-  known for a week.
+  The second is known for a week: the call ledger's entries are read for
+  their week only - each by the latest call it accounts for, a call begun
+  while its recording ran included - also where nothing was written since
+  to drop the older ones (until 1.19.1 those were read on).
+- **Recording out of reach** - recorded, and in no list while the place it
+  was saved in did not answer: a chosen folder moved, deleted, on a drive
+  taken out, or its access taken back; MediaStore giving no cursor; or a
+  folder chosen before, which Joseph no longer reads. It may be there
+  still, so it is not said deleted; with no mark, in the plain colour.
+  Until 1.19.1 it read **Recording deleted**. Known for the same week. One
+  Joseph deleted for good - Recently deleted's Delete, or a yes to
+  Android's question about it where its row is gone after (Android answers
+  yes to a delete that failed too: MediaProvider's PermissionActivity) -
+  with no copy by its name still listed, has its ledger entry marked gone,
+  found by the start the saver noted, which is the entry's own, and reads
+  **Recording deleted** whichever folder is chosen after; one deleted by
+  another app from a folder Joseph no longer reads is out of reach, as
+  Joseph cannot know. The 30 days' purge marks nothing: a recording waits
+  there 30 days, the ledger keeps a week. A call that only rang - its
+  recorder's file never saved - is marked gone as it is noted.
+- **Left out by your settings** - a call *Whose calls to record* left out.
+  Also known for a week.
 - **Too short** - under five seconds.
 - **Recorded, not saved yet** - on the recorder: being written, or waiting
   for the app's save. Every call reads so from its hang-up until its save
@@ -5428,7 +5462,7 @@ fetches), and the tab reads the recorder's list and the ledger before the
 recordings (`CallHistory.before`): wherever the save's steps fall among
 the reads, the call is on the recorder or among the recordings
 (`CallHistoryTest`, every order; `after_call_status` on the emulators).
-Recordings/JemRec and its trash are read in one query, each row's
+Recordings/Joseph and its trash are read in one query, each row's
 `IS_TRASHED` saying which: in two, as until 1.16.1, a recording restored
 from Recently deleted between them was in neither, and its call read
 **Recording deleted** for that reading.
@@ -5462,7 +5496,7 @@ The same holds for the calls that share a file or have none to keep:
   says nothing - 0, or before the row's own logged end, as after the clock
   stepped back - the log's span decides, as before. Either way it is a
   guess, and anything the ledger noted of the call - **Hung up during the
-  greeting**, **Left out by your rules** - wins over it
+  greeting**, **Left out by your settings** - wins over it
   (`CallHistory.classify`).
 - **The answering machine's test call.** Its recording is not the user's.
   The recorder used to delete it as the call ended and then wake the app to
@@ -5488,37 +5522,6 @@ answering machine took that left no message, missed in the call log since
 shows as its recording. Calls Google Meet puts
 in the call log are not listed: they are not phone calls (above). The tab needs
 call-log access, the same optional permission that names callers in the list.
-
-**Which SIM.** A small label after the time, without an outline,
-names the SIM a call went through, in both lists and every look. The call log
-says which phone account took each call (`PHONE_ACCOUNT_ID`), and nothing about
-its name; the name is Telecom's, and listing accounts from the app would take
-`READ_PHONE_STATE`, which Joseph does not hold. The recorder, running as the
-shell, already lists the SIMs with their ids for *Answer on*, so those ids and
-names are kept (`SimNames`, preference `sim_names`) each time the recorder is
-asked: when the Calls tab opens, when the answering settings open, at each ring.
-A call whose account is not among the kept ones shows no label, never a guess. Since 1.15.8 one SIM is enough, on any number of SIMs, and ids are compared by their letters and digits alone (a long id also matching another it starts with, like an ICCID with its check digit); an id two names fit equally is no match. *Copy a report* in Diagnostics adds a "SIM check" line (counts and the last four characters of each id), the one place that shows why a row has no label.
-A SIM taken out keeps its name, so
-its old calls still say which it was. No new permission.
-
-The card icon before the name becomes the carrier's own mark when the name is
-one of Vodafone, Orange (or Mobinil), WE (or Telecom Egypt) and e& (or
-Etisalat): `SimCarrier.of` matches whole words, so "Owen" is not WE, and any
-other name keeps the card icon. The four marks are small PNG badges in
-`res/drawable-nodpi/sim_logo_*.png`, all round and centred, drawn at one size, lifted by a shadow (a pale glow on the dark looks, where a dark one would vanish) and a one-time third-of-a-second fade and swell (`SimLogo`); supplied by the app's author; their owners
-are credited in [NOTICE.md](../NOTICE.md).
-The caller's circle in each row is lifted by the very same shadow (`liftedShadow` in
-`Avatars.kt`).
-
-**Motion.** A few small movements, all in `Motion.kt` or beside what they move,
-Compose animation only and none of them changes what a tap does. A recording
-card in the Memo look rises 2 dp with a growing shadow while pressed
-(`memoCard`'s `lift`, read from the row's own interaction source). The first
-eight rows of the Calls tab fade and rise in, 45 ms apart (`entrance`). The
-dot on the in-call "Recording" button pulses (`pulsing`) only while that face
-shows, so it stops with the call. The Recordings | Calls pill is one shape that
-slides to the chosen tab. The Favourites chip's star swells and settles with a
-soft ring when switched on (`starBounce`).
 
 **Finding a call.** Both tabs can be searched - by name or number, and on
 Recordings by the time the row shows - and narrowed by chips: favourites,
@@ -5560,71 +5563,6 @@ nothing recorded before it - is not numbered: there is no other to count it
 against. Until 1.14 the parts were rows with nothing to tie them; the mark
 was kept and never drawn (1.4).
 
-## Merging a call's parts
-
-A call the recorder split into parts - the phone dropped it and it was
-connected again, or call waiting made two calls of one conversation - comes
-back as two files that belong together. **Merge split calls** is the switch
-that lets them be joined: off by default, in Settings → Recording, under
-*Exact call tracking*.
-
-With it on, selecting two or more recordings in the list puts a merge button in
-the toolbar. The sheet it opens has a head, the parts, and one section folded
-away.
-
-**The head is the call.** The caller's photo, the call's name, and the green
-*Merged* badge the joined recording will wear - the same badge its row shows in
-the list once it exists. Seeing it before anything is joined is the point: the
-name a merge would give itself is on screen, not discovered afterwards.
-
-**The parts**, in the order they will play, the first at the top, a number
-against each, an arrow either side of every part to move it. Each part draws its
-own waveform, the same drawing its row uses in the list and from the same cached
-levels, with a play/pause key beside it: two parts of one call that read alike
-are told apart by how they sound, and a part plays alone while it is picked. The
-total time of the joined recording is at the bottom.
-
-**A name before anything is joined.** The button that joins them does nothing
-while the name box is empty. It opens a dialog that says the joined recording
-needs a name, shows the automatic name as it will look - the call's name with
-the badge - and offers to type one instead or to keep that. Nothing is joined
-until the user answers, and closing the dialog joins nothing.
-
-**Advanced settings, in the same sheet.** What happens to the parts (kept, or
-moved to Recently deleted), adding the join to a recording already in the list,
-and the "everything with this number" action sit in one collapsible section at
-the bottom of the sheet, never a second screen. It starts shut and empty, and
-its one-line summary while shut says what is set inside it: *Nothing changed
-here*, *The parts move to Recently deleted*, or *Added to: <name>*.
-
-Closing the sheet puts the user back where they were with nothing changed.
-
-**The badge is kept.** A joined recording is marked in a store of its own, by
-file name, and both its row and the sheet's head draw the badge from it; a
-rename carries the mark.
-
-**The parts stay.** The joined recording is a new file beside them, named for
-the call it came from, so a merge that comes out wrong costs nothing: delete
-it. A merge never moves, renames or deletes a part.
-
-**Nothing is re-encoded.** Every Opus packet of every part is copied as it is;
-only the container is written anew - the stream's serial number, each page's
-sequence number, and each page's position, which has to be worked out from the
-packets because every part counts from its own start. What that costs is one
-packet and one encoder delay at each seam: measured on two real recordings
-(2026-12-07), the second part's first sample landed 20 ms after the first
-part's last, and the joined file came out 26 ms longer than its parts put
-together. Both are silence, and both are inaudible in a phone call. Removing
-either means decoding and re-encoding the whole call, which is the one thing
-this exists to avoid.
-
-The joined recording inherits the first part's header, so its tags - the
-recorder's own notes about the call - are the first part's. The other parts'
-headers are read and checked: a part with a different channel count is refused
-rather than mixed in. A join that fails part way is thrown away, because the
-recording is only published once its last page is written, so a half-joined
-file never appears in the list.
-
 ## Playing a recording
 
 A recording plays inside the app, never handed to another: the first version
@@ -5643,8 +5581,10 @@ worked out as a call is saved, an older recording's while the list is on
 screen (one at a time, stopping with the screen), or one played before
 then - with a plain slider until it is there - and kept in the app's cache: 800
 levels, a byte each, under a hash of the file name, which can hold a
-caller's, until the recording is deleted. A recording still being written is
-left until it is finished, and one decode runs at a time a recording. Android's `Visualizer`, which draws whatever is playing, was not an
+caller's, until the recording is deleted. A recording in no list is taken
+for deleted only where every place answered that reading: one a place did
+not answer forgets none (1.19.1). A recording still being written is left
+until it is finished, and one decode runs at a time a recording. Android's `Visualizer`, which draws whatever is playing, was not an
 option: it needs the microphone permission this app does not hold.
 
 **Fast, for a long call.** Android's decoder runs in a process of its own,
@@ -6007,70 +5947,6 @@ in one earpiece and the interlocutor in the other".
   opening mixed, apart when switched off while it plays and on from where it
   was, and back; what the ears hear, an emulator cannot say.
 
-## Widgets
-
-Three home-screen widgets, each its own receiver (`widget/StatusWidget`,
-`RecordingsWidget`, `StatsWidget`) behind one refresh (`JosephWidgets`). They
-are plain `RemoteViews`: no library, so nothing for the dependency hashes.
-
-- **Status** asks the recorder, with the confirmed ping the setup uses
-  (`CaptureDaemon.isRunningConfirmed`, five tries), and says one of four
-  things: setup not finished, off, ready, cannot record. One missed ping is a
-  busy recorder, which is why it is not one try.
-- **Latest recordings** lists the newest four from `Recordings.list`, as many
-  rows as the widget's height has room for (36 dp for the heading, 46 dp a row,
-  at least one).
-- **Stats** counts today, the last seven days (today and the six before,
-  from their midnights, not 7 x 24 hours), all recordings, and their total
-  length. `UsageStats` is pure and tested on its own, day boundaries included.
-
-Colours: with the theme on System the layouts' own colour resources take the
-wallpaper colours (`system_neutral1`, `system_accent1`), light or dark as the
-phone is, and follow the phone with no help from the app. With Light or Dark
-chosen, `WidgetPalette` paints the app's own colours over them, because a
-resource cannot know the app's choice.
-
-When they redraw: a recording saved or removed (`RecordingLibrary.changed`),
-the switch turned (`RecorderSwitch.set`), the theme changed (`Looks`), and the
-recorder's round of checks (`RecorderHealth.onRevive`), then Android's own
-update every 30 minutes, the shortest it allows, and whenever one is placed or
-resized. Refreshes queue behind one thread and the ones waiting run as one; with
-no widget on the home screen a refresh reads nothing. A widget is not live: a
-recorder that stops where nothing in the process sees it shows at the next of
-these. A refresh is held to 8 s, inside the 10 a broadcast receiver gets.
-
-## Check for updates
-
-The sheet in Settings and the notification are one download, not two views of
-two. `UpdateDownload` holds the only state - the status, the bytes done, the
-total and a failure's reason - and both surfaces read it: the same percentage
-appears in both, and the Cancel in the notification and the one in the sheet
-are the same call. A phone that dies mid-way reconciles from the part file on
-the disk when Joseph comes back, so the download carries on instead of starting
-again.
-
-`UpdateDownload.cancel` has one caller, the notification's Cancel button, and a
-contract test keeps it that way (UpdateCancelTest). Nothing else may end a
-download: closing the sheet, minimizing it, leaving Settings, and dismissing
-Android's installer all leave the file and its state alone. That is what keeps
-a finished APK on the disk after a mistap in the installer, with Install
-offered again at once and nothing fetched a second time (Khaled, 2026-12-07).
-
-There is one button, and it is drawn only when there is something to do with
-it. It starts the download; while the download runs it is not drawn at all -
-the percentage, the bar, the note and Minimize are what is left - and when the
-file is whole and stored it comes back as Install Joseph. After a failure it is
-the retry, and the notification's tap does the same thing through
-`UpdateRetry`: carry on from the bytes already here, or, for a file that came
-down wrong and was deleted, start again from nothing.
-
-Every release publishes `joseph-<version>.apk.sha256` beside the APK, written
-by the release workflow from the file it uploads, and Joseph keeps that number
-with the release it was offered. Before anyone is offered Install, the
-downloaded file's SHA-256 is compared with it: a file that does not match is
-deleted and reported as CORRUPT rather than handed to Android, because a wrong
-file cannot be resumed into a right one.
-
 ## Three looks
 
 The app comes in three looks, picked in Settings → Theme: **Memo**, the
@@ -6081,23 +5957,9 @@ phone - Android's words and order for an in-app choice ("Implement dark
 theme"), told to Android as the app starts (`setApplicationNightMode`, from
 API 31, the minimum here), so the launch screen is drawn in it too.
 
-The colours are one scheme under all three looks, as the user set them
-(2026-12-01). **As the phone** takes Android's dynamic colours from the
-wallpaper (`dynamicLightColorScheme`, `dynamicDarkColorScheme`, API 31 and
-later, the minimum here), so the app wears the phone's colours as the system
-apps beside it do, and a new wallpaper repaints it; a dark taken from a
-wallpaper is still put on true black, the wallpaper giving the accent and not
-the background. **Light** and **Dark**, the user's own, are the app's colours
-and nothing of the wallpaper's, the same on every phone: white, or AMOLED
-black (`#000000`, the pixel off) rather than a dark grey, under a light
-emerald for the components, buttons and controls - `#22B96D` in light and
-`#3FDC8A` in dark, the launcher icon's own green. The light green carries a
-dark ink, not white: white on `#22B96D` is 2.5:1 and would have failed every
-button label. The Theme screen says so where it is true, under the choices.
-
 They are one app drawn three ways, not three apps: the same screens from the
-same state, and only the type and the home screen's own pieces - the header,
-the rows, the player - and Settings' bar and groups differ. What
+same state, and only the colours, the type and the home screen's own pieces -
+the header, the rows, the player - and Settings' bar and groups differ. What
 each look shows is the same: the header's one strip (the record control, the
 state, a line of marks or of what to do, the gear, the tabs) is one height in
 every state and at every text size, and each setting the header marks -
@@ -6345,7 +6207,8 @@ the window again from its saved state with a view model made new
   one file at a time. It goes once it is six hours old - a share in flight is
   minutes old - swept at every share, every keep-alive run and every start of
   the app's process, and when its recording leaves the list, the way its
-  notification does (`Trash.left`), unless it was made in the last ten
+  notification does (`Trash.left`) - its last copy by the name, as the
+  notification's - unless it was made in the last ten
   minutes: shared and deleted at once, an app that reads its share later - a
   queued upload - would lose it. Until 1.2 copies were swept only at
   the next share: a phone that never shared again kept every one, and a call
@@ -6372,6 +6235,37 @@ the window again from its saved state with a view model made new
   `FolderRecordings`, `AppRecordings`). The screen reads the recordings and
   Recently deleted together (`RecordingLibrary`), from one listing of a chosen
   folder, as auto-delete's pass does for its purge and its rules.
+- **A place that does not answer.** A chosen folder whose access is gone, or
+  that was moved, lists nothing, and so does MediaStore where it gives no
+  cursor - which reads as if their recordings were gone. A reading says
+  which places answered (`PlacesAnswered`), and since 1.19.1 a recording
+  missing from the list is not taken for one gone where its own place did
+  not answer - or, where its place is not known, where any place did not.
+  The Calls tab, by where the call's recording was saved - which the call
+  ledger keeps since 1.19.1, so a call noted before asks every place -
+  says **Recording out of reach**, not **Recording deleted**; no waveform is
+  forgotten, where the pass forgot those of every recording in neither
+  list, to be worked out again when the folder came back; a recording
+  playing plays on where its place did not answer; and a notification's
+  Play or Share, whose link carries where the recording was saved, keeps
+  the notice and its Share copy, saying *Joseph could not reach the folder
+  that holds that recording*, where it took them down as for a file a file
+  manager deleted. A document in a folder chosen before is in a place no
+  longer read: out of reach too, for the readers that know its place; its
+  waveform, kept by name alone, is forgotten once every place read
+  answers, as before 1.19.1. Delete and Undo after a call read each
+  copy by its own place's answer (below). One reading is taken as it is,
+  a place silent or not: after a move to Recently deleted or a delete for
+  good, a name in no list read then has its notice and Share copy go
+  (`Trash.leftUnlessListed`) - the copy acted on is known to have gone,
+  and another by its name in a place that did not answer is not known of.
+  An emulator check (`folder_out_of_reach`) moves a chosen folder away
+  after a call and taps the notice's Play: the notice stays, the app's log
+  saying it kept it for a place that did not answer; the Calls tab reads
+  the call out of reach; the waveform's file is untouched. Then it moves
+  the folder back: the call is listed again and read as recorded, its
+  waveform the one kept. The snackbar's words, Share and a recording
+  playing on are held by unit tests.
 
 ## Marks inside the recording
 
@@ -6510,15 +6404,26 @@ on its home screen, where a notification cannot.
   Where one part of a call moved and another could not, the Moved notice
   offers the Undo for the one moved and says why the others stayed: *1 of
   2 parts moved to Recently deleted ... 1 could not be deleted.*, or *1
-  more needs Android's yes: delete it from JemRec's list.* where MediaStore
+  more needs Android's yes: delete it from Joseph's list.* where MediaStore
   asks the user, which only the app can show. Until
   1.19's last review a note said *Could not delete the recording.*, the
-  moved part with no way back from there. Where part of a call is back -
+  moved part with no way back from there. A Delete sent again from such a
+  notice - a stale one, or a second tap - keeps the Undo of what the first
+  moved and adds what it moves itself; until 1.19.1 its own Undo took the
+  first's place, or a note with none, and the part moved first could only
+  be found in Recently deleted. Where part of a call is back -
   by the Undo, or by the app's Restore before it - and the rest could not
   be brought back, the note speaks of the rest: *Could not bring it all back: the
-  rest is in Recently deleted.*, *Open JemRec to bring the rest back, from
+  rest is in Recently deleted.*, *Open Joseph to bring the rest back, from
   Recently deleted.* where MediaStore asks the user, or *part of it was
-  deleted for good*.
+  deleted for good*; where part of it was deleted for good and the rest
+  stays in Recently deleted, both: *Could not bring it all back: part of
+  it was deleted for good, the rest is in Recently deleted.*, whose tap
+  opens it there (until 1.19.1 it said only the first). Where the app's
+  Restore brought the recording back before the Undo, the Undo does not
+  put the call's notice back: the Restore took the Moved notice down, and
+  the call's notice, posted then, would come as new - a message's sounding
+  again.
   The Moved notice and the notes Delete and Undo leave are silent, posted
   anew where the trash took the call's notice down, and never over a newer
   call's notice; a tap on the Moved notice, or on a note saying the
@@ -6527,22 +6432,33 @@ on its home screen, where a notification cannot.
   restored in the app, or deleted for good - and lasts no longer than
   Recently deleted keeps the
   recording, where the call's notice had no timeout (a message's, an early
-  end's). Delete and Undo find the recording by name in one look at every
+  end's): a note about copies in Recently deleted already goes when the last
+  of them does, by each one's own expiry, a minute at least, where until
+  1.19.1 it lasted from the note as long as the call's notice would have,
+  or 30 days where that had no end. Delete and Undo find the recording by name in one look at every
   place, no file opened for its length: the list's own read opens every
   file of a chosen folder for that, in a broadcast's time. A place that
   does not answer - MediaStore giving no cursor among them, which
   `ContentResolver.query` does when the provider crashes - is never read
   by Delete or Undo as the recording deleted for good, and a copy Undo
-  cannot find where one did not answer is said to be out of reach. They,
+  cannot find where its place did not answer is said to be out of reach.
+  Each copy is read by its own place's answer: until 1.19.1 any place
+  silent made every copy unknown, so with a chosen folder lost, a call in
+  the standard folder that another app had trashed read *Could not
+  delete*, and one deleted for good *could not reach*. They,
   the app's Restore and its delete for good run one at a time, and Delete
   all for good leaves a recording that is back in the list: Recently
   deleted read on the screen, then an Undo, and MediaStore's delete by
   the row's uri took the row restored too - the recording the user had
-  just got back. Android's own folder provider gives a renamed file's old
+  just got back. Its words in the log - and in a snackbar, where any could
+  not be deleted - *asking Android about N*, count those Android is asked
+  about; until 1.19.1 one left for being back in the list was counted
+  too. Android's own folder provider gives a renamed file's old
   uri no answer, so there it counts as one that could not be deleted. The
   call's notice goes when its
   recording goes to the trash or for good, from the list, by auto-delete or
-  on Android's own yes: a message's has no timeout, and one
+  on Android's own yes - unless another copy by its name is still listed,
+  whose notice it is as much (until 1.19.1 it went with either copy): a message's has no timeout, and one
   deleted from the list stayed, with Play, Share and Delete on nothing (the
   Honor, 2026-11-06).
   One a file manager deleted goes at the Play or Share that finds it gone.
@@ -6680,15 +6596,15 @@ on its home screen, where a notification cannot.
   what Android tells an app whose own sockets it blocks (Doze, the standby
   buckets, Battery Saver, an always-on VPN that blocks without it) in place
   of the state, and says nothing of the Wi-Fi - Wireless debugging is
-  Android's, up whatever JemRec's block. Not covered: for a blocked JemRec a
+  Android's, up whatever Joseph's block. Not covered: for a blocked Joseph a
   Wi-Fi still getting its address counts as before (a call's service is blocked only by such a VPN, down; a stated
   limit until someone reports it, the user's decision of 2026-12-09); a Wi-Fi
   kept with no address after its DHCP times out (an overlay AOSP has off) is
-  no Wi-Fi to JemRec, though Wireless debugging could run there; and a roam
+  no Wi-Fi to Joseph, though Wireless debugging could run there; and a roam
   to another access point of the same Wi-Fi keeps the network, while Android
   12 to 16 switch Wireless debugging off at a new BSSID ("Detected wifi
   network change"), so a try a roam breaks waits the 30 s - an app reads the
-  BSSID only with the location permission, which JemRec does not ask for.
+  BSSID only with the location permission, which Joseph does not ask for.
   Started again while the call is up it records the rest of the call, a
   recording of its own, the time between lost - measured on the
   Android 17 emulator first by hand (4.2 s and 10.8 s saved, 8.8 s between
@@ -7086,7 +7002,7 @@ None of it needs a permission the app did not already have.
 
 A call that comes out wrong on a phone nobody here has held can only be
 understood from that phone. A Galaxy M34's Wi-Fi call came out with one side
-([issue #37](https://github.com/Khaledhassan12/JOE/issues)), and nothing on the
+([issue #37](https://github.com/jemcik/Joseph/issues/37)), and nothing on the
 phone could say why: the recorder's log says which way each call was recorded,
 but it is out of reach without a computer, and replaced at the recorder's next
 start.
@@ -7094,8 +7010,11 @@ start.
 So the recorder keeps an account of the last call it recorded, and
 *Settings → Diagnostics → Copy a report* puts it on the clipboard, after this
 phone's make, model and Android build and the settings that decide how a call
-is recorded (messenger calls, exact call tracking, the answering machine,
-phone calls in mono, on or off):
+is recorded (automatic recording, messenger calls, exact call tracking, the
+answering machine, phone calls in mono, on or off) and whether *Whose calls to
+record* leaves any out - not whose, nor how many are in its list (1.17.1: in
+[#186](https://github.com/jemcik/Joseph/issues/186) finding that out took a
+question and four days):
 
 - which way the call was recorded - the call capture (in stereo or in mono),
   the mixer, or a messenger's - from when, and how loud each channel came out
@@ -7210,7 +7129,7 @@ permission a call recorder does not explain is one its user has to guess at:
 | `RECEIVE_BOOT_COMPLETED` | A reboot kills the recorder; this is what arms the job that rebuilds it. |
 | `READ_MEDIA_AUDIO` | To list recordings made before a reinstall. Refusing it only hides those. |
 | `READ_EXTERNAL_STORAGE` | Android 12 only, which has no `READ_MEDIA_AUDIO`: the same, to list recordings made before a reinstall. It covers photos and videos too; Joseph reads only its own folder. Refusing it only hides those. |
-| `READ_CALL_LOG`, `READ_CONTACTS` | Optional. The only way to know who a call was with: to label a recording, to name a file after the caller or their number, to keep or leave out a call by who it was with, and, for the call log, to notice a call that went unrecorded. |
+| `READ_CALL_LOG`, `READ_CONTACTS` | Optional. The only way to know who a call was with: to label a recording, to name a file after the caller or their number, to record or leave out a call by who it was with, and, for the call log, to notice a call that went unrecorded. |
 | `MANAGE_ONGOING_CALLS` | For exact call tracking. Not one an app can ask for: the daemon allows it, as the shell, while the switch is on. Android then tells Joseph when each call is answered and ends. Tracking acts on a call in one case only: it hangs up the answering machine's call if the recorder is lost mid-message. The machine's answering is the recorder's, as the shell. Android also shows it other apps' calls that go through its call service, as WhatsApp's and Meet's do; from Android 14 it counts them for the recorder, to know whether one holds the phone's audio, and keeps nothing of them. |
 | `USE_FULL_SCREEN_INTENT` | Keeps Ask first's question on screen during a call until you answer it, on phones that show pop-ups as Android does; without it, a minute. Given at install; if you turn it off in Android's settings, the question still waits in the shade, and in Ask first home says what it costs. Not used while the button over calls asks. |
 | `SYSTEM_ALERT_WINDOW` | For Ask first's *Record button over calls*, and nothing else is drawn with it. Not held until you switch the button on: the recorder then allows it, as the shell, or Android's own page does (*Display over other apps*); switched off, the recorder takes it back, and where none is running Joseph says it is still allowed. |
@@ -7232,7 +7151,7 @@ Two more (`READ_PHONE_STATE` and `WRITE_EXTERNAL_STORAGE`) are actively
 **removed** from the manifest, because the ADB library's own manifest would
 otherwise pull them in; the third it pulls in, `READ_EXTERNAL_STORAGE`, is
 declared instead, capped at Android 12, for the row above. One more that cannot be removed and means nothing:
-`com.khaledhassan.joseph.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, which AndroidX
+`com.jemcik.jemrec.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, which AndroidX
 defines for this app alone when it registers a receiver as not-exported.
 
 ## Reading the debugging switches
@@ -7284,7 +7203,7 @@ replaces the user's word:
 
 Either way the mark counts only while Developer options read 0, and it is
 kept until Start fresh or the next setup's end. Only setup's end notes it:
-after setup JemRec switches debugging on itself (the revive, the shield), so a
+after setup Joseph switches debugging on itself (the revive, the shield), so a
 0 with debugging up no longer means hidden. An install set up before 1.18.3,
 on a phone that hides them before Android 17, is marked only at its next
 setup (Start fresh, or pairing again); until then a 0 reads off, as in
@@ -7314,21 +7233,21 @@ start](#wireless-debugging-only-to-start)), and its being on counts Developer
 options on by itself. Settings shows it only inside Developer options. A tool
 can keep it on with them off, but a wrong ON costs only the pairing card's
 *Not there?* line. Since 1.18.3 the pairing notification tries a connect
-whenever it reads on, whatever USB debugging reads, as opening JemRec does.
+whenever it reads on, whatever USB debugging reads, as opening Joseph does.
 Where USB debugging really is off, the try fails and the wait goes round. Or
 it lands, and the end of setup turns USB debugging on itself.
 
 Not taken: CallVault counts USB debugging on, or adbd running, as proof that
 Developer options are on. Neither is a proof:
 
-- JemRec's own *Hide Developer options* keeps USB debugging on with them off
+- Joseph's own *Hide Developer options* keeps USB debugging on with them off
   (measured on the Honor, 2026-10-26: [Off, and debugging with
   it](#off-and-debugging-with-it)).
 - Shizuku-Next's *Disable Developer options* does the same.
 
 The Developer options card has *Copy a report* since 1.18.3, tapped before
 *They are on already*, which moves setup on. The report gives the three
-settings as JemRec is given them, adbd's state and the mark (the user's word
+settings as Joseph is given them, adbd's state and the mark (the user's word
 in this setup, or an earlier setup's end, which pairing again keeps), which
 help tell the causes apart:
 
@@ -7695,20 +7614,20 @@ closes its stream or the connection, and the read ends. Since 1.14 the close
 ends every wait the ADB client has: a stream's read and write, and its open,
 which it did not always end before: upstream's
 `AdbConnection.open` sent its OPEN and then waited on the new stream with no
-condition, until JemRec patched it ([the ADB client, built
+condition, until Joseph patched it ([the ADB client, built
 here](#the-adb-client-built-here)). Where the connection ended between the
 two - adbd restarting for `tcpip:` - the library's own thread closed the
 stream and woke its waiter before there was one, and the close later found
 that thread gone. On the Android 16 AVD (2026-12-04) a port change's restart
 of adbd waited so for good, holding the lock every ADB command takes: the
-commands after it waited too, Android said JemRec was not responding, and
+commands after it waited too, Android said Joseph was not responding, and
 the recorder was not started again. A command still running a second after
 the close is interrupted all the same, for a wait a later client might add
 that the close would not end, and it fails saying it had no answer after the
 close; an interrupt sent as it ended is taken off the thread - a pool
 thread, whose next wait it would end (`WatchdogTest`). What neither bounds is
 the close itself: closing a stream sends adbd a CLSE behind any write in
-progress, and a socket write waits only on a full send buffer, which JemRec's
+progress, and a socket write waits only on a full send buffer, which Joseph's
 writes - one command line at a time, each after adbd's OKAY to the one
 before - cannot fill on loopback.
 
@@ -7748,7 +7667,7 @@ there to take its answer:
 
 Plain threads are left for three things: the check of the phone's own
 records of Joseph stopped in the background, at the process's start
-(`JemRecApp`) and at each open (`MainActivity`) - binder calls the first
+(`JosephApp`) and at each open (`MainActivity`) - binder calls the first
 frame should not wait for; the waveform's decoder's workers; and the debug
 build's messenger-answering spike (`VoipAnswerSpike`).
 
@@ -7869,20 +7788,20 @@ trigger is known for it on a phone.
 ## The ADB client, built here
 
 The ADB client inside the app is libadb-android by Muntashir Al-Islam
-(tag 3.1.1). Until 1.14 JemRec took it as JitPack's AAR; since then it is
-built in `libadb/` from that tag's sources, with one fix of JemRec's to its
+(tag 3.1.1). Until 1.14 Joseph took it as JitPack's AAR; since then it is
+built in `libadb/` from that tag's sources, with one fix of Joseph's to its
 open, because upstream's master is where it was on 2025-12-08 (what was
 pushed to it on 2026-06-02 was force-pushed off an hour later). The fix's
 main part, the wait, waits there as a pull request (#36); the rest is
-JemRec's.
+Joseph's.
 
 **What it fixes.** `AdbConnection.open` sent its OPEN and then waited once on
 the new stream, with no condition. adbd answers an OPEN at once, in the
 handler that takes it (AOSP `adb.cpp`), so on loopback the answer can be handled
-before the opener reaches its wait. That notify woke nobody, and on JemRec's
+before the opener reaches its wait. That notify woke nobody, and on Joseph's
 one stream, an `exec:sh` waiting for input, nothing else comes: the open
 waited until the connection was closed. A new session's first command is
-JemRec's proof that it reached the phone's shell, so the connect failed after
+Joseph's proof that it reached the phone's shell, so the connect failed after
 the proof's 10 s. Met on the Android 16 AVD (2026-12-04), where the
 watchdog's line named the wait; on the JVM against a fake adbd, a probe's
 2000 opens with nothing held back missed one answer, and its open with the
@@ -7892,7 +7811,7 @@ closed, so an answer that came first is seen; and a stream is listed only
 while the connection is up, under the lock the connection thread's cleanup
 takes, so a connection that ends ends the open too, which then says the
 connection ended rather than that adbd refused the stream. No time limit of its own:
-JemRec's commands run under the watchdog (`watched`).
+Joseph's commands run under the watchdog (`watched`).
 
 **Kept honest.** Every other file is the tag's, byte for byte: a test holds
 them to the tag's hashes (`VerbatimTest`, `UPSTREAM.sha256`), each change is
@@ -7901,10 +7820,10 @@ patched open each answer before its wait. What upstream's open pull requests
 list besides - waits with no limit (#33, #31), a close racing the reader
 (#35) - and its trust manager that accepts any certificate, its RSA padded by
 hand, and pairing's cleanup after a failed start were checked against
-JemRec's use and kept as upstream has them; `PATCHES.md` says why for each.
+Joseph's use and kept as upstream has them; `PATCHES.md` says why for each.
 The module's own lint reads its sources, where upstream's suppression of that
 trust manager holds and any other is reported; CodeQL's results leave the
-folder out, as they had none of it before - JemRec's patch there included,
+folder out, as they had none of it before - Joseph's patch there included,
 which its tests hold instead. Dependabot never sees a library
 copied in as source, so a weekly workflow fails when upstream has a new tag or a merge
 (`tools/libadb_upstream.py`).
