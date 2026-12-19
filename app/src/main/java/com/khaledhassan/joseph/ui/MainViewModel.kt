@@ -447,6 +447,7 @@ class MainViewModel @JvmOverloads constructor(
                 DeepLink.Kind.UPDATE -> {
                     showScreen(Screen.SETTINGS)
                     updates.opened()
+                }
                 // The tap on the notice an after-call Delete left: Recently
                 // deleted, where the recording is, read afresh.
                 DeepLink.Kind.TRASH -> {
