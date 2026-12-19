@@ -810,7 +810,7 @@ internal object AfterCall {
                     }
                 } else {
                     Log.w(TAG, "aftercall: delete ${FileNames.forLog(call.name)}: not listed")
-                    note(context, "Could not delete the recording.", call)
+                    note(context, Strings.get(R.string.aftercall_could_not_delete_the_recording), call)
                 }
                 return
             }
@@ -847,8 +847,8 @@ internal object AfterCall {
             when {
                 // Nothing more moved: the Undo up stays, with why.
                 went.isEmpty() && before.isNotEmpty() -> moved(context, call, before, rest = rest)
-                went.isEmpty() && asks -> note(context, "Open JemRec to delete this recording.", call)
-                went.isEmpty() -> note(context, "Could not delete the recording.", call)
+                went.isEmpty() && asks -> note(context, Strings.get(R.string.aftercall_open_joseph_to_delete_this), call)
+                went.isEmpty() -> note(context, Strings.get(R.string.aftercall_could_not_delete_the_recording), call)
                 // A copy moved again - restored in the app since - is pinned
                 // anew.
                 else -> moved(context, call, before.filterNot { it.name in went } + pinned(context, went), rest = rest)

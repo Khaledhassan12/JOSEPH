@@ -53,14 +53,10 @@
     <string name="aftercall_call_not_recorded">المكالمة ما اتسجلتش</string>
     <string name="aftercall_call_recorded">المكالمة اتسجلت</string>
     <string name="aftercall_could_not_delete_the_recording">ماقدرناش نحذف التسجيل.</string>
-    <string name="aftercall_delete_all_parts_of_this">تحذف كل الأجزاء (%1$s) من تسجيل المكالمة دي؟ هتروح لـ «المحذوفات مؤخرًا»، وتقدر ترجّعها خلال %2$s يوم.</string>
-    <string name="aftercall_delete_both_parts_of_this">تحذف الجزأين من تسجيل المكالمة دي؟ هيروحوا لـ «المحذوفات مؤخرًا»، وتقدر ترجّعهم خلال %1$s يوم.</string>
-    <string name="aftercall_delete_the_recording_of_this">تحذف تسجيل المكالمة دي؟ هيروح لـ «المحذوفات مؤخرًا»، وتقدر ترجّعه خلال %1$s يوم.</string>
     <string name="aftercall_greeting_failed">الرد الآلي ردّ على مكالمة بس ماقدرش يشغّل الترحيب بتاعك، فقفل الخط. جرّب مكالمة الاختبار من الإعدادات، الرد الآلي.</string>
     <string name="aftercall_in_parts">" في %1$s أجزاء"</string>
     <string name="aftercall_incoming_call">مكالمة واردة</string>
     <string name="aftercall_joseph_keeps_up_to_unsaved">جوزيف بيحتفظ بحد أقصى %2$s تسجيل ما قدرش يحفظهم. عشان يفضّي مكان مسح أقدمهم من المسجّل (%1$s). فضّي مساحة أو اختار مجلد الحفظ تاني عشان التسجيلات الجديدة تتحفظ.</string>
-    <string name="aftercall_keep">احتفاظ</string>
     <string name="aftercall_undo">تراجع</string>
     <string name="aftercall_last_call_recorded_but_silent">آخر مكالمة اتسجلت بس من غير صوت</string>
     <string name="aftercall_length_message">رسالة %1$s</string>

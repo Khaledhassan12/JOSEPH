@@ -53,14 +53,10 @@
     <string name="aftercall_call_not_recorded">Call not recorded</string>
     <string name="aftercall_call_recorded">Call recorded</string>
     <string name="aftercall_could_not_delete_the_recording">Could not delete the recording.</string>
-    <string name="aftercall_delete_all_parts_of_this">Delete all %1$s parts of this call\'s recording? They go to Recently deleted, where they can be restored for %2$s days.</string>
-    <string name="aftercall_delete_both_parts_of_this">Delete both parts of this call\'s recording? They go to Recently deleted, where they can be restored for %1$s days.</string>
-    <string name="aftercall_delete_the_recording_of_this">Delete the recording of this call? It goes to Recently deleted, where it can be restored for %1$s days.</string>
     <string name="aftercall_greeting_failed">The answering machine answered a call, but could not play your greeting, so it hung up. Run the test call in Settings, Answering machine.</string>
     <string name="aftercall_in_parts">" in %1$s parts"</string>
     <string name="aftercall_incoming_call">Incoming call</string>
     <string name="aftercall_joseph_keeps_up_to_unsaved">Joseph keeps up to %2$s recordings it could not save. To make room it removed the oldest ones from the recorder (%1$s). Free some space or choose the save folder again, so new recordings are saved.</string>
-    <string name="aftercall_keep">Keep</string>
     <string name="aftercall_undo">Undo</string>
     <string name="aftercall_last_call_recorded_but_silent">Last call recorded, but silent</string>
     <string name="aftercall_length_message">%1$s message</string>

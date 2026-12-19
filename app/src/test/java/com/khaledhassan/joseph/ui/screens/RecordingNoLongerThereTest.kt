@@ -130,7 +130,7 @@ class RecordingNoLongerThereTest : ScreenTest() {
                 listening.cancel()
             }
             assertEquals(1, manager.activeNotifications.size)
-            assertEquals(listOf("JemRec could not reach the folder that holds that recording"), heard)
+            assertEquals(listOf("Joseph could not reach the folder that holds that recording"), heard)
         } finally {
             FakeMediaStore.answers = true
         }
