@@ -435,6 +435,11 @@ class MainViewModel @JvmOverloads constructor(
                 DeepLink.Kind.UPDATE -> {
                     showScreen(Screen.SETTINGS)
                     updates.opened()
+                // The tap on the notice an after-call Delete left: Recently
+                // deleted, where the recording is, read afresh.
+                DeepLink.Kind.TRASH -> {
+                    refreshNow()
+                    showScreen(Screen.TRASH)
                 }
                 // "Recording saved elsewhere"'s Choose again: home, its card
                 // under the picker, and the picker at once.

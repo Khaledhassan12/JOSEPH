@@ -61,6 +61,7 @@
     <string name="aftercall_incoming_call">Incoming call</string>
     <string name="aftercall_joseph_keeps_up_to_unsaved">Joseph keeps up to %2$s recordings it could not save. To make room it removed the oldest ones from the recorder (%1$s). Free some space or choose the save folder again, so new recordings are saved.</string>
     <string name="aftercall_keep">Keep</string>
+    <string name="aftercall_undo">Undo</string>
     <string name="aftercall_last_call_recorded_but_silent">Last call recorded, but silent</string>
     <string name="aftercall_length_message">%1$s message</string>
     <string name="aftercall_message_cut_short_the_recording">%1$s message, cut short: the recording stopped about %2$s s before the caller hung up</string>

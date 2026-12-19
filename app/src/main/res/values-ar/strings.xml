@@ -61,6 +61,7 @@
     <string name="aftercall_incoming_call">مكالمة واردة</string>
     <string name="aftercall_joseph_keeps_up_to_unsaved">جوزيف بيحتفظ بحد أقصى %2$s تسجيل ما قدرش يحفظهم. عشان يفضّي مكان مسح أقدمهم من المسجّل (%1$s). فضّي مساحة أو اختار مجلد الحفظ تاني عشان التسجيلات الجديدة تتحفظ.</string>
     <string name="aftercall_keep">احتفاظ</string>
+    <string name="aftercall_undo">تراجع</string>
     <string name="aftercall_last_call_recorded_but_silent">آخر مكالمة اتسجلت بس من غير صوت</string>
     <string name="aftercall_length_message">رسالة %1$s</string>
     <string name="aftercall_message_cut_short_the_recording">رسالة %1$s، اتقطعت: التسجيل وقف قبل ما المتصل يقفل بحوالي %2$s ث</string>
