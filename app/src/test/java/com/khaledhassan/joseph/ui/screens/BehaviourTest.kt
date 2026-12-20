@@ -75,10 +75,12 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.khaledhassan.joseph.answering.AnswerDiagnostics
 import com.khaledhassan.joseph.answering.Greeting
+import com.khaledhassan.joseph.calls.CallHistory
 import com.khaledhassan.joseph.capture.FakeRecorder
 import com.khaledhassan.joseph.playback.SoundPosition
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recordings.Recording
+import com.khaledhassan.joseph.recordings.Recordings
 import com.khaledhassan.joseph.ui.AnswerUi
 import com.khaledhassan.joseph.ui.AnsweringMachineScreen
 import com.khaledhassan.joseph.ui.AppScaffold
@@ -91,7 +93,6 @@ import com.khaledhassan.joseph.ui.HomeTab
 import com.khaledhassan.joseph.ui.LOOK_PREVIEW
 import com.khaledhassan.joseph.ui.MEMO_MARK_IN_SETTINGS
 import com.khaledhassan.joseph.ui.MainViewModel
-import com.khaledhassan.joseph.ui.headerSpeech
 import com.khaledhassan.joseph.ui.RecorderStatus
 import com.khaledhassan.joseph.ui.RecordingsNarrowing
 import com.khaledhassan.joseph.ui.SETTINGS_BAR
@@ -106,6 +107,7 @@ import com.khaledhassan.joseph.ui.answerSummary
 import com.khaledhassan.joseph.ui.dayOf
 import com.khaledhassan.joseph.ui.headerAside
 import com.khaledhassan.joseph.ui.headerMarks
+import com.khaledhassan.joseph.ui.headerSpeech
 import com.khaledhassan.joseph.ui.markFaceTag
 import com.khaledhassan.joseph.ui.markGlyphTag
 import com.khaledhassan.joseph.ui.markTag
@@ -117,6 +119,7 @@ import com.khaledhassan.joseph.ui.theme.LookChoice
 import com.khaledhassan.joseph.ui.theme.Looks
 import kotlin.math.abs
 import kotlinx.coroutines.launch
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -140,6 +143,11 @@ import java.util.Locale
 @ConscryptMode(ConscryptMode.Mode.OFF)
 @Config(sdk = [36], qualifiers = ScreenTest.PHONE)
 class BehaviourTest : ScreenTest() {
+
+    @After fun noStandIns() {
+        Recordings.override = null
+        CallHistory.override = null
+    }
 
     private fun back() {
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
@@ -447,19 +455,27 @@ class BehaviourTest : ScreenTest() {
 
     /** On its side one panel draws the search for both tabs: each tab shows
      *  its own words, and what is typed goes to that tab's list alone. The
-     *  field holds its own text since 1.14 (ListSearchField's per-tab key). */
+     *  field holds its own text since 1.14 (ListSearchField's per-tab key).
+     *  The Calls tab reads the lists as it opens, and an empty one takes the
+     *  search away with its chips (NarrowingPanel): the reading finds what
+     *  the screen was given, and has landed before the test goes on. Left to
+     *  the test machine's own storage it found nothing, and since 1.19.2, when
+     *  the lists stopped waiting for the recorder, it could land before the
+     *  tab back (CI, 2026-12-19). */
     @Config(qualifiers = "w800dp-h360dp-land-hdpi")
     @Test fun onAPhoneOnItsSideEachTabKeepsItsOwnSearch() {
-        val vm = viewModel(
-            Fixtures.ready().copy(
-                recordingsNarrowing = RecordingsNarrowing(query = "Oli", searchOpen = true),
-                callsNarrowing = CallsNarrowing(query = "Mar", searchOpen = true),
-            ),
+        val given = Fixtures.ready().copy(
+            recordingsNarrowing = RecordingsNarrowing(query = "Oli", searchOpen = true),
+            callsNarrowing = CallsNarrowing(query = "Mar", searchOpen = true),
         )
+        Recordings.override = { given.recordings }
+        CallHistory.override = { given.calls }
+        val vm = viewModel(given)
         showApp(vm)
         fun shown() = compose.onNode(hasSetTextAction()).fetchSemanticsNode().config[SemanticsProperties.EditableText].text
         fun tab(name: String) {
             compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab) and hasText(name)).performClick()
+            settle(vm)
             compose.waitForIdle()
         }
         assertEquals("Oli", shown())
