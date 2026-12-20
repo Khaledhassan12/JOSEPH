@@ -8284,7 +8284,12 @@ def unlocking_start():
             # Joseph's own answer, not upstream's WorkAfterUnlock (see
             # JemRecApp's note on the divergence): the throw from
             # ForceStopRunnable becomes this line, and the process lives.
-            wait_log(r"work: WorkManager left uninitialised, the phone is still locked", 5,
+            # 20 s, not 5: the handler's line is WorkManager's own initialisation,
+            # which runs on its executor after the process is up - 6.5 s after the
+            # start on the api35 image, 2026-12-20 10:55:20.088 -> 10:55:26.631,
+            # where the 5 s window failed a build that had caught the throw and
+            # lived. The line is still required; only the wait is not a race.
+            wait_log(r"work: WorkManager left uninitialised, the phone is still locked", 20,
                      "JemRec to catch WorkManager's start - started, it crashed or never asked")
             by = started_by(started)
             left = before & jobs()
