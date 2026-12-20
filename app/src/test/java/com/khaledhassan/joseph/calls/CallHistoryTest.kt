@@ -609,7 +609,10 @@ class CallHistoryTest {
         assertTrue("load asks again", "granted(" !in body(history, "suspend fun load("))
         val reading = body("app/src/main/java/com/khaledhassan/joseph/ui/Reading.kt", "private suspend fun phone(")
         assertTrue("the reading asks again", "CallLogLookup.granted(" !in reading)
-        assertTrue(reading.contains("before.withLog"))
+        // His reading asks the null-safe way (before?.withLog == true), so the
+        // anchor is the field itself; what this holds is that the reading does
+        // not ask the call log again.
+        assertTrue(reading.contains("withLog"))
     }
 
     /** The recorder's name for a call's file begun at [at] (Calls.java). */
