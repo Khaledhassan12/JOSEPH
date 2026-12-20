@@ -784,6 +784,7 @@
     <string name="settings_record_every_call">Record every call</string>
     <string name="settings_recorder_not_running">Recorder not running</string>
     <string name="settings_recorder_running">Recorder running</string>
+    <string name="settings_checking_the_recorder">Checking the recorder</string>
     <string name="settings_recording">Recording</string>
     <string name="settings_recordings_are_not_going_to">Recordings are not going to %1$s yet. Choose it, then tap Use this folder and Allow.</string>
     <string name="settings_recordings_restorable_for_days">%1$s recordings, restorable for %2$s days</string>

@@ -287,7 +287,7 @@ fun SettingsScreen(
         // icon would be: one function decides both (headerMark).
         val answer by vm.answer.state.collectAsState()
         val headerFacts = marks(state, answer.enabled)
-        val status = recorderStatus(state)
+        val status = rowStatus(state)
         SettingsGroup(stringResource(R.string.settings_recording)) {
             row {
                 SwitchRow(
@@ -685,8 +685,8 @@ Box(Modifier.bringIntoViewRequester(mono)) {
             row {
                 SettingsRow(
                     title = stringResource(R.string.settings_diagnostics),
-                    summary = if (state.daemonRunning) stringResource(R.string.settings_recorder_running) else stringResource(R.string.settings_recorder_not_running),
-                    summaryColor = if (state.daemonRunning) {
+                    summary = recorderLine(state),
+                    summaryColor = if (state.daemonRunning || state.recorderUnread) {
                         MaterialTheme.colorScheme.onSurfaceVariant
                     } else {
                         MaterialTheme.colorScheme.error
@@ -1383,6 +1383,15 @@ private fun AppIcon(app: VoipApps.App) {
     }
 }
 
+/** The recorder's state in words, on Settings' Diagnostics row and at the top
+ *  of Diagnostics. Asked and not yet answered, that: both screens are up
+ *  before the recorder is found to be down (UiState.recorderUnread). */
+private fun recorderLine(state: UiState): String = when {
+    state.recorderUnread -> Strings.get(R.string.settings_checking_the_recorder)
+    state.daemonRunning -> Strings.get(R.string.settings_recorder_running)
+    else -> Strings.get(R.string.settings_recorder_not_running)
+}
+
 /**
  * What a bug report needs, and nothing that only looks like it.
  *
@@ -1417,8 +1426,8 @@ fun DiagnosticsScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Mo
         SettingsGroup {
             row {
                 SettingsRow(
-                    title = if (state.daemonRunning) Strings.get(R.string.settings_recorder_running) else Strings.get(R.string.settings_recorder_not_running),
-                    titleColor = if (state.daemonRunning) {
+                    title = recorderLine(state),
+                    titleColor = if (state.daemonRunning || state.recorderUnread) {
                         MaterialTheme.colorScheme.onSurface
                     } else {
                         MaterialTheme.colorScheme.error
@@ -1429,7 +1438,13 @@ fun DiagnosticsScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Mo
                         Strings.get(R.string.settings_no_adb_session_normal_it)
                     },
                     leading = {
-                        StatusDot(if (state.daemonRunning) JemRecColors.play else MaterialTheme.colorScheme.error)
+                        StatusDot(
+                            when {
+                                state.recorderUnread -> MaterialTheme.colorScheme.outline
+                                state.daemonRunning -> JemRecColors.play
+                                else -> MaterialTheme.colorScheme.error
+                            },
+                        )
                     },
                 )
             }
@@ -1451,7 +1466,7 @@ fun DiagnosticsScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Mo
                 // because it is.
                 FilledTonalButton(
                     onClick = { haptics.tap(); vm.bootstrapDaemon() },
-                    enabled = !state.busy && !state.daemonRunning,
+                    enabled = !state.busy && !state.daemonRunning && !state.recorderUnread,
                     modifier = modifier,
                 ) { ButtonLabel(Strings.get(R.string.settings_start_recorder)) }
             }

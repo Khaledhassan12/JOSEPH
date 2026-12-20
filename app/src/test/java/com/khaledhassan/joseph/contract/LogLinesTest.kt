@@ -180,6 +180,9 @@ class LogLinesTest {
             // read beside a red by the capture's overflow line (2026-12-12,
             // the 34 image): Android's, not ours.
             "RecordThread: buffer overflow",
+            // Android's refusal of a moved folder, in the exception the app
+            // logs (folder_out_of_reach on 17, 1.19.2).
+            "Permission Denial: opening provider com.android.externalstorage",
             // The check's own stand-in for the user, while adbd is down
             // (USER_ON, off_after_call): its lines, not the app's.
             "never off",

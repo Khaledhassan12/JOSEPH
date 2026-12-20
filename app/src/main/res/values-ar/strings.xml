@@ -786,6 +786,7 @@
     <string name="settings_record_every_call">سجّل كل مكالمة</string>
     <string name="settings_recorder_not_running">المسجّل مش شغّال</string>
     <string name="settings_recorder_running">المسجّل شغّال</string>
+    <string name="settings_checking_the_recorder">بنتأكد من المسجّل</string>
     <string name="settings_recording">التسجيل</string>
     <string name="settings_recordings_are_not_going_to">التسجيلات مش رايحة لـ %1$s لسه. اختاره، وبعدين اضغط «استخدام المجلد ده» و«سماح».</string>
     <string name="settings_recordings_restorable_for_days">%1$s تسجيل، تنفع تترجّع خلال %2$s يوم</string>

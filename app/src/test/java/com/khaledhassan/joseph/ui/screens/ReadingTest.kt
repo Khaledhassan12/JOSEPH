@@ -7,17 +7,23 @@ import androidx.compose.ui.test.performScrollTo
 import com.khaledhassan.joseph.answering.AnsweringMachine
 import com.khaledhassan.joseph.calls.CallHistory
 import com.khaledhassan.joseph.calls.CallRules
+import com.khaledhassan.joseph.capture.FakeRecorder
 import com.khaledhassan.joseph.capture.TestPhone
+import com.khaledhassan.joseph.recorder.DaemonLauncher
+import com.khaledhassan.joseph.recordings.FakeStorage
 import com.khaledhassan.joseph.recordings.FileNames
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.Recordings
 import com.khaledhassan.joseph.recordings.Waveforms
+import com.khaledhassan.joseph.setup.SetupStep
 import com.khaledhassan.joseph.ui.AnswerUi
 import com.khaledhassan.joseph.ui.AppScaffold
 import com.khaledhassan.joseph.ui.HomeTab
 import com.khaledhassan.joseph.ui.MainViewModel
+import com.khaledhassan.joseph.ui.RecorderStatus
 import com.khaledhassan.joseph.ui.Screen
 import com.khaledhassan.joseph.ui.UiState
+import com.khaledhassan.joseph.ui.recorderStatus
 import com.khaledhassan.joseph.ui.theme.Look
 import com.khaledhassan.joseph.ui.theme.LookChoice
 import com.khaledhassan.joseph.ui.theme.Looks
@@ -59,9 +65,9 @@ class ReadingTest : ScreenTest() {
 
     private val app get() = RuntimeEnvironment.getApplication()
 
-    // A playing recording missing its waveform gets one at a refresh, and
-    // the fill-in works out every row's: invented here, as the screenshots'
-    // are - the recordings below are not files to decode.
+    // A playing recording missing its waveform gets one at a refresh:
+    // invented here, as the screenshots' are - the recordings below are not
+    // files to decode.
     @Before fun inventedWaveforms() {
         Waveforms.override = { name -> Fixtures.waveform(name.hashCode().toLong()) }
     }
@@ -392,6 +398,116 @@ class ReadingTest : ScreenTest() {
         assertEquals("the older reading is not applied", listOf(olivia, marcus), vm.state.value.recordings)
     }
 
+    /**
+     * The lists and the settings are on screen while the recorder is still
+     * being asked: until 1.19.2 they waited for it, 2.4 s at every opening
+     * with it down (issue #211). The header waits: Checking, until its word
+     * is in.
+     */
+    @Test fun theListsAreShownWhileTheRecorderIsStillAsked() {
+        Recordings.override = { listOf(olivia, marcus) }
+        val answer = CountDownLatch(1)
+        FakeRecorder(app).use { recorder ->
+            recorder.stall = { if (it == "P") answer.await(20, TimeUnit.SECONDS) }
+            val vm = viewModel(UiState(step = SetupStep.READY, listUnread = true, callsUnread = true, recorderUnread = true))
+            val reading = vm.refresh()
+            awaitMain("the list") { !vm.state.value.listUnread }
+            assertEquals(listOf(olivia, marcus), vm.state.value.recordings)
+            assertTrue("the settings with it", vm.state.value.appVersion.isNotEmpty())
+            assertTrue("not heard from yet", vm.state.value.recorderUnread)
+            assertEquals(RecorderStatus.CHECKING, recorderStatus(vm.state.value))
+            assertTrue("who waits for the reading waits for both", reading.isActive)
+            answer.countDown()
+            awaitJob(reading, "the recorder's word")
+            assertFalse(vm.state.value.recorderUnread)
+            assertTrue(vm.state.value.daemonRunning)
+            assertEquals(RecorderStatus.READY, recorderStatus(vm.state.value))
+            settle(vm)
+        }
+    }
+
+    /** And the recorder's word while the lists are still read - a large
+     *  folder's first reading. */
+    @Test fun theRecordersWordDoesNotWaitForTheLists() {
+        val go = CountDownLatch(1)
+        Recordings.override = { go.await(20, TimeUnit.SECONDS); listOf(olivia) }
+        FakeRecorder(app).use {
+            val vm = viewModel(UiState(step = SetupStep.READY, listUnread = true, recorderUnread = true))
+            val reading = vm.refresh()
+            awaitMain("the recorder's word") { !vm.state.value.recorderUnread }
+            assertTrue(vm.state.value.daemonRunning)
+            assertTrue(vm.state.value.listUnread)
+            assertEquals("the header waits for what it marks", RecorderStatus.CHECKING, recorderStatus(vm.state.value))
+            go.countDown()
+            awaitJob(reading, "the lists")
+            assertEquals(listOf(olivia), vm.state.value.recordings)
+            assertEquals(RecorderStatus.READY, recorderStatus(vm.state.value))
+            settle(vm)
+        }
+    }
+
+    /** A recorder that takes the connection and then says nothing holds back
+     *  neither: it was asked of the USB default in the lists' half, 3 s of
+     *  waiting (review round 1). */
+    @Test fun aRecorderThatHangsHoldsBackNoList() {
+        Recordings.override = { listOf(olivia) }
+        val go = CountDownLatch(1)
+        FakeRecorder(app).use { recorder ->
+            recorder.stall = { go.await(20, TimeUnit.SECONDS) }
+            val onWifi = com.khaledhassan.joseph.recorder.NetworkRevive.onWifi(app)
+            val vm = viewModel(UiState(step = SetupStep.READY, listUnread = true, recorderUnread = true, onWifi = !onWifi))
+            val reading = vm.refresh()
+            awaitMain("the list") { !vm.state.value.listUnread }
+            // Asked nothing yet but whether it is up: the reading's only
+            // question, and that one unanswered.
+            assertEquals(emptyList<String>(), recorder.heard.map { it.key }.filter { it != "P" })
+            assertTrue(vm.state.value.recorderUnread)
+            assertEquals("with the settings, for the setup report", onWifi, vm.state.value.onWifi)
+            go.countDown()
+            awaitJob(reading, "the recorder's word")
+            settle(vm)
+        }
+    }
+
+    /** What an older reading's recorder said - up, before it stopped - does
+     *  not go over a newer one's. */
+    @Test fun anOlderWordFromTheRecorderIsDropped() {
+        Recordings.override = { emptyList() }
+        val first = CountDownLatch(1)
+        val asked = AtomicInteger()
+        val recorder = FakeRecorder(app)
+        // The newer finds it gone by five pings: soon, well inside the time
+        // the older waits for its one.
+        val gap = DaemonLauncher.pingGapMs
+        DaemonLauncher.pingGapMs = 10
+        try {
+            recorder.stall = { if (it == "P" && asked.incrementAndGet() == 1) first.await(20, TimeUnit.SECONDS) }
+            val vm = viewModel(UiState())
+            val older = vm.refresh()
+            awaitMain("the first ping") { asked.get() == 1 }
+            val pinged = System.nanoTime()
+            recorder.close()
+            val newer = vm.refresh()
+            awaitJob(newer, "the newer reading")
+            assertFalse(vm.state.value.daemonRunning)
+            // Past the ping's own wait the older says "down" by itself, and
+            // there is no stale "up" to drop: a machine that slow tests
+            // nothing here, and says so rather than pass.
+            org.junit.Assume.assumeTrue(
+                "too slow: the older ping gave up",
+                System.nanoTime() - pinged < (com.khaledhassan.joseph.recorder.DaemonClient.PING_READ_MS - 200) * 1_000_000L,
+            )
+            first.countDown()
+            awaitJob(older, "the older reading")
+            assertFalse("the recorder is down, and said so last", vm.state.value.daemonRunning)
+            settle(vm)
+        } finally {
+            DaemonLauncher.pingGapMs = gap
+            first.countDown()
+            recorder.close()
+        }
+    }
+
     /** Multitrack's caller colours are given at the reading, only while it
      *  is the look: a look that has none keeps none. */
     @Test fun callerColoursAreReadOnlyInMultitrack() {
@@ -432,15 +548,32 @@ class ReadingTest : ScreenTest() {
         assertFalse(AnsweringMachine.enabled(app))
     }
 
-    /** After the list arrives, the waveform fill-in goes over it: each
-     *  recording is asked whether it has its levels. */
-    @Test fun aRefreshStartsTheFillInOverTheList() {
-        val asked = java.util.Collections.synchronizedSet(mutableSetOf<String>())
-        Waveforms.override = { name -> asked += name; Fixtures.waveform(name.hashCode().toLong()) }
-        Recordings.override = { listOf(olivia, marcus) }
-        val vm = viewModel(UiState())
-        refreshed(vm)
-        assertEquals(setOf(olivia.name, marcus.name), asked.toSet())
+    /** After the list arrives, the waveforms of what it no longer has go -
+     *  and none is worked out for being in it: the rows on screen ask
+     *  (WaveformFill). */
+    @Test fun aRefreshForgetsTheWaveformsOfWhatIsGone() {
+        Waveforms.override = null
+        val decoded = AtomicInteger()
+        val own = Waveforms.decode
+        Waveforms.decode = { _, _, _, _ -> decoded.incrementAndGet(); null }
+        try {
+            org.robolectric.Shadows.shadowOf(app).grantPermissions(*com.khaledhassan.joseph.capture.AudioAccess.PERMISSIONS)
+            FakeStorage.forgetFileProviderFolders()
+            com.khaledhassan.joseph.recordings.FakeMediaStore.install(File(app.cacheDir, "media"))
+            FakeStorage.appFile(app, marcus.name)
+            fun cached(name: String) = com.khaledhassan.joseph.recordings.WaveformCache.cacheFile(app, name)
+            for (name in listOf(olivia.name, marcus.name)) {
+                cached(name).apply { parentFile?.mkdirs(); writeBytes(ByteArray(3)); setLastModified(0L) }
+            }
+            val vm = viewModel(UiState())
+            refreshed(vm)
+            assertEquals(listOf(marcus.name), vm.state.value.recordings.map { it.name })
+            assertFalse("its recording is gone", cached(olivia.name).exists())
+            assertTrue("its recording is here", cached(marcus.name).exists())
+            assertEquals("no row on screen", 0, decoded.get())
+        } finally {
+            Waveforms.decode = own
+        }
     }
 
     /** Switched to Ask first with its question's channel off, home says so

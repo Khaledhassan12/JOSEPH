@@ -469,7 +469,11 @@ fun HomeScreen(
             }
         }
 
-        if (state.recordings.isEmpty() && !state.listUnread) {
+        if (state.listUnread) {
+            item {
+                Box(Modifier.fillMaxWidth().padding(vertical = 56.dp), contentAlignment = Alignment.Center) { StillReading() }
+            }
+        } else if (state.recordings.isEmpty()) {
             item {
                 // AN EMPTY LIST SAYS IT IS EMPTY. IT DOES NOT EXPLAIN THE APP.
                 //
@@ -529,7 +533,7 @@ fun HomeScreen(
                     }
                 }
             }
-        } else if (shown.isEmpty() && !state.listUnread) {
+        } else if (shown.isEmpty()) {
             item {
                 NoMatches(
                     if (narrowing.messages) {

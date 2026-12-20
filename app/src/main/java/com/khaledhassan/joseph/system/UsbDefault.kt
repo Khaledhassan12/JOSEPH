@@ -4,9 +4,13 @@ import android.app.KeyguardManager
 import android.content.Context
 import androidx.core.content.edit
 import com.khaledhassan.joseph.Prefs
+import com.khaledhassan.joseph.recorder.DaemonClient
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.language.Strings
-import com.khaledhassan.joseph.recorder.DaemonClient
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Developer options' Default USB configuration, when it stops the recorder
@@ -138,6 +142,27 @@ object UsbDefault {
         tell(context, postNew = false)
         return stored(context)
     }
+
+    /**
+     * After a tap the recorder took up (Outcome.SETTING): until it reads
+     * none, for a second - longer by one question's own timeouts if it
+     * hangs. It answers first and writes after, as the write may end it, and
+     * a reading in between kept the mode before as one that did not stay: the
+     * card up still, with the way by hand. No answer ends it: it went too.
+     */
+    suspend fun settle(context: Context) = withContext(Dispatchers.IO) {
+        withTimeoutOrNull(SETTLE_MS) {
+            while (true) {
+                val reply = DaemonClient.usbDefault(context)
+                if (reply !is DaemonClient.UsbDefaultReply.Default || !dataMode(reply.functions)) break
+                delay(SETTLE_LOOK_MS)
+            }
+        }
+        Unit
+    }
+
+    private const val SETTLE_MS = 1_000L
+    private const val SETTLE_LOOK_MS = 100L
 
     /** Whether the lock is a PIN, pattern or password: only then does
      *  Android switch USB as it locks. */

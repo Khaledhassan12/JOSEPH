@@ -9,7 +9,7 @@ import android.net.Uri
 import android.provider.Settings
 import com.google.common.util.concurrent.SettableFuture
 import com.khaledhassan.joseph.DeepLink
-import com.khaledhassan.joseph.announcements.AnnouncementStore
+import com.khaledhassan.joseph.capture.FakeRecorder
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.Recordings
 import com.khaledhassan.joseph.recordings.Waveforms
@@ -18,6 +18,7 @@ import com.khaledhassan.joseph.ui.HomeTab
 import com.khaledhassan.joseph.ui.RecordingsNarrowing
 import com.khaledhassan.joseph.ui.Screen
 import com.khaledhassan.joseph.ui.UiState
+import com.khaledhassan.joseph.announcements.AnnouncementStore
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -33,6 +34,8 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
@@ -110,6 +113,26 @@ class DeepLinksTest : ScreenTest() {
         assertEquals(Fixtures.waveform(olivia.name.hashCode().toLong()), s.waveform)
         // Its row asked into view, which the list lets go once done.
         assertEquals(olivia.name, s.reveal)
+    }
+
+    /** Once its lists are in: the recorder found down takes 2.4 s more, and
+     *  the recording began to play, or the screen changed, over whatever the
+     *  user had started meanwhile (1.19.2's review). */
+    @Test fun aLinkDoesNotWaitForTheRecorder() {
+        Recordings.override = { listOf(olivia, marcus) }
+        val go = CountDownLatch(1)
+        FakeRecorder(app).use { recorder ->
+            recorder.stall = { go.await(20, TimeUnit.SECONDS) }
+            val vm = viewModel(elsewhere.copy(recorderUnread = true))
+            vm.open(DeepLink.Link(DeepLink.Kind.PLAY, olivia.name))
+            awaitMain("its row") { vm.state.value.playingName == olivia.name }
+            assertTrue("the recorder not heard from", vm.state.value.recorderUnread)
+            vm.open(DeepLink.Link(DeepLink.Kind.TRASH, null))
+            awaitMain("Recently deleted") { vm.state.value.screen == Screen.TRASH }
+            assertTrue(vm.state.value.recorderUnread)
+            go.countDown()
+            settle(vm)
+        }
     }
 
     /** One already playing is left playing: Play is not a pause. Reaching
