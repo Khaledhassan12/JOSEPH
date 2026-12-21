@@ -60,6 +60,7 @@ import com.khaledhassan.joseph.applock.LocalAppLocked
 import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.capture.AccessibilityKeepAlive
+import com.khaledhassan.joseph.capture.PermissionGuide
 import com.khaledhassan.joseph.language.Language
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.playback.PlayThrough
@@ -738,7 +739,16 @@ Box(Modifier.bringIntoViewRequester(mono)) {
                     },
                     icon = SettingsIcons.StayOn,
                     checked = state.accessibilityOn,
-                    onCheckedChange = { AccessibilityKeepAlive.open(context) },
+                    // On: Android's own screen, to turn it off there. Off: the
+                    // guide's card, which takes him to that screen and closes
+                    // itself when Android lists the service (PermissionGuide).
+                    onCheckedChange = {
+                        if (state.accessibilityOn) {
+                            AccessibilityKeepAlive.open(context)
+                        } else {
+                            PermissionGuide.start(context)
+                        }
+                    },
                 )
             }
         }
