@@ -1748,6 +1748,23 @@ plainly under it, and nothing in the app nags for it.
 It changes nothing about adbd: it keeps the process that watches for adbd and
 starts the recorder when it can, and it makes no new way to reach adbd.
 
+**The guide to that screen is a card, and it closes itself.** Turning the
+service on is the user's, in Android's own settings, and a switch that only
+opens a list leaves him to work out which app to pick and that Android's
+warning is Joseph's own. So the row opens Android's list and Joseph draws one
+card over it (`PermissionGuide`, `PermissionGuideWindow`,
+`PermissionGuideCard`): Joseph's icon at the size it appears in that list, a
+switch showing the real state, an arrow toward the list, muted while off and
+the app's green once on. No button: it advances on Android's answer about the
+service, on Joseph's own window coming back to the front
+(`MainActivity.onResume`), and on a call starting, which takes the card away
+for the call and gives it back once after. It cannot sit over Android's grant
+dialog - Android hides an app's overlays there on purpose, the same behaviour
+`PairingNotification` measured over Settings - so it is up over the list, gone
+while the dialog asks, and back with the service on. It reads no screen, writes
+nothing to Android, and its close leaves the setting as it was
+(`PermissionGuideGuardTest`, `GuideFlowTest`).
+
 **Wi-Fi's run is a run of its own.** A one-time run that finds no Wi-Fi tries
 again with backoff - 30 s, then 60, 120 and on - and Wi-Fi's run used to be the
 same work as the rest, kept rather than started while one waited. On the Honor
