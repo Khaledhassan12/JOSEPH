@@ -79,9 +79,19 @@ internal object CallLogRows {
         selection: String?,
         args: Array<String>?,
         order: String?,
-    ): List<Row> {
+    ): List<Row> = readOrNull(context, columns, selection, args, order).orEmpty()
+
+    /** [read], and null with no cursor, the provider not answering - for
+     *  KnownCallers, which must not take that for a number never called. */
+    fun readOrNull(
+        context: Context,
+        columns: Array<String>,
+        selection: String?,
+        args: Array<String>?,
+        order: String?,
+    ): List<Row>? {
         val out = mutableListOf<Row>()
-        context.contentResolver.query(CallLog.Calls.CONTENT_URI, columns, selection, args, order)?.use { cursor ->
+        return context.contentResolver.query(CallLog.Calls.CONTENT_URI, columns, selection, args, order)?.use { cursor ->
             // A column asked for and not there is the provider's failure.
             fun column(name: String) = if (name in columns) cursor.getColumnIndexOrThrow(name) else -1
             val date = column(CallLog.Calls.DATE)
@@ -106,8 +116,8 @@ internal object CallLogRows {
                     logged = if (logged < 0) 0L else cursor.getLong(logged),
                 )
             }
+            out
         }
-        return out
     }
 
     private fun Cursor.text(column: Int): String? = if (column < 0) null else getString(column)

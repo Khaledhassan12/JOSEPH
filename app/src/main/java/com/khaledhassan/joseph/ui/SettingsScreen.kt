@@ -346,7 +346,7 @@ fun SettingsScreen(
             row {
                 SettingsRow(
                     title = stringResource(R.string.settings_answering_machine),
-                    summary = answerSummary(answer),
+                    summary = answerSummary(answer, strangersAtOnce(answer, state)),
                     mark = headerMark(Marked.ANSWERING, headerFacts, status),
                     onClick = { vm.showScreen(Screen.ANSWERING_MACHINE) },
                 )

@@ -17,6 +17,7 @@ import com.khaledhassan.joseph.ui.Screen
 import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.ui.theme.Look
 import com.khaledhassan.joseph.ui.theme.LookChoice
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -410,6 +411,16 @@ class SettingsScreenshots : ScreenTest() {
     @Test fun diagnosticsInMultitrack() {
         settings(Fixtures.ready().copy(screen = Screen.DIAGNOSTICS, daemonRunning = false), look = LookChoice(Look.MULTITRACK))
         snap("diagnostics-multitrack")
+    }
+
+    /** The answering machine's row at its longest - strangers at once, and
+     *  not tested yet - within three lines, as every row's words. */
+    @Test fun theAnsweringMachinesLongestWordsFit() {
+        val shown = Fixtures.ready().copy(screen = Screen.SETTINGS)
+        show { AppScaffold(shown, viewModel(shown, AnswerUi(enabled = true, greetingSeconds = 6.0, strangersAtOnce = true))) }
+        val words = "After 20 seconds, callers you don't know at once - not tested on this phone yet"
+        compose.onNodeWithText(words).performScrollTo()
+        assertTrue(summaryLines().toString(), summaryLines().single { it.first == words }.second <= 3)
     }
 
     @Test fun fileNamesDialog() {

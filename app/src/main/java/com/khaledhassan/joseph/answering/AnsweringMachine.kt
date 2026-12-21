@@ -28,6 +28,7 @@ object AnsweringMachine {
     private const val KEY_ON = "answer_on"
     private const val KEY_DELAY = "answer_delay_s"
     private const val KEY_DND_SHORT = "answer_dnd_short"
+    private const val KEY_STRANGERS_AT_ONCE = "answer_strangers_at_once"
     private const val KEY_LONGEST = "answer_longest_s"
     private const val KEY_SIM = "answer_sim"
     private const val KEY_ROUTE = "answer_route"
@@ -75,6 +76,17 @@ object AnsweringMachine {
 
     fun setDndShort(context: Context, short: Boolean) {
         Prefs.of(context).edit { putBoolean(KEY_DND_SHORT, short) }
+    }
+
+    /** A caller in neither the contacts nor the calls the user has made
+     *  (KnownCallers) is answered as soon as the phone rings, or after the
+     *  same delay as everyone (false, the default). Not one of [DELAYS]:
+     *  those are for everyone, and a phone that answers everyone at once
+     *  never rings. Discussion #104. */
+    fun strangersAtOnce(context: Context): Boolean = Prefs.of(context).getBoolean(KEY_STRANGERS_AT_ONCE, false)
+
+    fun setStrangersAtOnce(context: Context, atOnce: Boolean) {
+        Prefs.of(context).edit { putBoolean(KEY_STRANGERS_AT_ONCE, atOnce) }
     }
 
     fun longest(context: Context): Int =
@@ -202,6 +214,11 @@ object AnsweringMachine {
         val emergencyCallback: Boolean = false,
         /** The user called an emergency number within a day (EmergencyPause). */
         val emergencyPaused: Boolean = false,
+        val strangersAtOnce: Boolean = false,
+        /** The user knows this caller (KnownCallers): true, false for a
+         *  stranger, or null when it cannot be told - and when nobody
+         *  asked, with [strangersAtOnce] off. */
+        val known: Boolean? = null,
     )
 
     /** The go-ahead to send, or why there is none. */
@@ -227,6 +244,10 @@ object AnsweringMachine {
         !r.simAllowed -> Decision.No(Strings.get(R.string.answeringmachine_not_a_sim_it_answers))
         r.rulesKeep == null -> Decision.No(Strings.get(R.string.answeringmachine_the_caller_could_not_be))
         !r.rulesKeep -> Decision.No(Strings.get(R.string.answeringmachine_whose_calls_to_keep_leaves))
+        // Only one known to be a stranger: a caller who cannot be told from a
+        // contact rings as long as a contact does. Before Do Not Disturb,
+        // whose delay is the longer of the two.
+        r.strangersAtOnce && r.known == false -> Decision.Answer(0)
         r.dndSilences && r.dndShort -> Decision.Answer(minOf(DND_DELAY, r.delay))
         else -> Decision.Answer(r.delay)
     }

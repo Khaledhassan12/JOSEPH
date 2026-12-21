@@ -25,10 +25,8 @@ import com.khaledhassan.joseph.calls.AskButton
 import com.khaledhassan.joseph.calls.CallButton
 import com.khaledhassan.joseph.calls.CallButtonWindow
 import com.khaledhassan.joseph.calls.CallLedger
-import com.khaledhassan.joseph.calls.CallTracking
 import com.khaledhassan.joseph.calls.RecordPrompt
 import com.khaledhassan.joseph.calls.deleteChannelWhenSafe
-import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.BackgroundKill
 import com.khaledhassan.joseph.recorder.CableWatch
 import com.khaledhassan.joseph.recorder.DaemonLauncher
@@ -39,12 +37,14 @@ import com.khaledhassan.joseph.recorder.ReviveLog
 import com.khaledhassan.joseph.recordings.AfterSave
 import com.khaledhassan.joseph.recordings.CallParts
 import com.khaledhassan.joseph.recordings.DaemonFile
-import com.khaledhassan.joseph.recordings.FreeSpace
 import com.khaledhassan.joseph.recordings.LostMessages
 import com.khaledhassan.joseph.recordings.RecordingLibrary
 import com.khaledhassan.joseph.recordings.RecordingSaver
 import com.khaledhassan.joseph.recordings.SavePlan
 import com.khaledhassan.joseph.recordings.reactToCall
+import com.khaledhassan.joseph.calls.CallTracking
+import com.khaledhassan.joseph.language.Strings
+import com.khaledhassan.joseph.recordings.FreeSpace
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -1402,11 +1402,7 @@ class CallMonitorService : Service() {
                 val start = file.start
                 if (file.messenger == null && start != null) {
                     val now = System.currentTimeMillis()
-                    val tracked = if (CallTracking.enabled(this@CallMonitorService)) {
-                        CallTracking.callsIn(CallTracking.calls(this@CallMonitorService), start, file.incoming, joined = file.joined)
-                    } else {
-                        emptyList()
-                    }
+                    val tracked = RecordingSaver.callsHeld(this@CallMonitorService, recfile, start, file)
                     val notes = when {
                         tracked.isNotEmpty() -> SavePlan.switchedOffNotes(tracked, start, file.joined, until = now)
                         file.joined -> emptyList()

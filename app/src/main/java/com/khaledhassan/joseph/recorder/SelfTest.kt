@@ -6,7 +6,9 @@ import com.khaledhassan.joseph.answering.AnsweringMachine
 import com.khaledhassan.joseph.answering.EmergencyPause
 import com.khaledhassan.joseph.audio.AudioStream
 import com.khaledhassan.joseph.calls.CallLogLookup
+import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.CallTracking
+import com.khaledhassan.joseph.calls.KnownCallers
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.calls.VoipCallNotes
 import com.khaledhassan.joseph.capture.CaptureDaemon
@@ -476,7 +478,13 @@ object SelfTest {
             ok = CaptureDaemon.watch(context)?.let { it.answer == true && it.greeting == true } == true
             if (!ok) return "the answering machine is on, but the recorder does not have it. $RESTART"
         }
-        lines += "answering: on, after ${AnsweringMachine.delay(context)} s, greeting in the recorder" +
+        lines += "answering: on, after ${AnsweringMachine.delay(context)} s, " +
+            when {
+                // Left out of what is recorded, they are not answered at all.
+                !AnsweringMachine.strangersAtOnce(context) || !CallRules.otherNumbers(context) -> ""
+                KnownCallers.canTell(context) -> "strangers at once, "
+                else -> "strangers the same (no call log or contacts to tell them by), "
+            } + "greeting in the recorder" +
             (EmergencyPause.pausedUntil(context)?.let { ", paused after an emergency call until ${at(it)}" } ?: "")
         return null
     }

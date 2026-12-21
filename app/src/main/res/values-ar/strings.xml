@@ -155,6 +155,9 @@
     <string name="answeringmachine_after_2_rings">بعد رنتين</string>
     <string name="answeringmachine_after_2_rings_about_seconds">بعد رنتين (حوالي %1$s ثانية)</string>
     <string name="answeringmachine_after_seconds">بعد %1$s ثانية%2$s</string>
+    <string name="answeringmachine_callers_you_dont_know_at_once">، والمتصلين اللي مش من عندك على طول</string>
+    <string name="answeringmachine_answers_callers_you_dont_know_at_once">بيرد على المتصلين اللي مش من عندك على طول، والباقي بعد %1$s ثانية</string>
+    <string name="answeringmachine_callers_you_dont_know_are_answered_at_once">المتصلين اللي مش من عندك بيترد عليهم على طول برضه.</string>
     <string name="answeringmachine_all_of_it_from_the_start">كلها من البداية، ومن غير أي صوت من حوالين التليفون.</string>
     <string name="answeringmachine_an_emergency_service_may_be">ممكن جهة طوارئ ترجّع الاتصال</string>
     <string name="answeringmachine_and_make_it_wait_the">، وخليه يستنى أطول مدة مسموحة، 30 ثانية: البريد الصوتي عند شركة الاتصالات هيفضل ياخد المكالمات اللي Joseph مابياخدهاش. ده إعداد شركة الاتصالات، فهيفضل حتى لو شلت Joseph.</string>
