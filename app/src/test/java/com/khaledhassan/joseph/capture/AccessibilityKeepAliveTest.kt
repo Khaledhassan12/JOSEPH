@@ -81,21 +81,13 @@ class AccessibilityKeepAliveTest {
      *  one listed for anyone else is not, and neither is Joseph's own under
      *  another package. */
     @Test fun onMeansAndroidListsJosephsOwn() {
-        fun listed(packageName: String, name: String): AccessibilityServiceInfo {
-            val info = AccessibilityServiceInfo()
-            val resolve = ResolveInfo().apply {
+        fun listed(packageName: String, name: String) = AccessibilityServiceInfo().apply {
+            resolveInfo = ResolveInfo().apply {
                 serviceInfo = ServiceInfo().apply {
                     this.packageName = packageName
                     this.name = name
                 }
             }
-            // compileSdk 37 gives resolveInfo a getter and no setter, and only
-            // the system builds these: the field is there, and this is the
-            // list Android would hand the app.
-            AccessibilityServiceInfo::class.java.getDeclaredField("resolveInfo")
-                .apply { isAccessible = true }
-                .set(info, resolve)
-            return info
         }
 
         val ours = AccessibilityKeepAlive::class.java.name
