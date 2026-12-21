@@ -72,7 +72,7 @@ object RecordingSaver {
 
         /** Every file it holds, the one being written among them; null when
          *  it could not be asked. */
-        suspend fun pending(context: Context): List<String>? = listing(context)?.names
+        suspend fun pending(context: Context): List<String>? = listing(context)?.held
 
     }
 
