@@ -6,9 +6,6 @@
     <string name="aftercall_missed_calls_description">مكالمة رد عليها الرد الآلي والمتصل قفل أثناء الترحيب</string>
     <string name="app_name">Joseph</string>
     <string name="accessibility_keep_alive_description">بيخلّي Joseph شغّال بين المكالمات، علشان المسجّل يرجع من غير ما تفتح التطبيق. مابيقراش حاجة: مش بيطلب أحداث من الشاشة ومش بيقدر يقرا محتوى النوافذ.</string>
-    <string name="permissionguide_close">إغلاق</string>
-    <string name="permissionguide_step">في اللستة، دوس على Joseph، وبعدين دوس «السماح».</string>
-    <string name="permissionguide_on">مفعّل. Joseph بيفضل شغّال بين المكالمات.</string>
     <string name="missedcallnotice_call_back">اتصل تاني</string>
     <string name="missedcallnotice_text">قفل أثناء الترحيب. مفيش رسالة.</string>
     <string name="missedcallnotice_title">مكالمة فائتة</string>

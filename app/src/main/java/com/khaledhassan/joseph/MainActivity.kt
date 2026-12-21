@@ -12,7 +12,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.khaledhassan.joseph.applock.LockGate
 import com.khaledhassan.joseph.capture.DebugNotificationCleaner
-import com.khaledhassan.joseph.capture.PermissionGuide
 import com.khaledhassan.joseph.language.Language
 import com.khaledhassan.joseph.recorder.BackgroundKill
 import com.khaledhassan.joseph.recorder.RecorderLifecycle
@@ -69,17 +68,6 @@ class MainActivity : ComponentActivity() {
                 LockGate { MainScreen() }
             }
         }
-    }
-
-    /**
-     * Back in Joseph: the one moment the permission guide can tell the user
-     * came back from Android's screen (PermissionGuide.cameBack). A no-op
-     * unless an ask is open, so an ordinary resume costs nothing, and nothing
-     * here keeps state - the guide does.
-     */
-    override fun onResume() {
-        super.onResume()
-        PermissionGuide.cameBack(this)
     }
 
     /** The app was already open when a notification's button was tapped -
