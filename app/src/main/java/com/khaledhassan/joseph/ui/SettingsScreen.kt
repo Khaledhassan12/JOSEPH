@@ -59,6 +59,7 @@ import com.khaledhassan.joseph.applock.AppLockSheet
 import com.khaledhassan.joseph.applock.LocalAppLocked
 import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.VoipApps
+import com.khaledhassan.joseph.capture.AccessibilityKeepAlive
 import com.khaledhassan.joseph.language.Language
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.playback.PlayThrough
@@ -707,6 +708,37 @@ Box(Modifier.bringIntoViewRequester(mono)) {
                     // Live while the app checks: it only asks, and the
                     // yes waits its turn (START_FRESH, QUEUED).
                     onClick = vm::askReset,
+                )
+            }
+        }
+
+        // The one thing an ordinary app can ask Android for that keeps its
+        // process alive (AccessibilityKeepAlive), off until the user turns it
+        // on in Android's own settings. It sits with the other reliability
+        // offers and after them, because it is the strongest and the one that
+        // asks the user to trust Joseph with an accessibility service - so it
+        // is offered last, with what it can see said plainly under it, and
+        // nothing here pushes it.
+        SettingsGroup(
+            title = stringResource(R.string.settings_background_priority),
+            note = stringResource(R.string.settings_accessibility_note),
+        ) {
+            row {
+                // The switch is Android's, not Joseph's: it shows what Android
+                // says (state.accessibilityOn, read from AccessibilityManager)
+                // and a tap opens the screen where only the user can change
+                // it. Joseph never writes enabled_accessibility_services,
+                // though it holds the permission that would let it.
+                SwitchRow(
+                    title = stringResource(R.string.settings_stay_running),
+                    summary = if (state.accessibilityOn) {
+                        stringResource(R.string.settings_stay_running_on)
+                    } else {
+                        stringResource(R.string.settings_stay_running_off)
+                    },
+                    icon = SettingsIcons.StayOn,
+                    checked = state.accessibilityOn,
+                    onCheckedChange = { AccessibilityKeepAlive.open(context) },
                 )
             }
         }
