@@ -1,0 +1,1 @@
+Joseph comes back by itself when Wi-Fi returns, and when the phone switches USB debugging off, without opening the app. A new option, Stay running between calls, is off by default and keeps Joseph running on phones that stop apps in the background; a card shows the step when you turn it on.
