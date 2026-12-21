@@ -1706,6 +1706,21 @@ run asking for no network times out (Start without Wi-Fi's trade, above). The
 screen has done this for itself since it had a header to keep in step
 (`MainScreen`'s own callback); the service is that, without the screen.
 
+**And the USB-debugging watch, for the deaths that are not Wi-Fi's.** The
+recorder dies with adbd, and adbd stops when USB debugging goes off - which
+the phone's own Settings app does by itself when Developer options is shown
+(measured on the Honor, four of four), and a cable's Default USB
+configuration can do. `UsbDebuggingWatch` is a content-URI job, so it is held
+the same way, and its own notes have the measurement: with the user still in
+Settings the watch waits until Joseph is opened. The same setting is watched
+here with a `ContentObserver` (`ReadyService.holdUsbDebugging`), which is what
+the recorder's own daemon cannot do - `ContentService` refuses a registration
+from a process `ActivityManager` never started (`Shield.java` has the log).
+The revive is the job's: USB debugging back on, then the recorder if it went.
+The job stays armed for a phone that ends this process. Both watches run
+under the recorder's lock, so a change that arrives while a revive is under
+way waits for it and then finds the recorder up.
+
 **Wi-Fi's run is a run of its own.** A one-time run that finds no Wi-Fi tries
 again with backoff - 30 s, then 60, 120 and on - and Wi-Fi's run used to be the
 same work as the rest, kept rather than started while one waited. On the Honor

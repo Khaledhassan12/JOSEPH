@@ -3,7 +3,10 @@ package com.khaledhassan.joseph.capture
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
+import android.os.Looper
+import android.provider.Settings
 import com.khaledhassan.joseph.recorder.RecorderSwitch
+import com.khaledhassan.joseph.system.GlobalSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -108,13 +111,45 @@ class ReadyServiceTest {
         assertEquals("a loss arms the system-held watch", 1, TestPhone.wifiWatches(context).size)
     }
 
-    /** Held for as long as the service runs, and let go when it ends. */
-    @Test fun theServiceHoldsAWifiWatchWhileItRuns() {
+    /** Both watches held for as long as the service runs, and let go when it
+     *  ends: the Wi-Fi one for a return, the USB-debugging one for the switch
+     *  the phone's own Settings app turns off. */
+    @Test fun theServiceHoldsItsWatchesWhileItRuns() {
         TestPhone.setUp(context)
         val controller = Robolectric.buildService(ReadyService::class.java).create()
-        assertNotNull("the service watches Wi-Fi while it runs", controller.get().wifiWatch)
+        val service = controller.get()
+        assertNotNull("the service watches Wi-Fi while it runs", service.wifiWatch)
+        assertNotNull("and USB debugging", service.usbWatch)
         controller.destroy()
-        assertNull("and lets it go when it ends", controller.get().wifiWatch)
+        assertNull("and lets the Wi-Fi watch go when it ends", service.wifiWatch)
+        assertNull("and the USB-debugging watch", service.usbWatch)
+    }
+
+    /**
+     * THE OTHER DEATH THE PHONE CAUSES, ANSWERED WHERE IT CANNOT BE HELD BACK.
+     *
+     * The phone's own Settings app writes USB debugging off by itself when
+     * Developer options is shown (measured on the Honor, four of four), which
+     * stops adbd and the recorder with it; a cable's Default USB configuration
+     * can too. The job that watches that setting is held on such a phone - its
+     * own notes say the watch waits until Joseph is opened - so the setting is
+     * watched here as well, in the process this service keeps running. A write
+     * of it has to reach the service's observer.
+     */
+    @Test fun aUsbDebuggingChangeReachesTheService() {
+        TestPhone.setUp(context)
+        var changes = 0
+        val observer = ReadyService.holdUsbDebugging(context) { changes++ }
+        assertNotNull("the service watches USB debugging", observer)
+        // The three switches on first: a write of the value already there
+        // reaches no observer, and this holds the change after it.
+        TestPhone.switchesOn(context)
+        shadowOf(Looper.getMainLooper()).idle()
+        changes = 0
+        Settings.Global.putInt(context.contentResolver, GlobalSettings.ADB_ENABLED, 0)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("a write of USB debugging is answered here", 1, changes)
+        context.contentResolver.unregisterContentObserver(observer!!)
     }
 
     @Test fun startsNothingBeforeSetup() {

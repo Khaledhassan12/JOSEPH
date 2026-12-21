@@ -8,12 +8,17 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.database.ContentObserver
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.net.Uri
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
+import android.provider.Settings
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
@@ -29,6 +34,7 @@ import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recorder.ReviveLog
 import com.khaledhassan.joseph.recorder.Trigger
 import com.khaledhassan.joseph.setup.Setup
+import com.khaledhassan.joseph.system.GlobalSettings
 import com.khaledhassan.joseph.ui.OUTLIVING
 import kotlinx.coroutines.launch
 
@@ -44,18 +50,20 @@ import kotlinx.coroutines.launch
  * keep-alive jobs still revive it (RecorderKeepAlive). This service keeps the
  * app warm and the notification up; it holds no wake lock and runs no loop.
  *
- * IT HOLDS THE WI-FI WATCH, since 2026-12-21, and that is the one piece of
- * work it does. Every other way the recorder comes back on its own is a
+ * IT HOLDS THE TWO WATCHES THE PHONE WOULD OTHERWISE HOLD BACK, since
+ * 2026-12-21. Every other way the recorder comes back on its own is a
  * WorkManager job - the heartbeat, a kick, the Wi-Fi run, the USB watch - and
  * a job is exactly what a maker's power manager holds back while the phone is
  * in use: measured on the Honor, where every background app's jobs wait
  * (HN_USER_EXPERIENCE, docs/ARCHITECTURE.md, Stopped in the background) and
  * the recorder came back only when Joseph was opened. A foreground service is
  * not a job, and its process is not the background the standby buckets take
- * the network from, so this service is where Wi-Fi coming back can be acted on
- * at once (wifiGone, wifiBack). The screen already does this for itself while
- * it is up (MainScreen's own callback), which is why opening Joseph for a
- * second was the way back on those phones.
+ * the network from, so this service is where the two events that bring the
+ * recorder back can be acted on at once: Wi-Fi returning (wifiGone, wifiBack)
+ * and USB debugging changing (holdUsbDebugging, usbDebuggingChanged). The
+ * screen already does the Wi-Fi half for itself while it is up (MainScreen's
+ * own callback), which is why opening Joseph for a second was the way back on
+ * those phones.
  *
  * WHAT IT DOES NOT PROMISE. It does not beat a maker's app killer that
  * force-stops Joseph, the user's Battery setting Restricted, or the user
@@ -97,6 +105,13 @@ class ReadyService : Service() {
     internal var wifiWatch: ConnectivityManager.NetworkCallback? = null
         private set
 
+    /** The USB-debugging watch this service holds while it runs
+     *  ([holdUsbDebugging]); null before the service exists or after it is
+     *  destroyed. Read by a test. */
+    @VisibleForTesting
+    internal var usbWatch: ContentObserver? = null
+        private set
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -104,11 +119,14 @@ class ReadyService : Service() {
         ensureChannel(this)
         showNotification()
         wifiWatch = holdWifi(this)
+        usbWatch = holdUsbDebugging(this)
     }
 
     override fun onDestroy() {
         releaseWifi(this, wifiWatch)
+        releaseUsb(this, usbWatch)
         wifiWatch = null
+        usbWatch = null
         super.onDestroy()
     }
 
@@ -248,16 +266,89 @@ class ReadyService : Service() {
          *  done here rather than queued for a job the phone may hold. [revive]
          *  is for the tests; the phone's own launches it on OUTLIVING, as the
          *  service's work outlives the callback. */
-        internal fun wifiBack(context: Context, revive: (Context) -> Unit = ::reviveNow) = revive(context)
+        internal fun wifiBack(context: Context, revive: (Context) -> Unit = { reviveNow(it, Trigger.WIFI_BACK) }) =
+            revive(context)
 
-        private fun reviveNow(context: Context) {
+        /**
+         * THE USB-DEBUGGING WATCH, HELD HERE FOR WI-FI'S REASON.
+         *
+         * The recorder dies with adbd, and adbd stops when USB debugging goes
+         * off: the phone's own Settings app writes adb_enabled=0 by itself
+         * when Developer options is shown (measured on the Honor, four times of
+         * four, UsbDebuggingWatch's class comment), and a cable's Default USB
+         * configuration can take it too. The switch back on is what starts
+         * adbd, and adbd's children with it.
+         *
+         * The job that watches for it is UsbDebuggingWatch: a content-URI
+         * trigger, so a job, and the same job the phone holds. Its own comment
+         * has the measurement: with the user still in Settings, the watch waits
+         * until Joseph is opened; with the phone locked right after, it ran 30 s
+         * late. A process that is not frozen can watch the same setting with a
+         * ContentObserver, which is exactly what the recorder's own daemon
+         * cannot do: ContentService validates a registration through
+         * ActivityManager, which never started the daemon, and refuses it
+         * (Shield.java has the log). Joseph's own process is a real app, and
+         * this service keeps it running between calls, so the observer lives
+         * here.
+         *
+         * The revive is the job's: it puts USB debugging back before anything
+         * else (DebugSwitchesOff.switchBackOn, then Revive.armShield) and starts
+         * the recorder if it went. Our own writes of the setting fire the
+         * observer too, and the second revive reads the setting again and
+         * writes nothing, so it ends there. The job stays armed as it is: a
+         * phone that ends this process has nothing else.
+         */
+        private fun holdUsbDebugging(context: Context): ContentObserver? =
+            holdUsbDebugging(context) { usbDebuggingChanged(it) }
+
+        /** [holdUsbDebugging] with its answer open to a test, which writes the
+         *  setting and holds the observer to it. */
+        internal fun holdUsbDebugging(context: Context, onChange: (Context) -> Unit): ContentObserver? = runCatching {
+            val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean, uri: Uri?) {
+                    if (uri != null && uri.lastPathSegment != GlobalSettings.ADB_ENABLED) return
+                    onChange(context)
+                }
+            }
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor(GlobalSettings.ADB_ENABLED),
+                false,
+                observer,
+            )
+            Log.i(TAG, "ready service: watching USB debugging; the recorder is revived here when it changes")
+            observer
+        }.onFailure {
+            Log.w(TAG, "ready service: could not watch USB debugging", it)
+        }.getOrNull()
+
+        private fun releaseUsb(context: Context, observer: ContentObserver?) {
+            if (observer == null) return
+            runCatching { context.contentResolver.unregisterContentObserver(observer) }
+        }
+
+        /** USB debugging changed, with this service running: answered here for
+         *  the reason in [holdUsbDebugging]. */
+        internal fun usbDebuggingChanged(
+            context: Context,
+            revive: (Context) -> Unit = { reviveNow(it, Trigger.USB_CHANGED) },
+        ) = revive(context)
+
+        /**
+         * The revive both watches run, on OUTLIVING: the service's work
+         * outlives the callback that asked for it. The recorder's lock is what
+         * keeps two watchers from starting two recorders - this one, the job's
+         * and the screen's queue behind each other, and the second finds the
+         * recorder up and ends (RecorderLifecycle).
+         */
+        private fun reviveNow(context: Context, trigger: Trigger) {
             val app = context.applicationContext
             OUTLIVING.launch {
-                // Set up, and not standing down: the same gate the Wi-Fi run's
-                // own revive passes (Trigger.WIFI_BACK).
-                if (!RecorderLifecycle.goes(app, Trigger.WIFI_BACK)) return@launch
-                Log.i(TAG, "ready service: Wi-Fi is back, reviving the recorder here")
-                ReviveLog.note(app, "ready: Wi-Fi back, reviving here")
+                // The gate the same trigger's job passes: set up, and not
+                // standing down (Triggers.admit).
+                if (!RecorderLifecycle.goes(app, trigger)) return@launch
+                val why = if (trigger == Trigger.USB_CHANGED) "USB debugging changed" else "Wi-Fi is back"
+                Log.i(TAG, "ready service: $why, reviving the recorder here")
+                ReviveLog.note(app, "ready: $why, reviving here")
                 CaptureDaemon.revive(app)
             }
         }
