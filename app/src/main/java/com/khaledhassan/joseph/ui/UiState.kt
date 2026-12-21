@@ -251,10 +251,6 @@ data class UiState(
     /** Android forgets no debugging pairing: its timeout is off, by Keep
      *  JemRec paired or by hand (KeepPaired.kept). */
     val pairingKept: Boolean = false,
-    /** Android has Joseph's keep-alive accessibility service on, read from
-     *  Android and never from a preference of Joseph's
-     *  (AccessibilityKeepAlive.isOn): the switch shows what Android says. */
-    val accessibilityOn: Boolean = false,
     /** How many days Android keeps a pairing while the timeout is on: 7
      *  unless someone set it (KeepPaired.days). */
     val pairingDays: Int = 7,

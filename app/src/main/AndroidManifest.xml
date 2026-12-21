@@ -526,34 +526,6 @@
         </service>
 
         <!--
-          Joseph's keep-alive accessibility service (AccessibilityKeepAlive),
-          off until the user turns it on in Android's own accessibility
-          settings. It exists to keep Joseph's process alive between calls,
-          which is what keeps the standing notice's Wi-Fi and USB-debugging
-          watches running on a phone whose power manager holds background
-          jobs. It asks Android for no accessibility events and no window
-          content (res/xml/accessibility_keep_alive.xml), reads nothing, and
-          does nothing in its handler.
-
-          Exported because the system binds it, and only the system may: the
-          BIND_ACCESSIBILITY_SERVICE permission is signature-level, so no
-          other app can reach it.
-        -->
-        <service
-            android:name=".capture.AccessibilityKeepAlive"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_keep_alive" />
-        </service>
-
-        <!--
           Exported so the shell-side daemon can wake it with
           `am start-foreground-service` when a call begins. That is the route
           that lets the app be dormant between calls instead of holding a

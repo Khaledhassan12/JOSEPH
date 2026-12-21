@@ -223,10 +223,6 @@ private val SETTINGS: List<Read> = listOf(
     },
     // Android's pairing timeout, for Keep JemRec paired: a settings query.
     read(KeepPaired::timeoutMs) { copy(pairingKept = it == 0L, pairingDays = KeepPaired.days(it)) },
-    // Android's own answer to whether Joseph's keep-alive accessibility
-    // service is on: never a preference of Joseph's, so the switch cannot say
-    // on while Android says off (AccessibilityKeepAlive).
-    read({ com.khaledhassan.joseph.capture.AccessibilityKeepAlive.isOn(it) }) { copy(accessibilityOn = it) },
     read(StartWithoutWifi::readyForUser) { copy(portSet = it) },
     read({ StartWithoutWifi.isOurs(it) }) { copy(portOurs = it) },
     read(StartWithoutWifi::portNumber) { copy(portNumber = it) },

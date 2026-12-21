@@ -1721,33 +1721,6 @@ The job stays armed for a phone that ends this process. Both watches run
 under the recorder's lock, so a change that arrives while a revive is under
 way waits for it and then finds the recorder up.
 
-**A keep-alive the user can turn on (2026-12-21).** The watches above live in
-Joseph's process, so keeping that process alive is what keeps them working on
-a phone whose power manager holds background jobs. Android's accessibility
-service is the strongest thing an ordinary app can ask for: the system binds
-it, keeps the process at foreground-service importance while it is bound, and
-binds it again if it ends the process. So Joseph declares one
-(`AccessibilityKeepAlive`, `res/xml/accessibility_keep_alive.xml`), off until
-the user turns it on in Android's own accessibility settings.
-
-What it asks for is nothing, and the declaration is the promise: no
-accessibility event types at all (the attribute is absent, so
-`AccessibilityServiceInfo.eventTypes` is 0), `canRetrieveWindowContent` false,
-`packageNames` limited to Joseph's own package, and `isAccessibilityTool`
-false, which keeps Android's warning about non-tool services in front of the
-user. Its handler and its interrupt are empty. Joseph holds
-WRITE_SECURE_SETTINGS and could write `enabled_accessibility_services`
-itself; it never does, in any code path, and
-`AccessibilityKeepAliveTest.theTapOnlyOpensAndroidsScreen` holds it to that.
-The switch in Settings shows what Android answers
-(`AccessibilityManager.getEnabledAccessibilityServiceList`), never a
-preference of Joseph's, and a tap only opens Android's screen. It sits last of
-the reliability offers, with what an accessibility service can see said
-plainly under it, and nothing in the app nags for it.
-
-It changes nothing about adbd: it keeps the process that watches for adbd and
-starts the recorder when it can, and it makes no new way to reach adbd.
-
 **Wi-Fi's run is a run of its own.** A one-time run that finds no Wi-Fi tries
 again with backoff - 30 s, then 60, 120 and on - and Wi-Fi's run used to be the
 same work as the rest, kept rather than started while one waited. On the Honor

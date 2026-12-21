@@ -5,7 +5,6 @@
     <string name="aftercall_missed_calls">Missed calls</string>
     <string name="aftercall_missed_calls_description">A call the answering machine took, where the caller hung up during the greeting</string>
     <string name="app_name">Joseph</string>
-    <string name="accessibility_keep_alive_description">Keeps Joseph running between calls, so the recorder can be restarted without opening the app. It reads nothing: no screen events are asked for and window content cannot be read.</string>
     <!-- The notification channel of a recording playing in the background. -->
     <string name="missedcallnotice_call_back">Call back</string>
     <string name="missedcallnotice_text">Hung up during the greeting. No message.</string>
@@ -666,7 +665,6 @@
     <string name="settings_a_notification_with_play_share_and">A notification with Play, Share and Delete</string>
     <string name="settings_about">About</string>
     <string name="settings_about_mb_an_hour">%1$s, about %2$s MB an hour</string>
-    <string name="settings_accessibility_note">An accessibility service is the strongest way Android lets an app stay running. It can read what is on the screen; Joseph\'s does not. It asks for no screen events, is limited to Joseph\'s own windows, and cannot read window content. It is off unless you turn it on in Android\'s settings, and Joseph never turns it on for you. Most phones already keep an app running well in the background; this matters most on older phones, and on phones whose maker stops background apps to save power. Everything works without it.</string>
     <string name="settings_adb_session_open_only_needed">ADB session open. Only needed to start the recorder.</string>
     <string name="settings_add_a_contact">Add a contact</string>
     <string name="settings_add_the_contacts_whose_calls">Add the contacts whose calls to leave out.</string>
@@ -687,7 +685,6 @@
     <string name="settings_asks_with_a_notification_when_a">Asks with a notification when a call starts. The opening seconds are not saved.</string>
     <string name="settings_auto_delete_old_recordings">Auto-delete old recordings</string>
     <string name="settings_auto_delete_short_calls">Auto-delete short calls</string>
-    <string name="settings_background_priority">Background priority</string>
     <string name="settings_both_sides_are_recorded_the">Both sides are recorded, the way phone calls are. Each app is off until you turn it on. An app can refuse to let its calls be recorded, and Android honours that. Their recordings are in Recordings, marked with the app\'s icon; Whose calls to keep does not apply to them - the switch for each app is the rule.</string>
     <string name="settings_both_sides_in_both_ears">Both sides in both ears</string>
     <string name="settings_caller_names">Caller names</string>
@@ -810,9 +807,6 @@
     <string name="settings_start_recorder">Start recorder</string>
     <string name="settings_start_without_wi_fi">Start without Wi-Fi</string>
     <string name="settings_starts_each_recording_at_the_answer">Starts each recording at the answer, and skips calls nobody answered</string>
-    <string name="settings_stay_running">Stay running between calls</string>
-    <string name="settings_stay_running_off">Off. Android can end Joseph between calls, and the recorder comes back only when Joseph is opened. Tap to turn this on in Android\'s settings.</string>
-    <string name="settings_stay_running_on">On. Android keeps Joseph running and starts it again if it ends it, so the recorder comes back without you opening Joseph.</string>
     <string name="settings_stays_on_the_call_screen_until">Stays on the call screen until you answer it or the call ends</string>
     <string name="settings_survive_a_restart">Survive a restart</string>
     <string name="settings_the_answering_machine_needs_exact_call">The answering machine needs exact call tracking to answer calls, so it goes off with it. Turning tracking back on leaves the machine off: switch it on again in Answering machine.</string>

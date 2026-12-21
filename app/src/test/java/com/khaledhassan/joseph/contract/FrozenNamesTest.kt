@@ -140,7 +140,6 @@ class FrozenNamesTest {
             ".MainActivity",
             ".RecordPromptActivity",
             ".TurnOffQuestionActivity",
-            ".capture.AccessibilityKeepAlive",
             ".capture.AfterCallReceiver",
             ".capture.BootReceiver",
             ".capture.CallMonitorService",
