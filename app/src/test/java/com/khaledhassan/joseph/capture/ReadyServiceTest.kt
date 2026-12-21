@@ -82,7 +82,7 @@ class ReadyServiceTest {
     @Test fun theWiFiTheServiceStartsOnIsNoReturn() {
         var lost = 0
         var back = 0
-        val watch = ReadyService.WifiWatch(context, onLost = { lost++ }, onBack = { back++ })
+        val watch = ReadyService.Companion.WifiWatch(context, onLost = { lost++ }, onBack = { back++ })
         // The Wi-Fi the phone is already on is told to the callback as it
         // registers: no return, and nothing to revive.
         watch.available()
