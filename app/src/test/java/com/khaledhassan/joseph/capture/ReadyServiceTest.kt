@@ -67,6 +67,56 @@ class ReadyServiceTest {
         assertEquals("a start that worked asks nobody", 0, asked)
     }
 
+    /**
+     * WI-FI COMING BACK IS ACTED ON WHERE THE PHONE CANNOT HOLD IT BACK.
+     *
+     * The way back to the recorder after Wi-Fi goes and returns used to be a
+     * WorkManager run and nothing else (NetworkRevive's PendingIntent queues
+     * one), and a maker's power manager holds background jobs while the phone
+     * is in use: measured on the Honor, the recorder came back only when
+     * Joseph was opened, which is what the user reported on 2026-12-21 ("on
+     * some phones, after connecting Wi-Fi, I have to open Joseph once, even
+     * for a second"). This service is running whenever Joseph is set up, and
+     * a foreground service is not a job, so the watch is held here.
+     */
+    @Test fun theWiFiTheServiceStartsOnIsNoReturn() {
+        var lost = 0
+        var back = 0
+        val watch = ReadyService.WifiWatch(context, onLost = { lost++ }, onBack = { back++ })
+        // The Wi-Fi the phone is already on is told to the callback as it
+        // registers: no return, and nothing to revive.
+        watch.available()
+        assertEquals("the Wi-Fi already up is no return", 0, back)
+        assertEquals(0, lost)
+        watch.lost()
+        assertEquals("a loss is seen", 1, lost)
+        watch.available()
+        assertEquals("a Wi-Fi that went and came back is acted on here", 1, back)
+        // And once: the second word of an arrival is no new arrival.
+        watch.available()
+        assertEquals(1, back)
+    }
+
+    /** A loss also arms the watch the system keeps, which outlives this
+     *  process: without it, a phone that ends Joseph's process before Wi-Fi
+     *  comes back has nothing watching at all (the system releases a
+     *  PendingIntent registration five seconds after firing it). */
+    @Test fun aWiFiLossArmsTheWatchTheSystemKeeps() {
+        TestPhone.setUp(context)
+        TestPhone.offWifi(context)
+        ReadyService.wifiGone(context)
+        assertEquals("a loss arms the system-held watch", 1, TestPhone.wifiWatches(context).size)
+    }
+
+    /** Held for as long as the service runs, and let go when it ends. */
+    @Test fun theServiceHoldsAWifiWatchWhileItRuns() {
+        TestPhone.setUp(context)
+        val controller = Robolectric.buildService(ReadyService::class.java).create()
+        assertNotNull("the service watches Wi-Fi while it runs", controller.get().wifiWatch)
+        controller.destroy()
+        assertNull("and lets it go when it ends", controller.get().wifiWatch)
+    }
+
     @Test fun startsNothingBeforeSetup() {
         ReadyService.start(context)
         assertNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedService)

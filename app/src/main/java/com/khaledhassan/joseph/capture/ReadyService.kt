@@ -8,17 +8,26 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.annotation.StringRes
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.createBitmap
 import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.DaemonClient
+import com.khaledhassan.joseph.recorder.NetworkRevive
 import com.khaledhassan.joseph.recorder.RecorderHealth
+import com.khaledhassan.joseph.recorder.RecorderLifecycle
 import com.khaledhassan.joseph.recorder.RecorderSwitch
+import com.khaledhassan.joseph.recorder.ReviveLog
+import com.khaledhassan.joseph.recorder.Trigger
 import com.khaledhassan.joseph.setup.Setup
 import com.khaledhassan.joseph.ui.OUTLIVING
 import kotlinx.coroutines.launch
@@ -32,8 +41,21 @@ import kotlinx.coroutines.launch
  * and the notification is the user's proof that Joseph is running (the user's
  * own request, 2026-11-28). It does the app side of the work no differently
  * from before: the recorder is still the shell-side daemon, and the
- * keep-alive jobs still revive it (RecorderKeepAlive). This service only keeps
- * the app warm and the notification up; it holds no wake lock and runs no loop.
+ * keep-alive jobs still revive it (RecorderKeepAlive). This service keeps the
+ * app warm and the notification up; it holds no wake lock and runs no loop.
+ *
+ * IT HOLDS THE WI-FI WATCH, since 2026-12-21, and that is the one piece of
+ * work it does. Every other way the recorder comes back on its own is a
+ * WorkManager job - the heartbeat, a kick, the Wi-Fi run, the USB watch - and
+ * a job is exactly what a maker's power manager holds back while the phone is
+ * in use: measured on the Honor, where every background app's jobs wait
+ * (HN_USER_EXPERIENCE, docs/ARCHITECTURE.md, Stopped in the background) and
+ * the recorder came back only when Joseph was opened. A foreground service is
+ * not a job, and its process is not the background the standby buckets take
+ * the network from, so this service is where Wi-Fi coming back can be acted on
+ * at once (wifiGone, wifiBack). The screen already does this for itself while
+ * it is up (MainScreen's own callback), which is why opening Joseph for a
+ * second was the way back on those phones.
  *
  * WHAT IT DOES NOT PROMISE. It does not beat a maker's app killer that
  * force-stops Joseph, the user's Battery setting Restricted, or the user
@@ -68,12 +90,26 @@ import kotlinx.coroutines.launch
  */
 class ReadyService : Service() {
 
+    /** The Wi-Fi watch this service holds while it runs ([holdWifi]); null
+     *  before the service exists or after it is destroyed. Read by a test, to
+     *  hold the registration to the service's life. */
+    @VisibleForTesting
+    internal var wifiWatch: ConnectivityManager.NetworkCallback? = null
+        private set
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
         ensureChannel(this)
         showNotification()
+        wifiWatch = holdWifi(this)
+    }
+
+    override fun onDestroy() {
+        releaseWifi(this, wifiWatch)
+        wifiWatch = null
+        super.onDestroy()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -109,6 +145,122 @@ class ReadyService : Service() {
          *  the notice stays when recording is off, and says so (Khaled,
          *  2026-12-10). */
         internal fun wanted(context: Context): Boolean = Setup.isComplete(context)
+
+        /**
+         * THE WI-FI WATCH, HELD BY THE ONE COMPONENT THE PHONE DOES NOT HOLD
+         * BACK.
+         *
+         * Losing Wi-Fi restarts adbd, and the restart kills the recorder with
+         * it (Staying alive without Wi-Fi). Getting it back takes an ADB
+         * session: Wireless debugging, which is Wi-Fi's, or Start without
+         * Wi-Fi's port, which is not open until a revive on Wi-Fi opens it. So
+         * "Wi-Fi is back" is the event that brings the recorder back, and
+         * until now the only thing waiting for it with nobody looking at the
+         * phone was NetworkRevive's system-held PendingIntent, which fires and
+         * queues a WorkManager run - a job, which the maker's power manager may
+         * hold: on the Honor, every background app's jobs wait while the phone
+         * is in use and run for the app in front, and the recorder came back
+         * only when Joseph was opened (measured, docs/ARCHITECTURE.md).
+         *
+         * The PendingIntent is one-shot besides: the system releases the
+         * registration five seconds after sending it, so it is armed only by a
+         * keep-alive run that ended off Wi-Fi. A Wi-Fi drop short enough that
+         * no run came in it left nothing watching at all, and the recorder
+         * waited for the next heartbeat (RecorderKeepAlive).
+         *
+         * This service is running whenever Joseph is set up, so its callback is
+         * a live watch, not a one-shot: the loss is seen (wifiGone, which arms
+         * the system-held watch as well, for a return after this process ends),
+         * and the return is acted on here, in a foreground service's process -
+         * which is not a job the phone can hold, and not the background the
+         * restricted standby bucket takes the network from (its loopback with
+         * it). The revive is the same one the job runs, under the recorder's
+         * own lock, so the two never start two recorders.
+         */
+        private fun holdWifi(context: Context): ConnectivityManager.NetworkCallback? {
+            val cm = context.getSystemService(ConnectivityManager::class.java) ?: return null
+            val watch = WifiWatch(context)
+            val callback = object : ConnectivityManager.NetworkCallback() {
+                override fun onLost(network: Network) = watch.lost()
+                override fun onAvailable(network: Network) = watch.available()
+            }
+            val request = NetworkRequest.Builder()
+                .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+                .build()
+            return runCatching {
+                cm.registerNetworkCallback(request, callback)
+                Log.i(TAG, "ready service: watching Wi-Fi; the recorder is revived here when it returns")
+                callback
+            }.onFailure {
+                Log.w(TAG, "ready service: could not watch Wi-Fi", it)
+            }.getOrNull()
+        }
+
+        /**
+         * What the watch makes of Android's two words, in the order they come.
+         * A class of its own so a test can say them without a phone: the
+         * registration is Android's, the decision is this.
+         *
+         * The Wi-Fi the phone is already on is told to the callback as it
+         * registers, and that is no return: reviving there would be a revive
+         * on every start of this service - at boot, at every open - for a
+         * recorder the boot's own kick already looks after. So only a Wi-Fi
+         * that went and came back is answered.
+         */
+        internal class WifiWatch(
+            private val context: Context,
+            private val onLost: (Context) -> Unit = { ReadyService.wifiGone(it) },
+            private val onBack: (Context) -> Unit = { ReadyService.wifiBack(it) },
+        ) {
+            private var gone = false
+
+            fun lost() {
+                gone = true
+                onLost(context)
+            }
+
+            fun available() {
+                if (!gone) return
+                gone = false
+                onBack(context)
+            }
+        }
+
+        private fun releaseWifi(context: Context, callback: ConnectivityManager.NetworkCallback?) {
+            if (callback == null) return
+            runCatching {
+                context.getSystemService(ConnectivityManager::class.java)?.unregisterNetworkCallback(callback)
+            }
+        }
+
+        /** Wi-Fi went: the system-held one-shot watch armed as well, so a
+         *  return still wakes Joseph after this process has gone. It costs
+         *  nothing where the phone keeps its process: the watch fires for the
+         *  Wi-Fi that comes back, the run it queues finds the recorder up and
+         *  ends (NetworkRevive). */
+        internal fun wifiGone(context: Context) {
+            Log.i(TAG, "ready service: Wi-Fi went; arming the watch that outlives this process")
+            ReviveLog.note(context, "ready: Wi-Fi went")
+            NetworkRevive.arm(context)
+        }
+
+        /** Wi-Fi is back after a loss, with this service running: the revive is
+         *  done here rather than queued for a job the phone may hold. [revive]
+         *  is for the tests; the phone's own launches it on OUTLIVING, as the
+         *  service's work outlives the callback. */
+        internal fun wifiBack(context: Context, revive: (Context) -> Unit = ::reviveNow) = revive(context)
+
+        private fun reviveNow(context: Context) {
+            val app = context.applicationContext
+            OUTLIVING.launch {
+                // Set up, and not standing down: the same gate the Wi-Fi run's
+                // own revive passes (Trigger.WIFI_BACK).
+                if (!RecorderLifecycle.goes(app, Trigger.WIFI_BACK)) return@launch
+                Log.i(TAG, "ready service: Wi-Fi is back, reviving the recorder here")
+                ReviveLog.note(app, "ready: Wi-Fi back, reviving here")
+                CaptureDaemon.revive(app)
+            }
+        }
 
         /** Say the standing notice again, with the state as it is now. Cheap
          *  and quiet: the same notification, updated in place. */

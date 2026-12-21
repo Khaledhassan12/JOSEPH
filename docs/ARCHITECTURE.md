@@ -1683,6 +1683,29 @@ debuggable, had it back in 21 s, and after a restart 7 s after the app
 started, never opened. WorkManager 2.12 keeps the constructor itself, and the
 checks now install the shrunk build ([DEVELOPMENT.md](DEVELOPMENT.md#build)).
 
+**The standing service holds the Wi-Fi watch (2026-12-21).** Every one of
+those six is a WorkManager job, and a job is what a maker's power manager
+holds while the phone is in use: on the Honor, every background app's jobs
+wait under `HN_USER_EXPERIENCE` and run for the app in front, so a recorder
+that went off Wi-Fi came back only when Joseph was opened
+([Stopped in the background](#stopped-in-the-background)). The user reported
+exactly that on 2026-12-21: on some phones, after Wi-Fi comes back, Joseph
+has to be opened for a second. The Wi-Fi watch was one-shot besides - the
+system releases a PendingIntent registration five seconds after sending it -
+so it was armed only by a run that ended off Wi-Fi, and a drop with no run in
+it left nothing watching at all.
+
+`ReadyService` is running whenever Joseph is set up, and a foreground service
+is not a job, so the watch is held there (`ReadyService.WifiWatch`): the loss
+arms the system-held watch as well, for a return after the process ends, and
+the return runs the revive in the service's own process - the same revive the
+job runs, under the recorder's lock, so the two never start two recorders.
+The service's process is also not the background the standby buckets take the
+network from, loopback included, so the revive's connects work there where a
+run asking for no network times out (Start without Wi-Fi's trade, above). The
+screen has done this for itself since it had a header to keep in step
+(`MainScreen`'s own callback); the service is that, without the screen.
+
 **Wi-Fi's run is a run of its own.** A one-time run that finds no Wi-Fi tries
 again with backoff - 30 s, then 60, 120 and on - and Wi-Fi's run used to be the
 same work as the rest, kept rather than started while one waited. On the Honor
