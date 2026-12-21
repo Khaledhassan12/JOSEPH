@@ -155,9 +155,9 @@
     <string name="answeringmachine_after_2_rings">After 2 rings</string>
     <string name="answeringmachine_after_2_rings_about_seconds">After 2 rings (about %1$s seconds)</string>
     <string name="answeringmachine_after_seconds">After %1$s seconds%2$s</string>
-    <string name="answeringmachine_callers_you_dont_know_at_once">, callers you don't know at once</string>
-    <string name="answeringmachine_answers_callers_you_dont_know_at_once">Answers callers you don't know at once, others after %1$s seconds</string>
-    <string name="answeringmachine_callers_you_dont_know_are_answered_at_once">Callers you don't know are answered at once either way.</string>
+    <string name="answeringmachine_callers_you_dont_know_at_once">, callers you don\'t know at once</string>
+    <string name="answeringmachine_answers_callers_you_dont_know_at_once">Answers callers you don\'t know at once, others after %1$s seconds</string>
+    <string name="answeringmachine_callers_you_dont_know_are_answered_at_once">Callers you don\'t know are answered at once either way.</string>
     <string name="answeringmachine_all_of_it_from_the_start">All of it, from the start, and no sound from around this phone.</string>
     <string name="answeringmachine_an_emergency_service_may_be">an emergency service may be calling back</string>
     <string name="answeringmachine_and_make_it_wait_the">, and make it wait the longest it allows, 30 seconds - your carrier\'s voicemail then still takes calls Joseph does not. It is your carrier\'s setting, so it stays if Joseph goes.</string>
