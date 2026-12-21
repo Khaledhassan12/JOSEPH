@@ -2768,24 +2768,11 @@ def answer_strangers():
         past_recent_end()
         sh("input keyevent KEYCODE_HOME")
         wait_for(tracker_let_go, 30, "Telecom to let go of the call tracker")
-        # A foreground service is not a process `am kill` may end, and the
-        # armed answering machine's monitor is one: both images, 2026-12-21,
-        # "Background started FGS: Allowed ... CallMonitorService", the
-        # process at proc state 2 while the wait below ran its 30 s out.
-        # Stopped first, so what is left is a background process, ended as
-        # Android ends one for the memory - which is what this asks for.
-        sh(f"am stopservice {PKG}/.capture.CallMonitorService")
-        time.sleep(1)
 
         def gone():
             sh(f"am kill {PKG}")
             return not sh(f"pidof {PKG}").strip()
-        try:
-            wait_for(gone, 30, "JemRec's process to end")
-        except TimeoutError:
-            raise AssertionError("JemRec's process to end: still up, with "
-                                 + sh(f"dumpsys activity services {PKG} | grep -c isForeground").strip()
-                                 + " foreground service(s) of it")
+        wait_for(gone, 30, "JemRec's process to end")
 
     try:
         set_prefs(answer_strangers_at_once=True)
