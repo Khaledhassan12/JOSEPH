@@ -175,6 +175,7 @@ class FrozenNamesTest {
             "com.khaledhassan.joseph.capture.RecorderKeepAlive",
             "com.khaledhassan.joseph.capture.UsbDebuggingWatch",
             "com.khaledhassan.joseph.capture.UsbStateWatch",
+            "com.khaledhassan.joseph.recorder.OffReminderWork",
         )
     }
 }

@@ -9,17 +9,18 @@ import android.provider.Settings
 import android.util.Log
 import androidx.core.content.edit
 import com.khaledhassan.joseph.Prefs
-import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.adb.AdbIdentity
 import com.khaledhassan.joseph.adb.AdbTransport
+import com.khaledhassan.joseph.calls.CoverageHistory
+import com.khaledhassan.joseph.calls.MissedCalls
 import com.khaledhassan.joseph.capture.AudioAccess
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.capture.DebugNotificationCleaner
 import com.khaledhassan.joseph.capture.RecordingMode
-import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.BackgroundKill
 import com.khaledhassan.joseph.recorder.KeepPaired
 import com.khaledhassan.joseph.recorder.NetworkRevive
+import com.khaledhassan.joseph.recorder.OffReminder
 import com.khaledhassan.joseph.recorder.RecorderLifecycle
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recordings.RecordingStore
@@ -28,6 +29,8 @@ import com.khaledhassan.joseph.system.AutoStart
 import com.khaledhassan.joseph.system.DeviceSkin
 import com.khaledhassan.joseph.system.GlobalSettings
 import com.khaledhassan.joseph.system.ShellGrant
+import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.language.Strings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
@@ -267,8 +270,14 @@ object Setup {
             .getBoolean(KEY_COMPLETE, false)
 
     internal fun markComplete(context: Context) {
-        Prefs.of(context)
-            .edit { putBoolean(KEY_COMPLETE, true) }
+        val prefs = Prefs.of(context)
+        if (prefs.getBoolean(KEY_COMPLETE, false)) return
+        // Recording from here, as the switch and the mode say: Start fresh
+        // noted the setup undone for the Calls tab (resetSteps). Before the
+        // flag: a process ended between the two leaves setup to finish, and
+        // its next end notes it again - not set up with SETUP noted for good.
+        CoverageHistory.note(context)
+        prefs.edit { putBoolean(KEY_COMPLETE, true) }
     }
 
     /**
@@ -937,8 +946,6 @@ object Setup {
         RecordingMode.set(context, RecordingMode.AUTOMATIC)
         // Setup asks again; until then the banner is back and nothing hides it.
         DebugNotificationCleaner.forget(context)
-        // Setup asks the background question again, so no old warning about it.
-        BackgroundKill.forget(context)
         // Nor what was said, or put away, of the Battery setting and of
         // notifications: set up again, they are said again (review, 2026-11-18).
         com.khaledhassan.joseph.system.BatteryHealth.forgetAll(context)
@@ -950,6 +957,7 @@ object Setup {
         // When JemRec is off back to its default, and Developer options back
         // if it hid them: setup's second step goes there.
         RecorderLifecycle.forgetDebugging(context)
+        OffReminder.forget(context)
         // Or the very next launch reads a flag from the setup being undone.
         Prefs.of(context).edit {
             remove(KEY_COMPLETE)
@@ -958,6 +966,20 @@ object Setup {
             remove(KEY_BACKGROUND_ASKED)
             remove(KEY_BATTERY_ASKED)
         }
+        // On again, as a phone set up for the first time is: until 1.21,
+        // started fresh while off, JemRec came out of setup off, recording
+        // nothing and saying so only in its header. Once setup is undone, so
+        // that nothing takes this On for one to act on.
+        if (!RecorderSwitch.isOn(context)) RecorderSwitch.set(context, true)
+        // After it, as an On begins both anew, from now: setup asks the
+        // background question again, so no old warning about it, and a stop
+        // or a call during the setup that follows is no loss to report.
+        BackgroundKill.forget(context)
+        MissedCalls.forget(context)
+        // And nothing is recorded on purpose until setup is done: a call
+        // meanwhile reads "No recording" on the Calls tab, not "Not recorded"
+        // in red for a week. Not as an Off: see State.SETUP.
+        CoverageHistory.note(context, state = CoverageHistory.State.SETUP)
 
         if (hasSecureSettings(context) &&
             RecorderLifecycle.writeOutsideRevive(context, GlobalSettings.ADB_WIFI_ENABLED, false)

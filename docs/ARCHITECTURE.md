@@ -258,7 +258,7 @@ rule tries an EAGAIN again too.
 
 ## Inside the recorder
 
-The recorder is the package `com.khaledhassan.joseph.shell`, beside the part of
+The recorder is the package `com.jemcik.jemrec.shell`, beside the part of
 scrcpy it keeps (`shellserver/PATCHES.md` lists both). Until 0.31 most of it
 was one file of 3,559 lines; each part has a class of its own now:
 
@@ -323,7 +323,7 @@ was one file of 3,559 lines; each part has a class of its own now:
   audio policy is held: stopped first, with the messenger list emptied during
   the call, it would have let the policy go, and the call with it. A capture
   made anew takes up where the call stood, from the one read last
-  ([`CallPath`](../shellserver/src/com/khaledhassan/joseph/shell/CallPath.java),
+  ([`CallPath`](../shellserver/src/com/jemcik/jemrec/shell/CallPath.java),
   one value replaced whole): on the mixer or the call capture, as the
   call's mode had decided, with the checks for another app's call kept, and
   without the microphone where the guard had given it back to the call. A
@@ -1536,7 +1536,7 @@ emulator with the moment held long (below), the tile twice in five seconds
 and with Android's crash dialog - and the full run of 2026-12-11 met it by
 chance, in `framework_restart_reads`.
 
-Now Joseph starts WorkManager (`JemRecApp`; its own start is out of the
+Now Joseph starts WorkManager (`JosephApp`; its own start is out of the
 manifest, the way Android's guide has it, "Custom WorkManager
 configuration"), and where the user is not unlocked yet gives it an executor
 that keeps what it is given until `ACTION_USER_UNLOCKED` (`WorkAfterUnlock`,
@@ -1646,8 +1646,12 @@ new one started, Wireless debugging on and, once the recorder is up, off
 again - and one cut between
 the two, by a worker stopped or a screen closed from Recents, left the first
 half alone (shown in the unit tests on a stand-in phone; what that left behind
-is read from the code). Closing from Recents is what ends the screen: Back
-only moves it to the background, since Android 12. Measured on the Honor,
+is read from the code). Closing from Recents ends the screen; from Android 14
+so does Back, for a window the launcher did not open - one a notification, the
+tile or App info's *Open* opened (AOSP, `ActivityClientController`; seen on the
+Android 16 emulator, 2026-12-20). Back moved it to the background on 12 and 13,
+as it does a window the launcher opened.
+Measured on the Honor,
 2026-11-04: Start without Wi-Fi switched off and Joseph closed from Recents
 6 seconds into the revive, with adbd's restart having taken the recorder: the
 screen went, the process stayed, the revive ran on, and the recorder was back
@@ -1682,88 +1686,6 @@ the constructor as the release's pass did); 0.25.3's first build, not
 debuggable, had it back in 21 s, and after a restart 7 s after the app
 started, never opened. WorkManager 2.12 keeps the constructor itself, and the
 checks now install the shrunk build ([DEVELOPMENT.md](DEVELOPMENT.md#build)).
-
-**The standing service holds the Wi-Fi watch (2026-12-21).** Every one of
-those six is a WorkManager job, and a job is what a maker's power manager
-holds while the phone is in use: on the Honor, every background app's jobs
-wait under `HN_USER_EXPERIENCE` and run for the app in front, so a recorder
-that went off Wi-Fi came back only when Joseph was opened
-([Stopped in the background](#stopped-in-the-background)). The user reported
-exactly that on 2026-12-21: on some phones, after Wi-Fi comes back, Joseph
-has to be opened for a second. The Wi-Fi watch was one-shot besides - the
-system releases a PendingIntent registration five seconds after sending it -
-so it was armed only by a run that ended off Wi-Fi, and a drop with no run in
-it left nothing watching at all.
-
-`ReadyService` is running whenever Joseph is set up, and a foreground service
-is not a job, so the watch is held there (`ReadyService.WifiWatch`): the loss
-arms the system-held watch as well, for a return after the process ends, and
-the return runs the revive in the service's own process - the same revive the
-job runs, under the recorder's lock, so the two never start two recorders.
-The service's process is also not the background the standby buckets take the
-network from, loopback included, so the revive's connects work there where a
-run asking for no network times out (Start without Wi-Fi's trade, above). The
-screen has done this for itself since it had a header to keep in step
-(`MainScreen`'s own callback); the service is that, without the screen.
-
-**And the USB-debugging watch, for the deaths that are not Wi-Fi's.** The
-recorder dies with adbd, and adbd stops when USB debugging goes off - which
-the phone's own Settings app does by itself when Developer options is shown
-(measured on the Honor, four of four), and a cable's Default USB
-configuration can do. `UsbDebuggingWatch` is a content-URI job, so it is held
-the same way, and its own notes have the measurement: with the user still in
-Settings the watch waits until Joseph is opened. The same setting is watched
-here with a `ContentObserver` (`ReadyService.holdUsbDebugging`), which is what
-the recorder's own daemon cannot do - `ContentService` refuses a registration
-from a process `ActivityManager` never started (`Shield.java` has the log).
-The revive is the job's: USB debugging back on, then the recorder if it went.
-The job stays armed for a phone that ends this process. Both watches run
-under the recorder's lock, so a change that arrives while a revive is under
-way waits for it and then finds the recorder up.
-
-**A keep-alive the user can turn on (2026-12-21).** The watches above live in
-Joseph's process, so keeping that process alive is what keeps them working on
-a phone whose power manager holds background jobs. Android's accessibility
-service is the strongest thing an ordinary app can ask for: the system binds
-it, keeps the process at foreground-service importance while it is bound, and
-binds it again if it ends the process. So Joseph declares one
-(`AccessibilityKeepAlive`, `res/xml/accessibility_keep_alive.xml`), off until
-the user turns it on in Android's own accessibility settings.
-
-What it asks for is nothing, and the declaration is the promise: no
-accessibility event types at all (the attribute is absent, so
-`AccessibilityServiceInfo.eventTypes` is 0), `canRetrieveWindowContent` false,
-`packageNames` limited to Joseph's own package, and `isAccessibilityTool`
-false, which keeps Android's warning about non-tool services in front of the
-user. Its handler and its interrupt are empty. Joseph holds
-WRITE_SECURE_SETTINGS and could write `enabled_accessibility_services`
-itself; it never does, in any code path, and
-`AccessibilityKeepAliveTest.theTapOnlyOpensAndroidsScreen` holds it to that.
-The switch in Settings shows what Android answers
-(`AccessibilityManager.getEnabledAccessibilityServiceList`), never a
-preference of Joseph's, and a tap only opens Android's screen. It sits last of
-the reliability offers, with what an accessibility service can see said
-plainly under it, and nothing in the app nags for it.
-
-It changes nothing about adbd: it keeps the process that watches for adbd and
-starts the recorder when it can, and it makes no new way to reach adbd.
-
-**The guide to that screen is a card, and it closes itself.** Turning the
-service on is the user's, in Android's own settings, and a switch that only
-opens a list leaves him to work out which app to pick and that Android's
-warning is Joseph's own. So the row opens Android's list and Joseph draws one
-card over it (`PermissionGuide`, `PermissionGuideWindow`,
-`PermissionGuideCard`): Joseph's icon at the size it appears in that list, a
-switch showing the real state, an arrow toward the list, muted while off and
-the app's green once on. No button: it advances on Android's answer about the
-service, on Joseph's own window coming back to the front
-(`MainActivity.onResume`), and on a call starting, which takes the card away
-for the call and gives it back once after. It cannot sit over Android's grant
-dialog - Android hides an app's overlays there on purpose, the same behaviour
-`PairingNotification` measured over Settings - so it is up over the list, gone
-while the dialog asks, and back with the service on. It reads no screen, writes
-nothing to Android, and its close leaves the setting as it was
-(`PermissionGuideGuardTest`, `GuideFlowTest`).
 
 **Wi-Fi's run is a run of its own.** A one-time run that finds no Wi-Fi tries
 again with backoff - 30 s, then 60, 120 and on - and Wi-Fi's run used to be the
@@ -1919,7 +1841,7 @@ not counted too. With the screen off, or Joseph held back by the phone, the
 note's time was not measured.
 
 **Whose it is.** The app notes that Joseph switched Wireless debugging on
-(`NetworkRevive.noteJemRecs`): a start's switch-on from off, a switch off and
+(`NetworkRevive.noteJosephs`): a start's switch-on from off, a switch off and
 on from off (after a cable, or Allow this Wi-Fi's), and setup's end, where the user switched it on to
 pair. One found on is the user's - for a computer, or another app - and stays
 on, a start's off and on included. The note goes when the recorder answers
@@ -2200,7 +2122,7 @@ each only on a phone that has such a screen (none on a Pixel):
   before the first call rather than after the first lost one. It is asked once
   — Joseph has no way to check the setting — and blocks nothing. The card and
   the warnings name that screen and say what to do on it in its maker's words
-  ([`AutoStart.instructionFor`](../app/src/main/java/com/khaledhassan/joseph/system/AutoStart.kt)):
+  ([`AutoStart.instructionFor`](../app/src/main/java/com/jemcik/jemrec/system/AutoStart.kt)):
   *Manage manually* in an Honor's or Huawei's App launch, a switch in a
   Xiaomi's Autostart, OPPO's startup manager or vivo's, *Never sleeping apps*
   on a Samsung's battery page. Honor's is measured; the others follow
@@ -2208,7 +2130,7 @@ each only on a phone that has such a screen (none on a Pixel):
 - **Warns the moment it happens.** The daemon runs as the shell user in its own
   session, which the power manager does not freeze, so it is left watching when
   the app is killed. It reads `dumpsys activity exit-info`
-  ([`Checks.backgroundKillStamp`](../shellserver/src/com/khaledhassan/joseph/shell/Checks.java)):
+  ([`Checks.backgroundKillStamp`](../shellserver/src/com/jemcik/jemrec/shell/Checks.java)):
   a newest exit that was a system kill while Joseph was working, or one that
   left it *stopped*, wakes the app to post a notification. Not every system
   kill: reason 13 is also how Android reclaims an idle app, and on the same
@@ -2238,7 +2160,7 @@ each only on a phone that has such a screen (none on a Pixel):
 - **Warns when Joseph next starts.** At every start of its process, and
   again at every open, the app reads its *own* exit records
   (`getHistoricalProcessExitReasons`, the same decision in
-  [`BackgroundKill`](../app/src/main/java/com/khaledhassan/joseph/recorder/BackgroundKill.kt)),
+  [`BackgroundKill`](../app/src/main/java/com/jemcik/jemrec/recorder/BackgroundKill.kt)),
   as a net for a stop the daemon's wake did not land — the recorder down, say.
   Starting clears the stopped flag, but from Android 15 Android's record of
   the process's own start says whether it began stopped
@@ -2268,7 +2190,7 @@ each only on a phone that has such a screen (none on a Pixel):
 
   Since 1.17.3 each of the app's two reads, when it throws, is tried again 200
   ms later, three reads at most
-  ([`BackgroundKill.readRetried`](../app/src/main/java/com/khaledhassan/joseph/recorder/BackgroundKill.kt)).
+  ([`BackgroundKill.readRetried`](../app/src/main/java/com/jemcik/jemrec/recorder/BackgroundKill.kt)).
   Android 15 and later hand out their live start records, not copies, and
   write the reply after letting go of their lock, while the newest - this
   start's own - is still being stamped (`AppStartInfoTracker.getStartInfo`;
@@ -2301,7 +2223,7 @@ each only on a phone that has such a screen (none on a Pixel):
   up (or its start), and once more as the restart ends; a gap of a minute or more between
   two reads - Joseph not run in between, frozen or its wake lock taken -
   posts the same warning
-  ([`CableWatch.ticking`](../app/src/main/java/com/khaledhassan/joseph/recorder/CableWatch.kt)),
+  ([`CableWatch.ticking`](../app/src/main/java/com/jemcik/jemrec/recorder/CableWatch.kt)),
   as jHiccup measures a platform's stalls by a fixed interval's overshoot -
   unless the recorder ran through the gap: it answers when Joseph runs
   again, and was not started inside the gap. Only Joseph starts it, and
@@ -2472,7 +2394,7 @@ below, and Android's App Standby Buckets page. A first measurement,
   (inferred), and the header says Ready, which a phone call is.
   So Joseph says so: on home while it is set, and once in a notification at
   a start of its process, with the way to App info, where it is lifted
-  ([`BatteryHealth`](../app/src/main/java/com/khaledhassan/joseph/system/BatteryHealth.kt);
+  ([`BatteryHealth`](../app/src/main/java/com/jemcik/jemrec/system/BatteryHealth.kt);
   *Not now* puts the card away, but not in Ask first). Joseph does not go
   round the setting - the shell could let each wake past it - as it is the
   user's.
@@ -5673,7 +5595,11 @@ recording says why, where Joseph knows:
   messenger's file not at all, as no phone call's. Until 1.16.1 it was
   noted as a recording of 0 s, by the file's start, and read **Recording
   deleted**.
-- **No recording** - from before that record began, with no guess at why.
+- **No recording** - from before that record began, with no guess at why;
+  or made while setup was being done again after Start fresh, or begun
+  recording automatically and ended while it was being done again, its end
+  read as for **Recording was off** (`CoverageHistory.State.SETUP`, 1.21);
+  one begun off or in Ask first reads as it began.
 
 **Right after a call.** The recorder writes the call's file until it has
 seen the call end; then the app saves it: the recording published, the
@@ -7287,12 +7213,15 @@ on its home screen, where a notification cannot.
   set by hand, or the lock no longer secure, it goes at the tap or the next
   reading; *Not now* on home takes it away too. See [A screen lock and the
   USB default](#a-screen-lock-and-the-usb-default).
+- **Joseph is still off** (1.21) - once, an hour after Joseph is switched off
+  and left so, with *Turn on* (`OffReminder`). It goes once Joseph is on. See
+  [Off, and debugging with it](#off-and-debugging-with-it).
 
 **A tap, and a button.** A problem's tap opens Joseph where the problem is
 shown - home's card or header, the Calls tab narrowed to the calls not
 recorded, Settings with its row for the phone's background settings brought
 into view for a phone stopping Joseph in the background - and its one button does the
-fix: *Open App info*, *Set to No data transfer*, *Choose again* (Android's folder picker at once),
+fix: *Open App info*, *Set to No data transfer*, *Turn on*, *Choose again* (Android's folder picker at once),
 *Self-test*, the phone maker's screen, *Allow this Wi-Fi* or *Pair again*.
 Each tap and button names Joseph's own activity - a deep link, which then
 opens Android's screen - never an implicit intent: one in a notification's
@@ -7472,7 +7401,7 @@ permission a call recorder does not explain is one its user has to guess at:
 | `INTERNET` | Not about the internet: Android requires it for any TCP socket, including one to `127.0.0.1`. |
 | `ACCESS_NETWORK_STATE` | To tell whether there is Wi-Fi to rebuild the recorder over, instead of trying and failing - and for the background checks to ask Android for a network to run with (from Android 14 a job that asks for one needs it). |
 | `WRITE_SECURE_SETTINGS` | Granted by the app to itself over its own ADB session. Nothing but a shell can grant it, so no user can be talked into it. It lets Joseph switch Wireless debugging on for each start of the recorder, USB debugging back on when the phone turns it off, and debugging off with Joseph when you ask it to. |
-| `POST_NOTIFICATIONS` | The recording notice, the ask-first prompt, the pairing code box. |
+| `POST_NOTIFICATIONS` | The recording notice, the notice after a call, of a message taken or of a caller who hung up at the greeting, the ask-first prompt, the pairing code box, and alerts such as a call not recorded or Joseph left off. |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | To stay alive while a call is being recorded and while the finished file is collected; while the recorder is restarted after a computer's cable comes out; and for the seconds it takes to warn that the phone stopped Joseph in the background. `SPECIAL_USE` is the honest type: the microphone type would need a microphone permission this app does not hold. |
 | `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | To play a recording on with the screen off, in `PlaybackService` ([playing in the background](#playing-in-the-background)). It plays; it never records. |
 | `RECEIVE_BOOT_COMPLETED` | A reboot kills the recorder; this is what arms the job that rebuilds it. |
@@ -7904,7 +7833,66 @@ off lands, could tell those apart.
 
 Switched off, Joseph takes down the recorder-down alert at once,
 and again whenever it stands down: a recorder down is no problem then. Start fresh puts Developer options back,
-since setup sends the user there.
+since setup sends the user there - and, since 1.21, Joseph on: until then one
+started fresh while off came out of the next setup off, recording nothing. The
+Calls tab's history notes the setup undone until it is done again
+(`CoverageHistory.State.SETUP`), so a call meanwhile reads *No recording*, not
+*Not recorded* in red. Not as an Off, by which the saver drops a recording: a
+recorder Start fresh could not stop goes on recording, and setup's end starts
+one before setup is noted done.
+
+**Left off, it says so once, an hour later** (1.21, discussion #137,
+`OffReminder`): *Joseph is still off*, on *Recording problems*, with *Turn
+on*. Off is the user's choice, so everything else goes quiet with it - the
+alert above, and the missed recordings, which are never counted for a time
+Joseph was off - and whoever switched it off for a bank's app and forgot was
+told by nothing but the header, the tile and the Calls tab. An hour is a guess
+at how long that takes, not a measurement. It is said once per off: an On ends
+the hour or takes the notification down, an Off saved over an Off does not
+begin it again, and *Remind me*, on the same screen, switches it off. That is
+read as the hour ends, so switched on again before then, the reminder still
+comes. Someone already off when 1.21 is installed hears nothing until their
+next off: some leave it off on purpose.
+
+- *A WorkManager job with a delay, not an alarm.* WorkManager puts its jobs
+  back after a restart of the phone, where an alarm has to be set again: on
+  the Android 12 and 16 emulators, 2026-12-20, it came 0 to 30 s after its
+  time across a restart. It asks for no network, unlike the keep-alive's run.
+  It can come later than the hour: a sleeping phone puts jobs and plain
+  alarms off alike, to its next maintenance window or until its screen is on,
+  it is moved or it is plugged in (Doze: developer.android.com, "Optimize for
+  Doze and App Standby", read 2026-12-20); an app unused for days may have
+  its jobs run once a day ([Stopped in the
+  background](#stopped-in-the-background)); and with battery use *Restricted*
+  it waits until Joseph is opened. On the Honor Magic 8 Pro (MagicOS 11,
+  Android 17), locked and lying still off the cable, it came 1 h 2 min 35 s
+  after the off, in a maintenance window and 86 s before the screen was
+  turned on (2026-12-21).
+- *The button opens Joseph and turns it on there*, rather than in the
+  background as the tile does. After *Turn all debugging off* a start takes 10
+  to 16 s, with no service of Joseph's up to keep its process for it; and the
+  header then says how it went. The link carries the secret every other does
+  (`DeepLink`), so another app cannot turn Joseph on with it, and does nothing
+  where Joseph is on already or setup is to be done again. Nor does it, or
+  any link, when Joseph is opened from Recents: from Android 14 Back ends a
+  window the launcher did not open, and Recents starts its task again with
+  the same link. Until that was refused, a Joseph turned on so, left with Back
+  and turned off again for the bank, came on by itself (the 16 emulator,
+  2026-12-20); on the Honor, handed the same link by MagicOS's Recents, it
+  now stays off (2026-12-21). On a locked phone Android asks for the unlock
+  first (AOSP, `StatusBarRemoteInputCallback.handleRemoteViewClick`,
+  android16-release).
+- *Joseph never turns itself on.* AdGuard 4.15 ends a pause so; here it could
+  bring debugging back with the bank still open.
+- *In a call it is posted silent*, and stays so: Android mutes notifications
+  in a phone call, and in an app's call outside Telecom would play it as a
+  tone in the ear. The recorder-down alert comes again with its sound once the
+  call is over; this one does not, as no call is at risk that was not before.
+
+The emulator check `off_reminder` cuts the hour to seconds: the reminder comes
+and its *Turn on*, tapped in the shade, has a call recorded; nothing comes
+after an On or with *Remind me* off; and it outlives Joseph's process, Doze, a
+force stop and a restart of the phone.
 
 Not measured: a banking app that refuses. Ours open with debugging on, so what
 any one bank looks at is not known here; the order to try is the order above.
@@ -7994,9 +7982,9 @@ there to take its answer:
   (`Actions`, `Playback`, `Sharing`, `WaveformFill`, `Reading`,
   `RecordingsList`, `RecorderAndSetup`, `AnswerController`), and the view
   model's own watch of which screen shows, ended with it. They end when the
-  view model is cleared - Joseph closed from Recents; Back only moves it to
-  the background since Android 12 - and with them anything only the screen
-  would have shown.
+  view model is cleared - Joseph closed from Recents, or left with Back from
+  Android 14 on where the launcher did not open it - and with them
+  anything only the screen would have shown.
 - **A component's own.** `CallMonitorService`, `PairingService` and the
   Quick Settings tile (`RecorderTile`) each make a scope as they start and
   cancel it in `onDestroy`.
@@ -8016,7 +8004,7 @@ there to take its answer:
 
 Plain threads are left for three things: the check of the phone's own
 records of Joseph stopped in the background, at the process's start
-(`JemRecApp`) and at each open (`MainActivity`) - binder calls the first
+(`JosephApp`) and at each open (`MainActivity`) - binder calls the first
 frame should not wait for; the waveform's decoder's workers; and the debug
 build's messenger-answering spike (`VoipAnswerSpike`).
 

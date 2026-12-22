@@ -19,6 +19,7 @@ import com.khaledhassan.joseph.playback.PlayThroughSetting
 import com.khaledhassan.joseph.recorder.DebugSwitchesOff
 import com.khaledhassan.joseph.recorder.KeepPaired
 import com.khaledhassan.joseph.recorder.NetworkRevive
+import com.khaledhassan.joseph.recorder.OffReminder
 import com.khaledhassan.joseph.recorder.RecorderHealth
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recorder.StartWithoutWifi
@@ -103,6 +104,7 @@ internal fun asSaved(app: Application, state: UiState): UiState = state.copy(
     playThrough = PlayThroughSetting.of(app),
     bothEars = BothEarsSetting.of(app),
     offMode = DebugSwitchesOff.mode(app),
+    offReminder = OffReminder.enabled(app),
     startWithoutWifi = StartWithoutWifi.enabled(app),
     autoDeleteAfterDays = Retention.maxAgeDays(app),
     autoDeleteShorterThan = Retention.minSeconds(app),

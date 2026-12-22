@@ -13,12 +13,8 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
 import com.khaledhassan.joseph.DeepLink
-import com.khaledhassan.joseph.announcements.AnnouncementCheck
-import com.khaledhassan.joseph.announcements.AnnouncementImages
-import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.answering.Greeting
-import com.khaledhassan.joseph.applock.LockMethod
 import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.MissedCallNotice
 import com.khaledhassan.joseph.calls.MissedCalls
@@ -26,22 +22,28 @@ import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.capture.LastCallReport
 import com.khaledhassan.joseph.capture.PlaybackService
-import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.playback.Output
 import com.khaledhassan.joseph.playback.PlayThrough
 import com.khaledhassan.joseph.recorder.BackgroundKill
 import com.khaledhassan.joseph.recorder.OffMode
+import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recorder.SelfTest
 import com.khaledhassan.joseph.recordings.FileNames
-import com.khaledhassan.joseph.recordings.MergePlan
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.RecordingQuality
 import com.khaledhassan.joseph.recordings.Trash
+import com.khaledhassan.joseph.setup.Setup
 import com.khaledhassan.joseph.system.AutoStart
 import com.khaledhassan.joseph.ui.theme.LightDark
+import com.khaledhassan.joseph.ui.theme.Look
+import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.announcements.AnnouncementCheck
+import com.khaledhassan.joseph.announcements.AnnouncementImages
+import com.khaledhassan.joseph.applock.LockMethod
+import com.khaledhassan.joseph.language.Strings
+import com.khaledhassan.joseph.recordings.MergePlan
 import com.khaledhassan.joseph.update.Release
 import com.khaledhassan.joseph.update.UpdateCheck
-import com.khaledhassan.joseph.ui.theme.Look
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
@@ -464,6 +466,14 @@ class MainViewModel @JvmOverloads constructor(
                     _state.update { it.revealed() }
                     recorder.setUsbDefaultNone()
                 }
+                // "JemRec is still off"'s Turn on: home, and the header's own
+                // tap, so it says Starting and then what came of it. Not with
+                // JemRec on already, from the tile say, nor with setup to do
+                // again, where there is nothing to switch (as the tile).
+                DeepLink.Kind.TURN_ON -> {
+                    _state.update { it.revealed() }
+                    if (Setup.isComplete(app) && !RecorderSwitch.isOn(app)) recorder.setEnabled(true)
+                }
             }
         }
     }
@@ -749,6 +759,7 @@ class MainViewModel @JvmOverloads constructor(
     fun answerTurnOff(turnOff: Boolean) = recorder.answerTurnOff(turnOff)
 
     fun setOffMode(mode: OffMode) = recorder.setOffMode(mode)
+    fun setOffReminder(on: Boolean) = recorder.setOffReminder(on)
 
     fun setStartWithoutWifi(on: Boolean) = recorder.setStartWithoutWifi(on)
 

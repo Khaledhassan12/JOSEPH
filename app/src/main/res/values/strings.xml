@@ -605,6 +605,10 @@
 
     <!-- recorderhealth -->
     <string name="recorderhealth_android_has_not_allowed_wireless">Android has not allowed Wireless debugging on this Wi-Fi, and Joseph needs it for a few seconds to restart the recorder. Tap Allow this Wi-Fi, tick Always allow on this network, and tap Allow.</string>
+    <string name="offreminder_still_off">Joseph is still off</string>
+    <string name="offreminder_calls_not_recorded">Calls are not being recorded.</string>
+    <string name="offreminder_answering_machine_off">The answering machine is off too.</string>
+    <string name="offreminder_needs_wifi">Turning Joseph on needs Wi-Fi.</string>
     <string name="recorderhealth_calls_are_not_being_recorded">Calls are not being recorded until the phone is on Wi-Fi for a few seconds. Any network will do - it does not need internet. Joseph restarts on its own.</string>
     <string name="recorderhealth_joseph_cannot_connect_to_wireless">Joseph cannot connect to Wireless debugging. The phone may have forgotten its pairing. Pairing again takes a minute.</string>
     <string name="recorderhealth_joseph_could_not_restart_the">Joseph could not restart the recorder on this network. Open Joseph, or try another Wi-Fi network.</string>

@@ -2,15 +2,14 @@ package com.khaledhassan.joseph.ui
 
 import android.app.Application
 import android.util.Log
-import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.capture.DebugNotificationCleaner
-import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.DebugSwitchesOff
 import com.khaledhassan.joseph.recorder.KeepPaired
 import com.khaledhassan.joseph.recorder.NetworkRevive
 import com.khaledhassan.joseph.recorder.OffMode
+import com.khaledhassan.joseph.recorder.OffReminder
 import com.khaledhassan.joseph.recorder.RecorderHealth
 import com.khaledhassan.joseph.recorder.RecorderLifecycle
 import com.khaledhassan.joseph.recorder.RecorderSwitch
@@ -20,6 +19,8 @@ import com.khaledhassan.joseph.setup.PairingNotification
 import com.khaledhassan.joseph.setup.Setup
 import com.khaledhassan.joseph.setup.SetupStep
 import com.khaledhassan.joseph.system.AutoStart
+import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.language.Strings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -86,7 +87,8 @@ internal class RecorderAndSetup(
         // last reading of the recorder is from before it went, and said
         // "Ready" six seconds before the recorder was back (the Honor,
         // 2026-10-26). A flip from this screen is handled by setEnabled.
-        if (on && !was) awaitRecorderStartedElsewhere()
+        // Not Start fresh's On, which starts nothing: setup comes first.
+        if (on && !was && Setup.isComplete(app)) awaitRecorderStartedElsewhere()
     }
 
     /** What went off with the switch, as it changes - from the tile too. */
@@ -558,6 +560,12 @@ internal class RecorderAndSetup(
         state.update { it.copy(offMode = mode) }
     }
 
+    /** When JemRec is off, Remind me (OffReminder). */
+    fun setOffReminder(on: Boolean) {
+        OffReminder.setEnabled(app, on)
+        state.update { it.copy(offReminder = on) }
+    }
+
     /**
      * Settings, Start without Wi-Fi. Saved at once; the port follows at the
      * first revive that can change it - this one, if it can
@@ -659,7 +667,8 @@ internal class RecorderAndSetup(
         // The recorder follows in the process's own scope, as for the Quick
         // Settings tile (RecorderSwitch.turn), not in this screen's: closing
         // JemRec from Recents ends this screen's scope with the process
-        // alive - Back does not, since Android 12 - and an Off waiting there
+        // alive - as Back does from Android 14 for one the launcher did not
+        // open (RecorderSwitch.turnLater) - and an Off waiting there
         // for the screen to be free was lost with it, debugging never
         // switched off.
         // Turns queue there, each dropped if the switch has moved on - a
