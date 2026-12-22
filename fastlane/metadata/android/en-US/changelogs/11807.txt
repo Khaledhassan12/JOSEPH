@@ -1,0 +1,1 @@
+Joseph tells you an hour after you switch it off, and Turn on brings it back. Do not want it? Switch Remind me off in Settings. Fixed: Start fresh while Joseph was off left it off after setup. Fixed: opening Joseph from Recents could repeat what you tapped in a notification.
