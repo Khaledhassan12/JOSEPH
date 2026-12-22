@@ -13554,7 +13554,7 @@ def off_reminder():
         def turned_on():
             if in_front():
                 return True
-            if not shade_button(lambda text: text == "JemRec is still off", "Turn on"):
+            if not shade_button(lambda text: text == "Joseph is still off", "Turn on"):
                 return False
             try:
                 return wait_for(in_front, 5, "")
@@ -13637,7 +13637,7 @@ def off_reminder():
         assert not reminder_up(), "a reminder with JemRec on"
         said.append("on before its time, none")
 
-        open_settings_row("When JemRec is off", "Remind me", "When JemRec is off, its screen")
+        open_settings_row("When Joseph is off", "Remind me", "When Joseph is off, its screen")
         tap_until("Remind me", lambda: 'name="off_reminder" value="false"' in app_file(PREFS), 15, "Remind me saved off")
         due_at, target = off_reminded(15)
         time.sleep(max(0.0, due_at + 3 - time.monotonic()))

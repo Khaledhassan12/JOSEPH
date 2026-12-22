@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.khaledhassan.joseph.recorder.OffMode
 import com.khaledhassan.joseph.R
@@ -82,8 +83,8 @@ fun WhenOffScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifi
             SettingsGroup {
                 row {
                     SwitchRow(
-                        title = "Remind me",
-                        summary = "A notification after an hour, if JemRec is still off",
+                        title = stringResource(R.string.offreminder_remind_me),
+                        summary = stringResource(R.string.offreminder_remind_me_summary),
                         checked = state.offReminder,
                         onCheckedChange = vm::setOffReminder,
                     )

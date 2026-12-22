@@ -609,6 +609,8 @@
     <string name="offreminder_calls_not_recorded">المكالمات مش بتتسجل.</string>
     <string name="offreminder_answering_machine_off">الرد الآلي مقفول كمان.</string>
     <string name="offreminder_needs_wifi">تشغيل Joseph محتاج واي فاي.</string>
+    <string name="offreminder_remind_me">فكرني</string>
+    <string name="offreminder_remind_me_summary">إشعار بعد ساعة، لو Joseph لسه مقفول</string>
     <string name="recorderhealth_calls_are_not_being_recorded">المكالمات مش بتتسجّل لحد ما الموبايل يتوصّل بواي فاي كام ثانية. أي شبكة تنفع، مش لازم فيها إنترنت. وJoseph بيشتغل تاني لوحده.</string>
     <string name="recorderhealth_joseph_cannot_connect_to_wireless">Joseph مش قادر يتصل بالتصحيح اللاسلكي. ممكن الموبايل يكون نسي الاقتران. الاقتران تاني بياخد دقيقة.</string>
     <string name="recorderhealth_joseph_could_not_restart_the">Joseph ماقدرش يعيد تشغيل المسجّل على الشبكة دي. افتح Joseph، أو جرّب شبكة واي فاي تانية.</string>

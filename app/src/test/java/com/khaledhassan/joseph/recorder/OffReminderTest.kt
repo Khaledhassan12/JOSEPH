@@ -10,10 +10,12 @@ import androidx.work.WorkQuery
 import androidx.work.testing.TestListenableWorkerBuilder
 import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.Prefs
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnsweringMachine
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.capture.HeldWork
 import com.khaledhassan.joseph.capture.TestPhone
+import com.khaledhassan.joseph.language.Strings
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -136,12 +138,13 @@ class OffReminderTest {
         RecorderSwitch.set(context, false)
         theHourIsOver()
         val n = shown()!!
-        assertEquals("JemRec is still off", n.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
-        assertEquals("Calls are not being recorded.", text(n))
+        assertEquals(Strings.get(R.string.offreminder_still_off),
+                     n.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        assertEquals(Strings.get(R.string.offreminder_calls_not_recorded), text(n))
         assertEquals(AfterCall.PROBLEM_CHANNEL_ID, n.channelId)
         assertNull("with the channel's sound", n.group)
         val button = n.actions.single()
-        assertEquals("Turn on", button.title.toString())
+        assertEquals(Strings.get(R.string.home_turn_on), button.title.toString())
         // Both JemRec's own window, its tap home, its button the switch; the
         // link's secret with it, which another app has not (DeepLink).
         val turnOn = shadowOf(button.actionIntent).savedIntent
@@ -213,15 +216,17 @@ class OffReminderTest {
      *  Wi-Fi only where all debugging went off and no port is open - with the
      *  other choices the recorder is up, and On is instant anywhere. */
     @Test fun itSaysWhatTurningOnNeeds() {
-        assertEquals("Calls are not being recorded.", OffReminder.words(answeringMachine = false, needsWifi = false))
-        assertEquals(
-            "Calls are not being recorded. The answering machine is off too. Turning JemRec on needs Wi-Fi.",
-            OffReminder.words(answeringMachine = true, needsWifi = true),
-        )
+        // The words are the resources': what is asserted here is which of them
+        // are added, and in what order.
+        val calls = Strings.get(R.string.offreminder_calls_not_recorded)
+        val machine = Strings.get(R.string.offreminder_answering_machine_off)
+        val wifi = Strings.get(R.string.offreminder_needs_wifi)
+        assertEquals(calls, OffReminder.words(answeringMachine = false, needsWifi = false))
+        assertEquals("$calls $machine $wifi", OffReminder.words(answeringMachine = true, needsWifi = true))
         AnsweringMachine.setEnabled(context, true)
         RecorderSwitch.set(context, false)
         theHourIsOver()
-        assertEquals("Calls are not being recorded. The answering machine is off too.", text(shown()))
+        assertEquals("$calls $machine", text(shown()))
     }
 
     @Test fun offWithAllDebuggingItSaysWifi() {
@@ -230,12 +235,15 @@ class OffReminderTest {
         runBlocking { DebugSwitchesOff.switchOff(context) }
         assertTrue(DebugSwitchesOff.recorderGone(context))
         theHourIsOver()
-        assertEquals("Calls are not being recorded. Turning JemRec on needs Wi-Fi.", text(shown()))
+        assertEquals(
+            Strings.get(R.string.offreminder_calls_not_recorded) + " " + Strings.get(R.string.offreminder_needs_wifi),
+            text(shown()),
+        )
         // Not with adbd's port open, which On comes back over.
         StartWithoutWifi.readProperty = { if (it == "service.adb.tcp.port") "62817" else "" }
         try {
             theHourIsOver()
-            assertEquals("Calls are not being recorded.", text(shown()))
+            assertEquals(Strings.get(R.string.offreminder_calls_not_recorded), text(shown()))
         } finally {
             StartWithoutWifi.readProperty = com.khaledhassan.joseph.system.SystemProperty::read
         }
