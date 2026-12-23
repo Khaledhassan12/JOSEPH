@@ -692,6 +692,10 @@
     <string name="settings_add_a_contact">Add a contact</string>
     <string name="settings_add_the_contacts_whose_calls">Add the contacts whose calls to leave out.</string>
     <string name="settings_add_the_contacts_whose_calls_2">Add the contacts whose calls to keep.</string>
+    <string name="settings_add_the_contacts_the_machine_should_not">Add the contacts the answering machine should not answer.</string>
+    <string name="settings_add_the_contacts_the_machine_should">Add the contacts the answering machine should answer.</string>
+    <string name="settings_the_machine_should_not_answer_these">The answering machine should not answer these contacts</string>
+    <string name="settings_the_machine_should_answer_these">The answering machine should answer these contacts</string>
     <string name="settings_all">All</string>
     <string name="settings_all_but">All but</string>
     <string name="settings_allow">Allow</string>

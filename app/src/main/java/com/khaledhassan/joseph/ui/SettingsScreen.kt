@@ -972,6 +972,24 @@ internal fun rulesSummary(state: UiState): RulesSummary {
     }
 }
 
+/** What is asked for, or said, over the chosen contacts, in Ask first too:
+ *  there the list still decides whom the answering machine answers. */
+internal fun rulesListLine(state: UiState): String {
+    val leaveOut = state.ruleContacts == CallRules.Contacts.ALL_BUT
+    return when {
+        !state.automatic -> when {
+            state.ruleChosen.isEmpty() && leaveOut -> Strings.get(R.string.settings_add_the_contacts_the_machine_should_not)
+            state.ruleChosen.isEmpty() -> Strings.get(R.string.settings_add_the_contacts_the_machine_should)
+            leaveOut -> Strings.get(R.string.settings_the_machine_should_not_answer_these)
+            else -> Strings.get(R.string.settings_the_machine_should_answer_these)
+        }
+        state.ruleChosen.isEmpty() && leaveOut -> Strings.get(R.string.settings_add_the_contacts_whose_calls)
+        state.ruleChosen.isEmpty() -> Strings.get(R.string.settings_add_the_contacts_whose_calls_2)
+        leaveOut -> Strings.get(R.string.settings_calls_with_these_contacts_are)
+        else -> Strings.get(R.string.settings_calls_with_these_contacts_are_2)
+    }
+}
+
 /** The rules as a sentence, at the top of their screen. */
 internal fun rulesSentence(state: UiState): RulesSummary {
     val people = people(state)
