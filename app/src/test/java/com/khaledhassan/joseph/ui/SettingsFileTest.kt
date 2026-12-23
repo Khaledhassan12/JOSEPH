@@ -241,7 +241,7 @@ class SettingsFileTest {
             // Joseph's own, which the file does not carry: the update check and
             // what it has read, his favourites, the merge's own notes, the
             // language (picked on each phone), and what setup asked.
-            "background_kill_record", "favourite_keys", "language", "merge_split_calls", "merged_recordings",
+            "background_kill_record", "favourite_keys", "language", "merge_split_calls", "merged_recordings", "sim_names",
             "save_kept_told", "setup_battery_asked",
             "update_apk", "update_check_auto", "update_checked_at", "update_code", "update_download", "update_download_code",
             "update_notes", "update_nudge_at", "update_nudge_message", "update_nudge_waited", "update_page",
