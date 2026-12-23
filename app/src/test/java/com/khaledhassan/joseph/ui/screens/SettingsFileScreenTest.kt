@@ -263,7 +263,7 @@ class SettingsFileScreenTest : ScreenTest() {
         val vm = viewModel(settings)
         var shown by mutableStateOf(settings)
         show { AppScaffold(shown, vm) }
-        compose.onNodeWithText("You have the newest version").performScrollTo()
+        compose.onNodeWithText("Check Updates").performScrollTo()
         compose.onNodeWithText("Record button over calls").assertIsNotDisplayed()
         shown = settings.copy(settingsSpot = SettingsSpot.RECORD_BUTTON)
         compose.waitForIdle()
@@ -315,7 +315,7 @@ class SettingsFileScreenTest : ScreenTest() {
         assertEquals(null, said(refused))
         assertEquals("Whose calls to keep needs them", said(rules))
         assertEquals("File names need them", said(names))
-        assertEquals("Whose calls to record and File names need them", said(rules.copy(fileNames = FileNames.Format.DATE_AND_NUMBER)))
+        assertEquals("Whose calls to keep and File names need them", said(rules.copy(fileNames = FileNames.Format.DATE_AND_NUMBER)))
         // A number in a name is the call log's: the contacts are not needed.
         assertEquals(null, said(names.copy(canReadCallLog = true)))
         val strangers = AnswerUi(strangersAtOnce = true)

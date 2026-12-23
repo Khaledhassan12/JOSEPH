@@ -47,20 +47,20 @@ class PermissionGuideCardTest : ScreenTest() {
     @Test fun oneCompactRow() {
         card()
         val dp = height()
-        assertTrue("the card is $dp dp tall; it was over 190 and must stay under 100", dp <= 100f)
+        assertTrue("the card is $dp dp tall; it was over 190 and must stay under 120, its own margin counted", dp <= 120f)
     }
 
     @Test fun itDoesNotGrowWithLargeText() {
         card(fontScale = 1.3f)
         val dp = height()
-        assertTrue("at 1.3x text the card is $dp dp tall; it must stay under 132", dp <= 132f)
+        assertTrue("at 1.3x text the card is $dp dp tall; it must stay under 152", dp <= 152f)
     }
 
-    @Test @Config(sdk = [36], qualifiers = ScreenTest.PHONE + "-ar-rEG")
+    @Test @Config(sdk = [36], qualifiers = "ar-rEG-" + ScreenTest.PHONE)
     fun theArabicCardIsTheSameRow() {
         card()
         assertTrue("the card is drawn in Arabic", Strings.isArabic())
         val dp = height()
-        assertTrue("the Arabic card is $dp dp tall; it must stay under 100", dp <= 100f)
+        assertTrue("the Arabic card is $dp dp tall; it must stay under 120", dp <= 120f)
     }
 }
