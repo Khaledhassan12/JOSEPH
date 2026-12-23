@@ -14454,7 +14454,7 @@ TAGS = {
     # it ran the screens' checks before, which open the list and the deck and
     # pass with Settings broken.
     "settings": ("one_window", "process_death", "new_messengers", "newest_version", "port_opened_elsewhere",
-                 "app_lock_covers_the_app", "the_developer", "settings_file"),
+                 "app_lock_covers_the_app", "the_developer"),
 }
 # Where Android's versions differ under the code: a change to it is checked
 # in depth and in breadth.
@@ -14782,6 +14782,9 @@ FILE_TAGS = [
     # The page the row above opens: the settings checks are the ones that open
     # it, the_developer through that row.
     (_A + "ui/DeveloperScreen.kt", ("settings",)),
+    # The page the Export or import settings row opens: settings_file's check
+    # is the one that opens it, through that row.
+    (_A + "ui/SettingsFileScreen.kt", ("screens",)),
     (_A + "ui/CallsScreen.kt", ("screens",)),
     (_A + "ui/HomeScreen.kt", ("screens", "play")),
     (_A + "ui/MainScreen.kt", ("screens",)),
