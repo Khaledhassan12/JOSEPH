@@ -1,6 +1,7 @@
 package com.khaledhassan.joseph.capture
 
 import android.provider.Settings
+import android.view.accessibility.AccessibilityManager
 import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -8,6 +9,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.ConscryptMode
 
 /**
@@ -68,6 +70,9 @@ class AccessibilityKeepAliveOnTest {
      *  declare a feedback type. */
     @Test fun theManagersListStillCounts() {
         listedInAndroid(null)
+        // Android's accessibility switch itself on, as it is on a phone where
+        // any service is enabled.
+        shadowOf(app.getSystemService(AccessibilityManager::class.java)).setEnabled(true)
         AccessibilityKeepAlive.listed = { listOf(component) }
         assertTrue(AccessibilityKeepAlive.isOn(app))
     }
