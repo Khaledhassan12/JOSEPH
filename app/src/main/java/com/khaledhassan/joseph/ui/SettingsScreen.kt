@@ -113,34 +113,24 @@ fun SettingsScreen(
     // Read with the rest of the state, on IO (Reading): both mean resolving
     // a dozen activities through the package manager.
     val autoStart = state.autoStartLabel
-    // The background row brought into view for the "stopped in the
-    // background" warning's tap, which opens Settings: at its top it showed
-    // nothing of it (review round 9).
-    val background = remember { BringIntoViewRequester() }
-    // Once its row is drawn - only on a phone with such a screen, its name
-    // read on IO, which may land after the tap - and laid out: asked before
-    // the first layout, the request does nothing (review round 10; the
-    // narrowing row waits a frame the same way).
-    androidx.compose.runtime.LaunchedEffect(state.revealBackground, autoStart) {
-        if (state.revealBackground && autoStart != null) {
+    // The row a tap elsewhere sends the user to brought into view: at its
+    // top Settings showed nothing of it (review round 9).
+    val spots = remember { SettingsSpot.entries.associateWith { BringIntoViewRequester() } }
+    // Once the row is drawn - the background's only on a phone with such a
+    // screen, its name read on IO, which may land after the tap - and laid
+    // out: asked before the first layout, the request does nothing (review
+    // round 10; the narrowing row waits a frame the same way).
+    androidx.compose.runtime.LaunchedEffect(state.settingsSpot, autoStart) {
+        val spot = state.settingsSpot
+        if (spot != null && (spot != SettingsSpot.BACKGROUND || autoStart != null)) {
             androidx.compose.runtime.withFrameNanos { }
-            runCatching { background.bringIntoView() }
-            vm.backgroundRevealed()
+            runCatching { spots.getValue(spot).bringIntoView() }
+            vm.spotShown()
         }
     }
     // Left before then - no such screen on this phone: not revealed the
     // next time Settings opens.
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { vm.backgroundRevealed(); vm.monoRevealed() } }
-    // Phone calls in mono, the same way, for the answering machine's
-    // Messages row: the switch it names, far down the page.
-    val mono = remember { BringIntoViewRequester() }
-    androidx.compose.runtime.LaunchedEffect(state.revealMono) {
-        if (state.revealMono) {
-            androidx.compose.runtime.withFrameNanos { }
-            runCatching { mono.bringIntoView() }
-            vm.monoRevealed()
-        }
-    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { vm.spotShown() } }
 
 
     // A sheet is a window of its own, above the app's: one opened while the
@@ -218,7 +208,7 @@ fun SettingsScreen(
             intro = KEPT_AND_TRASH,
             choices = Retention.SHORT_CHOICES,
             selected = state.autoDeleteShorterThan,
-            label = { if (it == 0) Strings.get(R.string.settings_off) else Strings.get(R.string.settings_shorter_than_seconds, it) },
+            label = ::shortSummary,
             onChoose = { vm.setAutoDelete(shorterThan = it) },
             onDismiss = { dialog = null },
             enabled = !state.busy,
@@ -311,24 +301,26 @@ fun SettingsScreen(
             if (!state.automatic || state.callButton) {
                 val refused = state.callButton && !state.automatic && state.overlayAllowed == false
                 row {
-                    SwitchRow(
-                        title = stringResource(R.string.settings_record_button_over_calls),
-                        summary = when {
-                            !state.callButton -> stringResource(R.string.settings_asks_with_a_button_on_the)
-                            state.automatic -> stringResource(R.string.settings_only_while_record_every_call_is)
-                            refused ->
-                                stringResource(R.string.settings_not_shown_display_over_other_apps)
-                            else -> stringResource(R.string.settings_stays_on_the_call_screen_until)
-                        },
-                        summaryColor = if (refused) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                        icon = SettingsIcons.RecordButton,
-                        checked = state.callButton,
-                        onCheckedChange = vm::setCallButton,
-                    )
+                    Box(Modifier.bringIntoViewRequester(spots.getValue(SettingsSpot.RECORD_BUTTON))) {
+                        SwitchRow(
+                            title = stringResource(R.string.settings_record_button_over_calls),
+                            summary = when {
+                                !state.callButton -> stringResource(R.string.settings_asks_with_a_button_on_the)
+                                state.automatic -> stringResource(R.string.settings_only_while_record_every_call_is)
+                                refused ->
+                                    stringResource(R.string.settings_not_shown_display_over_other_apps)
+                                else -> stringResource(R.string.settings_stays_on_the_call_screen_until)
+                            },
+                            summaryColor = if (refused) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            icon = SettingsIcons.RecordButton,
+                            checked = state.callButton,
+                            onCheckedChange = vm::setCallButton,
+                        )
+                    }
                 }
             }
             row {
@@ -482,11 +474,7 @@ fun SettingsScreen(
             row {
                 SettingsRow(
                     title = stringResource(R.string.settings_auto_delete_old_recordings),
-                    summary = if (state.autoDeleteAfterDays == 0) {
-                        stringResource(R.string.settings_never)
-                    } else {
-                        Strings.get(R.string.settings_older_than, ageChoice(state.autoDeleteAfterDays))
-                    },
+                    summary = oldSummary(state.autoDeleteAfterDays),
                     mark = headerMark(Marked.AUTO_DELETE, headerFacts, status),
                     onClick = { dialog = SettingsDialog.OLD },
                 )
@@ -494,11 +482,7 @@ fun SettingsScreen(
             row {
                 SettingsRow(
                     title = stringResource(R.string.settings_auto_delete_short_calls),
-                    summary = if (state.autoDeleteShorterThan == 0) {
-                        stringResource(R.string.settings_off)
-                    } else {
-                        Strings.get(R.string.settings_shorter_than_seconds, state.autoDeleteShorterThan)
-                    },
+                    summary = shortSummary(state.autoDeleteShorterThan),
                     icon = SettingsIcons.Timer,
                     onClick = { dialog = SettingsDialog.SHORT },
                 )
@@ -594,18 +578,20 @@ fun SettingsScreen(
             // StartWithoutWifi. What it costs is in the summary whichever way
             // it is set: an open port is not a detail to find out later.
             row {
-                SwitchRow(
-                    title = stringResource(R.string.settings_start_without_wi_fi),
-                    summary = startWithoutWifiSummary(state),
-                    summaryColor = if (startWithoutWifiFailed(state)) {
-                        MaterialTheme.colorScheme.error
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                    icon = SettingsIcons.WifiOff,
-                    checked = state.startWithoutWifi,
-                    onCheckedChange = vm::setStartWithoutWifi,
-                )
+                Box(Modifier.bringIntoViewRequester(spots.getValue(SettingsSpot.START_WITHOUT_WIFI))) {
+                    SwitchRow(
+                        title = stringResource(R.string.settings_start_without_wi_fi),
+                        summary = startWithoutWifiSummary(state),
+                        summaryColor = if (startWithoutWifiFailed(state)) {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        icon = SettingsIcons.WifiOff,
+                        checked = state.startWithoutWifi,
+                        onCheckedChange = vm::setStartWithoutWifi,
+                    )
+                }
             }
             // Setup's debugging question, answerable again. USB debugging is
             // not a choice while JemRec is on - the recorder needs it - so the
@@ -646,6 +632,24 @@ fun SettingsScreen(
             }
         }
 
+        // The settings themselves, taken to another phone or past a reinstall
+        // (SettingsFile). With an import's list not done, how much of it is
+        // left: the screen is where the user comes back to it.
+        SettingsGroup(stringResource(R.string.settings_your_settings)) {
+            row {
+                SettingsRow(
+                    title = stringResource(R.string.settings_export_or_import_settings),
+                    summary = when (val left = if (state.settingsFile.imported != null) leftToDo(state.settingsFile.left, state, answer).size else 0) {
+                        0 -> stringResource(R.string.settings_for_a_new_phone_or_after)
+                        1 -> stringResource(R.string.settings_one_thing_left_to_do)
+                        else -> stringResource(R.string.settings_things_left_to_do, left)
+                    },
+                    icon = SettingsIcons.Transfer,
+                    onClick = { vm.showScreen(Screen.SETTINGS_FILE) },
+                )
+            }
+        }
+
         SettingsGroup(stringResource(R.string.settings_troubleshooting)) {
             // ONLY WHERE THERE IS SOMETHING TO OPEN. On a phone with no launch
             // manager this row would be an offer to fix something that is not
@@ -658,7 +662,7 @@ fun SettingsScreen(
                         summary = surviveSummary(autoStart),
                         icon = Icons.Filled.Refresh,
                         onClick = { AutoStart.open(context) },
-                        modifier = Modifier.bringIntoViewRequester(background),
+                        modifier = Modifier.bringIntoViewRequester(spots.getValue(SettingsSpot.BACKGROUND)),
                     )
                 }
             }
@@ -670,7 +674,7 @@ fun SettingsScreen(
             // ARCHITECTURE) - its test call names this switch since 1.15.
             // See MonoCallsSetting for why it is a choice.
             row {
-Box(Modifier.bringIntoViewRequester(mono)) {
+                Box(Modifier.bringIntoViewRequester(spots.getValue(SettingsSpot.MONO))) {
                     SwitchRow(
                         title = Strings.get(R.string.settings_phone_calls_in_mono),
                         summary = if (state.monoCalls) {
@@ -822,6 +826,13 @@ private val KEPT_AND_TRASH: String get() = Strings.get(R.string.settings_kept_an
 /** An age to choose, in the header's words for it (ageWords) - or Never. */
 private fun ageChoice(days: Int): String = if (days == 0) Strings.get(R.string.settings_never) else ageWords(days)
 
+/** The two auto-delete rows' summaries. */
+internal fun oldSummary(days: Int): String =
+    if (days == 0) Strings.get(R.string.settings_never) else Strings.get(R.string.settings_older_than, ageChoice(days))
+
+internal fun shortSummary(seconds: Int): String =
+    if (seconds == 0) Strings.get(R.string.settings_off) else Strings.get(R.string.settings_shorter_than_seconds, seconds)
+
 /** "Play recordings" in Settings' words. Without a proximity sensor the
  *  earpiece at the ear is not offered, and the default reads as the
  *  loudspeaker it is there (AtTheEar watches no sensor). */
@@ -895,7 +906,7 @@ private fun qualityDetail(quality: RecordingQuality): String {
 
 /** A format's name - the same words in the dialog and on the row, so the row
  *  shows the option that was picked. */
-private fun fileNamesLabel(format: FileNames.Format): String = when (format) {
+internal fun fileNamesLabel(format: FileNames.Format): String = when (format) {
     FileNames.Format.DATE -> Strings.get(R.string.settings_date_and_time)
     FileNames.Format.DATE_AND_CALLER -> Strings.get(R.string.settings_with_the_caller)
     FileNames.Format.DATE_AND_NUMBER -> Strings.get(R.string.settings_with_the_phone_number)

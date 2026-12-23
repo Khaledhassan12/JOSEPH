@@ -25,6 +25,7 @@ class ScreenWordsTest {
         "Allow wireless debugging on this network?",
         "Always allow on this network",
         "Download",
+        "Downloads",
         "Show roots",
         "Wait",
         // Android's own battery dialog, posted under Joseph's card on a

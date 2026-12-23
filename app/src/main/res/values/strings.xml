@@ -736,6 +736,11 @@
     <string name="settings_debugging_port_5555_is_open">%1$s is open to any network the phone joins. After a restart, Joseph needs Wi-Fi once</string>
     <string name="settings_debugging_port_5555_is_still">%1$s is still open. It closes the next time Joseph is on a Wi-Fi that allows Wireless debugging, or the phone restarts</string>
     <string name="settings_diagnostics">Diagnostics</string>
+    <string name="settings_your_settings">Your settings</string>
+    <string name="settings_export_or_import_settings">Export or import settings</string>
+    <string name="settings_for_a_new_phone_or_after">For a new phone, or after a reinstall</string>
+    <string name="settings_one_thing_left_to_do">1 thing left to do here</string>
+    <string name="settings_things_left_to_do">%1$s things left to do here</string>
     <string name="settings_each_ear_hears_the_whole_call">Each ear hears the whole call</string>
     <string name="settings_each_recording_labelled_with_the_contact">Each recording labelled with the contact\'s name and photo, or the number, and a warning if a call ever goes by unrecorded. Needs your call log and contacts. Applies to recordings you already have.</string>
     <string name="settings_each_side_of_the_call_in">Each side of the call in its own ear, as recorded</string>

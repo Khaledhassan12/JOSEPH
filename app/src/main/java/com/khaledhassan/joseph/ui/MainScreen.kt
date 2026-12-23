@@ -259,6 +259,17 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
         ActivityResultContracts.OpenDocument(),
     ) { uri -> if (uri != null) vm.answer.useFile(uri) }
     val pickGreeting = { choose("a file") { greetingPicker.launch(GreetingFile.TYPES) } }
+    // And Export or import settings' two. Opened with every type: a file
+    // sent through a messenger or a cloud can come back without its own, and
+    // Android's picker greys what does not match. What is in it decides.
+    val settingsSaver = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(SettingsFile.TYPE),
+    ) { uri -> if (uri != null) vm.settingsFile.export(uri) }
+    val settingsPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument(),
+    ) { uri -> if (uri != null) vm.settingsFile.open(uri) }
+    val saveSettings = { choose("a place for the file") { settingsSaver.launch(settingsFileName()) } }
+    val pickSettings = { choose("a file") { settingsPicker.launch(arrayOf("*/*")) } }
     // The record control's question, when turning off would leave JemRec
     // needing Wi-Fi it has not got (MainViewModel.toggleRecording). Here, not
     // in MainScreen, so the screen tests draw it as the app does.
@@ -497,6 +508,7 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
                             Screen.ANSWERING_MACHINE -> AnsweringMachineScreen(state, vm, askForCallLog, pickGreeting)
                             Screen.WHEN_OFF -> WhenOffScreen(state, vm)
                             Screen.DEVELOPER -> DeveloperScreen(state, vm)
+                            Screen.SETTINGS_FILE -> SettingsFileScreen(state, vm, askForCallLog, saveSettings, pickSettings, pickFolder)
                             else -> SettingsScreen(state, vm, askForCallLog, pickFolder)
                         }
                     }
@@ -573,6 +585,7 @@ internal fun AppHeader(state: UiState, vm: MainViewModel, panel: (@Composable ()
             Screen.THEME -> Strings.get(R.string.settings_theme)
             Screen.DEVELOPER -> Strings.get(R.string.settings_developer)
             Screen.WHEN_OFF -> Strings.get(R.string.settings_when_joseph_is_off)
+            Screen.SETTINGS_FILE -> Strings.get(R.string.settings_export_or_import_settings)
             else -> Strings.get(R.string.main_settings)
         },
         busy = state.busy,

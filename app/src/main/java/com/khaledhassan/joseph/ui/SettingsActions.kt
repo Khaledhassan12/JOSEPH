@@ -175,6 +175,19 @@ internal class SettingsActions(
      * chose, not the one this screen last read.
      */
     fun setAutomatic(automatic: Boolean) {
+        saveAutomatic(automatic)
+        // The daemon decides at off-hook whether to record or to ask first, so
+        // it has to be told which the moment this changes.
+        actions.run(Action.TELL_RECORDER) { CaptureDaemon.pushMode(app) }
+    }
+
+    /**
+     * [setAutomatic] but for telling the recorder - as each save... below is
+     * its setting's: what the user's own change does, so that an import
+     * (SettingsFileActions), which tells the recorder once for all of them,
+     * does the same and cannot fall behind it.
+     */
+    fun saveAutomatic(automatic: Boolean) {
         RecordingMode.set(
             app,
             if (automatic) RecordingMode.AUTOMATIC else RecordingMode.ON_DEMAND,
@@ -193,9 +206,6 @@ internal class SettingsActions(
         }
         // The Battery notification in the words that hold now (BatteryHealth.refresh).
         refreshBatteryNotification()
-        // The daemon decides at off-hook whether to record or to ask first, so
-        // it has to be told which the moment this changes.
-        actions.run(Action.TELL_RECORDER) { CaptureDaemon.pushMode(app) }
     }
 
     /**
@@ -299,14 +309,23 @@ internal class SettingsActions(
 
     /** One of auto-delete's two rules changed: saved, and applied at once. */
     fun setAutoDelete(afterDays: Int? = null, shorterThan: Int? = null) = actions.run(Action.AUTO_DELETE) {
+        saveAutoDelete(afterDays, shorterThan)
+        applyAutoDelete()
+        reading.now()
+    }
+
+    fun saveAutoDelete(afterDays: Int? = null, shorterThan: Int? = null) {
         afterDays?.let { Retention.setMaxAgeDays(app, it) }
         shorterThan?.let { Retention.setMinSeconds(app, it) }
+    }
+
+    /** What the rules remove as they are now, moved at once. */
+    suspend fun applyAutoDelete() {
         val result = withContext(Dispatchers.IO) { Retention.run(app) }
         if (result.deleted > 0) log.say(Strings.get(R.string.settingsactions_auto_delete_moved_recording_s, result.deleted))
         // Recordings Android wants confirmed are asked about now, while the
         // user is here; the daily pass cannot ask.
         result.needsConsent?.let { trash.askAndroid(it, result.disputed) }
-        reading.now()
     }
 
     /** Whose calls to keep. Applied to calls from now on; see CallRules. */
@@ -315,6 +334,12 @@ internal class SettingsActions(
         state.update { it.copy(ruleContacts = contacts) }
         // The chosen contacts are read only for the choices that list them.
         reading.refresh()
+    }
+
+    /** Both of the rules, saved by an import (SettingsFile.saveRules), on the
+     *  screen; the reading of the lists is its own to ask for. */
+    fun rulesSaved(contacts: CallRules.Contacts, others: Boolean) {
+        state.update { it.copy(ruleContacts = contacts, ruleOtherNumbers = others) }
     }
 
     fun setRuleOtherNumbers(on: Boolean) {
@@ -354,6 +379,15 @@ internal class SettingsActions(
 
     /** Exact call tracking on or off; the daemon allows or withdraws it at once. */
     fun setCallTracking(on: Boolean) {
+        saveCallTracking(on)
+        actions.run(Action.TELL_RECORDER) {
+            if (!CaptureDaemon.setTracking(app)) {
+                log.say(Strings.get(R.string.settingsactions_the_recorder_will_pick_up))
+            }
+        }
+    }
+
+    fun saveCallTracking(on: Boolean) {
         CallTracking.setEnabled(app, on)
         // The Battery notice and notification say what tracking off costs:
         // home's put away for words that now say more comes back (review,
@@ -370,25 +404,25 @@ internal class SettingsActions(
             log.say(Strings.get(R.string.settingsactions_the_answering_machine_is_off))
         }
         answer.reload()
-        actions.run(Action.TELL_RECORDER) {
-            if (!CaptureDaemon.setTracking(app)) {
-                log.say(Strings.get(R.string.settingsactions_the_recorder_will_pick_up))
-            }
-        }
     }
 
     /** Record [pkg]'s calls, or stop; the daemon is told at once. */
     fun setVoipApp(pkg: String, on: Boolean) {
-        VoipApps.setEnabled(app, pkg, on)
-        state.update { it.copy(voipEnabled = VoipApps.enabled(app)) }
-        // The last one off stops the caller-name listener; the first one on
-        // starts it again, if names were asked for.
-        DebugNotificationCleaner.apply(app)
+        saveVoipApps(VoipApps.enabled(app).let { if (on) it + pkg else it - pkg })
         actions.run(Action.TELL_RECORDER) {
             if (!CaptureDaemon.setVoipApps(app)) {
                 log.say(Strings.get(R.string.settingsactions_the_recorder_will_pick_up_2))
             }
         }
+    }
+
+    /** The messengers recorded: these, and no other. */
+    fun saveVoipApps(packages: Set<String>) {
+        VoipApps.KNOWN.forEach { VoipApps.setEnabled(app, it.pkg, it.pkg in packages) }
+        state.update { it.copy(voipEnabled = VoipApps.enabled(app)) }
+        // The last one off stops the caller-name listener; the first one on
+        // starts it again, if names were asked for.
+        DebugNotificationCleaner.apply(app)
     }
 
     /** Caller names for messenger calls, from their call notifications. Needs
@@ -410,13 +444,17 @@ internal class SettingsActions(
     /** How many bits a second the next call is recorded at; recordings
      *  already made keep theirs. The recorder is told at once. */
     fun setQuality(quality: RecordingQuality) {
-        QualitySetting.set(app, quality)
-        state.update { it.copy(quality = quality) }
+        saveQuality(quality)
         actions.run(Action.TELL_RECORDER) {
             if (!CaptureDaemon.setQuality(app)) {
                 log.say(Strings.get(R.string.settingsactions_the_recorder_will_pick_up_3))
             }
         }
+    }
+
+    fun saveQuality(quality: RecordingQuality) {
+        QualitySetting.set(app, quality)
+        state.update { it.copy(quality = quality) }
     }
 
     /** How the next phone call's sound is asked for, stereo or mono;

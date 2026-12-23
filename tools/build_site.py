@@ -2731,7 +2731,7 @@ SETUP = [
     ])),
 
     ("h2", "Settings"),
-    ("p", "One screen, in five groups, each row showing what it is set to now, "
+    ("p", "One screen, in groups, each row showing what it is set to now, "
           "and the settings the header marks wearing the same mark. "
           "Until you allow it, a **Show who called** card sits at the top: it "
           "labels each recording with the contact's name and photo, or the number "
@@ -2824,6 +2824,12 @@ SETUP = [
         "off — here, by Start fresh, or by uninstalling — it goes back to what "
         "it was before Joseph turned it on, by the recorder, so while it runs. See Keeping the pairing.",
     ]),
+    ("p", "**Your settings**"),
+    ("ul", [
+        "**Export or import settings** — your choices to a file, and back from "
+        "one: for a new phone, or after a reinstall. After an import the row "
+        "says how many things are left to do here. See Moving your settings.",
+    ]),
     ("p", "**Troubleshooting**"),
     ("ul", [
         "**Survive a restart** — on phones that have one, opens the list of apps "
@@ -2864,6 +2870,54 @@ SETUP = [
         "Android's installer, which keeps your recordings and settings. A switch "
         "also checks in the background while the phone is online.",
     ]),
+
+    ("h2", "Moving your settings"),
+    ("p", "**Settings → Export or import settings** saves your choices to a small "
+          "file and takes them from one: on a new phone, or on this one after a "
+          "reinstall. Set Joseph up there first."),
+    ("p", "**Export settings** opens Android's own save screen, with a name ready. "
+          "Save the file where the other phone can reach it, such as a card or a "
+          "cloud folder of yours, or on this phone, and copy it over. It is plain "
+          "text, and holds no names and no recordings; with people chosen in "
+          "**Whose calls to record**, it holds their phone numbers, and the row "
+          "says so."),
+    ("p", "**Import settings** opens Android's file picker, then shows what the "
+          "file would change here, each setting as it is and as it would be. "
+          "Nothing changes until you tap **Import**. A file that is not Joseph's, "
+          "or is of a newer kind than this Joseph reads, is refused; a single "
+          "setting this version cannot use is left out, and Joseph says how many."),
+    ("table", (["In the file", "Not in it"], [
+        ["Automatic recording; Whose calls to record, with the people chosen; "
+         "Messenger calls; Exact call tracking",
+         "Your recordings, and where they are saved"],
+        ["The answering machine's choices",
+         "The answering machine on or off, and the greeting"],
+        ["Theme; Play recordings; Both sides in both ears",
+         "Record button over calls; Show who called for messenger calls; Start without Wi-Fi"],
+        ["File names; Quality; both Auto-delete rules",
+         "Phone calls in mono, which only some phones need"],
+        ["Show each call when it ends; When Joseph is off, and Remind me",
+         "Joseph on or off, its pairing, and the two questions in step 1"],
+    ])),
+    ("p", "**The people** in Whose calls to record go by phone number. On the other "
+          "phone Joseph looks for each number among the contacts, names whom it "
+          "found, and puts them in place of the people chosen there. Where a contact "
+          "there lacks a number the file has, the list says so under the name. Someone who "
+          "is not in that phone's contacts is one of the numbers not in your "
+          "contacts, so that switch decides about their calls, and the list says "
+          "whether they would be recorded. With none of them found, Whose calls "
+          "to record stays as it was, so have your contacts there first. Joseph "
+          "needs your contacts for this: where it may not read them, a row above the "
+          "changes asks for them."),
+    ("p", "After an import, **Left to do here** lists what the other phone had and "
+          "this one does not, such as your recordings folder or the answering machine. A "
+          "tap on each goes to its place, and a line goes away once it is "
+          "done. **Done**, or Joseph closed, clears the list; importing the same "
+          "file shows it again."),
+    ("p", "Your recordings are ordinary files, and move as files do: copy their "
+          "folder to the new phone, into **Recordings/Joseph** or a folder you "
+          "then choose under **Saving to**. In the first, Joseph asks to show "
+          "them while its list is empty, so copy them before the first call."),
 
     ("h2", "If something goes wrong"),
     ("p", "**Pairing fails every time.** Almost always the dialog closed. It "
@@ -2921,7 +2975,8 @@ SETUP = [
 
     ("h2", "Uninstalling"),
     ("p", "Uninstall it however you like — long-press the icon, or Settings → "
-          "Apps. There is nothing special to do."),
+          "Apps. Your settings go with it: to have them again later, export them "
+          "first (Moving your settings). There is nothing else to do."),
     ("p", "The recorder is a separate system process rather than part of the app, "
           "so removing the package does not stop it immediately. It checks every "
           "few minutes whether Joseph is still installed, and when it is not it "
@@ -3404,13 +3459,15 @@ def _variants(name: str):
 # A PART OF A SCREEN, for the rows of What you can do: the rows of a
 # screenshot to show, top and bottom, in the 420x939 copies, per look -
 # Deck's LCD header and Multitrack's lanes put the same things lower or
-# higher. Read off the screenshots of 2026-10-27; light and dark are laid out
-# alike. A new set of screenshots (tools/shoot.py) needs a look at these.
+# higher. Read off the screenshots of 2026-10-27, whenoff's of 2026-12-21,
+# transfer's of 2026-12-22; light and dark are laid out alike. A new set of
+# screenshots (tools/shoot.py) needs a look at these.
 CROPS = {
     "home": {"memo": (392, 568), "deck": (425, 642), "multitrack": (388, 555)},
     "calls": {"memo": (418, 765), "deck": (408, 742), "multitrack": (386, 706)},
     "answering": {"memo": (145, 578), "deck": (150, 562), "multitrack": (148, 556)},
-    "whenoff": {"memo": (148, 550), "deck": (148, 494), "multitrack": (145, 468)},
+    "whenoff": {"memo": (138, 612), "deck": (140, 566), "multitrack": (138, 552)},
+    "transfer": {"memo": (138, 583), "deck": (140, 564), "multitrack": (134, 556)},
 }
 
 
@@ -3660,6 +3717,7 @@ SCREENS = [
     ("theme", "Theme", "Three looks, each light or dark, and the one you pick, shown."),
     ("answering", "Answering machine", "Your greeting, when it answers, and a test call to prove it."),
     ("whenoff", "When Joseph is off", "For banking apps: what else goes off with Joseph."),
+    ("transfer", "Import settings", "What a settings file would change, shown before it does."),
     ("selftest", "Self-test", "Whether a call would be recorded, in a second."),
 ]
 
@@ -3739,6 +3797,15 @@ FEATURES = [
      "the parts stay as they are, the joined recording is a new one, and nothing "
      "is re-encoded.",
      "merging-split-calls"),
+    ("Take your settings along",
+     "<em>Export settings</em> saves your choices to a small file, and "
+     "<em>Import settings</em> takes them from one, on a new phone or after a "
+     "reinstall, once you have seen what it would change. The people chosen in "
+     "Whose calls to record go by phone number. Your recordings, the greeting, "
+     "the answering machine&rsquo;s own switch and what Android asks you about "
+     "on each phone stay behind: after an import Joseph lists what is left to "
+     "do.",
+     "moving-your-settings"),
     ("Three looks",
      "Memo, calm and simple; Deck, a pocket recorder with an LCD and a REC key; "
      "Multitrack, a sound editor with a colour for each caller. Light, true "
@@ -3761,12 +3828,18 @@ PRIVACY_POINTS = [
      "No account, no analytics, and nothing is collected about you. "
      "<em>Copy a report</em> in Diagnostics puts how the last call was recorded "
      "on the clipboard, with no number, name or sound in it, only when you tap "
-     "it. <em>Check Updates</em> in Settings asks this project&rsquo;s GitHub "
-     "Releases whether a newer version exists, and the same background look "
-     "reads the developer&rsquo;s messages; neither sends anything about you."),
+     "it; in setup it puts how Joseph&rsquo;s last connects to the phone went, "
+     "ports and Android&rsquo;s own words only. <em>Export settings</em> saves "
+     "your choices to a file where you choose, only when you tap it, with the phone "
+     "numbers of the people chosen in <em>Whose calls to record</em>, if there are "
+     "any. <em>Newest version</em> in "
+     "Settings opens GitHub in your browser when you tap it; Joseph itself asks "
+     "no server anything."),
     ("person", "Calls and contacts only if you allow them",
-     "To name callers, keep calls by who they were with, and notice a call that "
-     "went unrecorded. Everything works without them."),
+     "To name callers, record or leave out calls by who they are with, answer "
+     "strangers at once if you choose that, notice a call that went "
+     "unrecorded, and take the people you chose to another phone in a settings "
+     "file. Everything else works without them."),
     ("missed", "Your call log is changed in one way only",
      "A call the answering machine took, unless you took it over or hung up, is "
      "marked missed, as it would be had the phone rung out. The recorder does "
@@ -4009,6 +4082,22 @@ FAQ = [
      "as they were, once you let it read them (it asks): each recording "
      "carries its own marks &mdash; a message, kept, who a messenger call was "
      "with &mdash; inside the file."),
+    ("Can I move my settings to a new phone?",
+     "Yes, since 1.23: Settings &rarr; <em>Export or import settings</em>. "
+     "<strong>Export settings</strong> saves your choices to a small file, where you "
+     "choose; <strong>Import settings</strong> opens it on the other phone, or on "
+     "this one after a reinstall, and shows what it would change before anything "
+     "does. The people in <em>Whose calls to record</em> go by phone number, and "
+     "are looked for among the new phone&rsquo;s contacts, so have those there "
+     "first. For anyone not found, the switch for numbers not in your contacts "
+     "decides, and Joseph says which numbers those are; with none of them found, "
+     "<em>Whose calls to record</em> stays as it was on that phone. The file is "
+     "plain text: which messengers you record and those people&rsquo;s phone "
+     "numbers are in it, no names and no recordings. Your recordings, the "
+     "greeting, the answering machine being on, Joseph&rsquo;s pairing and what "
+     "Android asks you about on each phone do not travel; after an import "
+     "Joseph lists what is left to do. <a href=\"setup.html#moving-your-settings\">More in the "
+     "manual</a>."),
     ("Is a call kept if my phone dies in the middle of it?",
      "Up to a few seconds before it went off, since 1.15.5: the recorder puts "
      "what it has recorded on the phone&rsquo;s storage every 5 seconds, and "
@@ -4141,7 +4230,8 @@ FEATURE_ROWS = [
     (shade, ["Hear about problems"]),
     (lambda: crop("answering", "The answering machine&rsquo;s settings"), ["Answering machine"]),
     (trio, ["Three looks"]),
-    (lambda: crop("whenoff", "When Joseph is off: its three choices"), ["Open your banking app"]),
+    (lambda: crop("transfer", "What a settings file would change on this phone, before it does"), ["Take your settings along"]),
+    (lambda: crop("whenoff", "When Joseph is off: its three choices, and Remind me"), ["Open your banking app"]),
 ]
 
 
@@ -4582,7 +4672,7 @@ HOW_BODY = f"""
     <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>A reboot kills the recorder; this is what arms the job that rebuilds it.</td></tr>
     <tr><td><code>READ_MEDIA_AUDIO</code></td><td>To list recordings made before a reinstall. Refusing it only hides those.</td></tr>
     <tr><td><code>READ_EXTERNAL_STORAGE</code></td><td>Android 12 only, which has no <code>READ_MEDIA_AUDIO</code>: the same, to list recordings made before a reinstall. It covers photos and videos too; Joseph reads only its own folder. Refusing it only hides those.</td></tr>
-    <tr><td><code>READ_CALL_LOG</code>, <code>READ_CONTACTS</code></td><td>Optional. The only way to know who a call was with: to label a recording, to name a file after the caller or their number, to keep or leave out a call by who it was with, and, for the call log, to notice a call that went unrecorded.</td></tr>
+    <tr><td><code>READ_CALL_LOG</code>, <code>READ_CONTACTS</code></td><td>Optional. The only way to know who a call was with: to label a recording, to name a file after the caller or their number, to record or leave out a call by who it was with, to tell the answering machine a stranger from someone you know, to put the numbers of the people you chose in a settings file and find them from one, and, for the call log, to notice a call that went unrecorded.</td></tr>
     <tr><td><code>MANAGE_ONGOING_CALLS</code></td><td>For exact call tracking. Not one an app can ask for: the daemon allows it, as the shell, while the switch is on. Android then tells Joseph when each call is answered and ends. Tracking acts on a call in one case only: it hangs up the answering machine&rsquo;s call if the recorder is lost mid-message. The machine&rsquo;s answering is the recorder&rsquo;s, as the shell. Android also shows it other apps&rsquo; calls that go through its call service, as WhatsApp&rsquo;s and Meet&rsquo;s do; from Android 14 it counts them for the recorder, to know whether one holds the phone&rsquo;s audio, and keeps nothing of them.</td></tr>
     <tr><td><code>USE_FULL_SCREEN_INTENT</code></td><td>Keeps Ask first's question on screen during a call until you answer it, on phones that show pop-ups as Android does; without it, a minute. Given at install; if you turn it off in Android's settings, the question still waits in the shade, and in Ask first home says what it costs. Not used while the button over calls asks.</td></tr>
     <tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td>For Ask first's <em>Record button over calls</em>, and nothing else is drawn with it. Not held until you switch the button on: the recorder then allows it, as the shell, or Android's own page does (<em>Display over other apps</em>); switched off, the recorder takes it back, and where none is running Joseph says it is still allowed.</td></tr>
@@ -4740,14 +4830,16 @@ PRIVACY_DATA = [
      "it, to label a recording, to show the Calls tab, to keep or leave out a "
      "call by who it was with, and to notice a call that was not recorded. Names "
      "and numbers are not copied or stored; the lookup happens each time it is "
-     "needed. Two choices change that, and only when you make them: a file name "
+     "needed. Three choices change that, and only when you make them: a file name "
      "with the caller or their number in it puts their name or number in the "
      "recording&rsquo;s file name, and so in the app&rsquo;s private storage, "
      "where Joseph keeps what it knows of a recording by its file name (which "
-     "ones are marked to keep, say); and the contacts "
-     "you pick under Whose calls to keep are stored there as your contacts "
-     "app&rsquo;s own links to them. Exact call tracking, below, keeps numbers "
-     "too."),
+     "ones are marked to keep, say); the contacts "
+     "you pick under Whose calls to record are stored there as your contacts "
+     "app&rsquo;s own links to them; and Export settings puts those contacts&rsquo; "
+     "numbers in the file you save (see A settings file). Import settings "
+     "looks the numbers in a file up in your contacts. Exact call tracking, below, "
+     "keeps numbers too."),
     ("Call tracking", "the app&rsquo;s private storage", "the last 40 phone calls", "while Exact call tracking is on",
      "While Exact call tracking is on, which it is unless you turn it off: for "
      "the last 40 phone calls, when each began, was answered and ended, which "
@@ -4822,6 +4914,21 @@ PRIVACY_DATA = [
      "the name itself. It goes once the recording is no longer in the list or "
      "in Recently deleted, when the list is next read and the folder answers, "
      "and with Joseph when it is uninstalled."),
+    ("A settings file", "where you save it", "until you delete it", "only when you tap Export settings",
+     "Only when you tap <em>Export settings</em>: a file of your choices, saved "
+     "where you say in Android&rsquo;s own save screen &mdash; a cloud folder is "
+     "then your choice, and that app&rsquo;s to send. It is plain text, and holds "
+     "the settings that make sense on another phone, among them which messengers&rsquo; "
+     "calls you record and your answering machine&rsquo;s choices, Joseph&rsquo;s "
+     "version, and which of these this phone had on: a recordings folder of your "
+     "own, the answering machine, Record button over calls, Show who called for "
+     "messenger calls, Start without Wi-Fi, and Phone calls in mono &mdash; that it "
+     "had, no more. While <em>Whose "
+     "calls to record</em> is only some of your contacts or all but some, it holds "
+     "the phone numbers of the people you chose there. No names, no recordings, "
+     "nothing of your calls, and none of the tokens Joseph uses. Joseph keeps no "
+     "copy and no note of where it went. A file you open with <em>Import "
+     "settings</em> is read once, and only the settings taken from it are kept."),
     ("Settings", "the app&rsquo;s private storage", "until you uninstall", "always",
      "The app&rsquo;s own private storage: whether recording is on, whether to "
      "ask before each call, whether to show each call when it ends, where to "

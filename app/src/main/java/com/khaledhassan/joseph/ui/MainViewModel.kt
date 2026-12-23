@@ -202,6 +202,10 @@ class MainViewModel @JvmOverloads constructor(
     /** Setup's steps and the recorder's state, from the screen. */
     private val recorder = RecorderAndSetup(app, viewModelScope, _state, log, actions, reading, lookForAdb, portCloseAgainMs)
 
+    /** Export or import settings: its screen's rows and buttons. */
+    internal val settingsFile =
+        SettingsFileActions(app, _state, log, actions, reading, SettingsFile.Switches(app, settings, answer, recorder))
+
     /** The answer to something the user just did, for a snackbar where they are. */
     val notices: SharedFlow<String> = log.notices
 
@@ -277,7 +281,10 @@ class MainViewModel @JvmOverloads constructor(
     }
 
     /** One step back: a screen reached from Settings returns to it. */
-    fun back() = _state.update { it.copy(screen = it.screen.up) }
+    fun back() {
+        if (_state.value.screen == Screen.SETTINGS_FILE) settingsFile.left()
+        _state.update { it.copy(screen = it.screen.up) }
+    }
 
     /** Switch tabs. Leaving Recordings ends a selection, which only means
      *  something there; arriving at Calls reads the call log. */
@@ -312,6 +319,7 @@ class MainViewModel @JvmOverloads constructor(
                 askingToTurnOff = false, shareChoice = null,
             )
         }
+        settingsFile.left()
         viewModelScope.launch {
             val app = getApplication<Application>()
             when (link.kind) {
@@ -439,7 +447,7 @@ class MainViewModel @JvmOverloads constructor(
                 // Troubleshooting opens the phone maker's screen and says why.
                 DeepLink.Kind.SETTINGS -> {
                     showScreen(Screen.SETTINGS)
-                    _state.update { it.copy(revealBackground = true) }
+                    _state.update { it.copy(settingsSpot = SettingsSpot.BACKGROUND) }
                 }
                 // A new version's notification: Settings, with the update
                 // sheet up over it - the same sheet the row opens, asking
@@ -478,15 +486,15 @@ class MainViewModel @JvmOverloads constructor(
         }
     }
 
-    /** Settings' background row is in view: asked once. */
-    fun backgroundRevealed() = _state.update { it.copy(revealBackground = false) }
+    /** Settings, at one of its rows. */
+    fun showSettingsAt(spot: SettingsSpot) = _state.update { it.copy(screen = Screen.SETTINGS, settingsSpot = spot) }
 
-    /** Settings, at Phone calls in mono: the switch the answering machine's
-     *  Messages row names. */
-    fun showMonoSwitch() = _state.update { it.copy(screen = Screen.SETTINGS, revealMono = true) }
+    /** Phone calls in mono: the switch the answering machine's Messages row
+     *  names. */
+    fun showMonoSwitch() = showSettingsAt(SettingsSpot.MONO)
 
-    /** Settings' Phone calls in mono is in view: asked once. */
-    fun monoRevealed() = _state.update { it.copy(revealMono = false) }
+    /** The row is in view, or Settings left: asked once. */
+    fun spotShown() = _state.update { it.copy(settingsSpot = null) }
 
     /** The waveforms of the rows on screen worked out, for as long as this is
      *  let run: while the screen is up (MainScreen; WaveformFill). */
@@ -616,7 +624,10 @@ class MainViewModel @JvmOverloads constructor(
 
     fun onAudioAccessResult() = settings.onAudioAccessResult()
 
-    fun onCallLogResult() = settings.onCallLogResult()
+    fun onCallLogResult() {
+        settings.onCallLogResult()
+        settingsFile.permissionsAnswered()
+    }
 
     fun setAutomatic(automatic: Boolean) = settings.setAutomatic(automatic)
 

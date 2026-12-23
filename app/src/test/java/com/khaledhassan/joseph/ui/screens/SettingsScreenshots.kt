@@ -14,6 +14,7 @@ import com.khaledhassan.joseph.recordings.FileNames
 import com.khaledhassan.joseph.ui.AnswerUi
 import com.khaledhassan.joseph.ui.AppScaffold
 import com.khaledhassan.joseph.ui.Screen
+import com.khaledhassan.joseph.ui.SettingsSpot
 import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.ui.theme.Look
 import com.khaledhassan.joseph.ui.theme.LookChoice
@@ -51,7 +52,7 @@ class SettingsScreenshots : ScreenTest() {
      *  restart" brought into view - asked once the row is laid out (review
      *  round 10). */
     @Test fun theBackgroundTapBringsItsRowIntoView() {
-        settings(Fixtures.ready().copy(autoStartLabel = "Auto-launch", revealBackground = true))
+        settings(Fixtures.ready().copy(autoStartLabel = "Auto-launch", settingsSpot = SettingsSpot.BACKGROUND))
         compose.waitForIdle()
         compose.onNodeWithText("Survive a restart").assertIsDisplayed()
     }

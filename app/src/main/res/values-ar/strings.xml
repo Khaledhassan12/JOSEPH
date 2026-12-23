@@ -736,6 +736,11 @@
     <string name="settings_debugging_port_5555_is_open">%1$s مفتوح لأي شبكة الموبايل بيتصل بيها. بعد إعادة التشغيل، Joseph محتاج واي فاي مرة واحدة</string>
     <string name="settings_debugging_port_5555_is_still">%1$s لسه مفتوح. بيتقفل المرة الجاية اللي Joseph يبقى فيها على واي فاي بيسمح بالتصحيح اللاسلكي، أو لما الموبايل يتعاد تشغيله</string>
     <string name="settings_diagnostics">التشخيص</string>
+    <string name="settings_your_settings">إعداداتك</string>
+    <string name="settings_export_or_import_settings">تصدير أو استيراد الإعدادات</string>
+    <string name="settings_for_a_new_phone_or_after">لموبايل جديد، أو بعد إعادة التثبيت</string>
+    <string name="settings_one_thing_left_to_do">حاجة واحدة لسه محتاجة تتعمل هنا</string>
+    <string name="settings_things_left_to_do">%1$s حاجات لسه محتاجة تتعمل هنا</string>
     <string name="settings_each_ear_hears_the_whole_call">كل ودن بتسمع المكالمة كاملة</string>
     <string name="settings_each_recording_labelled_with_the_contact">كل تسجيل يظهر عليه اسم جهة الاتصال وصورتها، أو الرقم، وتنبيه لو مكالمة عدّت من غير تسجيل. محتاج سجل المكالمات وجهات الاتصال. وبينطبق على التسجيلات اللي عندك دلوقتي.</string>
     <string name="settings_each_side_of_the_call_in">كل طرف من المكالمة في ودن لوحده، زي ما اتسجّل</string>

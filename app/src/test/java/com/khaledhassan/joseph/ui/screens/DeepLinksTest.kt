@@ -17,6 +17,7 @@ import com.khaledhassan.joseph.setup.SetupStep
 import com.khaledhassan.joseph.ui.HomeTab
 import com.khaledhassan.joseph.ui.RecordingsNarrowing
 import com.khaledhassan.joseph.ui.Screen
+import com.khaledhassan.joseph.ui.SettingsSpot
 import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.announcements.AnnouncementStore
 import org.junit.After
@@ -366,9 +367,9 @@ class DeepLinksTest : ScreenTest() {
         vm.open(DeepLink.Link(DeepLink.Kind.SETTINGS, null))
         awaitMain("Settings") { vm.state.value.screen == Screen.SETTINGS }
         // Its row asked into view: Settings' top said nothing of it.
-        assertTrue(vm.state.value.revealBackground)
-        vm.backgroundRevealed()
-        assertFalse(vm.state.value.revealBackground)
+        assertEquals(SettingsSpot.BACKGROUND, vm.state.value.settingsSpot)
+        vm.spotShown()
+        assertNull(vm.state.value.settingsSpot)
         settle(vm)
     }
 
