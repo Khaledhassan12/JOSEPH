@@ -790,13 +790,13 @@
     <string name="settingsplan_stranger_kept">مش من جهات الاتصال على الموبايل ده، فالمكالمات من الرقم ده بتتحفظ</string>
     <string name="settingsplan_stranger_not_kept">مش من جهات الاتصال على الموبايل ده، فالمكالمات من الرقم ده مش بتتحفظ</string>
     <string name="settingsplan_chosen_here_not_in_file">متختار على الموبايل ده، ومش في الملف: اتشال من القايمة</string>
-    <string name="settingsplan_and_one_more_number"> ورقم واحد كمان</string>
-    <string name="settingsplan_and_more_numbers"> و%1$s أرقام كمان</string>
+    <string name="settingsplan_and_one_more_number">" ورقم واحد كمان"</string>
+    <string name="settingsplan_and_more_numbers">" و%1$s أرقام كمان"</string>
     <string name="settingsplan_also_has_numbers">الملف فيه كمان %1$s للشخص ده، ومش في جهة الاتصال دي</string>
     <string name="settingsplan_nobody">مفيش حد</string>
     <string name="settingsplan_not_the_same_ones">%1$s، بس مش نفس الناس</string>
     <string name="settingsplan_decides_only_whom">بيحدد بس الرد الآلي بيرد على مين، وJoseph بيسأل عن كل مكالمة</string>
-    <string name="settingsplan_and_more"> و%1$s كمان</string>
+    <string name="settingsplan_and_more">" و%1$s كمان"</string>
     <string name="settingsplan_what_waits_needs_them">%1$s محتاجينها</string>
     <string name="settingsplan_what_waits_need_them">%1$s محتاجينها</string>
     <string name="settingsplan_choose_honor_folder">اختار %1$s</string>
@@ -1434,8 +1434,8 @@
     <string name="widget_stat_time">إجمالي المدة</string>
     <string name="widget_hours_minutes">%1$s س %2$s د</string>
     <string name="widget_minutes">%1$s د</string>
-    <string name="answerdiagnostics_message_recorded">كلام المتصل بعد النغمة اتسجل</string>
-    <string name="answerdiagnostics_message_nothing">مفيش حاجة من المتصل بعد النغمة</string>
+    <string name="answerdiagnostics_message_recorded">كلام المتصل بعد الترحيب اتسجل</string>
+    <string name="answerdiagnostics_message_nothing">مفيش حاجة من المتصل بعد الترحيب</string>
     <string name="answerdiagnostics_message_stopped">التسجيل وقف</string>
     <string name="answerdiagnostics_message_in_form">(%1$s)</string>
     <string name="answerdiagnostics_problem_stopped_in_test">التسجيل وقف في اختبار %1$s</string>

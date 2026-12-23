@@ -348,7 +348,7 @@ class SettingsImportTest {
         assertEquals(
             listOf(
                 FilePerson("Mum"),
-                FilePerson("+380931234567", "Not in this phone's contacts, so calls with this number are not recorded"),
+                FilePerson("+380931234567", Strings.get(R.string.settingsplan_stranger_not_kept)),
                 FilePerson("Neighbour", "Chosen on this phone, not in the file: taken off the list"),
             ),
             ui.people,
@@ -394,7 +394,7 @@ class SettingsImportTest {
         assertEquals(Strings.get(R.string.settings_calls_with_these_contacts_are_2), ui.peopleLine)
         edit { it.put("rules_contacts", "ALL_BUT") }
         open()
-        assertEquals("Calls with these contacts are not recorded", ui.peopleLine)
+        assertEquals(Strings.get(R.string.settings_calls_with_these_contacts_are), ui.peopleLine)
         assertEquals("Every call" to "Everyone but 1 contact", ui.changes.single().let { it.from to it.to })
         assertNull(ui.changes.single().note)
         edit { it.put("recording_mode", "ON_DEMAND") }
@@ -443,7 +443,7 @@ class SettingsImportTest {
         mum(1)
         onlyThese(true, listOf("+380501234567"), listOf("+380931234567"))
         open()
-        assertEquals("Not in this phone's contacts, so calls with this number are recorded", ui.people[1].note)
+        assertEquals(Strings.get(R.string.settingsplan_stranger_kept), ui.people[1].note)
     }
 
     /** "Only these people" with nobody in it records no contact at all: the
@@ -661,7 +661,10 @@ class SettingsImportTest {
         vm.onCallLogResult()
         settle(vm)
         assertFalse(ui.needsContacts)
-        assertEquals(listOf("Whose calls to record", "Both sides in both ears"), ui.changes.map { it.title })
+        assertEquals(
+            listOf(Strings.get(R.string.settings_whose_calls_to_keep), Strings.get(R.string.settings_both_sides_in_both_ears)),
+            ui.changes.map { it.title },
+        )
         shadowOf(app).denyPermissions(Manifest.permission.READ_CONTACTS)
         open()
         // The row that asks says it before the import.
@@ -782,7 +785,7 @@ class SettingsImportTest {
         assertEquals(
             listOf(
                 Strings.get(R.string.settingsfile_messenger_needs_android_14),
-                "File names: this phone has no Honor Phone app",
+                Strings.get(R.string.settingsfile_no_honor_app),
                 Strings.get(R.string.settingsplan_settings_not_usable, 2),
             ),
             ui.notUsed,

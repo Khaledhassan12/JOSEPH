@@ -790,13 +790,13 @@
     <string name="settingsplan_stranger_kept">Not in this phone\'s contacts, so calls with this number are kept</string>
     <string name="settingsplan_stranger_not_kept">Not in this phone\'s contacts, so calls with this number are not kept</string>
     <string name="settingsplan_chosen_here_not_in_file">Chosen on this phone, not in the file: taken off the list</string>
-    <string name="settingsplan_and_one_more_number"> and 1 more number</string>
-    <string name="settingsplan_and_more_numbers"> and %1$s more numbers</string>
+    <string name="settingsplan_and_one_more_number">" and 1 more number"</string>
+    <string name="settingsplan_and_more_numbers">" and %1$s more numbers"</string>
     <string name="settingsplan_also_has_numbers">The file also has %1$s for this person, not in this contact</string>
     <string name="settingsplan_nobody">Nobody</string>
     <string name="settingsplan_not_the_same_ones">%1$s, not the same ones</string>
     <string name="settingsplan_decides_only_whom">Decides only whom the answering machine answers, while Joseph asks about each call</string>
-    <string name="settingsplan_and_more"> and %1$s more</string>
+    <string name="settingsplan_and_more">" and %1$s more"</string>
     <string name="settingsplan_what_waits_needs_them">%1$s needs them</string>
     <string name="settingsplan_what_waits_need_them">%1$s need them</string>
     <string name="settingsplan_choose_honor_folder">Choose %1$s</string>
@@ -1399,8 +1399,8 @@
     <string name="widget_stat_time">Total time</string>
     <string name="widget_hours_minutes">%1$s h %2$s min</string>
     <string name="widget_minutes">%1$s min</string>
-    <string name="answerdiagnostics_message_recorded">caller\'s side after the beep recorded</string>
-    <string name="answerdiagnostics_message_nothing">nothing from the caller after the beep</string>
+    <string name="answerdiagnostics_message_recorded">caller\'s side after the greeting recorded</string>
+    <string name="answerdiagnostics_message_nothing">nothing from the caller after the greeting</string>
     <string name="answerdiagnostics_message_stopped">recording stopped</string>
     <string name="answerdiagnostics_message_in_form">(%1$s)</string>
     <string name="answerdiagnostics_problem_stopped_in_test">Recording stopped in the %1$s test</string>

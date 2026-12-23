@@ -157,7 +157,7 @@ class SettingsFileTest {
      *  it, with a Java null in its place, and JemRec stopped on it (1.23's
      *  review). */
     @Test fun aCommaTooManyIsNoEntry() {
-        val text = """{"app":"JemRec","format":1,"settings":{"voip_apps":["com.whatsapp",,],"rules_contacts":"ONLY",
+        val text = """{"app":"Joseph","format":1,"settings":{"voip_apps":["com.whatsapp",,],"rules_contacts":"ONLY",
             "rules_other_numbers":true,"rules_chosen":[["+380501234567",],,["+380671234567"],]},"by_hand":["mono",]}"""
         val file = ours(text)
         assertEquals(setOf(ByHand.MONO), file.byHand)
@@ -238,6 +238,15 @@ class SettingsFileTest {
             "usb_default_dismissed", "usb_default_functions", "usb_default_set_from", "usb_default_told_words",
             "wireless_debugging_jemrecs", "wireless_debugging_off_losses", "wireless_debugging_refused_on",
             "wireless_debugging_switched_on", "wireless_debugging_taken_over",
+            // Joseph's own, which the file does not carry: the update check and
+            // what it has read, his favourites, the merge's own notes, the
+            // language (picked on each phone), and what setup asked.
+            "background_kill_record", "favourite_keys", "language", "merge_split_calls", "merged_recordings",
+            "save_kept_told", "setup_battery_asked",
+            "update_apk", "update_check_auto", "update_checked_at", "update_code", "update_download", "update_download_code",
+            "update_notes", "update_nudge_at", "update_nudge_message", "update_nudge_waited", "update_page",
+            "update_published", "update_recent", "update_sha", "update_size", "update_skipped", "update_title",
+            "update_told", "update_version",
         )
     }
 }
