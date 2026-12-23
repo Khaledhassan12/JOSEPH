@@ -1,7 +1,9 @@
 package com.khaledhassan.joseph.ui
 
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnswerDiagnostics
 import com.khaledhassan.joseph.calls.CallRules
+import com.khaledhassan.joseph.language.Strings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -46,16 +48,16 @@ class AnswerSummaryTest {
         assertEquals("The same delay" to false, said(AnswerUi(), told))
         assertEquals("The same delay" to false, said(AnswerUi(), UiState()))
         assertEquals("At once" to false, said(atOnce, told))
-        val needs = "Needs your call log and contacts. The same delay until then." to true
+        val needs = Strings.get(R.string.answeringmachine_needs_call_log_same_delay) to true
         // Contacts left out too: any caller may be one, so none is answered.
         assertEquals(
-            "Needs your call log and contacts. Not answered until then." to true,
+            Strings.get(R.string.answeringmachine_needs_call_log_not_answered) to true,
             said(AnswerUi(enabled = true, strangersAtOnce = true), UiState(ruleContacts = CallRules.Contacts.NONE)),
         )
         assertEquals(needs, said(atOnce, UiState()))
         assertEquals(needs, said(atOnce, told.copy(canReadCallLog = false)))
         assertEquals(needs, said(atOnce, told.copy(canReadContacts = false)))
-        val leftOut = "Not answered: Whose calls to record leaves them out" to false
+        val leftOut = Strings.get(R.string.answeringmachine_not_answered_whose) to false
         assertEquals(leftOut, said(atOnce, told.copy(ruleOtherNumbers = false)))
         assertEquals(leftOut, said(AnswerUi(), told.copy(ruleOtherNumbers = false)))
     }

@@ -76,10 +76,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnswerDiagnostics
 import com.khaledhassan.joseph.answering.Greeting
 import com.khaledhassan.joseph.calls.CallHistory
 import com.khaledhassan.joseph.capture.FakeRecorder
+import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.playback.SoundPosition
 import com.khaledhassan.joseph.recorder.OffReminder
 import com.khaledhassan.joseph.recorder.RecorderSwitch
@@ -922,7 +924,7 @@ class BehaviourTest : ScreenTest() {
         // The call log taken back: neither row says "at once" any more.
         state = ready.copy(canReadCallLog = false)
         compose.onNodeWithText("Answers the phone calls you don't take, after 20 seconds").assertExists()
-        compose.onNodeWithText("Needs your call log and contacts. The same delay until then.").performClick()
+        compose.onNodeWithText(Strings.get(R.string.answeringmachine_needs_call_log_same_delay)).performClick()
         compose.onNodeWithText("Allow").performClick()
         assertEquals(1, asked)
         // Still open, for what Android's question brings: given, it goes.

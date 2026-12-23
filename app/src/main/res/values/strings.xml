@@ -218,6 +218,10 @@
     <string name="answeringmachine_no_limit_it_hangs_up">No limit - it hangs up after %1$s seconds of silence</string>
     <string name="answeringmachine_not_a_sim_it_answers">not a SIM it answers on</string>
     <string name="answeringmachine_not_available_on_this_phone">Not available on this phone</string>
+    <string name="answeringmachine_not_answered_whose">Not answered: Whose calls to keep leaves them out</string>
+    <string name="answeringmachine_needs_call_log_same_delay">Needs your call log and contacts. The same delay until then.</string>
+    <string name="answeringmachine_needs_call_log_not_answered">Needs your call log and contacts. Not answered until then.</string>
+    <string name="answeringmachine_at_once">At once</string>
     <string name="answeringmachine_not_run_yet_tap_to">Not run yet - tap to run</string>
     <string name="answeringmachine_not_tested_on_this_phone">Not tested on this phone yet</string>
     <string name="answeringmachine_not_tested_on_this_phone_2">" - not tested on this phone yet"</string>

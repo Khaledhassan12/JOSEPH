@@ -216,6 +216,10 @@
     <string name="answeringmachine_no_limit_it_hangs_up">من غير حد أقصى: بيقفل بعد %1$s ثانية سكوت</string>
     <string name="answeringmachine_not_a_sim_it_answers">مش شريحة بيردّ عليها</string>
     <string name="answeringmachine_not_available_on_this_phone">مش متاح على الموبايل ده</string>
+    <string name="answeringmachine_not_answered_whose">مش بيترد عليه: «مكالمات مين تتحفظ» شايلاهم بره</string>
+    <string name="answeringmachine_needs_call_log_same_delay">محتاج سجل المكالمات وجهات الاتصال. ونفس المدة لحد وقتها.</string>
+    <string name="answeringmachine_needs_call_log_not_answered">محتاج سجل المكالمات وجهات الاتصال. ومش بيترد عليه لحد وقتها.</string>
+    <string name="answeringmachine_at_once">على طول</string>
     <string name="answeringmachine_not_run_yet_tap_to">لسه ما اتشغّلش، اضغط علشان تشغّله</string>
     <string name="answeringmachine_not_tested_on_this_phone">لسه ما اتجرّبش على الموبايل ده</string>
     <string name="answeringmachine_not_tested_on_this_phone_2">" - لسه ما اتجرّبش على الموبايل ده"</string>

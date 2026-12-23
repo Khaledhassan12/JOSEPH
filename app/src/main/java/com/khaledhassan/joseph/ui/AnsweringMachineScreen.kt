@@ -735,16 +735,21 @@ internal class StrangersSummary(val text: String, val problem: Boolean = false)
  *  is not always what was chosen. Tested in AnswerSummaryTest. */
 internal fun strangersSummary(a: AnswerUi, state: UiState): StrangersSummary = when {
     // Whatever is chosen here: the rules decide who is answered at all.
-    !state.ruleOtherNumbers -> StrangersSummary("Not answered: Whose calls to record leaves them out")
+    !state.ruleOtherNumbers -> StrangersSummary(Strings.get(R.string.answeringmachine_not_answered_whose))
     // With some contacts left out there, nobody can be answered until then:
     // any caller may be one of them (CallRules.verdict).
     needsToTellStrangers(a, state) -> StrangersSummary(
-        "Needs your call log and contacts. " +
-            (if (state.ruleContacts == CallRules.Contacts.ALL) "The same delay until then." else "Not answered until then."),
+        Strings.get(
+            if (state.ruleContacts == CallRules.Contacts.ALL) {
+                R.string.answeringmachine_needs_call_log_same_delay
+            } else {
+                R.string.answeringmachine_needs_call_log_not_answered
+            },
+        ),
         problem = true,
     )
-    a.strangersAtOnce -> StrangersSummary("At once")
-    else -> StrangersSummary("The same delay")
+    a.strangersAtOnce -> StrangersSummary(Strings.get(R.string.answeringmachine_at_once))
+    else -> StrangersSummary(Strings.get(R.string.answeringmachine_the_same_delay))
 }
 
 /** The answering machine in a few words, for its row in Settings;
