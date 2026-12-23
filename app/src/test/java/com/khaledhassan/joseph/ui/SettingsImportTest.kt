@@ -781,7 +781,7 @@ class SettingsImportTest {
         open()
         assertEquals(
             listOf(
-                "Messenger calls: recording them needs Android 14 or later",
+                Strings.get(R.string.settingsfile_messenger_needs_android_14),
                 "File names: this phone has no Honor Phone app",
                 Strings.get(R.string.settingsplan_settings_not_usable, 2),
             ),
@@ -953,7 +953,10 @@ class SettingsImportTest {
             export()
             edit { it.put("auto_delete_after_days", 90) }
             open()
-            assertEquals("Older ones here go to Recently deleted for 30 days. Kept ones stay", ui.changes.single().note)
+            assertEquals(
+            Strings.get(R.string.settingsfile_older_ones, Strings.get(R.string.settingsfile_to_the_trash, 30)),
+            ui.changes.single().note,
+        )
             assertTrue("not before Import", gone.exists())
             import()
             assertFalse(gone.exists())
