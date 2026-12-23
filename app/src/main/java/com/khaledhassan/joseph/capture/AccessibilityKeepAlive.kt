@@ -72,13 +72,19 @@ class AccessibilityKeepAlive : AccessibilityService() {
          *  who turns it off in Android's settings sees it off here. */
         fun isOn(context: Context): Boolean = runCatching {
             val manager = context.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
-            manager != null && manager.isEnabled &&
-                ours(
-                    manager.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
-                        .map { it.id },
-                    context.packageName,
-                )
+            manager != null && manager.isEnabled && ours(listed(manager), context.packageName)
         }.getOrDefault(false)
+
+        /**
+         * The ids Android lists as enabled, read here and nowhere else, so the
+         * rest of the app has one place to ask. A test may say what Android
+         * lists (AccessibilityRowLiveTest): Android hands out an
+         * AccessibilityServiceInfo's id read-only, so a test cannot build one
+         * the way Android's own settings screen does.
+         */
+        internal var listed: (android.view.accessibility.AccessibilityManager) -> List<String> = { manager ->
+            manager.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK).map { it.id }
+        }
 
         /** Whether [ids], as Android lists them, holds Joseph's own - the pure
          *  half of [isOn], so a test can say it without a phone and without

@@ -1,12 +1,11 @@
 package com.khaledhassan.joseph.ui
 
-import android.accessibilityservice.AccessibilityServiceInfo
-import android.content.pm.ResolveInfo
-import android.content.pm.ServiceInfo
 import android.os.Looper
 import android.view.accessibility.AccessibilityManager
 import androidx.lifecycle.viewModelScope
 import com.google.common.util.concurrent.SettableFuture
+import com.khaledhassan.joseph.capture.AccessibilityKeepAlive
+import kotlinx.coroutines.cancel
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -36,20 +35,25 @@ class AccessibilityRowLiveTest {
 
     private val app get() = RuntimeEnvironment.getApplication()
 
-    private fun service(): AccessibilityServiceInfo = AccessibilityServiceInfo().apply {
-        resolveInfo = ResolveInfo().apply {
-            serviceInfo = ServiceInfo().apply {
-                packageName = app.packageName
-                name = "com.khaledhassan.joseph.capture.AccessibilityKeepAlive"
+    /** What Android lists as on, as its own settings screen writes it: the
+     *  ids are Android's own form, package then the class written out. */
+    private fun androidLists(on: Boolean) {
+        val manager = app.getSystemService(AccessibilityManager::class.java)
+        shadowOf(manager).setEnabled(true)
+        AccessibilityKeepAlive.listed = {
+            if (on) {
+                listOf("${app.packageName}/com.khaledhassan.joseph.capture.AccessibilityKeepAlive")
+            } else {
+                emptyList()
             }
         }
     }
 
-    /** Android's answer, as its own settings screen writes it. */
-    private fun androidLists(on: Boolean) {
-        val manager = app.getSystemService(AccessibilityManager::class.java)
-        shadowOf(manager).setEnabled(true)
-        shadowOf(manager).setEnabledAccessibilityServiceList(if (on) listOf(service()) else emptyList())
+    /** Android's own reader, back in place for whatever runs next. */
+    private val android = AccessibilityKeepAlive.listed
+
+    @org.junit.After fun restoreAndroid() {
+        AccessibilityKeepAlive.listed = android
     }
 
     private fun viewModel() = MainViewModel(
