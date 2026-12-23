@@ -14326,6 +14326,50 @@ def reminder_up():
     return re.search(rf"NotificationRecord\(.*pkg={PKG} .*id=41 ", sh("dumpsys notification --noredact")) is not None
 
 
+def accessibility_bind():
+    """The keep-alive accessibility service is bound by Android, proven on the
+    phone rather than inferred from Android's list (2026-12-23).
+
+    Android's enabled list says the user turned the service on; it does not
+    say the system bound it, and the row that now says "Running" rests on the
+    service's own answer (AccessibilityKeepAlive.connected, set in
+    onServiceConnected). So this writes the setting Android's own
+    accessibility screen writes - which the app itself never writes,
+    AccessibilityKeepAliveTest holds it to that - and reads the service's own
+    line, "accessibility: bound by Android", from the log. The bind is then
+    seen, not assumed.
+
+    Then it is turned off again, the list and the key both, and the phone is
+    as it was: the check leaves nothing enabled behind it.
+    """
+    component = f"{PKG}/com.khaledhassan.joseph.capture.AccessibilityKeepAlive"
+    before = sh("settings get secure enabled_accessibility_services").strip()
+    was_enabled = sh("settings get secure accessibility_enabled").strip()
+    listed = "" if before in ("", "null") else before
+    parts = [one for one in listed.split(":") if one]
+    try:
+        if component not in parts:
+            parts.append(component)
+        adb("logcat", "-c")
+        sh(f"settings put secure enabled_accessibility_services '{':'.join(parts)}'")
+        sh("settings put secure accessibility_enabled 1")
+        wait_for(
+            lambda: "accessibility: bound by Android" in log(), 90,
+            "the service's own line, that Android bound it", step=2,
+        )
+    finally:
+        adb("logcat", "-c")
+        sh(f"settings put secure enabled_accessibility_services '{listed}'")
+        if was_enabled in ("", "null"):
+            sh("settings delete secure accessibility_enabled")
+        else:
+            sh(f"settings put secure accessibility_enabled {was_enabled}")
+    wait_for(
+        lambda: component not in sh("settings get secure enabled_accessibility_services"), 30,
+        "the service out of Android's list again",
+    )
+
+
 CHECKS = [ringing, ringing_gap, unanswered, incoming, after_call_status, after_call_app_open, rules, succession, caller_id, number_names, self_test,
           answering, greeting_hangup, greeting_hangup_by_user, call_back, message_recorder_lost, answer_rules,
           answer_strangers, answer_after_call, answer_during_voip, mute_after_app_call,
@@ -14336,7 +14380,7 @@ CHECKS = [ringing, ringing_gap, unanswered, incoming, after_call_status, after_c
           recently_deleted, recently_deleted_folder, aftercall_delete_undo, looks, reinstall, cable, cable_held_back, usb_debugging, adbd_stopped,
           hide_developer_options,
           debugging_off, debugging_off_hidden, developer_options_read, off_after_call, off_just_left, off_reminder, background, update_not_a_kill, allow_this_wifi, framework_restart_reads,
-          framework_restart_message, framework_restart_own_call, unlocking_start,
+          framework_restart_message, framework_restart_own_call, unlocking_start, accessibility_bind,
           wireless_between_starts, mdns_silent, usb_mode,
           usb_default_lock, ask_button,
           refused_grant,
@@ -14434,7 +14478,7 @@ TAGS = {
                "settings_drift",
                "background", "update_not_a_kill", "stopped_early", "doze", "battery_restricted", "wifi_back", "messenger_recorder_lost",
                "message_recorder_lost", "framework_restart_reads", "framework_restart_message",
-               "framework_restart_own_call", "unlocking_start"),
+               "framework_restart_own_call", "unlocking_start", "accessibility_bind"),
     "debugging": ("allow_this_wifi", "framework_restart_reads", "framework_restart_message",
                   "framework_restart_own_call", "wireless_between_starts", "mdns_silent", "usb_mode", "usb_default_lock",
                   "start_without_wifi", "port_opened_elsewhere", "port_number_own", "port_other_used",
