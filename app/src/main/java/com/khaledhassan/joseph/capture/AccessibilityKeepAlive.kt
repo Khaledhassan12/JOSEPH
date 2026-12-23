@@ -48,8 +48,25 @@ class AccessibilityKeepAlive : AccessibilityService() {
      * A line in the log, and nothing else - there is no state to restore and
      * nothing to read.
      */
-    override fun onServiceConnected() {
+    public override fun onServiceConnected() {
+        connected = true
         Log.i(TAG, "accessibility: bound by Android; Joseph's process stays up between calls")
+    }
+
+    /**
+     * The system let go of it: the user turned it off, or the system is about
+     * to bind it again. Either way this process is no longer the one Android
+     * is keeping for it, and the row says so (Reading).
+     */
+    override fun onUnbind(intent: Intent?): Boolean {
+        connected = false
+        return super.onUnbind(intent)
+    }
+
+    /** Ended: nothing of it is bound any more. */
+    override fun onDestroy() {
+        connected = false
+        super.onDestroy()
     }
 
     /**
@@ -92,6 +109,25 @@ class AccessibilityKeepAlive : AccessibilityService() {
          *  out read-only). Android's id is "package/class" with the class
          *  written out in full, whether the manifest declared it long or
          *  short (AccessibilityServiceInfo.getId). */
+        /**
+         * Whether the system has this service BOUND in this process right
+         * now: set by the service's own callbacks above, cleared by them, and
+         * read by the row that shows it (Reading -> UiState.accessibilityConnected).
+         *
+         * Two different questions, and the row needs both: [isOn] is Android's
+         * answer that the user enabled it, which stays true whether or not the
+         * service is running; this is the service's own answer that it is
+         * bound here, which is the thing that keeps Joseph's process up. A
+         * phone where Android holds the entry but has not bound the service
+         * yet says "on in Android, not started yet" rather than "running".
+         *
+         * In the process, so it can never be a stale preference: a new process
+         * begins with nothing bound, and says so until Android binds it.
+         */
+        @Volatile
+        var connected: Boolean = false
+            private set
+
         internal fun ours(ids: List<String>, packageName: String): Boolean =
             ids.any { it == "$packageName/${AccessibilityKeepAlive::class.java.name}" }
 

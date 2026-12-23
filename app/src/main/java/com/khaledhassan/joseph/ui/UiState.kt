@@ -266,6 +266,9 @@ data class UiState(
      *  Android and never from a preference of Joseph's
      *  (AccessibilityKeepAlive.isOn): the switch shows what Android says. */
     val accessibilityOn: Boolean = false,
+    /** The service is bound in this process right now (AccessibilityKeepAlive
+     *  .connected): on is Android's list, this is the service itself. */
+    val accessibilityConnected: Boolean = false,
     /** How many days Android keeps a pairing while the timeout is on: 7
      *  unless someone set it (KeepPaired.days). */
     val pairingDays: Int = 7,

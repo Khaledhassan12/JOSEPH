@@ -92,6 +92,24 @@ class AccessibilityRowLiveTest {
         vm.refresh()
         settle(vm) { vm.state.value.accessibilityOn }
         assertTrue("on again in Android, the row says on again", vm.state.value.accessibilityOn)
+
+        // And the other half of the row: on in Android is not running. The
+        // service says when the system has it bound, and the row follows it
+        // the same way - both directions.
+        assertFalse("listed but not bound, the row does not say running", vm.state.value.accessibilityConnected)
+        val service = org.robolectric.Robolectric.buildService(
+            com.khaledhassan.joseph.capture.AccessibilityKeepAlive::class.java,
+        ).create().get()
+        service.onServiceConnected()
+        vm.refresh()
+        settle(vm) { vm.state.value.accessibilityConnected }
+        assertTrue("bound by Android, the row says running", vm.state.value.accessibilityConnected)
+
+        service.onUnbind(android.content.Intent())
+        vm.refresh()
+        settle(vm) { !vm.state.value.accessibilityConnected }
+        assertFalse("Android let go, the row stops saying running", vm.state.value.accessibilityConnected)
+
         vm.viewModelScope.cancel()
     }
 

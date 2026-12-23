@@ -229,6 +229,10 @@ private val SETTINGS: List<Read> = listOf(
     // service is on: never a preference of Joseph's, so the switch cannot say
     // on while Android says off (AccessibilityKeepAlive).
     read({ com.khaledhassan.joseph.capture.AccessibilityKeepAlive.isOn(it) }) { copy(accessibilityOn = it) },
+    // The other half of the same row: the service's own answer that the system
+    // has it bound here, not Android's list. Read with everything else, so the
+    // row shows it when the screen is drawn and again on every return.
+    read({ com.khaledhassan.joseph.capture.AccessibilityKeepAlive.connected }) { copy(accessibilityConnected = it) },
     read(StartWithoutWifi::readyForUser) { copy(portSet = it) },
     read({ StartWithoutWifi.isOurs(it) }) { copy(portOurs = it) },
     read(StartWithoutWifi::portNumber) { copy(portNumber = it) },

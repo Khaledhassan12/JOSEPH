@@ -934,6 +934,7 @@
     <string name="settings_start_without_wi_fi">التشغيل من غير Wi-Fi</string>
     <string name="settings_starts_each_recording_at_the_answer">بيبدأ كل تسجيل لحظة الرد، وبيتخطى المكالمات اللي محدش ردّ عليها</string>
     <string name="settings_stay_running">يفضل شغّال بين المكالمات</string>
+    <string name="settings_stay_running_waiting">مفعّل في أندرويد، ولسه ما اشتغلتش. أندرويد بيشغّل الخدمة لوحده، وبيوصلها تاني لو قفل Joseph. ومفيش حاجة ماسكة Joseph بين المكالمات لحد ما يحصل ده.</string>
     <string name="settings_stay_running_off">مقفول. أندرويد ممكن يقفل Joseph بين المكالمات، والمسجّل مش بيرجع غير لما تفتح Joseph. دوس علشان تشغّله من إعدادات أندرويد.</string>
     <string name="settings_stay_running_on">مفعّل. أندرويد بيخلّي Joseph شغّال وبيشغّله تاني لو قفله، فالمسجّل بيرجع من غير ما تفتح Joseph.</string>
     <string name="settings_stays_on_the_call_screen_until">بيفضل على شاشة المكالمة لحد ما تردّ أو المكالمة تخلص</string>

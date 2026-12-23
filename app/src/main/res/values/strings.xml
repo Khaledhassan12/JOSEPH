@@ -934,6 +934,7 @@
     <string name="settings_start_without_wi_fi">Start without Wi-Fi</string>
     <string name="settings_starts_each_recording_at_the_answer">Starts each recording at the answer, and skips calls nobody answered</string>
     <string name="settings_stay_running">Stay running between calls</string>
+    <string name="settings_stay_running_waiting">On in Android, not started yet. Android starts the service on its own, and binds it again if it ends Joseph. Nothing is holding Joseph between calls until it does.</string>
     <string name="settings_stay_running_off">Off. Android can end Joseph between calls, and the recorder comes back only when Joseph is opened. Tap to turn this on in Android\'s settings.</string>
     <string name="settings_stay_running_on">On. Android keeps Joseph running and starts it again if it ends it, so the recorder comes back without you opening Joseph.</string>
     <string name="settings_stays_on_the_call_screen_until">Stays on the call screen until you answer it or the call ends</string>

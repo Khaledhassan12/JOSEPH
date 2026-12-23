@@ -736,10 +736,17 @@ fun SettingsScreen(
                 // though it holds the permission that would let it.
                 SwitchRow(
                     title = stringResource(R.string.settings_stay_running),
-                    summary = if (state.accessibilityOn) {
-                        stringResource(R.string.settings_stay_running_on)
-                    } else {
-                        stringResource(R.string.settings_stay_running_off)
+                    // Three states, and the difference matters: Off is
+                    // Android's list without Joseph (nothing is holding the
+                    // process); on but not bound is Android's list WITH Joseph
+                    // while the system has not started the service in this
+                    // process yet; running is both. The switch is Android's
+                    // answer either way - it is the line under it that says
+                    // which of the two "on" states this is.
+                    summary = when {
+                        !state.accessibilityOn -> stringResource(R.string.settings_stay_running_off)
+                        state.accessibilityConnected -> stringResource(R.string.settings_stay_running_on)
+                        else -> stringResource(R.string.settings_stay_running_waiting)
                     },
                     icon = SettingsIcons.StayOn,
                     checked = state.accessibilityOn,
