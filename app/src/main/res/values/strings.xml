@@ -10,7 +10,7 @@
          two words it ends on. Short, because the card says it with what moves. -->
     <string name="permissionguide_close">Close</string>
     <string name="permissionguide_step">In the list, tap Joseph. Then Allow.</string>
-    <string name="permissionguide_on">On. Joseph stays running between calls.</string>
+    <string name="permissionguide_on">On. Joseph stays running.</string>
     <!-- The notification channel of a recording playing in the background. -->
     <string name="missedcallnotice_call_back">Call back</string>
     <string name="missedcallnotice_text">Hung up during the greeting. No message.</string>

@@ -1,11 +1,13 @@
 package com.khaledhassan.joseph.capture
 
+import android.app.KeyguardManager
 import android.content.Context
 import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.util.Log
+import com.khaledhassan.joseph.applock.AppLock
 import com.khaledhassan.joseph.calls.CallButton
 import com.khaledhassan.joseph.ui.EarWatch
 import java.lang.ref.WeakReference
@@ -70,6 +72,17 @@ internal object PermissionGuide {
 
     private var card: PermissionGuideWindow? = null
 
+    /** The flow wants the card up, whatever the phone is doing: set by its own
+     *  moves, and separate from whether the card may be drawn right now. */
+    private var wanted = false
+
+    /**
+     * Joseph's own window is in front. The one thing that tells the phone's
+     * lock screen apart from Android's accessibility list: over the list
+     * Joseph is behind, and the card is the whole point there.
+     */
+    private var inFront = false
+
     /** Android's last answer about the service, read once per look. */
     private var serviceOn = false
 
@@ -90,11 +103,22 @@ internal object PermissionGuide {
      * so a normal resume costs nothing.
      */
     fun cameBack(context: Context) {
+        inFront = true
         if (flow.stage != GuideFlow.Stage.ASKING && flow.stage != GuideFlow.Stage.WAITING_FOR_OVERLAY) return
         val application = context.applicationContext
         app = WeakReference(application)
         serviceOn = AccessibilityKeepAlive.isOn(application)
         act(flow.back(serviceOn, Settings.canDrawOverlays(application)))
+    }
+
+    /**
+     * Joseph's window left the front (MainActivity.onPause). Not a leaving of
+     * the ask: the user is on his way to Android's list, which is where the
+     * card belongs, so it stays up over it (mayShow).
+     */
+    fun left() {
+        inFront = false
+        sync()
     }
 
     private fun switchTapped() {
@@ -110,15 +134,59 @@ internal object PermissionGuide {
         for (move in moves) when (move) {
             GuideFlow.Move.OPEN_OVERLAY_PAGE -> CallButton.openSettings(context)
             GuideFlow.Move.OPEN_LIST -> AccessibilityKeepAlive.open(context)
-            GuideFlow.Move.SHOW_CARD -> show(context)
-            GuideFlow.Move.HIDE_CARD -> hide()
+            GuideFlow.Move.SHOW_CARD -> wanted = true
+            GuideFlow.Move.HIDE_CARD -> wanted = false
         }
+        sync()
         render()
         watch()
     }
 
-    private fun show(context: Context) {
+    /**
+     * The card up or down as it may be now: wanted by the flow AND drawable
+     * here. Run on every move and on every look while an ask is open, so the
+     * card is off the phone's lock screen the moment that comes up, off
+     * Joseph's own lock screen the moment the app locks, and back when both
+     * are gone - without the ask ending.
+     */
+    private fun sync() {
+        if (wanted && mayDrawNow()) show() else hide()
+    }
+
+    /**
+     * Whether the card may be drawn at all (the pure rule, so a test can say
+     * it without a phone):
+     *
+     * - never over the phone's own lock screen: the card is Joseph's UI, and
+     *   a locked phone is not the moment to ask for anything (a screenshot
+     *   showed it over "Joseph is locked", 2026-12-23);
+     * - never over Joseph's own lock screen either - in front and locked is
+     *   the gate, and the gate covers what Joseph draws, this window included;
+     * - over Android's accessibility list it stays: Joseph is behind there,
+     *   and that list is why the card exists.
+     */
+    internal fun mayShow(phoneLocked: Boolean, josephInFront: Boolean, josephLocked: Boolean): Boolean =
+        !phoneLocked && !(josephInFront && josephLocked)
+
+    private fun mayDrawNow(): Boolean {
+        val context = appContext() ?: return false
+        return mayShow(phoneLocked(context), inFront, josephLocked(context))
+    }
+
+    /** The phone's own lock, up or the device locked behind a profile. */
+    private fun phoneLocked(context: Context): Boolean = runCatching {
+        val keyguard = context.getSystemService(KeyguardManager::class.java)
+        keyguard != null && (keyguard.isKeyguardLocked || keyguard.isDeviceLocked)
+    }.getOrDefault(false)
+
+    /** Joseph's own lock, asked as LockGate asks it: a method saved, and this
+     *  run of the process not unlocked yet. */
+    private fun josephLocked(context: Context): Boolean =
+        AppLock.method(context) != null && !AppLock.open
+
+    private fun show() {
         if (card != null) return
+        val context = appContext() ?: return
         card = runCatching {
             PermissionGuideWindow(onSwitch = ::switchTapped, onClose = ::close).also { it.add(context) }
         }.onFailure { Log.w(TAG, "guide: Android would not show the card", it) }.getOrNull()
@@ -150,6 +218,9 @@ internal object PermissionGuide {
             if (flow.stage != GuideFlow.Stage.ASKING) return
             serviceOn = AccessibilityKeepAlive.isOn(context)
             act(flow.tick(serviceOn, callUp(context)))
+            // Every look, not only on a move: the phone locking, or the app
+            // locking itself, changes whether the card may be up at all.
+            sync()
         }
     }
 

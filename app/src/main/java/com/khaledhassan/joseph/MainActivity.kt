@@ -82,6 +82,16 @@ class MainActivity : ComponentActivity() {
         PermissionGuide.cameBack(this)
     }
 
+    /**
+     * Out of the front, for the guide's eyes only: over Android's list Joseph
+     * is behind, and the card belongs there (PermissionGuide.mayShow). The ask
+     * itself goes on - leaving is how the user gets to the list.
+     */
+    override fun onPause() {
+        PermissionGuide.left()
+        super.onPause()
+    }
+
     /** The app was already open when a notification's button was tapped -
      *  or a plain notification, the tile, the media notification, the
      *  launcher over a task begun another way: the window there is, come

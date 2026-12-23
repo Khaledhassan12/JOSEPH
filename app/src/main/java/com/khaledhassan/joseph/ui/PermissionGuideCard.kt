@@ -1,11 +1,5 @@
 package com.khaledhassan.joseph.ui
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -39,14 +32,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -60,18 +53,30 @@ import com.khaledhassan.joseph.ui.theme.Look
  * THE PERMISSION GUIDE'S ONE CARD (PermissionGuideWindow).
  *
  * Visual first, because the people this is for may not read well: Joseph's own
- * icon at the size it appears in Android's list, a switch that shows the real
- * state and animates itself on when Android lists the service, an arrow that
- * moves toward the list, and colour - muted while off, the app's green once it
- * is on - carrying the state before any word does. The words are the second
- * layer: short, large, high contrast, and never the only thing saying what to
- * do. The switch is a shortcut to the same screen the Settings row opens; the
- * card needs no tap to advance, and its close leaves Android's setting alone.
+ * icon, as it appears in Android's list, a switch that shows the real state
+ * and moves itself when Android lists the service, and colour - muted while
+ * off, the app's green once it is on - carrying the state before any word
+ * does. The words are the second layer: short, high contrast, and never the
+ * only thing saying what to do.
+ *
+ * ONE ROW, and that is the correction of 2026-12-23: the first card stacked
+ * an icon row, an arrow, a switch and a paragraph, and came to a fifth of the
+ * screen for one sentence - over the very list it is asking about. Icon,
+ * title, one line, the switch, the close, all on one line: about 70 dp, and
+ * it cannot grow with a longer word in either language because the two texts
+ * are capped at one and two lines (the test holds both languages to it). The
+ * switch keeps its full 48 dp touch target; the card is shorter, not smaller.
+ *
+ * The switch is a shortcut to the same screen the Settings row opens; the card
+ * needs no tap to advance, and its close leaves Android's setting alone.
  *
  * The language is set here rather than taken from the window's context: a
  * window context made from the app's does not carry the language chosen inside
  * Joseph (Language.wrap), and an Arabic app must not get a left-to-right card.
  */
+/** The card's node, for the test that holds it to one compact row. */
+internal const val GUIDE_CARD_TAG = "permission-guide-card"
+
 @Composable
 internal fun PermissionGuideCard(
     on: Boolean,
@@ -94,46 +99,49 @@ internal fun PermissionGuideCard(
             modifier = modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 12.dp),
+                .padding(horizontal = 12.dp, vertical = 12.dp)
+                .testTag(GUIDE_CARD_TAG),
             shape = shape,
             color = MaterialTheme.colorScheme.surfaceContainerHighest,
             contentColor = MaterialTheme.colorScheme.onSurface,
             border = BorderStroke(1.dp, if (on || done) lit else MaterialTheme.colorScheme.outline),
         ) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    JosephMark()
-                    Spacer(Modifier.width(14.dp))
+            Row(
+                modifier = Modifier.padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                JosephMark(36.dp)
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         text = Strings.get(R.string.settings_stay_running),
-                        style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.weight(1f).semantics { heading() },
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { heading() },
                     )
-                    IconButton(onClick = onClose, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.permissionguide_close))
-                    }
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        UpCue(lit = on || done)
-                        Switch(
-                            checked = on,
-                            onCheckedChange = { onSwitch() },
-                            modifier = Modifier
-                                .scale(1.35f)
-                                .semantics { contentDescription = Strings.get(R.string.settings_stay_running) },
-                            colors = SwitchDefaults.colors(checkedTrackColor = lit),
-                        )
-                    }
-                    Spacer(Modifier.width(20.dp))
                     Text(
                         text = Strings.get(
                             if (on || done) R.string.permissionguide_on else R.string.permissionguide_step,
                         ),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = ink,
-                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
+                }
+                Spacer(Modifier.width(6.dp))
+                Switch(
+                    checked = on,
+                    onCheckedChange = { onSwitch() },
+                    modifier = Modifier
+                        .scale(1.25f)
+                        .semantics { contentDescription = Strings.get(R.string.settings_stay_running) },
+                    colors = SwitchDefaults.colors(checkedTrackColor = lit),
+                )
+                IconButton(onClick = onClose, modifier = Modifier.size(44.dp)) {
+                    Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.permissionguide_close))
                 }
             }
         }
@@ -156,35 +164,4 @@ private fun JosephMark(size: Dp = 56.dp) {
             modifier = Modifier.fillMaxSize(),
         )
     }
-}
-
-/** The direction, without words: an arrow that rises toward Android's list and
- *  fades, still while the phone asks for no animations, and still and green
- *  once the service is on. */
-@Composable
-private fun UpCue(lit: Boolean) {
-    val still = rememberAnimationsStilled()
-    val rise = if (still) {
-        0f
-    } else {
-        val moving = rememberInfiniteTransition(label = "guide-up")
-        val at by moving.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(durationMillis = 1200, easing = LinearEasing), RepeatMode.Restart),
-            label = "guide-rise",
-        )
-        at
-    }
-    Icon(
-        imageVector = Icons.Filled.KeyboardArrowUp,
-        contentDescription = null,
-        tint = if (lit) JemRecColors.play else MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier
-            .size(30.dp)
-            .graphicsLayer {
-                translationY = -6.dp.toPx() * rise
-                alpha = 1f - 0.55f * rise
-            },
-    )
 }

@@ -100,6 +100,13 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
     // nothing until "Check" was pressed. Making the user ask is not a refresh
     // strategy.
     LifecycleResumeEffect(Unit) {
+        // Everything the screen says about Android itself is read again here,
+        // and this is the reason: the row for the keep-alive service showed
+        // "Off" while Android's own screen said "Use Joseph" ON, because the
+        // value was read when the screen was made and never again. Back from
+        // Android's settings, the row says what Android says now - no restart,
+        // no cached flag (2026-12-23).
+        vm.refresh()
         vm.refreshSetup()
         // Back from Android's "install unknown apps" screen: an update that
         // was waiting for that permission installs now (UpdateController).
