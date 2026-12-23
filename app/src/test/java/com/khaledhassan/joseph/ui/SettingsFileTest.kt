@@ -242,6 +242,11 @@ class SettingsFileTest {
             // what it has read, his favourites, the merge's own notes, the
             // language (picked on each phone), and what setup asked.
             "background_kill_record", "favourite_keys", "language", "merge_split_calls", "merged_recordings", "sim_names",
+            // The announcements' own state: what the server last said, what was
+            // told, what is in the shade, and when it last asked. Joseph's
+            // reading of the server, not a setting the user made - and a file
+            // carried to another phone must not tell it what this one has seen.
+            "announcements_cache", "announcements_checked_at", "announcements_shown", "announcements_told",
             "save_kept_told", "setup_battery_asked",
             "update_apk", "update_check_auto", "update_checked_at", "update_code", "update_download", "update_download_code",
             "update_notes", "update_nudge_at", "update_nudge_message", "update_nudge_waited", "update_page",
