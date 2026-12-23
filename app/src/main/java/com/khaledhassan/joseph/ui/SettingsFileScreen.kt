@@ -16,6 +16,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
+import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recordings.FileNames
 
 /**
@@ -55,7 +57,7 @@ private fun ExportAndImport(state: UiState, save: () -> Unit, pick: () -> Unit) 
         SettingsGroup {
             row {
                 SettingsRow(
-                    title = "Export settings",
+                    title = stringResource(R.string.settingsfile_export_settings),
                     summary = file.exportProblem ?: exportSummary(state),
                     summaryColor = problemColor(file.exportProblem),
                     icon = SettingsIcons.Upload,
@@ -65,8 +67,8 @@ private fun ExportAndImport(state: UiState, save: () -> Unit, pick: () -> Unit) 
             }
             row {
                 SettingsRow(
-                    title = "Import settings",
-                    summary = file.importProblem ?: "Shows what would change before anything does",
+                    title = stringResource(R.string.settingsfile_import_settings),
+                    summary = file.importProblem ?: stringResource(R.string.settingsfile_shows_what_would_change),
                     summaryColor = problemColor(file.importProblem),
                     icon = SettingsIcons.Download,
                     onClick = pick,
@@ -75,8 +77,7 @@ private fun ExportAndImport(state: UiState, save: () -> Unit, pick: () -> Unit) 
             }
         }
         SettingsFooter(
-            "Most settings travel. Your recordings, the greeting, the answering machine being on and JemRec's pairing " +
-                "do not, nor does what Android asks you about on each phone. After an import JemRec lists what is left to do.",
+            stringResource(R.string.settingsfile_most_settings_travel),
         )
     }
 }
@@ -92,20 +93,20 @@ private fun problemColor(problem: String?) =
  *  nobody, so "nobody is chosen" is not said of those. */
 internal fun exportSummary(state: UiState): String = when {
     !SettingsFile.needsPeople(state.ruleContacts) ->
-        "Saves your choices to a file. No phone numbers: Whose calls to record is not set to chosen people"
+        Strings.get(R.string.settingsfile_saves_no_numbers_rules_not_chosen)
     !state.canReadContacts ->
-        "Saves your choices to a file, without anyone you chose: JemRec cannot read your contacts"
-    state.ruleChosen.isEmpty() -> "Saves your choices to a file. No phone numbers: nobody is chosen in Whose calls to record"
+        Strings.get(R.string.settingsfile_saves_without_anyone_contacts)
+    state.ruleChosen.isEmpty() -> Strings.get(R.string.settingsfile_saves_no_numbers_nobody)
     // Not how many: one with no number is not in it.
-    else -> "Saves your choices to a file, with the phone numbers of the people chosen in Whose calls to record"
+    else -> Strings.get(R.string.settingsfile_saves_with_numbers)
 }
 
 /** Over the list of an import not made yet. */
 internal fun askingWords(file: SettingsFileUi): String = when {
-    file.lookedAgain -> "Something changed on this phone meanwhile. This is what the file would change now."
-    file.changes.isEmpty() -> "Nothing else in the file would change a setting here."
-    file.changes.size == 1 -> "The file would change 1 setting on this phone."
-    else -> "The file would change ${file.changes.size} settings on this phone."
+    file.lookedAgain -> Strings.get(R.string.settingsfile_something_changed_looked_again)
+    file.changes.isEmpty() -> Strings.get(R.string.settingsfile_nothing_else_would_change)
+    file.changes.size == 1 -> Strings.get(R.string.settingsfile_would_change_one)
+    else -> Strings.get(R.string.settingsfile_would_change_many, file.changes.size)
 }
 
 @Composable
@@ -116,8 +117,8 @@ private fun Asking(file: SettingsFileUi, vm: MainViewModel, askForCallLog: () ->
         SettingsGroup {
             row {
                 SettingsRow(
-                    title = "Allow your call log and contacts",
-                    summary = "To find ${peopleInFile(file.left.people)} for Whose calls to record. Without it, that stays as it is here",
+                    title = stringResource(R.string.settingsfile_allow_your_call_log_and_contacts),
+                    summary = stringResource(R.string.settingsfile_to_find_the_person, peopleInFile(file.left.people)),
                     icon = Icons.Filled.Person,
                     onClick = askForCallLog,
                     enabled = !file.working,
@@ -155,9 +156,9 @@ private fun Asking(file: SettingsFileUi, vm: MainViewModel, askForCallLog: () ->
     }
     NotUsed(file.notUsed)
     if (file.changes.isEmpty()) {
-        ButtonPair(listOf("Cancel")) { _, modifier -> CancelButton(file, vm, modifier) }
+        ButtonPair(listOf(Strings.get(R.string.settingsfile_cancel))) { _, modifier -> CancelButton(file, vm, modifier) }
     } else {
-        ButtonPair(listOf("Cancel", "Import")) { i, modifier ->
+        ButtonPair(listOf(Strings.get(R.string.settingsfile_cancel), Strings.get(R.string.settingsfile_import))) { i, modifier ->
             if (i == 0) {
                 CancelButton(file, vm, modifier)
             } else {
@@ -165,7 +166,7 @@ private fun Asking(file: SettingsFileUi, vm: MainViewModel, askForCallLog: () ->
                     onClick = { haptics.confirm(); vm.settingsFile.import() },
                     enabled = !file.working,
                     modifier = modifier,
-                ) { ButtonLabel("Import") }
+                ) { ButtonLabel(Strings.get(R.string.settingsfile_import)) }
             }
         }
     }
@@ -178,10 +179,12 @@ private fun CancelButton(file: SettingsFileUi, vm: MainViewModel, modifier: Modi
         onClick = { haptics.tap(); vm.settingsFile.cancel() },
         enabled = !file.working,
         modifier = modifier,
-    ) { ButtonLabel("Cancel") }
+    ) { ButtonLabel(Strings.get(R.string.settingsfile_cancel)) }
 }
 
-private fun peopleInFile(people: Int): String = if (people == 1) "the person in the file" else "the $people people in the file"
+private fun peopleInFile(people: Int): String =
+    if (people == 1) Strings.get(R.string.settingsfile_the_person_in_the_file)
+    else Strings.get(R.string.settingsfile_the_people_in_the_file, people)
 
 @Composable
 private fun Said(words: String) {
@@ -202,15 +205,15 @@ private fun Imported(state: UiState, vm: MainViewModel, askForCallLog: () -> Uni
         when (file.imported) {
             // Not where some of the file was not used, or somebody in it is not
             // here: that is said below.
-            0 -> if (file.notUsed.isEmpty() && file.left.missing.isEmpty()) "Nothing to change: this phone has the file's settings already." else "Nothing was changed."
-            1 -> "1 setting changed."
-            else -> "${file.imported} settings changed."
+            0 -> if (file.notUsed.isEmpty() && file.left.missing.isEmpty()) Strings.get(R.string.settingsfile_nothing_to_change) else Strings.get(R.string.settingsfile_nothing_was_changed)
+            1 -> Strings.get(R.string.settingsfile_one_setting_changed)
+            else -> Strings.get(R.string.settingsfile_settings_changed, file.imported)
         },
     )
     NotUsed(file.notUsed)
     val left = leftToDo(file.left, state, answer)
     if (left.isNotEmpty()) {
-        SettingsGroup("Left to do here") {
+        SettingsGroup(stringResource(R.string.settingsfile_left_to_do_here)) {
             left.forEach { line ->
                 row(key = line.title) {
                     SettingsRow(
@@ -234,7 +237,7 @@ private fun Imported(state: UiState, vm: MainViewModel, askForCallLog: () -> Uni
             }
         }
     }
-    ButtonPair(listOf("Done")) { _, modifier ->
-        FilledTonalButton(onClick = { haptics.tap(); vm.settingsFile.cancel() }, modifier = modifier) { ButtonLabel("Done") }
+    ButtonPair(listOf(Strings.get(R.string.settingsfile_done))) { _, modifier ->
+        FilledTonalButton(onClick = { haptics.tap(); vm.settingsFile.cancel() }, modifier = modifier) { ButtonLabel(Strings.get(R.string.settingsfile_done)) }
     }
 }
