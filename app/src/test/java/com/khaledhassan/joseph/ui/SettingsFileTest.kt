@@ -94,7 +94,7 @@ class SettingsFileTest {
     /** One of a later format is a newer JemRec's, whatever else is in it. */
     @Test fun aLaterFormatIsANewerJemRecs() {
         assertEquals(Read.Newer, SettingsFile.read(written().put("format", SettingsFile.FORMAT + 1).toString()))
-        assertEquals(Read.Newer, SettingsFile.read("""{"app":"JemRec","format":99}"""))
+        assertEquals(Read.Newer, SettingsFile.read("""{"app":"Joseph","format":99}"""))
     }
 
     /** Each setting refuses what is not its own, and the rest go on. */

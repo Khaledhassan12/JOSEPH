@@ -452,11 +452,11 @@ class SettingsImportTest {
         for ((people, why) in listOf(
             listOf(listOf("+380931234567")) to "the person in the file is not in your contacts",
             listOf(listOf("+380931234567"), listOf("103")) to "none of the people in the file are in your contacts",
-            emptyList<List<String>>() to "the file has nobody JemRec can look for",
+            emptyList<List<String>>() to Strings.get(R.string.settingsplan_file_has_nobody),
         )) {
             onlyThese(false, *people.toTypedArray())
             open()
-            assertEquals(listOf("Whose calls to record stays as it was here: $why"), ui.notUsed)
+            assertEquals(listOf(Strings.get(R.string.settingsplan_rules_held, why)), ui.notUsed)
             assertFalse("nothing to ask about", ui.asking)
             assertEquals(CallRules.Contacts.ALL, CallRules.contacts(app))
             assertTrue(CallRules.otherNumbers(app))
@@ -479,7 +479,10 @@ class SettingsImportTest {
         open()
         assertEquals(0, ui.imported)
         assertEquals(CallRules.chosen(app).map { it.key }.toSet(), ui.left.chosen)
-        assertEquals(listOf("Whose calls to record stays as it was here: none of the people in the file are in your contacts"), ui.notUsed)
+        assertEquals(
+            listOf(Strings.get(R.string.settingsplan_rules_held, Strings.get(R.string.settingsplan_none_in_contacts))),
+            ui.notUsed,
+        )
         fun left() = leftToDo(ui.left, vm.state.value, vm.answer.state.value).map { it.title }
         assertEquals(listOf("Add 2 people missing from your contacts"), left())
         assertEquals(3, chosen().size)
@@ -620,7 +623,7 @@ class SettingsImportTest {
         anotherPhone()
         open()
         assertEquals(
-            listOf("Whose calls to record stays as it was here: JemRec could not read the contacts when it made the file, so the person chosen then is not in it"),
+            listOf(Strings.get(R.string.settingsplan_rules_held, Strings.get(R.string.settingsplan_contacts_unread_one))),
             ui.notUsed,
         )
         assertEquals(CallRules.Contacts.ALL, CallRules.contacts(app))
@@ -668,7 +671,7 @@ class SettingsImportTest {
         assertEquals(CallRules.Contacts.ALL, CallRules.contacts(app))
         assertTrue(ui.left.nobodyChosen)
         assertEquals(
-            listOf("Whose calls to record stays as it was here: JemRec could not read your contacts. Allow them and import the file again"), ui.notUsed,
+            listOf(Strings.get(R.string.settingsplan_rules_held, Strings.get(R.string.settingsplan_allow_contacts_and_import))), ui.notUsed,
         )
     }
 
@@ -780,7 +783,7 @@ class SettingsImportTest {
             listOf(
                 "Messenger calls: recording them needs Android 14 or later",
                 "File names: this phone has no Honor Phone app",
-                "2 settings in the file are not ones this version of JemRec can use",
+                Strings.get(R.string.settingsplan_settings_not_usable, 2),
             ),
             ui.notUsed,
         )
@@ -797,7 +800,7 @@ class SettingsImportTest {
         export()
         edit { it.put("voip_apps", JSONArray(listOf("com.whatsapp", "com.example.chat"))) }
         open()
-        assertEquals(listOf("1 setting in the file is not one this version of JemRec can use"), ui.notUsed)
+        assertEquals(listOf(Strings.get(R.string.settingsplan_one_setting_not_usable)), ui.notUsed)
         import()
         assertEquals(setOf("com.whatsapp"), VoipApps.enabled(app))
     }
@@ -903,8 +906,8 @@ class SettingsImportTest {
         assertEquals(Strings.get(R.string.settingsfile_that_is_not_a_joseph_settings_file), problem())
         document.file.writeText("x".repeat(SettingsFile.MAX_BYTES + 5))
         assertEquals(Strings.get(R.string.settingsfile_that_is_not_a_joseph_settings_file), problem())
-        document.file.writeText("""{"app":"JemRec","format":2,"settings":{}}""")
-        assertEquals("A newer JemRec made that file. Update JemRec on this phone first", problem())
+        document.file.writeText("""{"app":"Joseph","format":2,"settings":{}}""")
+        assertEquals(Strings.get(R.string.settingsfile_a_newer_joseph_made_that_file), problem())
         document.opening = { throw SecurityException("no longer yours") }
         assertEquals("That file could not be read. Copy it to the phone and try again", problem())
     }

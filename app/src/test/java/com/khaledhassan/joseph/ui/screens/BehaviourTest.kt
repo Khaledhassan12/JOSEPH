@@ -760,7 +760,7 @@ class BehaviourTest : ScreenTest() {
         compose.onNodeWithText("Callers hear only your greeting").assertExists()
         compose.onAllNodesWithText("a beep", substring = true).assertCountEquals(0)
         compose.onNodeWithText("Longest message").performScrollTo().performClick()
-        compose.onNodeWithText("after your greeting before JemRec hangs up", substring = true).assertExists()
+        compose.onNodeWithText("after your greeting before Joseph hangs up", substring = true).assertExists()
         compose.onNodeWithText("Cancel").performClick()
         // The test call's dialog, whose words change too, is in a picture:
         // with its number field up the test never comes to rest

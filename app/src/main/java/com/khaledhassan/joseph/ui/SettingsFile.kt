@@ -66,7 +66,7 @@ internal object SettingsFile {
 
     const val TYPE = "application/json"
 
-    private const val APP_NAME = "JemRec"
+    private const val APP_NAME = "Joseph"
     private const val CONTACTS = "rules_contacts"
     private const val OTHERS = "rules_other_numbers"
 
