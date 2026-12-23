@@ -29,6 +29,7 @@ import com.khaledhassan.joseph.diag.ops.ExecOp
 import com.khaledhassan.joseph.diag.ops.FinishOp
 import com.khaledhassan.joseph.diag.ops.ForgetKicksOp
 import com.khaledhassan.joseph.diag.ops.GrantListenerOp
+import com.khaledhassan.joseph.diag.ops.GreetingFileOp
 import com.khaledhassan.joseph.diag.ops.HangUpOp
 import com.khaledhassan.joseph.diag.ops.HideSettingsOp
 import com.khaledhassan.joseph.diag.ops.HoldSaveOp
@@ -135,6 +136,7 @@ class SpikeReceiver : BroadcastReceiver() {
                     "connect" -> ConnectOp.run(appContext, intent)
                     "exec" -> ExecOp.run(appContext, intent)
                     "answer" -> AnswerOp.run(appContext, intent)
+                    "greetingfile" -> GreetingFileOp.run(appContext, intent)
                     "talk" -> TalkOp.run(appContext, intent)
                     "hangup" -> HangUpOp.run(appContext, intent)
                     "selftest" -> SelfTestOp.run(appContext, intent)

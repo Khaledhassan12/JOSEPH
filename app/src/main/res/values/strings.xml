@@ -104,6 +104,7 @@
     <string name="answercontroller_this_phone_failed_the_checks">This phone failed the checks below</string>
     <string name="answercontroller_that_number_cannot_be_dialled">that number cannot be dialled</string>
     <string name="answercontroller_that_was_too_short_for">That was too short for a greeting. Try again.</string>
+    <string name="answercontroller_that_was_too_long_for">That was too long for a greeting. Try again.</string>
     <string name="answercontroller_the_answering_machine_s_checks">the answering machine\'s checks need the recorder running</string>
     <string name="answercontroller_the_change_did_not_go">the change did not go through, and no reason was given</string>
     <string name="answercontroller_the_greeting_could_not_be">The greeting could not be saved. Is the phone\'s storage full?</string>
@@ -179,6 +180,7 @@
     <string name="answeringmachine_asking_the_recorder_how_it">Asking the recorder how it went...</string>
     <string name="answeringmachine_asking_your_carrier_this_takes">Asking your carrier... this takes a few seconds</string>
     <string name="answeringmachine_best_someone_calls_you_the">Best: someone calls you. The next call in three minutes is answered with a short tone, your greeting and a beep, whoever is calling - then you are asked whether they heard the greeting. Ask them to say a few words after the beep at the end, not the tone before your greeting: that checks a message would be recorded.</string>
+    <string name="answeringmachine_best_someone_calls_you_the_without_a_beep">Best: someone calls you. The next call in three minutes is answered with a short tone and your greeting, whoever is calling - then you are asked whether they heard the greeting. Ask them to say a few words once your greeting ends, not after the tone before it: that checks a message would be recorded.</string>
     <string name="answeringmachine_both_sims">Both SIMs</string>
     <string name="answeringmachine_call_the_number">Call the number</string>
     <string name="answeringmachine_calling">Calling...</string>
@@ -192,7 +194,8 @@
     <string name="answeringmachine_for_callers_do_not_disturb_would">For callers Do Not Disturb would silence. Callers it lets through ring as usual.</string>
     <string name="answeringmachine_getting_the_recorder_ready">Getting the recorder ready...</string>
     <string name="answeringmachine_greeting">Greeting</string>
-    <string name="answeringmachine_how_long_a_caller_can_speak">How long a caller can speak after the beep before Joseph hangs up and saves the message. No limit waits for the caller to hang up, or to fall silent.</string>
+    <string name="answeringmachine_how_long_a_caller_can_speak_after_the_beep">How long a caller can speak after the beep before Joseph hangs up and saves the message. No limit waits for the caller to hang up, or to fall silent.</string>
+    <string name="answeringmachine_how_long_a_caller_can_speak_after_your_greeting">How long a caller can speak after your greeting before Joseph hangs up and saves the message. No limit waits for the caller to hang up, or to fall silent.</string>
     <string name="answeringmachine_how_long_it_rings_before_joseph">How long it rings before Joseph answers. Your carrier\'s own voicemail, if you have it, must wait longer.</string>
     <string name="answeringmachine_it_answers_only_the_callers_joseph">It answers only the callers Joseph records: Whose calls to keep, in Settings, applies here too.</string>
     <string name="answeringmachine_it_answers_phone_calls_only">It answers phone calls only - not WhatsApp, Telegram, Viber or Google Meet calls - and never while you are on another call, a messenger call or in a meeting, or roaming, or for a day after you call an emergency number. If Joseph cannot tell who is calling, it lets the phone ring.</string>
@@ -200,6 +203,12 @@
     <string name="answeringmachine_joseph_records_your_greeting_the">Joseph records your greeting the way it records calls, through its recorder, so it never needs permission to use the microphone. Experimental: tested on two phones, an Honor on 2G calls and a Galaxy S23 over Wi-Fi Calling. The test call here is how to know it works on yours.</string>
     <string name="answeringmachine_keep_paused">Keep paused</string>
     <string name="answeringmachine_longest_message">Longest message</string>
+    <string name="answeringmachine_use_an_audio_file">Use an audio file</string>
+    <string name="answeringmachine_reading_the_file">Reading the file...</string>
+    <string name="answeringmachine_mp3_wav_ogg_or_m4a">MP3, WAV, OGG or M4A, %1$s seconds at most</string>
+    <string name="answeringmachine_beep_after_your_greeting">Beep after your greeting</string>
+    <string name="answeringmachine_tells_callers_when_to_speak">Tells callers when to speak</string>
+    <string name="answeringmachine_callers_hear_only_your_greeting">Callers hear only your greeting</string>
     <string name="answeringmachine_never_an_emergency_number">Never an emergency number</string>
     <string name="answeringmachine_no">No</string>
     <string name="answeringmachine_no_greeting_recorded">no greeting recorded</string>
@@ -221,7 +230,7 @@
     <string name="answeringmachine_paused_after_an_emergency_call_3">paused after an emergency call</string>
     <string name="answeringmachine_playing_tap_to_stop">Playing - tap to stop</string>
     <string name="answeringmachine_record_again">Record again</string>
-    <string name="answeringmachine_record_what_callers_hear_before">Record what callers hear before the beep</string>
+    <string name="answeringmachine_record_what_callers_hear_or_use">Record what callers hear, or use an audio file</string>
     <string name="answeringmachine_recording_is_switched_off">recording is switched off</string>
     <string name="answeringmachine_recording_your_greeting">Recording your greeting</string>
     <string name="answeringmachine_sim">SIM</string>
@@ -247,6 +256,7 @@
     <string name="answeringmachine_waiting_for_the_recorder">Waiting for the recorder...</string>
     <string name="answeringmachine_when_it_answers">When it answers</string>
     <string name="answeringmachine_when_it_answers_your_microphone">When it answers, your microphone is muted and your greeting plays to the caller, then a beep. Their message is saved like any recording, marked as a message, and a notification tells you. While they speak you can still take the call: Talk to them in the notification, or unmute on the call screen.</string>
+    <string name="answeringmachine_when_it_answers_your_microphone_then">When it answers, your microphone is muted and your greeting plays to the caller, then a beep. Their message is saved like any recording, marked as a message, and a notification tells you. While they speak you can still take the call: Talk to them in the notification, or unmute on the call screen.</string>
     <string name="answeringmachine_whose_calls_to_keep_leaves">whose calls to keep leaves this caller out</string>
     <string name="answeringmachine_with_do_not_disturb_on">With Do Not Disturb on</string>
     <string name="answeringmachine_yes">Yes</string>

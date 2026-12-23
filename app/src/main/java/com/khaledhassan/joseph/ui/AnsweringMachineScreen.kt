@@ -65,6 +65,7 @@ fun AnsweringMachineScreen(
     state: UiState,
     vm: MainViewModel,
     askForCallLog: () -> Unit,
+    pickGreeting: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val a by vm.answer.state.collectAsState()
@@ -123,7 +124,10 @@ fun AnsweringMachineScreen(
         AnswerDialog.STRANGERS -> StrangersDialog(a, state, vm, allow = askForCallLog, dismiss = { dialog = null })
         AnswerDialog.LONGEST -> ChoiceDialog(
             title = stringResource(R.string.answeringmachine_longest_message),
-            intro = stringResource(R.string.answeringmachine_how_long_a_caller_can_speak),
+            intro = stringResource(
+                if (a.beep) R.string.answeringmachine_how_long_a_caller_can_speak_after_the_beep
+                else R.string.answeringmachine_how_long_a_caller_can_speak_after_your_greeting,
+            ),
             choices = AnsweringMachine.LONGEST,
             selected = a.longest,
             label = ::longestLabel,
@@ -163,6 +167,7 @@ fun AnsweringMachineScreen(
         )
         AnswerDialog.TEST -> TestDialog(
             pausedUntil = a.pausedUntil,
+            beep = a.beep,
             start = { incoming, number -> dialog = null; vm.answer.startTest(incoming, number) },
             dismiss = { dialog = null },
         )
@@ -325,7 +330,7 @@ fun AnsweringMachineScreen(
                         a.greetingSeconds != null ->
                             "${seconds((a.greetingSeconds ?: 0.0).toInt().coerceAtLeast(1))}. " +
                                 if (a.playing) Strings.get(R.string.answeringmachine_playing_tap_to_stop) else Strings.get(R.string.answeringmachine_tap_to_play_it)
-                        else -> Strings.get(R.string.answeringmachine_record_what_callers_hear_before)
+                        else -> Strings.get(R.string.answeringmachine_record_what_callers_hear_or_use)
                     },
                     // Red only for the problem itself: "Waiting for the
                     // recorder..." over an earlier take's problem showed red.
@@ -338,6 +343,37 @@ fun AnsweringMachineScreen(
                     // Not while the recorder's microphone may be open for a
                     // take: the greeting would go into it.
                     onClick = if (a.greetingSeconds != null && !listening) vm.answer::togglePreview else null,
+                )
+            }
+            row {
+                SettingsRow(
+                    title = stringResource(R.string.answeringmachine_use_an_audio_file),
+                    summary = if (a.readingFile) {
+                        stringResource(R.string.answeringmachine_reading_the_file)
+                    } else {
+                        stringResource(R.string.answeringmachine_mp3_wav_ogg_or_m4a, Greeting.MAX_SECONDS)
+                    },
+                    icon = SettingsIcons.AudioFile,
+                    // As Record: not while a take, or another file, is on its
+                    // way to being the greeting.
+                    enabled = !processing && !listening,
+                    onClick = pickGreeting,
+                )
+            }
+            row {
+                SwitchRow(
+                    title = stringResource(R.string.answeringmachine_beep_after_your_greeting),
+                    checked = a.beep,
+                    onCheckedChange = vm.answer::setBeep,
+                    summary = if (a.beep) {
+                        stringResource(R.string.answeringmachine_tells_callers_when_to_speak)
+                    } else {
+                        stringResource(R.string.answeringmachine_callers_hear_only_your_greeting)
+                    },
+                    icon = SettingsIcons.Sound,
+                    // As Delete, below: a test under way was armed with it as
+                    // it was, and plays the greeting that way.
+                    enabled = a.test == null,
                 )
             }
         }
@@ -463,7 +499,10 @@ fun AnsweringMachineScreen(
         }
 
         SettingsFooter(
-            Strings.get(R.string.answeringmachine_when_it_answers_your_microphone),
+            Strings.get(
+                if (a.beep) R.string.answeringmachine_when_it_answers_your_microphone_then
+                else R.string.answeringmachine_when_it_answers_your_microphone,
+            ),
             Strings.get(R.string.answeringmachine_it_answers_phone_calls_only),
             Strings.get(R.string.answeringmachine_joseph_records_your_greeting_the),
         )
@@ -546,7 +585,7 @@ private fun TakeTimer(since: Long) {
 }
 
 @Composable
-private fun TestDialog(pausedUntil: Long?, start: (Boolean, String) -> Unit, dismiss: () -> Unit) {
+private fun TestDialog(pausedUntil: Long?, beep: Boolean, start: (Boolean, String) -> Unit, dismiss: () -> Unit) {
     val context = LocalContext.current
     var number by rememberSaveable { mutableStateOf("") }
     // Sent as a USSD code, not dialled: no call would come of it, and the
@@ -561,7 +600,13 @@ private fun TestDialog(pausedUntil: Long?, start: (Boolean, String) -> Unit, dis
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
                     if (pausedUntil == null) {
-                        Strings.get(R.string.answeringmachine_best_someone_calls_you_the)
+                        // A test's caller hears two sounds: the check tone
+                        // before the greeting and the beep after it, where the
+                        // beep is on - so the text names which one.
+                        Strings.get(
+                            if (beep) R.string.answeringmachine_best_someone_calls_you_the
+                            else R.string.answeringmachine_best_someone_calls_you_the_without_a_beep,
+                        )
                     } else {
                         // Whoever calls in its three minutes is answered: in
                         // the day after an emergency call, that may be them.

@@ -102,6 +102,7 @@
     <string name="answercontroller_this_phone_failed_the_checks">الموبايل ده فشل في الفحوصات اللي تحت</string>
     <string name="answercontroller_that_number_cannot_be_dialled">الرقم ده مايتطلبش</string>
     <string name="answercontroller_that_was_too_short_for">ده قصير أوي للترحيب. جرّب تاني.</string>
+    <string name="answercontroller_that_was_too_long_for">ده طويل أوي للترحيب. جرّب تاني.</string>
     <string name="answercontroller_the_answering_machine_s_checks">فحوصات الرد الآلي محتاجة المسجّل شغّال</string>
     <string name="answercontroller_the_change_did_not_go">التغيير ماتمّش، ومفيش سبب اتذكر</string>
     <string name="answercontroller_the_greeting_could_not_be">ماقدرناش نحفظ الترحيب. هل مساحة الموبايل مليانة؟</string>
@@ -177,6 +178,7 @@
     <string name="answeringmachine_asking_the_recorder_how_it">بنسأل المسجّل المكالمة عدّت إزاي...</string>
     <string name="answeringmachine_asking_your_carrier_this_takes">بنسأل شركة الاتصالات... ده بياخد كام ثانية</string>
     <string name="answeringmachine_best_someone_calls_you_the">الأفضل: حد يتصل بيك. المكالمة الجاية خلال تلات دقايق هتتردّ عليها بنغمة قصيرة، وبعدها الترحيب بتاعك، وبعدها بيب، أيًّا كان المتصل، وبعدين هنسألك هل سمعوا الترحيب. اطلب منهم يقولوا كام كلمة بعد البيب اللي في الآخر، مش النغمة اللي قبل الترحيب: ده بيتأكد إن الرسالة هتتسجل.</string>
+    <string name="answeringmachine_best_someone_calls_you_the_without_a_beep">الأفضل: حد يتصل بيك. المكالمة الجاية خلال تلات دقايق هتتردّ عليها بنغمة قصيرة وبعدها الترحيب بتاعك، أيًّا كان المتصل، وبعدين هنسألك هل سمعوا الترحيب. اطلب منهم يقولوا كام كلمة أول ما الترحيب يخلص، مش بعد النغمة اللي قبل الترحيب: ده بيتأكد إن الرسالة هتتسجل.</string>
     <string name="answeringmachine_both_sims">الشريحتين</string>
     <string name="answeringmachine_call_the_number">اتصل بالرقم</string>
     <string name="answeringmachine_calling">بنتصل...</string>
@@ -190,7 +192,8 @@
     <string name="answeringmachine_for_callers_do_not_disturb_would">للمتصلين اللي «عدم الإزعاج» كان هيسكّتهم. المتصلين اللي بيسمح بيهم بيرنوا زي العادة.</string>
     <string name="answeringmachine_getting_the_recorder_ready">بنجهّز المسجّل...</string>
     <string name="answeringmachine_greeting">التحية</string>
-    <string name="answeringmachine_how_long_a_caller_can_speak">المدة اللي المتصل يقدر يتكلم فيها بعد الصافرة قبل ما Joseph يقفل ويحفظ الرسالة. «من غير حد أقصى» معناها يستنى المتصل يقفل أو يسكت.</string>
+    <string name="answeringmachine_how_long_a_caller_can_speak_after_the_beep">المدة اللي المتصل يقدر يتكلم فيها بعد الصافرة قبل ما Joseph يقفل ويحفظ الرسالة. «من غير حد أقصى» معناها يستنى المتصل يقفل أو يسكت.</string>
+    <string name="answeringmachine_how_long_a_caller_can_speak_after_your_greeting">المدة اللي المتصل يقدر يتكلم فيها بعد الترحيب بتاعك قبل ما Joseph يقفل ويحفظ الرسالة. «من غير حد أقصى» معناها يستنى المتصل يقفل أو يسكت.</string>
     <string name="answeringmachine_how_long_it_rings_before_joseph">المدة اللي التليفون بيرن فيها قبل ما Joseph يردّ. البريد الصوتي بتاع شركة الاتصالات، لو عندك، لازم يستنى أكتر.</string>
     <string name="answeringmachine_it_answers_only_the_callers_joseph">بيردّ بس على المتصلين اللي Joseph بيسجّلهم: إعداد «مكالمات مين تتحفظ» في الإعدادات بينطبق هنا كمان.</string>
     <string name="answeringmachine_it_answers_phone_calls_only">بيردّ على المكالمات العادية بس، مش مكالمات WhatsApp أو Telegram أو Viber أو Google Meet، وعمره ما بيردّ وأنت في مكالمة تانية أو مكالمة تطبيق أو اجتماع، أو وأنت رومينج، أو لمدة يوم بعد ما تتصل برقم طوارئ. ولو Joseph مش عارف مين المتصل، بيسيب الموبايل يرنّ.</string>
@@ -198,6 +201,12 @@
     <string name="answeringmachine_joseph_records_your_greeting_the">Joseph بيسجّل الترحيب بتاعك بنفس طريقة تسجيل المكالمات، من خلال المسجّل بتاعه، فعمره ما بيحتاج إذن المايكروفون. تجريبي: اتجرّب على موبايلين، Honor على مكالمات 2G وGalaxy S23 على الاتصال عبر الواي فاي. مكالمة الاختبار هنا هي اللي تعرّفك لو بيشتغل على موبايلك.</string>
     <string name="answeringmachine_keep_paused">سيبه متوقف</string>
     <string name="answeringmachine_longest_message">أطول رسالة</string>
+    <string name="answeringmachine_use_an_audio_file">استخدم ملف صوتي</string>
+    <string name="answeringmachine_reading_the_file">بيقرا الملف...</string>
+    <string name="answeringmachine_mp3_wav_ogg_or_m4a">MP3 أو WAV أو OGG أو M4A، %1$s ثانية على الأكثر</string>
+    <string name="answeringmachine_beep_after_your_greeting">صافرة بعد الترحيب</string>
+    <string name="answeringmachine_tells_callers_when_to_speak">بتقول للمتصل يبدأ يتكلم امتى</string>
+    <string name="answeringmachine_callers_hear_only_your_greeting">المتصل بيسمع الترحيب بس</string>
     <string name="answeringmachine_never_an_emergency_number">مش رقم طوارئ أبدًا</string>
     <string name="answeringmachine_no">لأ</string>
     <string name="answeringmachine_no_greeting_recorded">مفيش ترحيب متسجّل</string>
@@ -219,7 +228,7 @@
     <string name="answeringmachine_paused_after_an_emergency_call_3">متوقف بعد مكالمة طوارئ</string>
     <string name="answeringmachine_playing_tap_to_stop">بيشتغل، اضغط علشان توقفه</string>
     <string name="answeringmachine_record_again">سجّل تاني</string>
-    <string name="answeringmachine_record_what_callers_hear_before">سجّل اللي بيسمعه المتصلين قبل الصافرة</string>
+    <string name="answeringmachine_record_what_callers_hear_or_use">سجّل اللي بيسمعه المتصلين، أو استخدم ملف صوتي</string>
     <string name="answeringmachine_recording_is_switched_off">التسجيل مقفول</string>
     <string name="answeringmachine_recording_your_greeting">بنسجّل الترحيب بتاعك</string>
     <string name="answeringmachine_sim">شريحة</string>
@@ -245,6 +254,7 @@
     <string name="answeringmachine_waiting_for_the_recorder">بنستنى المسجّل...</string>
     <string name="answeringmachine_when_it_answers">لما يردّ</string>
     <string name="answeringmachine_when_it_answers_your_microphone">لما بيردّ، المايكروفون بتاعك بيتكتم والترحيب بيشتغل للمتصل، وبعدين صافرة. رسالته بتتحفظ زي أي تسجيل، ومعلّمة إنها رسالة، وبييجيلك إشعار. وهو بيتكلم تقدر تاخد المكالمة: «اتكلم معاه» من الإشعار، أو ألغِ الكتم من شاشة المكالمة.</string>
+    <string name="answeringmachine_when_it_answers_your_microphone_then">لما بيردّ، المايكروفون بتاعك بيتكتم والترحيب بيشتغل للمتصل، وبعدين صافرة. رسالته بتتحفظ زي أي تسجيل، ومعلّمة إنها رسالة، وبييجيلك إشعار. وهو بيتكلم تقدر تاخد المكالمة: «اتكلم معاه» من الإشعار، أو ألغِ الكتم من شاشة المكالمة.</string>
     <string name="answeringmachine_whose_calls_to_keep_leaves">«مكالمات مين تتسجل» بتسيب المتصل ده بره</string>
     <string name="answeringmachine_with_do_not_disturb_on">لما «عدم الإزعاج» يكون شغّال</string>
     <string name="answeringmachine_yes">أيوه</string>

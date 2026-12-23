@@ -2,20 +2,22 @@ package com.khaledhassan.joseph.ui
 
 import android.app.Application
 import android.media.AudioTrack
+import android.net.Uri
 import android.util.Log
-import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnswerConditions
 import com.khaledhassan.joseph.answering.AnswerDiagnostics
 import com.khaledhassan.joseph.answering.AnsweringMachine
 import com.khaledhassan.joseph.answering.EmergencyPause
 import com.khaledhassan.joseph.answering.Greeting
+import com.khaledhassan.joseph.answering.GreetingFile
 import com.khaledhassan.joseph.calls.CallTracking
 import com.khaledhassan.joseph.capture.CaptureDaemon
-import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.DaemonClient
 import com.khaledhassan.joseph.recorder.DaemonClient.TestArming
 import com.khaledhassan.joseph.recorder.SettingsSync
 import com.khaledhassan.joseph.recordings.MonoCallsSetting
+import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.language.Strings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -50,6 +52,8 @@ data class AnswerUi(
     val dndShort: Boolean = true,
     val strangersAtOnce: Boolean = false,
     val longest: Int = AnsweringMachine.DEFAULT_LONGEST,
+    /** The beep after the greeting. */
+    val beep: Boolean = true,
     val sim: String = AnsweringMachine.SIM_DEFAULT,
     /** The phone's SIMs, as the recorder lists them; shown with two or more. */
     val sims: List<Pair<String, String>> = emptyList(),
@@ -59,6 +63,8 @@ data class AnswerUi(
     val recordingTake: Boolean = false,
     /** A take stopped, and being fetched, made a greeting of and saved. */
     val processingTake: Boolean = false,
+    /** A picked file being read and made a greeting of. */
+    val readingFile: Boolean = false,
     /** The recorder's microphone may be open for a take: from Record until
      *  it has answered Stop, or the start has failed. */
     val takeListening: Boolean = false,
@@ -146,6 +152,8 @@ class AnswerController(
     /** Milliseconds on a clock that only goes forward, whatever the phone's
      *  clock is set to, for timing the take's hold. A test sets it. */
     private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
+    /** A picked file read and made a greeting of: a test gives its own. */
+    private val readFile: suspend (Uri) -> GreetingFile.Read = { GreetingFile.read(app, it) },
 ) {
     private val _state = MutableStateFlow(initial ?: AnswerUi())
     val state: StateFlow<AnswerUi> = _state.asStateFlow()
@@ -183,6 +191,7 @@ class AnswerController(
                 dndShort = AnsweringMachine.dndShort(app),
                 strangersAtOnce = AnsweringMachine.strangersAtOnce(app),
                 longest = AnsweringMachine.longest(app),
+                beep = AnsweringMachine.beep(app),
                 sim = AnsweringMachine.sim(app),
                 defaultSim = AnswerConditions.defaultSim(app),
                 greetingSeconds = if (Greeting.present(app)) Greeting.seconds(app) else null,
@@ -343,6 +352,13 @@ class AnswerController(
         push()
     }
 
+    /** Not sent: the recorder is told with each call it may answer
+     *  (DaemonClient.goAhead) and each test. */
+    fun setBeep(on: Boolean) {
+        AnsweringMachine.setBeep(app, on)
+        _state.update { it.copy(beep = on) }
+    }
+
     fun setSim(sim: String) {
         AnsweringMachine.setSim(app, sim)
         _state.update { it.copy(sim = sim) }
@@ -496,12 +512,83 @@ class AnswerController(
             null -> ended(Strings.get(R.string.answercontroller_the_recorder_did_not_send))
             Greeting.Take.Silent -> ended(Strings.get(R.string.answercontroller_nothing_was_heard_hold_the))
             Greeting.Take.TooShort -> ended(Strings.get(R.string.answercontroller_that_was_too_short_for))
+            // Past the recorder's own limit: not one of its takes.
+            Greeting.Take.TooLong -> ended(Strings.get(R.string.answercontroller_that_was_too_long_for))
         }
     }
 
-    /** A take that is not a greeting, and why, on its row - and, its screen
-     *  gone meanwhile, kept for the next one (Greeting.ended), which showed
-     *  the old greeting with no word of the take. */
+    /** [made], of a take or a file, saved as the greeting and sent to the
+     *  recorder. */
+    private suspend fun keep(made: Greeting.Take.Usable) {
+        // A full disk, or a rename refused: said on the row, where a
+        // throw here ended the app.
+        val saved = withContext(Dispatchers.IO) { runCatching { Greeting.save(app, made.pcm) } }
+        if (saved.isFailure) {
+            Log.w(TAG, "answer: the greeting could not be saved", saved.exceptionOrNull())
+            ended(NOT_SAVED)
+            return
+        }
+        // A preview of the greeting this replaces, played while it
+        // was made, ends with it: the row now tells of the new one.
+        stopPreview()
+        val sent = CaptureDaemon.uploadGreeting(app, made.pcm)
+        _state.update { it.copy(greetingSeconds = made.seconds, greetingProblem = null) }
+        // Not sent: said here, and in the log. Not kept for the next
+        // screen, which showed it in red as a fault of the greeting -
+        // it is saved, and shown - and kept it after the recorder,
+        // restarted, had it.
+        // On, the keep-alive sends it again; off, it is sent as the
+        // machine is switched on (push), not kept in step before.
+        if (!sent) {
+            val whenSent = if (AnsweringMachine.enabled(app)) SettingsSync.NEXT_CHECK else "once the answering machine is on"
+            tell("the recorder will get the new greeting $whenSent")
+        }
+        // Told once: a recorder that missed the greeting misses the
+        // settings too.
+        push(asked = sent)
+    }
+
+    /**
+     * [uri], an audio file picked, made the greeting (GreetingFile). Past the
+     * screen, as a take is made one: a reason it was not is kept for the next
+     * screen, and until it is over nothing else becomes the greeting, in any
+     * window. The recorder is not needed: it gets the greeting once it runs.
+     */
+    fun useFile(uri: Uri) {
+        val mine = Any()
+        // A take begun in another window while the picker was up: greyed
+        // here, the picker cannot be opened during one.
+        if (!Greeting.makeOfFile(mine)) {
+            _state.update { it.copy(greetingProblem = "Another greeting was being made. Choose the file again.") }
+            return
+        }
+        _state.update { it.copy(readingFile = true, greetingProblem = null) }
+        outliving.launch {
+            try {
+                when (val read = readFile(uri)) {
+                    is GreetingFile.Read.Made -> when (val made = read.take) {
+                        is Greeting.Take.Usable -> keep(made)
+                        Greeting.Take.Silent -> ended("Nothing can be heard in that file.")
+                        Greeting.Take.TooShort -> ended("That file is too short for a greeting.")
+                        Greeting.Take.TooLong -> ended("That file is longer than ${Greeting.MAX_SECONDS} seconds.")
+                    }
+                    GreetingFile.Read.NotAudio -> ended("This phone cannot play that file. Try an MP3 or WAV.")
+                    GreetingFile.Read.TooBig ->
+                        ended("That file is too big: a greeting is ${Greeting.MAX_SECONDS} seconds at most.")
+                    GreetingFile.Read.Unreadable ->
+                        ended("That file could not be read. Copy it to the phone and try again.")
+                    GreetingFile.Read.NoRoom -> ended(NOT_SAVED)
+                }
+            } finally {
+                Greeting.made(mine)
+                _state.update { it.copy(readingFile = false) }
+            }
+        }
+    }
+
+    /** A take or a file that is no greeting, and why, on its row - and, its
+     *  screen gone meanwhile, kept for the next one (Greeting.ended), which
+     *  showed the old greeting with no word of it. */
     private fun ended(words: String) {
         _state.update { it.copy(greetingProblem = words) }
         if (!scope.isActive) Greeting.ended(words)
@@ -1049,6 +1136,9 @@ class AnswerController(
         internal val outliving = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
         const val TAG = "JemRec"
+
+        private const val NOT_SAVED = "The greeting could not be saved. Is the phone's storage full?"
+
         /** The recorder's three seconds to answer a test, its wait of up to
          *  eight for the call's audio, two more for Android's word on a mode
          *  asked for late in it (its AnswerMachine.APPLIED_WAIT_MS), and a

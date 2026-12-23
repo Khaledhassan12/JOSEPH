@@ -77,7 +77,8 @@ object AnswerDiagnostics {
      * message silent).
      */
     enum class MessageCheck {
-        /** The caller's side reached the recording after the beep. */
+        /** The caller's side reached the recording after the greeting
+         *  and its beep, where that is on. */
         RECORDED,
 
         /** Nothing did, in an incoming test: someone was asked to speak. */

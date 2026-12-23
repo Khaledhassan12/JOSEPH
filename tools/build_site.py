@@ -1936,7 +1936,7 @@ SETUP = [
           "Joseph 0.24, the other way round). Each app "
           "has its own switch, and all are off until you turn one on. The ones "
           "installed on your phone are listed - but not one that is only in a "
-          "work profile, which Android does not show JemRec. Telegram from telegram.org and "
+          "work profile, which Android does not show Joseph. Telegram from telegram.org and "
           "Telegram Beta are apps of their own, each with its own switch: "
           "*Telegram (telegram.org)* and *Telegram Beta*; so are *imo HD* and "
           "*imo Lite*."),
@@ -2009,9 +2009,8 @@ SETUP = [
 
     ("h2", "The answering machine"),
     ("p", "**Answering machine**, in Settings, answers the phone calls you do not "
-          "take, plays a greeting you recorded, and keeps what the caller says as "
-          "a recording. Phone calls only: not WhatsApp, Telegram, Viber, Google Meet, "
-          "Instagram or Messenger calls. It is off until you turn it on, and it needs two things "
+          "take, plays your greeting, and keeps what the caller says as "
+          "a recording. Phone calls only: not WhatsApp, Telegram, Viber or Google Meet calls. It is off until you turn it on, and it needs two things "
           "first: your greeting, and the checks under *Test on this phone*."),
     ("p", "**Your greeting.** Tap **Record**, say it, and tap **Stop** — 30 "
           "seconds at most. Joseph trims the silence at both ends and evens the "
@@ -2021,7 +2020,20 @@ SETUP = [
           "take is not kept; switch to another app and it records on to its 30 "
           "seconds, and is kept. A call stops it, and it is not kept: record it "
           "again after the call. You cannot record a greeting during a call. "
-          "Callers hear what you said and then a beep, nothing else."),
+          "Callers hear what you said and then a beep, if it is on, and nothing "
+          "else."),
+    ("p", "**Use an audio file** makes the greeting from a file on your phone "
+          "instead: an MP3, WAV, OGG or M4A, 30 seconds at most, chosen in "
+          "Android's own file picker, so Joseph needs no permission for it. "
+          "It is evened to the level of a recorded greeting, and silence "
+          "at its ends is trimmed. Joseph keeps the greeting it made, not the "
+          "file, which you can move or delete. A file it cannot use changes "
+          "nothing, and the row says why. Music sounds thinner over a call than "
+          "from the file, because a call carries little above a voice."),
+    ("p", "**Beep after your greeting** is on: it tells callers when to speak. "
+          "Switched off, they hear your greeting and nothing after it, and the "
+          "message begins as it ends - for a greeting that says when to speak, "
+          "or a file with a beep of its own."),
     ("p", "**When it answers**"),
     ("ul", [
         "**Answer after** — 5 to 30 seconds of ringing. Your carrier's own "
@@ -2033,7 +2045,7 @@ SETUP = [
         "usual.",
         "**Answer on** — with two SIMs, which one: your default for calls, or "
         "both.",
-        "**Longest message** — how long a caller can speak after the beep: 30 "
+        "**Longest message** — how long a caller can speak after your greeting: 30 "
         "seconds, 1 minute or 2 minutes. Then Joseph hangs up, and the message "
         "is saved. Or **No limit**, which asks first: the call then lasts until "
         "the caller hangs up or has been silent for 30 seconds, and your phone "
@@ -2053,7 +2065,7 @@ SETUP = [
           "the pause early, after a warning. iPhone does the same with its call "
           "screening, for 24 hours."),
     ("p", "**While it takes a message**, your microphone is muted: the caller "
-          "hears your greeting, the beep, and nothing of the room you are in. A "
+          "hears your greeting, the beep if it is on, and nothing of the room you are in. A "
           "notification, **Taking a message**, has **Talk to them** — the "
           "greeting stops, your microphone opens and the call is yours — and "
           "**Hang up**. Unmuting on the call screen takes the call too, and so "
@@ -2101,12 +2113,14 @@ SETUP = [
         "needs and the phone has a way to play into a call. The switch can be "
         "turned on once they pass.",
         "**Test call** — best, someone calls you: the next call within three "
-        "minutes is answered with a short tone, your greeting and a beep, "
+        "minutes is answered with a short tone, your greeting and the beep, if "
+        "it is on, "
         "whoever is calling, and then you are asked whether they heard the "
         "greeting - "
         "not in the day after an emergency call, when that caller may be "
         "them. Ask them to say a few words after the beep at the end, not "
-        "the tone before your greeting: if the recording stops, or "
+        "after the tone at the start - or, with the beep off, once your "
+        "greeting ends: if the recording stops, or "
         "nothing of them reaches it, a **Messages** row says so and names "
         "*Phone calls in mono* to try, and a tap on it shows that switch in "
         "Settings - on a Redmi Note 10T the answering machine worked only "
@@ -3708,8 +3722,9 @@ FEATURES = [
     ("Answering machine",
      "Off until you switch it on. Answers a phone call you have not taken after 5 to "
      "30 seconds &mdash; after two rings when Do Not Disturb would silence the "
-     "caller &mdash; plays the greeting you recorded and keeps the message, by "
-     "the same rules as recording. Take the call or hang up from its "
+     "caller, and at once, if you choose, for numbers that are neither in your "
+     "contacts nor ones you have called &mdash; plays your greeting, recorded in Joseph or an audio file of yours, and keeps the message; a "
+     "caller you left out of recording, it does not answer. Take the call or hang up from its "
      "notification while they speak. Unless you do, a call it took is a "
      "missed call in your phone&rsquo;s call log, and when a caller hangs up "
      "during the greeting without a word, you get a missed-call notification. "
@@ -3789,7 +3804,7 @@ FAQ = [
      "On speakerphone, a messenger call&rsquo;s other person is "
      "heard on your side too: your side is the microphone, without the "
      "call app&rsquo;s echo cancellation. Where the phone gives your side "
-     "quietly, as a POCO F1 did, JemRec raises it, by up to 18 dB, also where "
+     "quietly, as a POCO F1 did, Joseph raises it, by up to 18 dB, also where "
      "you talk over the other person, wherever your voice can be told from "
      "theirs. Where the other person is much louder than your voice, raised or "
      "not, it brings them down toward it, by up to 18 dB, never more than 6 dB "
@@ -3840,7 +3855,7 @@ FAQ = [
      "tested by a user on a Pixel: incoming calls over Wi-Fi, both sides, with "
      "the caller&rsquo;s name. Jitsi Meet&rsquo;s recordings carry no name: its "
      "notification says only that there is a meeting. An app that is only in "
-     "a work profile has no switch: Android does not show it to JemRec. Where an app&rsquo;s code shows a way a recording "
+     "a work profile has no switch: Android does not show it to Joseph. Where an app&rsquo;s code shows a way a recording "
      "can fail, Settings says so under its switch: imo may play a call over "
      "Bluetooth headphones as media sound, which is not recorded; Zoom may not "
      "be recorded with <em>Original sound for musicians</em> on; and after WeChat "
@@ -3852,12 +3867,12 @@ FAQ = [
      "No. <em>Messenger calls</em> has only each app&rsquo;s own builds, from "
      "the people who make it, and no forks or other unofficial builds. "
      "Telegram alone has many forks, and each would need an entry of its own "
-     "in JemRec. A fork can also change, in any release, what JemRec relies "
+     "in Joseph. A fork can also change, in any release, what Joseph relies "
      "on: the call notification it reads the caller&rsquo;s name from, and "
      "whether the app lets its call audio be recorded. The apps&rsquo; own "
      "builds are recognised outside the Play Store too: Signal&rsquo;s APK from "
      "signal.org, Telegram&rsquo;s from telegram.org. More in "
-     "<a href=\"https://github.com/jemcik/JemRec/discussions/96\">discussion "
+     "<a href=\"https://github.com/jemcik/Joseph/discussions/96\">discussion "
      "#96</a>."),
     ("Will callers hear my greeting?",
      "On the two phones we have tried it on, yes, and on a user&rsquo;s Redmi "
@@ -3869,10 +3884,28 @@ FAQ = [
      "answering machine on, its <em>Checks</em> tell you in a second whether "
      "yours does, and a <em>Test call</em> settles it for that kind of call: "
      "2G, VoLTE and Wi-Fi Calling differ. If its recording stops, or nothing "
-     "of the caller reaches it after the beep, the test says so and names "
+     "of the caller reaches it after your greeting, the test says so and names "
      "<em>Phone calls in mono</em> to try. Your microphone is muted while the "
      "greeting plays and the message is left, so the caller hears your greeting "
      "and nothing of your room."),
+    ("Can the greeting be an audio file?",
+     "Yes, since 1.22: in <em>Answering machine</em>, tap <em>Use an audio "
+     "file</em> and choose an MP3, WAV, OGG or M4A from your phone, 30 seconds "
+     "at most. Joseph makes a greeting of it, at the level of a recorded one, "
+     "and keeps that copy, so you can delete the file. Over a phone call music "
+     "sounds thin, because calls carry little above a voice. "
+     "<em>Beep after your greeting</em> switches the beep off, if "
+     "your greeting already says when to speak."),
+    ("Can unknown callers go straight to the answering machine?",
+     "Yes, since 1.20: in <em>Answering machine</em>, set <em>Numbers not in "
+     "your contacts</em> to <em>At once</em>. Your phone may still ring for a "
+     "moment, because Joseph is told of a call only as it starts to ring. "
+     "Contacts ring as usual, and so do numbers you have called from this "
+     "phone, while your call log still shows the call; hidden numbers count as "
+     "unknown. Joseph needs your call log and "
+     "contacts for this, and when it cannot tell who is calling, the phone "
+     "rings as it does for everyone. Spam callers get your greeting too, and "
+     "then know that the number is in use."),
     ("Will I know someone called if they hang up during the greeting?",
      "Yes. Since 1.16 Joseph posts <em>Missed call</em>, with <em>Call "
      "back</em> when the number is known, on its own <em>Missed calls</em> "
@@ -4645,10 +4678,12 @@ PRIVACY_DATA = [
      "caller has, so a caller keeps theirs, also after you change the look. Kept "
      "by a one-way code worked out from the name, not the name itself, in the "
      "app&rsquo;s private storage, and in no backup. Uninstalling deletes it."),
-    ("Your greeting", "the app&rsquo;s private storage, and the recorder", "until you delete it", "only if you record one",
-     "Only if you record one for the answering machine: in the app&rsquo;s "
-     "private storage, and a copy the recorder plays from. Deleting it in the "
-     "app deletes both, and so does uninstalling."),
+    ("Your greeting", "the app&rsquo;s private storage, and the recorder", "until you delete it", "only if you make one",
+     "Only if you record one for the answering machine, or make it from an "
+     "audio file you choose: in the app&rsquo;s "
+     "private storage, and a copy the recorder plays from. Of a file you choose "
+     "Joseph keeps the greeting made from it, not the file or its name. "
+     "Deleting it in the app deletes both, and so does uninstalling."),
     ("Background stops", "the app&rsquo;s private storage", "until you uninstall", "only on phones that stop apps",
      "Only on phones that stop apps in the background: whether setup has asked "
      "you to let Joseph keep running, and the time of the last warning that the "
@@ -4691,7 +4726,7 @@ PRIVACY_DATA = [
      "What its checks found about the phone, and the result of each test call by "
      "call type (2G, VoLTE, Wi-Fi Calling), with whether that call went through "
      "the phone&rsquo;s mixer, and whether its recording stopped or held sound "
-     "after the beep, with the form it was recorded in (stereo or mono) &mdash; "
+     "after your greeting, with the form it was recorded in (stereo or mono) &mdash; "
      "a yes or no and a word, never the sound; <em>Copy a report</em> puts these "
      "on the clipboard, only when you tap it. A test call still to be read is "
      "kept too: whether it was incoming or outgoing and when its wait ends, or, "
