@@ -1,10 +1,11 @@
 package com.khaledhassan.joseph.ui
 
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.pm.ResolveInfo
 import android.content.pm.ServiceInfo
 import android.os.Looper
 import android.view.accessibility.AccessibilityManager
-import android.view.accessibility.AccessibilityServiceInfo
+import androidx.lifecycle.viewModelScope
 import com.google.common.util.concurrent.SettableFuture
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
