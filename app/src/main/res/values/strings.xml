@@ -750,7 +750,7 @@
     <string name="settingsfile_export_settings">Export settings</string>
     <string name="settingsfile_import_settings">Import settings</string>
     <string name="settingsfile_shows_what_would_change">Shows what would change before anything does</string>
-    <string name="settingsfile_most_settings_travel">Most settings travel. Your recordings, the greeting, the answering machine being on and Joseph's pairing do not, nor does what Android asks you about on each phone. After an import Joseph lists what is left to do.</string>
+    <string name="settingsfile_most_settings_travel">Most settings travel. Your recordings, the greeting, the answering machine being on and Joseph\'s pairing do not, nor does what Android asks you about on each phone. After an import Joseph lists what is left to do.</string>
     <string name="settingsfile_saves_no_numbers_rules_not_chosen">Saves your choices to a file. No phone numbers: Whose calls to record is not set to chosen people</string>
     <string name="settingsfile_saves_without_anyone_contacts">Saves your choices to a file, without anyone you chose: Joseph cannot read your contacts</string>
     <string name="settingsfile_saves_no_numbers_nobody">Saves your choices to a file. No phone numbers: nobody is chosen in Whose calls to record</string>
@@ -766,7 +766,7 @@
     <string name="settingsfile_done">Done</string>
     <string name="settingsfile_the_person_in_the_file">the person in the file</string>
     <string name="settingsfile_the_people_in_the_file">the %1$s people in the file</string>
-    <string name="settingsfile_nothing_to_change">Nothing to change: this phone has the file's settings already.</string>
+    <string name="settingsfile_nothing_to_change">Nothing to change: this phone has the file\'s settings already.</string>
     <string name="settingsfile_nothing_was_changed">Nothing was changed.</string>
     <string name="settingsfile_one_setting_changed">1 setting changed.</string>
     <string name="settingsfile_settings_changed">%1$s settings changed.</string>
