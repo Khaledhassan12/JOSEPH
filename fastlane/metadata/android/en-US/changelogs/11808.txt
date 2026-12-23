@@ -1,0 +1,1 @@
+Your greeting can be a file you already have, and the beep is yours to switch off. New: Use an audio file as your greeting. Beep after your greeting can be switched off. Export and import settings in one file, with a preview. Fixed: the Stay running card no longer shows over a lock. Fixed: that row now reads Android live, both ways.
