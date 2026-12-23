@@ -62,7 +62,10 @@ class AccessibilityRowLiveTest {
         checkForUpdates = { Result.success(null) },
     )
 
-    /** A refresh's work let finish, the main looper turning meanwhile. */
+    /** A refresh's work let finish, the main looper turning meanwhile. The
+     *  view model lives until the test ends: cancelling it here left the
+     *  second and third refreshes launching into a scope already cancelled,
+     *  so the row never changed again. */
     private fun settle(vm: MainViewModel, until: () -> Boolean) {
         val main = shadowOf(Looper.getMainLooper())
         val end = System.currentTimeMillis() + 5_000
@@ -70,7 +73,6 @@ class AccessibilityRowLiveTest {
             main.idle()
             Thread.sleep(5)
         }
-        vm.viewModelScope.cancel()
     }
 
     @Test fun theRowFollowsAndroidBothWays() {
@@ -90,6 +92,7 @@ class AccessibilityRowLiveTest {
         vm.refresh()
         settle(vm) { vm.state.value.accessibilityOn }
         assertTrue("on again in Android, the row says on again", vm.state.value.accessibilityOn)
+        vm.viewModelScope.cancel()
     }
 
     @Test fun comingBackToTheScreenReadsAndroidAgain() {

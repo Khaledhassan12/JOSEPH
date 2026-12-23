@@ -242,6 +242,10 @@ class SettingsFileTest {
             // what it has read, his favourites, the merge's own notes, the
             // language (picked on each phone), and what setup asked.
             "background_kill_record", "favourite_keys", "language", "merge_split_calls", "merged_recordings", "sim_names",
+            // The app lock is set on the phone it guards: a file carried to
+            // another phone must not lock that one behind a method it never saw
+            // checked, and a phone handed on comes up open.
+            "app_lock_method",
             // The announcements' own state: what the server last said, what was
             // told, what is in the shade, and when it last asked. Joseph's
             // reading of the server, not a setting the user made - and a file

@@ -171,7 +171,7 @@ class SettingsFileScreenTest : ScreenTest() {
         val contacts = android.Manifest.permission.READ_CONTACTS
         val phone = org.robolectric.Shadows.shadowOf(app)
         FakeDocument.install().file.writeText(
-            """{"app":"JemRec","format":1,"settings":{"rules_contacts":"ONLY","rules_other_numbers":true,"rules_chosen":[["+380501234567"]]}}""",
+            """{"app":"Joseph","format":1,"settings":{"rules_contacts":"ONLY","rules_other_numbers":true,"rules_chosen":[["+380501234567"]]}}""",
         )
         FakeAddressBook.install().add(1, "Mum", "0501234567" to "+380501234567")
         phone.denyPermissions(contacts)
@@ -263,7 +263,7 @@ class SettingsFileScreenTest : ScreenTest() {
         val vm = viewModel(settings)
         var shown by mutableStateOf(settings)
         show { AppScaffold(shown, vm) }
-        compose.onNodeWithText("Newest version").performScrollTo()
+        compose.onNodeWithText("You have the newest version").performScrollTo()
         compose.onNodeWithText("Record button over calls").assertIsNotDisplayed()
         shown = settings.copy(settingsSpot = SettingsSpot.RECORD_BUTTON)
         compose.waitForIdle()
@@ -313,7 +313,7 @@ class SettingsFileScreenTest : ScreenTest() {
         val rules = refused.copy(ruleContacts = CallRules.Contacts.ONLY)
         val names = refused.copy(fileNames = FileNames.Format.DATE_AND_NUMBER)
         assertEquals(null, said(refused))
-        assertEquals("Whose calls to record needs them", said(rules))
+        assertEquals("Whose calls to keep needs them", said(rules))
         assertEquals("File names need them", said(names))
         assertEquals("Whose calls to record and File names need them", said(rules.copy(fileNames = FileNames.Format.DATE_AND_NUMBER)))
         // A number in a name is the call log's: the contacts are not needed.

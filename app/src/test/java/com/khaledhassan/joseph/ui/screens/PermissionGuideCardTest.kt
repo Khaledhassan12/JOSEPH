@@ -27,8 +27,16 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [36], qualifiers = ScreenTest.PHONE)
 class PermissionGuideCardTest : ScreenTest() {
 
+    /** The card in a Box that passes no minimum height down: the harness's own
+     *  Surface does (Material3's Surface propagates min constraints), and the
+     *  card would be stretched to the screen and measure nothing. */
     private fun card(fontScale: Float = 1f) = show(fontScale) {
-        PermissionGuideCard(on = false, done = false, onSwitch = {}, onClose = {})
+        androidx.compose.foundation.layout.Box(
+            androidx.compose.ui.Modifier.fillMaxWidth(),
+            contentAlignment = androidx.compose.ui.Alignment.TopCenter,
+        ) {
+            PermissionGuideCard(on = false, done = false, onSwitch = {}, onClose = {})
+        }
     }
 
     /** The card's own height, in dp, the padding outside it not counted. */

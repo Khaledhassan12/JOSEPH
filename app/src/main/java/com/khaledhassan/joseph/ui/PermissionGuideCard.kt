@@ -98,10 +98,10 @@ internal fun PermissionGuideCard(
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
         Surface(
             modifier = modifier
+                .testTag(GUIDE_CARD_TAG)
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 12.dp)
-                .testTag(GUIDE_CARD_TAG),
+                .padding(horizontal = 12.dp, vertical = 12.dp),
             shape = shape,
             color = MaterialTheme.colorScheme.surfaceContainerHighest,
             contentColor = MaterialTheme.colorScheme.onSurface,

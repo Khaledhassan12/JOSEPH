@@ -259,7 +259,7 @@
     <string name="answeringmachine_waiting_for_someone_to_call">Waiting for someone to call, until %1$s</string>
     <string name="answeringmachine_waiting_for_the_recorder">Waiting for the recorder...</string>
     <string name="answeringmachine_when_it_answers">When it answers</string>
-    <string name="answeringmachine_when_it_answers_your_microphone">When it answers, your microphone is muted and your greeting plays to the caller, then a beep. Their message is saved like any recording, marked as a message, and a notification tells you. While they speak you can still take the call: Talk to them in the notification, or unmute on the call screen.</string>
+    <string name="answeringmachine_when_it_answers_your_microphone">When it answers, your microphone is muted and your greeting plays to the caller. Their message is saved like any recording, marked as a message, and a notification tells you. While they speak you can still take the call: Talk to them in the notification, or unmute on the call screen.</string>
     <string name="answeringmachine_when_it_answers_your_microphone_then">When it answers, your microphone is muted and your greeting plays to the caller, then a beep. Their message is saved like any recording, marked as a message, and a notification tells you. While they speak you can still take the call: Talk to them in the notification, or unmute on the call screen.</string>
     <string name="answeringmachine_whose_calls_to_keep_leaves">whose calls to keep leaves this caller out</string>
     <string name="answeringmachine_with_do_not_disturb_on">With Do Not Disturb on</string>
