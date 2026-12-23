@@ -1,5 +1,9 @@
 package com.khaledhassan.joseph.ui.screens
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onNodeWithTag
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.ui.GUIDE_CARD_TAG
@@ -31,10 +35,7 @@ class PermissionGuideCardTest : ScreenTest() {
      *  Surface does (Material3's Surface propagates min constraints), and the
      *  card would be stretched to the screen and measure nothing. */
     private fun card(fontScale: Float = 1f) = show(fontScale) {
-        androidx.compose.foundation.layout.Box(
-            androidx.compose.ui.Modifier.fillMaxWidth(),
-            contentAlignment = androidx.compose.ui.Alignment.TopCenter,
-        ) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             PermissionGuideCard(on = false, done = false, onSwitch = {}, onClose = {})
         }
     }
