@@ -50,10 +50,10 @@ class AccessibilityRowLiveTest {
     }
 
     /** Android's own reader, back in place for whatever runs next. */
-    private val android = AccessibilityKeepAlive.listed
+    private val realListing = AccessibilityKeepAlive.listed
 
     @org.junit.After fun restoreAndroid() {
-        AccessibilityKeepAlive.listed = android
+        AccessibilityKeepAlive.listed = realListing
     }
 
     private fun viewModel() = MainViewModel(
