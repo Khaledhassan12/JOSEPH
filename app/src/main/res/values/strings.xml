@@ -801,7 +801,7 @@
     <string name="settingsplan_not_the_same_ones">%1$s, not the same ones</string>
     <string name="settingsplan_decides_only_whom">Decides only whom the answering machine answers, while Joseph asks about each call</string>
     <string name="settingsplan_and_more">" and %1$s more"</string>
-    <string name="settingsplan_the_answering_machine">The answering machine</string>
+    <string name="settingsplan_the_answering_machine">the answering machine</string>
     <string name="settingsplan_what_waits_needs_them">%1$s needs them</string>
     <string name="settingsplan_what_waits_need_them">%1$s need them</string>
     <string name="settingsplan_choose_honor_folder">Choose %1$s</string>
