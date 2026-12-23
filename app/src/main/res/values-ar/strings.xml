@@ -801,6 +801,7 @@
     <string name="settingsplan_not_the_same_ones">%1$s، بس مش نفس الناس</string>
     <string name="settingsplan_decides_only_whom">بيحدد بس الرد الآلي بيرد على مين، وJoseph بيسأل عن كل مكالمة</string>
     <string name="settingsplan_and_more">" و%1$s كمان"</string>
+    <string name="settingsplan_the_answering_machine">الرد الآلي</string>
     <string name="settingsplan_what_waits_needs_them">%1$s محتاجينها</string>
     <string name="settingsplan_what_waits_need_them">%1$s محتاجينها</string>
     <string name="settingsplan_choose_honor_folder">اختار %1$s</string>

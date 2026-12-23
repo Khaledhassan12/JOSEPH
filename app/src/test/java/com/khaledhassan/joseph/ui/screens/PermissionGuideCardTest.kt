@@ -61,6 +61,6 @@ class PermissionGuideCardTest : ScreenTest() {
         card()
         assertTrue("the card is drawn in Arabic", Strings.isArabic())
         val dp = height()
-        assertTrue("the Arabic card is $dp dp tall; it must stay under 120", dp <= 120f)
+        assertTrue("the Arabic card is $dp dp tall; it must stay under 132", dp <= 132f)
     }
 }

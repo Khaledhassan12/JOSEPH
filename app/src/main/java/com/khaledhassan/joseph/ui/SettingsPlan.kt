@@ -274,7 +274,7 @@ internal fun leftToDo(left: LeftByHand, state: UiState, answer: AnswerUi): List<
             // A number is the call log's to give, a name too: the contacts
             // only add to it.
             Strings.get(R.string.settings_file_names).takeIf { state.fileNames != FileNames.Format.DATE && !state.canReadCallLog },
-            Strings.get(R.string.settings_answering_machine).takeIf {
+            Strings.get(R.string.settingsplan_the_answering_machine).takeIf {
                 (answer.enabled || ByHand.MACHINE in left.had) && strangersSummary(answer, state).problem
             },
         )

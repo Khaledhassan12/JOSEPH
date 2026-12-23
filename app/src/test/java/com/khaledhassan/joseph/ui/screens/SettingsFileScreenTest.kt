@@ -323,7 +323,7 @@ class SettingsFileScreenTest : ScreenTest() {
         assertEquals("The answering machine needs them", said(refused, strangers.copy(enabled = true)))
         assertEquals("The answering machine needs them", said(refused, strangers, LeftByHand(setOf(ByHand.MACHINE))))
         assertEquals(
-            "Whose calls to record, File names and the answering machine need them",
+            "Whose calls to keep, File names and the answering machine need them",
             said(rules.copy(fileNames = FileNames.Format.DATE_AND_NUMBER), strangers.copy(enabled = true)),
         )
     }
