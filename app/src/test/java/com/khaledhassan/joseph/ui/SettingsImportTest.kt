@@ -9,10 +9,12 @@ import androidx.lifecycle.viewModelScope
 import com.google.common.util.concurrent.SettableFuture
 import com.khaledhassan.joseph.DeepLink
 import com.khaledhassan.joseph.Prefs
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnsweringMachine
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.CallTracking
+import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.capture.FakeRecorder
 import com.khaledhassan.joseph.capture.HeldWork
@@ -389,7 +391,7 @@ class SettingsImportTest {
         book.add(2, "Neighbour", "0671234567" to "+380671234567")
         onlyThese(true, listOf("+380501234567"), listOf("+380931234567"))
         open()
-        assertEquals("Calls with these contacts are recorded", ui.peopleLine)
+        assertEquals(Strings.get(R.string.settings_calls_with_these_contacts_are_2), ui.peopleLine)
         edit { it.put("rules_contacts", "ALL_BUT") }
         open()
         assertEquals("Calls with these contacts are not recorded", ui.peopleLine)
@@ -414,7 +416,7 @@ class SettingsImportTest {
         edit { it.put("rules_contacts", "NONE").put("rules_other_numbers", false) }
         open()
         assertTrue(ui.changes.single().alarm)
-        assertEquals("No call will be recorded", ui.changes.single().to)
+        assertEquals(Strings.get(R.string.settings_no_call_will_be_kept), ui.changes.single().to)
         edit { it.put("recording_mode", "ON_DEMAND") }
         open()
         assertFalse(ui.changes.first().alarm)
@@ -898,9 +900,9 @@ class SettingsImportTest {
             return ui.importProblem
         }
         document.file.writeText("{}")
-        assertEquals("That is not a JemRec settings file", problem())
+        assertEquals(Strings.get(R.string.settingsfile_that_is_not_a_joseph_settings_file), problem())
         document.file.writeText("x".repeat(SettingsFile.MAX_BYTES + 5))
-        assertEquals("That is not a JemRec settings file", problem())
+        assertEquals(Strings.get(R.string.settingsfile_that_is_not_a_joseph_settings_file), problem())
         document.file.writeText("""{"app":"JemRec","format":2,"settings":{}}""")
         assertEquals("A newer JemRec made that file. Update JemRec on this phone first", problem())
         document.opening = { throw SecurityException("no longer yours") }

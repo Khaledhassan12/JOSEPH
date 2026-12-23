@@ -3583,7 +3583,7 @@ def _settings_file():
     # --- and in
     screen("Import settings")
     pick_file("jemrec-test-other.json")
-    wait_for(lambda: on_screen("That is not a JemRec settings file"), 20, "why the other file was refused")
+    wait_for(lambda: on_screen("That is not a Joseph settings file"), 20, "why the other file was refused")
     tap_until("Import settings", in_file_picker, 15, "Android's screen for Import settings")
     ended_under_the_picker()
     pick_file("jemrec-test-settings.bin")
