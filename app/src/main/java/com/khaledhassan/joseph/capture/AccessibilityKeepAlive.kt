@@ -88,6 +88,22 @@ class AccessibilityKeepAlive : AccessibilityService() {
          *  switch in Settings shows this and not a stored choice, so a user
          *  who turns it off in Android's settings sees it off here. */
         fun isOn(context: Context): Boolean = runCatching {
+            // TWO ANSWERS, and Android's own list is the second one for a
+            // reason. A service that declares no accessibilityFeedbackType
+            // supports no feedback types, and
+            // getEnabledAccessibilityServiceList(FEEDBACK_ALL_MASK) returns
+            // only services that support any of the types asked for - so it
+            // left Joseph's own service out on a phone where the user had
+            // turned it on, and the row said Off while Android's screen said
+            // "Use Joseph" ON (the user's report, 2026-12-23). The setting
+            // below is the one that screen writes, and it names every enabled
+            // component whatever it declares.
+            val raw = Settings.Secure.getString(
+                context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+            )
+            val component = "${context.packageName}/${AccessibilityKeepAlive::class.java.name}"
+            val fromSettings = raw?.split(':')?.any { it.trim() == component } == true
+            if (fromSettings) return true
             val manager = context.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
             manager != null && manager.isEnabled && ours(listed(manager), context.packageName)
         }.getOrDefault(false)

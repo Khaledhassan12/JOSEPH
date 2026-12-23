@@ -691,7 +691,7 @@
     <string name="settings_a_notification_with_play_share_and">إشعار فيه تشغيل ومشاركة وحذف</string>
     <string name="settings_about">حول</string>
     <string name="settings_about_mb_an_hour">%1$s، حوالي %2$s ميجا في الساعة</string>
-    <string name="settings_accessibility_note">خدمة الوصول أقوى طريقة أندرويد بيسمح بيها لتطبيق يفضل شغّال. الخدمة دي تقدر تقرا اللي على الشاشة؛ خدمة Joseph مابتقراش. مش بتطلب أحداث من الشاشة، ومحصورة في شاشات Joseph نفسها، ومش بتقدر تقرا محتوى النوافذ. وهي مقفولة لحد ما تشغّلها من إعدادات أندرويد، وJoseph عمره ما بيشغّلها عنك. معظم الموبايلات بتحافظ على التطبيقات شغّالة في الخلفية كويس؛ دي بتفرق أكتر مع الموبايلات القديمة، والموبايلات اللي الشركة المصنّعة بتوقف فيها تطبيقات الخلفية علشان البطارية. وكل حاجة شغّالة من غيرها.</string>
+    <string name="settings_accessibility_note">أقوى طريقة تخلي Joseph شغّال، وإنت لوحدك اللي بتشغّلها.</string>
     <string name="settings_adb_session_open_only_needed">جلسة ADB مفتوحة. مطلوبة بس لتشغيل المسجّل.</string>
     <string name="settings_add_a_contact">إضافة جهة اتصال</string>
     <string name="settings_add_the_contacts_whose_calls">ضيف جهات الاتصال اللي مكالماتها تتساب.</string>
@@ -935,9 +935,9 @@
     <string name="settings_start_without_wi_fi">التشغيل من غير Wi-Fi</string>
     <string name="settings_starts_each_recording_at_the_answer">بيبدأ كل تسجيل لحظة الرد، وبيتخطى المكالمات اللي محدش ردّ عليها</string>
     <string name="settings_stay_running">يفضل شغّال بين المكالمات</string>
-    <string name="settings_stay_running_waiting">مفعّل في أندرويد، ولسه ما اشتغلتش. أندرويد بيشغّل الخدمة لوحده، وبيوصلها تاني لو قفل Joseph. ومفيش حاجة ماسكة Joseph بين المكالمات لحد ما يحصل ده.</string>
-    <string name="settings_stay_running_off">مقفول. أندرويد ممكن يقفل Joseph بين المكالمات، والمسجّل مش بيرجع غير لما تفتح Joseph. دوس علشان تشغّله من إعدادات أندرويد.</string>
-    <string name="settings_stay_running_on">مفعّل. أندرويد بيخلّي Joseph شغّال وبيشغّله تاني لو قفله، فالمسجّل بيرجع من غير ما تفتح Joseph.</string>
+    <string name="settings_stay_running_waiting">مفعّل في أندرويد، ولسه ما اشتغلتش.</string>
+    <string name="settings_stay_running_off">مقفول. دوس علشان تشغّله من إعدادات أندرويد.</string>
+    <string name="settings_stay_running_on">شغّال. أندرويد بيمسك Joseph بين المكالمات.</string>
     <string name="settings_stays_on_the_call_screen_until">بيفضل على شاشة المكالمة لحد ما تردّ أو المكالمة تخلص</string>
     <string name="settings_survive_a_restart">يفضل شغّال بعد إعادة التشغيل</string>
     <string name="settings_the_answering_machine_needs_exact_call">الرد الآلي محتاج التتبع الدقيق للمكالمات علشان يرد، فهيتقفل معاه. لما ترجّع التتبع تاني، الرد الآلي هيفضل مقفول: شغّله من جديد من شاشة الرد الآلي.</string>
