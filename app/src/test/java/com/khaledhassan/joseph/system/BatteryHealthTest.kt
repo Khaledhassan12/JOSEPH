@@ -155,7 +155,7 @@ class BatteryHealthTest {
         // No call recorded: none missed, none saved late.
         for (askFirst in listOf(true, false)) for (off in listOf(true, false)) {
             val none = BatteryHealth.words(askFirst, off, recordsCalls = false)
-            assertTrue(none, "may stay stopped until you open JemRec. Allow its background use" in none)
+            assertTrue(none, "may stay stopped until you open Joseph. Allow its background use" in none)
         }
         for (askFirst in listOf(true, false)) for (off in listOf(true, false)) {
             assertTrue(BatteryHealth.words(askFirst, off).contains("may stay stopped until you open Joseph"))

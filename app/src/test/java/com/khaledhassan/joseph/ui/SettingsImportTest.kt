@@ -409,7 +409,7 @@ class SettingsImportTest {
         assertEquals("The answering machine should not answer these contacts", ui.peopleLine)
         assertEquals(
             "Decides only whom the answering machine answers, while phone calls are not recorded",
-            ui.changes.single { it.title == "Whose calls to record" }.note,
+            ui.changes.single { it.title == "Whose calls to keep" }.note,
         )
         edit { it.put("record_phone_calls", true) }
         // As many people, others than here.
@@ -430,7 +430,7 @@ class SettingsImportTest {
         edit { it.put("recording_mode", "ON_DEMAND") }
         open()
         assertFalse(ui.changes.first().alarm)
-        assertEquals("Nobody", ui.changes.first().to)
+        assertEquals("Off", ui.changes.first().to)
     }
 
     /** The contacts taken back since: what is chosen here is still said as
@@ -904,7 +904,7 @@ class SettingsImportTest {
         shadowOf(app).denyPermissions(Manifest.permission.READ_CONTACTS)
         export()
         assertNull(ui.exportProblem)
-        assertTrue(vm.state.value.log, "not the people in Whose calls to record" in vm.state.value.log)
+        assertTrue(vm.state.value.log, "not the people in Whose calls to keep" in vm.state.value.log)
         assertNull((SettingsFile.read(document.file.readText()) as SettingsFile.Read.Ours).contents.rules!!.people)
     }
 

@@ -48,7 +48,7 @@ class FrozenNamesTest {
         val main = Repo.text("shellserver/src/com/jemcik/jemrec/shell/Main.java")
         assertTrue("package com.khaledhassan.joseph.shell;" in main)
         assertTrue("public final class Main " in main)
-        assertTrue("const val MAIN_CLASS = \"com.khaledhassan.joseph.shell.Main\"" in Repo.app)
+        assertTrue("const val MAIN_CLASS = \"com.jemcik.jemrec.shell.Main\"" in Repo.app)
         assertTrue("pkill -f '[c]om.jemcik.jemrec.shell.Main'" in Repo.app)
     }
 

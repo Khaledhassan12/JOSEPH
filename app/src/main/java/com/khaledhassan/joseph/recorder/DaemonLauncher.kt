@@ -35,7 +35,7 @@ object DaemonLauncher {
     private const val ASSET = "jemrec-capture.jar"
     private const val DEVICE_PATH = "/data/local/tmp/jemrec-capture.jar"
     private const val LOG_PATH = "/data/local/tmp/jemrec-capture.out"
-    private const val MAIN_CLASS = "com.khaledhassan.joseph.shell.Main"
+    private const val MAIN_CLASS = "com.jemcik.jemrec.shell.Main"
     private const val PORT = DaemonClient.PORT
 
     /**

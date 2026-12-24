@@ -4,11 +4,25 @@ import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.CallRules.Contacts
 import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.ui.rulesSummary
+import com.khaledhassan.joseph.language.Strings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class LastCallReportTest {
+
+    /** His sentences come from the resources, which need a context first. */
+    @Before fun strings() {
+        Strings.init(RuntimeEnvironment.getApplication())
+    }
+
 
     private val recorder = "Recorder: build ce05cfc6\n" +
         "Last call: a phone call, incoming. Recorded for 21.5 s."
@@ -31,7 +45,7 @@ class LastCallReportTest {
         assertEquals(
             "Joseph 0.24 - call report\n" +
                 "Phone: samsung SM-M346B, Android 16 (API 36), build BP2A.250605.031\n" +
-                "Settings: automatic recording on; phone calls off; whose calls to record: some left out; " +
+                "Settings: automatic recording on; phone calls off; whose calls to keep: some left out; " +
                 "messenger calls com.google.android.apps.tachyon, com.whatsapp; " +
                 "exact call tracking on; answering machine off; phone calls in mono off\n" +
                 recorder,
@@ -43,7 +57,7 @@ class LastCallReportTest {
     fun noRecorderToAskSaysSo() {
         val text = LastCallReport.text("0.24", "Google Pixel 9", "Android 17 (API 37), build X",
             automatic = false, phoneCalls = true, whoseCalls = "every call", messengerApps = emptyList(), tracking = false, answering = true, monoCalls = true, recorder = null)
-        assertTrue(text, text.contains("Settings: automatic recording off; phone calls on; whose calls to record: every call; " +
+        assertTrue(text, text.contains("Settings: automatic recording off; phone calls on; whose calls to keep: every call; " +
             "messenger calls off; exact call tracking off; answering machine on; phone calls in mono on\n"))
         assertTrue(text, text.endsWith("Recorder: could not be asked - it is not running, or it is older than " +
             "this app."))

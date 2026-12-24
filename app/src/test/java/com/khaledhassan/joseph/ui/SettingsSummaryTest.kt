@@ -53,6 +53,14 @@ class SettingsSummaryTest {
                     ruleContacts = contacts, ruleOtherNumbers = others, ruleChosen = chosen("A").take(n),
                 )
                 val case = "$contacts, others $others, $n chosen, access $access"
+                // Without the call log and the contacts no choice is in force:
+                // every call is kept, and the row says why (his rulesSummary).
+                if (!access) {
+                    assertEquals(case, "Every call", rulesSummary(state).text)
+                    assertEquals(case, "Every call", rulesSentence(state).text)
+                    assertTrue(case, rulesWithoutPermission(state).startsWith("No call is left out."))
+                    continue
+                }
                 assertEquals(case, "Not used for recording while Automatic recording is off", rulesSummary(state).text)
                 assertFalse(case, rulesSummary(state).nothing)
                 val sentence = "Not used for recording while Automatic recording is off"
@@ -72,6 +80,11 @@ class SettingsSummaryTest {
                 ruleContacts = Contacts.NONE, ruleOtherNumbers = false,
             )
             val case = "automatic $automatic, access $access"
+            if (!access) {
+                assertEquals(case, "Every call", rulesSummary(state).text)
+                assertTrue(case, rulesWithoutPermission(state).startsWith("No call is left out."))
+                continue
+            }
             assertEquals(case, "Not used for recording while Phone calls is off", rulesSummary(state).text)
             assertFalse(case, rulesSummary(state).nothing)
             val sentence = "Phone calls are not recorded, so for now this decides only whom the answering machine answers, if it is on."
@@ -121,7 +134,7 @@ class SettingsSummaryTest {
         val but = allowed.copy(ruleContacts = Contacts.ALL_BUT)
         val only = allowed.copy(ruleContacts = Contacts.ONLY)
         assertEquals("Add the contacts whose calls to leave out.", rulesListLine(but))
-        assertEquals("Add the contacts whose calls to record.", rulesListLine(only))
+        assertEquals("Add the contacts whose calls to keep.", rulesListLine(only))
         assertEquals("Calls with these contacts are not recorded", rulesListLine(but.copy(ruleChosen = chosen("A"))))
         assertEquals("Calls with these contacts are recorded", rulesListLine(only.copy(ruleChosen = chosen("A"))))
         val (asksBut, asksOnly) = listOf(but, only).map { it.copy(automatic = false) }
@@ -155,7 +168,7 @@ class SettingsSummaryTest {
             assertEquals(row, rulesSummary(state).text)
             assertEquals(sentence, rulesSentence(state).text)
         }
-        says(Contacts.ALL, true, 0, "Every call", "Every call is recorded.")
+        says(Contacts.ALL, true, 0, "Every call", "Every call is kept.")
         says(
             Contacts.ALL, false, 0, "Your contacts, not other numbers",
             "Calls with your contacts are recorded. Other numbers are not.",

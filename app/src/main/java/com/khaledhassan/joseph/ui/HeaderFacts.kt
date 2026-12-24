@@ -302,7 +302,7 @@ internal fun headerSpeech(state: UiState, marks: Marks): String {
     }
     // Each lit setting in the words a screen reader says, not its mark: the
     // mark is for the eye, and the mode is already the sentence's first half.
-    val on = listOfNotNull(
+    val on = if (!marks.phoneCalls || status == RecorderStatus.CHECKING) emptyList() else listOfNotNull(
         if (marks.answering) Strings.get(R.string.headerfacts_answering_machine) else null,
         if (marks.messengers) Strings.get(R.string.headerfacts_messenger_calls) else null,
         if (marks.autoDeleteDays > 0) Strings.get(R.string.headerfacts_auto_delete_after, ageWords(marks.autoDeleteDays)) else null,
