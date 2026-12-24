@@ -1554,4 +1554,12 @@
     <string name="headerfacts_ready_messenger_automatic">جاهز يسجّل. بيسجّل مكالمات الماسنجر بس، تلقائي.</string>
     <string name="headerfacts_ready_messenger_asks">جاهز يسجّل. مكالمات الماسنجر بس، ويسأل قبل كل واحدة.</string>
     <string name="headerfacts_cannot_record_calls_off">مش قادر يسجّل. مكالمات التليفون والماسنجر مقفولة.</string>
+    <string name="settings_rules_footer_phone_and_auto">لما مكالمات التليفون والتسجيل التلقائي يتفتحوا، ده كمان بيحدد أنهي مكالمات بتتسجّل.</string>
+    <string name="settings_rules_footer_phone">لما مكالمات التليفون تتفتح، ده كمان بيحدد أنهي مكالمات بتتسجّل.</string>
+    <string name="settings_rules_footer_auto">لما التسجيل التلقائي يتفتح، ده كمان بيحدد أنهي مكالمات بتتسجّل.</string>
+    <string name="settings_rules_footer_tracking">جوزيف بيدور على صاحب المكالمة وهي بترن، واللي بتستبعده هنا مابيسيبش تسجيل. لو الدور ما عرفش، المكالمة بتتسجّل.</string>
+    <string name="settings_rules_footer_ends">مين اللي كان في المكالمة بيبان بس لما تخلص، من سجل المكالمات. فاللي بتستبعده هنا بيتسجّل برضه، وبيتمسح أول ما تخلص قبل ما يتخزن. لو سجل المكالمات مافيهوش حاجة عنها، أو مكالمة تانية جت وهي شغالة، التسجيل بيفضل.</string>
+    <string name="settings_rules_without_permission">مفيش مكالمة مستبعدة. عشان تستبعد بعضها - تسجّل مكالمات جهات اتصالك بس، مثلًا، أو الكل ما عدا ناس معيّنين - جوزيف محتاج يقرا سجل مكالماتك وجهات اتصالك، عشان يعرف المكالمة كانت مع مين.</string>
+    <string name="settings_rules_without_permission_machine">%1$s وعشان كده، جوزيف محتاج يقرا سجل مكالماتك وجهات اتصالك، عشان يعرف مين اللي بيتصل.</string>
+    <string name="settings_rules_without_permission_nobody"> لحد ما يقدر، الرد الآلي مش بيرد على حد.</string>
 </resources>

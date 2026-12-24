@@ -1013,6 +1013,34 @@ internal fun phoneCallsSummary(state: UiState, answering: Boolean): RulesSummary
     else -> RulesSummary(Strings.get(R.string.settings_phone_calls_off_nothing), nothing = true)
 }
 
+/**
+ * How it is done, at the foot of the rules' screen: not recorded at all with
+ * exact call tracking, which names the caller as the phone rings, and deleted
+ * at the call's end without it. One footer said the second of both from 0.14,
+ * when tracking came, to 1.17.
+ */
+internal fun rulesFooter(state: UiState): String = when {
+    !state.phoneCalls && !state.automatic -> Strings.get(R.string.settings_rules_footer_phone_and_auto)
+    !state.phoneCalls -> Strings.get(R.string.settings_rules_footer_phone)
+    !state.automatic -> Strings.get(R.string.settings_rules_footer_auto)
+    state.callTracking -> Strings.get(R.string.settings_rules_footer_tracking)
+    else -> Strings.get(R.string.settings_rules_footer_ends)
+}
+
+/** What the rules' screen says without the call log and the contacts, over
+ *  the button that asks for them. With a choice made before they were taken
+ *  back, the answering machine answers nobody: it cannot tell who is calling
+ *  (AnsweringMachine.decide). */
+internal fun rulesWithoutPermission(state: UiState): String {
+    val needs = if (!rulesForMachineOnly(state)) {
+        Strings.get(R.string.settings_rules_without_permission)
+    } else {
+        Strings.get(R.string.settings_rules_without_permission_machine, rulesSentence(state).text)
+    }
+    val chosenBefore = state.ruleContacts != CallRules.Contacts.ALL || !state.ruleOtherNumbers
+    return if (chosenBefore) needs + Strings.get(R.string.settings_rules_without_permission_nobody) else needs
+}
+
 internal fun rulesSummary(state: UiState): RulesSummary {
     if (!state.canReadCallLog || !state.canReadContacts) return RulesSummary(Strings.get(R.string.settings_every_call))
     val people = people(state)
