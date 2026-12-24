@@ -129,6 +129,14 @@ internal fun ageMark(days: Int): String = when (days) {
     else -> "${days}D"
 }
 
+/** The same age, said out: "90 days", "6 months", "1 year" - the header's
+ *  speech, where a mark's "90D" is not words. */
+private fun ageWords(days: Int): String = when (days) {
+    180 -> Strings.get(R.string.headerfacts_6_months)
+    365 -> Strings.get(R.string.headerfacts_1_year)
+    else -> Strings.get(R.string.headerfacts_days, days)
+}
+
 /** The same age, short, in words: "90 d", "6 mo", "1 yr" - Memo's line. */
 internal fun ageShort(days: Int): String = when (days) {
     180 -> Strings.get(R.string.headerfacts_short_6_months)
@@ -300,6 +308,13 @@ internal fun headerSpeech(state: UiState, marks: Marks): String {
             else -> Strings.get(R.string.headerfacts_cannot_record_join_any_wi)
         }
     }
+    // Each lit setting in the words a screen reader says, not its mark: the
+    // mark is for the eye, and the mode is already the sentence's first half.
+    val on = listOfNotNull(
+        if (marks.answering) Strings.get(R.string.headerfacts_answering_machine) else null,
+        if (marks.messengers) Strings.get(R.string.headerfacts_messenger_calls) else null,
+        if (marks.autoDeleteDays > 0) Strings.get(R.string.headerfacts_auto_delete_after, ageWords(marks.autoDeleteDays)) else null,
+    )
     val onPart = when (on.size) {
         0 -> ""
         // "Messenger calls" is plural: "Messenger calls is on" was what

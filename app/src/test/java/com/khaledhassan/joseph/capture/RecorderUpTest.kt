@@ -299,14 +299,14 @@ class RecorderUpTest {
         log.add(at = now - 20 * 60_000, type = android.provider.CallLog.Calls.INCOMING_TYPE, seconds = 60)
         PhoneCallsSetting.set(context, false)
         covered(now - 60 * 60_000)
-        com.jemcik.jemrec.calls.MissedCalls.check(context)
+        com.khaledhassan.joseph.calls.MissedCalls.check(context)
         assertEquals("reported with phone calls off", 0, reported())
         PhoneCallsSetting.set(context, true)
-        com.jemcik.jemrec.calls.MissedCalls.check(context)
+        com.khaledhassan.joseph.calls.MissedCalls.check(context)
         assertEquals("one made while it was off, reported", 0, reported())
         // The same call, were it made with the switch on: the check does look.
         covered(now - 60 * 60_000)
-        com.jemcik.jemrec.calls.MissedCalls.check(context)
+        com.khaledhassan.joseph.calls.MissedCalls.check(context)
         assertEquals(1, reported())
     }
 

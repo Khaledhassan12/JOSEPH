@@ -77,7 +77,7 @@ class ReadingTest : ScreenTest() {
         Recordings.override = null
         CallHistory.override = null
         Waveforms.override = null
-        com.jemcik.jemrec.ui.SettingsPhone.messengers(null)
+        com.khaledhassan.joseph.ui.SettingsPhone.messengers(null)
     }
 
     private fun recording(stamp: String, caller: String) = Recording(
@@ -681,18 +681,18 @@ class ReadingTest : ScreenTest() {
      *  cards go and come back with the switches, at once. */
     @Test fun theSwitchesOfWhatIsRecordedSettleHomesCards() {
         Recordings.override = { emptyList() }
-        com.jemcik.jemrec.capture.RecordingMode.set(app, com.jemcik.jemrec.capture.RecordingMode.ON_DEMAND)
-        com.jemcik.jemrec.capture.PhoneCallsSetting.set(app, false)
-        com.jemcik.jemrec.system.BatteryHealth.dismiss(app)
-        val question = com.jemcik.jemrec.calls.NotificationHealth.Switches(all = false, askFirst = true, problems = false, askFirstQuiet = false)
+        com.khaledhassan.joseph.capture.RecordingMode.set(app, com.khaledhassan.joseph.capture.RecordingMode.ON_DEMAND)
+        com.khaledhassan.joseph.capture.PhoneCallsSetting.set(app, false)
+        com.khaledhassan.joseph.system.BatteryHealth.dismiss(app)
+        val question = com.khaledhassan.joseph.calls.NotificationHealth.Switches(all = false, askFirst = true, problems = false, askFirstQuiet = false)
         val vm = viewModel(UiState(automatic = false, phoneCalls = false, notificationSwitches = question, batteryRestricted = true))
         fun cards() = vm.state.value.batteryNotice to vm.state.value.notificationsOff
-        val both = true to com.jemcik.jemrec.calls.NotificationHealth.Off.ASK_FIRST
+        val both = true to com.khaledhassan.joseph.calls.NotificationHealth.Off.ASK_FIRST
         vm.setPhoneCalls(true)
         assertEquals(both, cards())
         vm.setPhoneCalls(false)
         assertEquals(false to null, cards())
-        com.jemcik.jemrec.ui.SettingsPhone.messengers(true)
+        com.khaledhassan.joseph.ui.SettingsPhone.messengers(true)
         shadowOf(app.packageManager).installPackage(android.content.pm.PackageInfo().apply { packageName = "com.whatsapp" })
         vm.setVoipApp("com.whatsapp", true)
         assertEquals(both, cards())

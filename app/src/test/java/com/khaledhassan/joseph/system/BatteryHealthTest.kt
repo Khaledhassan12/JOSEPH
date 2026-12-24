@@ -58,7 +58,7 @@ class BatteryHealthTest {
         assertTrue(BatteryHealth.dismissable(askFirst = false))
     }
 
-    @org.junit.After fun messengersUnasked() = com.jemcik.jemrec.ui.SettingsPhone.messengers(null)
+    @org.junit.After fun messengersUnasked() = com.khaledhassan.joseph.ui.SettingsPhone.messengers(null)
 
     /** Lifted, the dismissal is forgotten: restricted again, it is said. */
     @Test fun restrictedAgainIsSaidAgain() {
@@ -166,15 +166,15 @@ class BatteryHealthTest {
      *  recorded - loses none to Restricted: it can be put away, and what it
      *  says speaks of no call. A messenger recorded, it cannot. */
     @Test fun askFirstWithNoCallToAskAboutCanPutItAway() {
-        com.jemcik.jemrec.capture.RecordingMode.set(app, com.jemcik.jemrec.capture.RecordingMode.ON_DEMAND)
+        com.khaledhassan.joseph.capture.RecordingMode.set(app, com.khaledhassan.joseph.capture.RecordingMode.ON_DEMAND)
         BatteryHealth.dismiss(app)
         assertTrue("phone calls asked about", BatteryHealth.notice(app, true))
-        com.jemcik.jemrec.capture.PhoneCallsSetting.set(app, false)
+        com.khaledhassan.joseph.capture.PhoneCallsSetting.set(app, false)
         assertTrue("other words than those put away", BatteryHealth.notice(app, true))
         BatteryHealth.dismiss(app)
         assertFalse(BatteryHealth.notice(app, true))
-        com.jemcik.jemrec.ui.SettingsPhone.messengers(true)
-        com.jemcik.jemrec.calls.VoipApps.setEnabled(app, "com.whatsapp", true)
+        com.khaledhassan.joseph.ui.SettingsPhone.messengers(true)
+        com.khaledhassan.joseph.calls.VoipApps.setEnabled(app, "com.whatsapp", true)
         assertFalse("switched on, not installed", BatteryHealth.notice(app, true))
         shadowOf(app.packageManager).installPackage(android.content.pm.PackageInfo().apply { packageName = "com.whatsapp" })
         assertTrue("its calls asked about", BatteryHealth.notice(app, true))

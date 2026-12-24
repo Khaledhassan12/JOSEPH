@@ -223,7 +223,7 @@ internal class SettingsActions(
         state.update {
             it.copy(
                 notificationsOff = notificationsNotice(it),
-                batteryNotice = com.jemcik.jemrec.system.BatteryHealth.notice(app, it.batteryRestricted),
+                batteryNotice = com.khaledhassan.joseph.system.BatteryHealth.notice(app, it.batteryRestricted),
             )
         }
         refreshBatteryNotification()

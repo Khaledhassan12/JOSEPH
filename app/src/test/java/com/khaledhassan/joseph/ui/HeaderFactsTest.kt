@@ -228,7 +228,7 @@ class HeaderFactsTest {
         assertEquals("ANS", headerMark(Marked.ANSWERING, rowMarks(off, answering = true), RecorderStatus.READY).label)
         assertTrue(headerSpeech(off, machine).startsWith("Ready to take messages. Calls are not recorded."))
         // Nothing to ask about either, so its notifications off stop nothing.
-        val quiet = off.copy(automatic = false, notificationsOff = com.jemcik.jemrec.calls.NotificationHealth.Off.ALL)
+        val quiet = off.copy(automatic = false, notificationsOff = com.khaledhassan.joseph.calls.NotificationHealth.Off.ALL)
         assertEquals(RecorderStatus.READY, recorderStatus(quiet, machine))
         assertEquals(RecorderStatus.CANNOT, recorderStatus(quiet, asks))
 

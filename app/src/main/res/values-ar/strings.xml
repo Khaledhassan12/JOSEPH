@@ -1554,4 +1554,5 @@
     <string name="headerfacts_ready_messenger_automatic">جاهز يسجّل. بيسجّل مكالمات الماسنجر بس، تلقائي.</string>
     <string name="headerfacts_ready_messenger_asks">جاهز يسجّل. مكالمات الماسنجر بس، ويسأل قبل كل واحدة.</string>
     <string name="headerfacts_cannot_record_calls_off">مش قادر يسجّل. مكالمات التليفون والماسنجر مقفولة.</string>
+    <string name="headerfacts_days">%1$s يوم</string>
 </resources>

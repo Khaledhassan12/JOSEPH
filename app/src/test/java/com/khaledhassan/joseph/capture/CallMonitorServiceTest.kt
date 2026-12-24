@@ -165,7 +165,7 @@ class CallMonitorServiceTest {
 
     /** A recorder started here just now, as a revive starts one. */
     private fun launched(): Boolean {
-        com.jemcik.jemrec.recorder.DaemonLauncher.launchedAtMs = System.currentTimeMillis()
+        com.khaledhassan.joseph.recorder.DaemonLauncher.launchedAtMs = System.currentTimeMillis()
         return true
     }
 

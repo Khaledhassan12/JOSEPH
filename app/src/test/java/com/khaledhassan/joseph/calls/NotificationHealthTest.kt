@@ -41,7 +41,7 @@ class NotificationHealthTest {
 
     @org.junit.After fun tearDown() {
         NotificationHealth.fullScreenAllowed = fullScreen
-        com.jemcik.jemrec.ui.SettingsPhone.messengers(null)
+        com.khaledhassan.joseph.ui.SettingsPhone.messengers(null)
     }
 
     /** Ask first's question turned down - below Urgent, so no pop-up - is
@@ -239,14 +239,14 @@ class NotificationHealthTest {
         RecordingMode.set(app, RecordingMode.ON_DEMAND)
         turnOff(RecordPrompt.CHANNEL_ID)
         assertEquals(NotificationHealth.Off.ASK_FIRST, notice())
-        com.jemcik.jemrec.capture.PhoneCallsSetting.set(app, false)
+        com.khaledhassan.joseph.capture.PhoneCallsSetting.set(app, false)
         assertNull(notice())
         shadowOf(manager).setNotificationsEnabled(false)
         assertEquals(NotificationHealth.Off.ALL, notice())
         NotificationHealth.dismiss(app, NotificationHealth.Off.ALL)
         assertNull(notice())
         // A messenger on: its calls are asked about - once it is installed.
-        com.jemcik.jemrec.ui.SettingsPhone.messengers(true)
+        com.khaledhassan.joseph.ui.SettingsPhone.messengers(true)
         VoipApps.setEnabled(app, "com.whatsapp", true)
         assertFalse(VoipApps.anyRecorded(app))
         assertNull(notice())
