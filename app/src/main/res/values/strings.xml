@@ -749,7 +749,7 @@
     <string name="settingsfile_the_name_offered_for_the">Joseph-settings-%1$s.json</string>
     <string name="settingsfile_the_file_could_not_be_saved">The file could not be saved. Try another place for it</string>
     <string name="settingsfile_the_settings_file_could_not">The settings file could not be saved</string>
-    <string name="settingsfile_settings_saved_but_not_the_people">Settings saved, but not the people in Whose calls to record: Joseph could not read your contacts</string>
+    <string name="settingsfile_settings_saved_but_not_the_people">Settings saved, but not the people in Whose calls to keep: Joseph could not read your contacts</string>
     <string name="settingsfile_settings_saved">Settings saved</string>
     <string name="settingsfile_that_file_could_not_be_read">That file could not be read. Copy it to the phone and try again</string>
     <string name="settingsfile_that_is_not_a_joseph_settings_file">That is not a Joseph settings file</string>

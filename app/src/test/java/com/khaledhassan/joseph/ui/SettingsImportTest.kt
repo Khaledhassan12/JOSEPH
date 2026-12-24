@@ -411,7 +411,7 @@ class SettingsImportTest {
             "Decides only whom the answering machine answers, while phone calls are not recorded",
             ui.changes.single { it.title == "Whose calls to keep" }.note,
         )
-        edit { it.put("record_phone_calls", true) }
+        edit { it.put("record_phone_calls", true).put("recording_mode", "AUTOMATIC") }
         // As many people, others than here.
         CallRules.setContacts(app, CallRules.Contacts.ALL_BUT)
         choose(2)
