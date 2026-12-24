@@ -411,7 +411,7 @@ class CallMonitorService : Service() {
      *  switched off during its call is recorded to its end by the recorder
      *  that has it, and left alone by the next. */
     private fun stillRecorded(): Boolean =
-        callApp?.let { it in com.jemcik.jemrec.calls.VoipApps.enabled(this) } ?: PhoneCallsSetting.of(this)
+        callApp?.let { it in com.khaledhassan.joseph.calls.VoipApps.enabled(this) } ?: PhoneCallsSetting.of(this)
 
     /** A messenger call's wait out of its mode ([callMaybeOver]), ended by
      *  the mode back in a call or the next time out. */

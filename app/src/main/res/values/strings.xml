@@ -1516,4 +1516,8 @@
     <string name="settings_phone_calls_off_messengers">Off. Phone calls are not recorded. Messenger calls still are.</string>
     <string name="settings_phone_calls_off_machine">Off. Phone calls are not recorded. The answering machine still takes messages.</string>
     <string name="settings_phone_calls_off_nothing">Off. No call will be recorded at all.</string>
+    <string name="headerfacts_ready_to_take_messages">Ready to take messages. Calls are not recorded.</string>
+    <string name="headerfacts_ready_messenger_automatic">Ready to record. Records messenger calls only, automatically.</string>
+    <string name="headerfacts_ready_messenger_asks">Ready to record. Messenger calls only, and asks before each.</string>
+    <string name="headerfacts_cannot_record_calls_off">Cannot record. Phone calls and messenger calls are off.</string>
 </resources>

@@ -1550,4 +1550,8 @@
     <string name="settings_phone_calls_off_messengers">مقفول. مكالمات التليفون مش بتتسجّل. مكالمات الماسنجر لسه بتتسجّل.</string>
     <string name="settings_phone_calls_off_machine">مقفول. مكالمات التليفون مش بتتسجّل. الرد الآلي لسه بياخد رسايل.</string>
     <string name="settings_phone_calls_off_nothing">مقفول. مفيش أي مكالمة هتتسجّل خالص.</string>
+    <string name="headerfacts_ready_to_take_messages">جاهز ياخد رسايل. المكالمات مش بتتسجّل.</string>
+    <string name="headerfacts_ready_messenger_automatic">جاهز يسجّل. بيسجّل مكالمات الماسنجر بس، تلقائي.</string>
+    <string name="headerfacts_ready_messenger_asks">جاهز يسجّل. مكالمات الماسنجر بس، ويسأل قبل كل واحدة.</string>
+    <string name="headerfacts_cannot_record_calls_off">مش قادر يسجّل. مكالمات التليفون والماسنجر مقفولة.</string>
 </resources>

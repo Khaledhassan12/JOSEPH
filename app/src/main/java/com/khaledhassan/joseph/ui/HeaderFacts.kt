@@ -283,12 +283,22 @@ internal fun headerSpeech(state: UiState, marks: Marks): String {
         }
         RecorderStatus.STARTING -> Strings.get(R.string.headerfacts_starting)
         // Nothing read: nothing said of the settings either.
-     *  call tracking or phone calls off (cannotAsk): a tap opens App info,
-     *  where it is lifted (BatteryHealth). */
-    ALLOW_BACKGROUND(Strings.get(R.string.home_open_app_info), cannotAsk = true),
-    /** Phone calls switched off, no messenger on, and no answering machine: a
-     *  tap opens Settings at Phone calls. */
-    CHOOSE_CALLS(Strings.get(R.string.headerfacts_choose_which_calls)),
+        RecorderStatus.CHECKING -> Strings.get(R.string.headerfacts_checking)
+        RecorderStatus.READY -> when {
+            marks.phoneCalls -> if (marks.automatic) Strings.get(R.string.headerfacts_ready_to_record_records_every) else Strings.get(R.string.headerfacts_ready_to_record_asks_before)
+            !marks.messengers -> Strings.get(R.string.headerfacts_ready_to_take_messages)
+            marks.automatic -> Strings.get(R.string.headerfacts_ready_messenger_automatic)
+            else -> Strings.get(R.string.headerfacts_ready_messenger_asks)
+        }
+        RecorderStatus.CANNOT -> when (instruction(state, marks)) {
+            Instruction.CHOOSE_CALLS -> Strings.get(R.string.headerfacts_cannot_record_calls_off)
+            Instruction.ALLOW_WIFI -> Strings.get(R.string.headerfacts_cannot_record_android_has_not)
+            Instruction.PAIR_AGAIN -> Strings.get(R.string.headerfacts_cannot_record_wireless_debugging_turns)
+            Instruction.START_AGAIN -> Strings.get(R.string.headerfacts_cannot_record_the_recorder_did)
+            Instruction.TURN_ON_NOTIFICATIONS -> Strings.get(R.string.headerfacts_cannot_record_ask_first_asks)
+            Instruction.ALLOW_BACKGROUND -> Strings.get(R.string.headerfacts_cannot_record_with_the_battery)
+            else -> Strings.get(R.string.headerfacts_cannot_record_join_any_wi)
+        }
     }
     val onPart = when (on.size) {
         0 -> ""
