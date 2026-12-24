@@ -1525,7 +1525,7 @@
     <string name="settings_rules_footer_auto">With Automatic recording on, this also decides which calls are recorded.</string>
     <string name="settings_rules_footer_tracking">Joseph looks up who a call is with as it rings, and one left out here leaves no recording. If the lookup fails, the call is recorded.</string>
     <string name="settings_rules_footer_ends">Who a call was with is only known once it ends, from the call log. So one left out here is recorded all the same, and deleted as it ends, before it is saved. If the call log has no entry for it, or another call came during it, the recording stays.</string>
-    <string name="settings_rules_without_permission">No call is left out. To leave some out - record only your contacts' calls, say, or everyone's but a few people's - Joseph needs to read your call log and contacts, to tell who a call was with.</string>
+    <string name="settings_rules_without_permission">No call is left out. To leave some out - record only your contacts\' calls, say, or everyone\'s but a few people\'s - Joseph needs to read your call log and contacts, to tell who a call was with.</string>
     <string name="settings_rules_without_permission_machine">%1$s For that, Joseph needs to read your call log and contacts, to tell who is calling.</string>
     <string name="settings_rules_without_permission_nobody"> Until it can, the answering machine answers nobody.</string>
 </resources>
