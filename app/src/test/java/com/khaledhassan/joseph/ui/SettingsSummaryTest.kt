@@ -56,9 +56,12 @@ class SettingsSummaryTest {
                 // Without the call log and the contacts no choice is in force:
                 // every call is kept, and the row says why (his rulesSummary).
                 if (!access) {
+                    // The row stands down to "Every call"; the sentence and the
+                    // permission note still say the mode's own words (his).
                     assertEquals(case, "Every call", rulesSummary(state).text)
-                    assertEquals(case, "Not used for recording while Automatic recording is off", rulesSentence(state).text)
-                    assertTrue(case, rulesWithoutPermission(state).startsWith("No call is left out."))
+                    val words = "Not used for recording while Automatic recording is off"
+                    assertEquals(case, words, rulesSentence(state).text)
+                    assertTrue(case, rulesWithoutPermission(state).startsWith(words))
                     continue
                 }
                 assertEquals(case, "Not used for recording while Automatic recording is off", rulesSummary(state).text)
