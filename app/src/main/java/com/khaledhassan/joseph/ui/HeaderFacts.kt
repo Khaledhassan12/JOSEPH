@@ -129,14 +129,6 @@ internal fun ageMark(days: Int): String = when (days) {
     else -> "${days}D"
 }
 
-/** The same age, said out: "90 days", "6 months", "1 year" - the header's
- *  speech, where a mark's "90D" is not words. */
-private fun ageWords(days: Int): String = when (days) {
-    180 -> Strings.get(R.string.headerfacts_6_months)
-    365 -> Strings.get(R.string.headerfacts_1_year)
-    else -> Strings.get(R.string.headerfacts_days, days)
-}
-
 /** The same age, short, in words: "90 d", "6 mo", "1 yr" - Memo's line. */
 internal fun ageShort(days: Int): String = when (days) {
     180 -> Strings.get(R.string.headerfacts_short_6_months)

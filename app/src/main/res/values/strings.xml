@@ -1520,5 +1520,4 @@
     <string name="headerfacts_ready_messenger_automatic">Ready to record. Records messenger calls only, automatically.</string>
     <string name="headerfacts_ready_messenger_asks">Ready to record. Messenger calls only, and asks before each.</string>
     <string name="headerfacts_cannot_record_calls_off">Cannot record. Phone calls and messenger calls are off.</string>
-    <string name="headerfacts_days">%1$s days</string>
 </resources>
