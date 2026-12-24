@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import com.khaledhassan.joseph.calls.CallTracking
+import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.RecordingMode
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recordings.RecordingStore
@@ -78,6 +79,8 @@ internal object PrefOp : DiagOp {
             "recording_mode" -> intent.getStringExtra("value")
                 ?.let { value -> RecordingMode.entries.firstOrNull { it.name == value } }
                 ?.let { RecordingMode.set(context, it) }
+            // Removed, it is on: noted as an On.
+            PhoneCallsSetting.KEY -> PhoneCallsSetting.set(context, intent.getBooleanExtra("bool", true))
             "recorder_enabled" ->
                 if (intent.hasExtra("bool")) RecorderSwitch.set(context, intent.getBooleanExtra("bool", true))
             "call_tracking" ->

@@ -264,6 +264,7 @@ fun HomeScreen(
                 NotificationsOffCard(
                     off,
                     askFirst = !state.automatic,
+                    recordsCalls = marks(state, answering = false).recordsCalls,
                     button = callButtonWorks(state),
                     onTurnOn = turnOnNotifications,
                     onNotNow = { vm.dismissNotificationsOff(off) },
@@ -286,8 +287,9 @@ fun HomeScreen(
         if (battery) {
             item {
                 BatteryRestrictedCard(
-                    askFirst = !state.automatic,
+                    askFirst = !state.automatic && marks(state, answering = false).recordsCalls,
                     trackingOff = !state.callTracking,
+                    recordsCalls = marks(state, answering = false).recordsCalls,
                     onOpen = vm::openBatterySettings,
                     onNotNow = vm::dismissBatteryNotice,
                 )
@@ -622,12 +624,16 @@ private fun placeInList(name: String, cards: Int, tip: Boolean, days: List<Pair<
 private fun NotificationsOffCard(
     off: NotificationHealth.Off,
     askFirst: Boolean,
+    recordsCalls: Boolean,
     button: Boolean,
     onTurnOn: () -> Unit,
     onNotNow: () -> Unit,
 ) {
     val (title, text) = when (off) {
         NotificationHealth.Off.ALL -> Strings.get(R.string.home_notifications_are_off) to when {
+            // Phone calls off, and no messenger on: none to ask about or keep.
+            !recordsCalls ->
+                Strings.get(R.string.home_joseph_cannot_tell_you_anything)
             askFirst && !button ->
                 Strings.get(R.string.home_ask_first_asks_whether_to)
             askFirst ->
@@ -649,7 +655,7 @@ private fun NotificationsOffCard(
         text = text,
         action = Strings.get(R.string.home_turn_on),
         onAction = onTurnOn,
-        onNotNow = if (NotificationHealth.dismissable(off, askFirst && !button)) onNotNow else null,
+        onNotNow = if (NotificationHealth.dismissable(off, askFirst && recordsCalls && !button)) onNotNow else null,
     )
 }
 
@@ -658,12 +664,18 @@ private fun NotificationsOffCard(
  *  the notice off, but not in Ask first, where calls go unasked and so
  *  unrecorded (BatteryHealth.dismissable). Shown only while JemRec is on. */
 @Composable
-private fun BatteryRestrictedCard(askFirst: Boolean, trackingOff: Boolean, onOpen: () -> Unit, onNotNow: () -> Unit) {
+private fun BatteryRestrictedCard(
+    askFirst: Boolean,
+    trackingOff: Boolean,
+    recordsCalls: Boolean,
+    onOpen: () -> Unit,
+    onNotNow: () -> Unit,
+) {
     NoticeCard(
         title = com.khaledhassan.joseph.system.BatteryHealth.TITLE,
         // App info names its page "App battery usage" (Android 17 AVD, whose
         // page has "Allow background usage"), "Battery" before.
-        text = com.khaledhassan.joseph.system.BatteryHealth.words(askFirst, trackingOff),
+        text = com.khaledhassan.joseph.system.BatteryHealth.words(askFirst, trackingOff, recordsCalls),
         action = Strings.get(R.string.home_open_app_info),
         onAction = onOpen,
         onNotNow = if (com.khaledhassan.joseph.system.BatteryHealth.dismissable(askFirst)) onNotNow else null,

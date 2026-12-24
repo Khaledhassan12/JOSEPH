@@ -73,8 +73,8 @@ import com.khaledhassan.joseph.ui.theme.memoColors
 internal fun MemoHeader(state: UiState, vm: MainViewModel, answering: Boolean, panel: (@Composable () -> Unit)? = null) {
     val c = memoColors()
     val haptics = LocalHapticFeedback.current
-    val status = recorderStatus(state)
     val marks = marks(state, answering)
+    val status = recorderStatus(state, marks)
     val (title, titleColor) = when (status) {
         RecorderStatus.READY -> Strings.get(R.string.memoheader_ready_to_record) to c.ready
         RecorderStatus.STARTING -> Strings.get(R.string.memoheader_starting) to c.idle
@@ -132,7 +132,7 @@ internal fun MemoHeader(state: UiState, vm: MainViewModel, answering: Boolean, p
                 SteadyLine(sizes = { MemoTitle(title, titleColor, fitted = false) }) {
                     Box(Modifier.clearAndSetSemantics { }) { MemoTitle(title, titleColor) }
                 }
-                val instruction = instruction(state)
+                val instruction = instruction(state, marks)
                 SteadyLine(
                     sizes = {
                         MemoMarks(c, marks)
@@ -174,6 +174,7 @@ private fun memoWords(instruction: Instruction): String = when (instruction) {
     Instruction.START_AGAIN -> Strings.get(R.string.memoheader_tap_to_start_it_again)
     Instruction.TURN_ON_NOTIFICATIONS -> Strings.get(R.string.memoheader_tap_to_turn_on_notifications)
     Instruction.ALLOW_BACKGROUND -> Strings.get(R.string.memoheader_battery_restricted_tap_to_allow)
+    Instruction.CHOOSE_CALLS -> Strings.get(R.string.memoheader_all_calls_off_tap)
 }
 
 /** The state: shrunk to fit one line, unless not [fitted] - the full size,
@@ -217,7 +218,7 @@ private fun MemoMarks(c: MemoColors, marks: Marks, modifier: Modifier = Modifier
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
                     MemoMark(mark, c)
-                    MemoSmall(if (marks.automatic) Strings.get(R.string.settings_every_call) else Strings.get(R.string.memoheader_asks_each_call), c.idle)
+                    MemoSmall(memoMode(marks), c.idle)
                 }
                 mark.lit -> MemoMark(
                     mark,
@@ -227,6 +228,14 @@ private fun MemoMarks(c: MemoColors, marks: Marks, modifier: Modifier = Modifier
             }
         }
     }
+}
+
+/** The mode in words, and which calls it is for where not all are: short
+ *  enough for the marks to stay on its line. */
+private fun memoMode(marks: Marks): String = when {
+    marks.phoneCalls -> if (marks.automatic) Strings.get(R.string.settings_every_call) else Strings.get(R.string.memoheader_asks_each_call)
+    !marks.messengers -> Strings.get(R.string.memoheader_messages_only)
+    else -> if (marks.automatic) Strings.get(R.string.memoheader_messengers_only) else Strings.get(R.string.memoheader_asks_messengers_only)
 }
 
 private fun memoMarkWords(mark: HeaderMark): String = when (mark.setting) {

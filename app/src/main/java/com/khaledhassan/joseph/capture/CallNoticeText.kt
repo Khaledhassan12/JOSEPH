@@ -27,6 +27,8 @@ private fun CallNotice.Line.res(): Int = when (this) {
         CallNotice.Line.NOT_RECORDING -> R.string.callnotice_not_recording
         CallNotice.Line.TAP_RECORD -> R.string.callnotice_tap_record
         CallNotice.Line.TAP_TO_SEE_WHY -> R.string.callnotice_tap_to_see_why
+        CallNotice.Line.PHONE_CALLS_OFF -> R.string.callnotice_phone_calls_off
+        CallNotice.Line.MESSENGER_OFF -> R.string.callnotice_messenger_off
         CallNotice.Line.CALL_IN_PROGRESS -> R.string.callnotice_call_in_progress
         CallNotice.Line.HANDLING_CALL -> R.string.callnotice_handling_call
 }

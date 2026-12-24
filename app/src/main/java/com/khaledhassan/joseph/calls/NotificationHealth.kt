@@ -7,6 +7,7 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.core.content.edit
 import com.khaledhassan.joseph.Prefs
+import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.RecordingMode
 
 /**
@@ -124,9 +125,10 @@ object NotificationHealth {
      * notice put away hid every one below it (review round 9). Once it is no
      * longer off its dismissal is forgotten, so the next time it is, it is
      * said - a dismissal kept past that hid a later return (reviews,
-     * 2026-11-18). Preferences only, on top of what Android said
-     * ([switches]): quick enough for the main thread, where a reading lands
-     * and the mode is switched.
+     * 2026-11-18). Preferences, on top of what Android said ([switches]),
+     * and with phone calls off Android asked of the messengers switched on,
+     * a few: quick enough for the main thread, where a reading lands and the
+     * mode is switched.
      */
     fun notice(context: Context, switches: Switches?, overlayAllowed: Boolean): Off? {
         switches ?: return null
@@ -150,12 +152,13 @@ object NotificationHealth {
         return offs(switches, askFirst).firstOrNull { !(dismissable(it, askFirst) && it.name in kept) }
     }
 
-    /** Ask first, and its notification all it asks with: with its button over
-     *  calls working (CallButton), the question's notification off or turned
-     *  down leaves no call unasked. [overlayAllowed] as the last reading
-     *  found it - Android's to answer, off the main thread. */
+    /** Ask first, with some call to ask about, and its notification all it
+     *  asks with: with its button over calls working (CallButton), the
+     *  question's notification off or turned down leaves no call unasked.
+     *  [overlayAllowed] as the last reading found it - Android's to answer,
+     *  off the main thread. */
     private fun asksInNotifications(context: Context, overlayAllowed: Boolean): Boolean =
-        RecordingMode.of(context) == RecordingMode.ON_DEMAND && !(CallButton.enabled(context) && overlayAllowed)
+        PhoneCallsSetting.asksAboutCalls(context) && !(CallButton.enabled(context) && overlayAllowed)
 
     private fun dismissed(context: Context): Set<String> =
         Prefs.of(context).getString(KEY_DISMISSED, null)?.split(',')?.filter { it.isNotEmpty() }?.toSet().orEmpty()

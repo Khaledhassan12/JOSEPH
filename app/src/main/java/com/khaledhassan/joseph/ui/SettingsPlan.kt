@@ -4,6 +4,7 @@ import android.content.Context
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.calls.CallLogLookup
 import com.khaledhassan.joseph.calls.CallRules
+import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.RecordingMode
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recordings.FileNames
@@ -92,7 +93,7 @@ internal class SettingsPlan(
                     }
                 }
             }
-            val rules = file.rules?.let { rules(context, it, asksFirst(context, file)) } ?: RulesPlan()
+            val rules = file.rules?.let { rules(context, it, notForRecording(context, file)) } ?: RulesPlan()
             rules.change?.let { changes.add(0, it) }
             if (!rules.needsContacts) rules.held?.let { notUsed += it }
             if (unusable > 0) {
@@ -116,11 +117,17 @@ internal class SettingsPlan(
     }
 }
 
-/** Whether JemRec asks about each call once [file] is imported: the rules on
- *  whose calls to record then decide only whom the answering machine answers. */
-private fun asksFirst(context: Context, file: SettingsFile.Contents): Boolean {
-    val inFile = RecordingMode.entries.firstOrNull { it.name == file.values["recording_mode"] }
-    return (inFile ?: RecordingMode.of(context)) == RecordingMode.ON_DEMAND
+/** Why the rules on whose calls to record decide only whom the answering
+ *  machine answers once [file] is imported - phone calls switched off, or
+ *  JemRec asking about each - or null where they decide the recording too. */
+private fun notForRecording(context: Context, file: SettingsFile.Contents): String? {
+    val mode = RecordingMode.entries.firstOrNull { it.name == file.values["recording_mode"] } ?: RecordingMode.of(context)
+    val phoneCalls = file.values[PhoneCallsSetting.KEY] as? Boolean ?: PhoneCallsSetting.of(context)
+    return when {
+        !phoneCalls -> "while phone calls are not recorded"
+        mode == RecordingMode.ON_DEMAND -> "while JemRec asks about each call"
+        else -> null
+    }
 }
 
 /** What the file's rules on whose calls to record come to here. */
@@ -145,10 +152,10 @@ internal fun rulesHeld(why: String): String = Strings.get(R.string.settingsplan_
  * that ask for people go in with at least one of them, or not at all: the
  * file's choice, its other-numbers switch and its people together.
  */
-private fun rules(context: Context, wanted: SettingsFile.Rules, asksFirst: Boolean): RulesPlan {
+private fun rules(context: Context, wanted: SettingsFile.Rules, notRecording: String?): RulesPlan {
     val now = SettingsFile.Rules(CallRules.contacts(context), CallRules.otherNumbers(context), null)
     if (!wanted.needsPeople) {
-        val change = ruleChange(now, wanted, ChosenPeople.count(context), people = 0, asksFirst)
+        val change = ruleChange(now, wanted, ChosenPeople.count(context), people = 0, notRecording)
         // All but nobody and all are one rule in two settings, in their words too.
         return RulesPlan(change.takeUnless { it.from == it.to })
     }
@@ -186,8 +193,8 @@ private fun rules(context: Context, wanted: SettingsFile.Rules, asksFirst: Boole
     // A number in no contact is one of the other numbers to the rules
     // (CallRules.keeps), whoever it is.
     val stranger = when {
-        asksFirst && wanted.others -> Strings.get(R.string.settingsplan_stranger_machine_answers)
-        asksFirst -> Strings.get(R.string.settingsplan_stranger_machine_does_not)
+        notRecording != null && wanted.others -> Strings.get(R.string.settingsplan_stranger_machine_answers)
+        notRecording != null -> Strings.get(R.string.settingsplan_stranger_machine_does_not)
         wanted.others -> Strings.get(R.string.settingsplan_stranger_kept)
         else -> Strings.get(R.string.settingsplan_stranger_not_kept)
     }
@@ -197,8 +204,8 @@ private fun rules(context: Context, wanted: SettingsFile.Rules, asksFirst: Boole
             FilePerson(it.name, Strings.get(R.string.settingsplan_chosen_here_not_in_file))
         }
     return RulesPlan(
-        ruleChange(now, wanted, here.size, looked.found.size, asksFirst), looked.found, shown,
-        line = rulesListLine(rulesState(wanted, looked.found.size, asksFirst)),
+        ruleChange(now, wanted, here.size, looked.found.size, notRecording), looked.found, shown,
+        line = rulesListLine(rulesState(wanted, looked.found.size, recording = notRecording == null)),
         missing = looked.missing,
     )
 }
@@ -220,18 +227,18 @@ private fun apart(numbers: List<String>): String {
 /** [rules] with [chosen] people in their list, for Settings' own words of
  *  them: as if JemRec could tell who calls - what they are without that is in
  *  what is left to do. */
-private fun rulesState(rules: SettingsFile.Rules, chosen: Int, asksFirst: Boolean) = UiState(
-    automatic = !asksFirst, canReadCallLog = true, canReadContacts = true,
+private fun rulesState(rules: SettingsFile.Rules, chosen: Int, recording: Boolean) = UiState(
+    automatic = recording, canReadCallLog = true, canReadContacts = true,
     ruleContacts = rules.contacts, ruleOtherNumbers = rules.others,
     ruleChosen = List(chosen) { CallRules.Chosen("$it", "", null) },
 )
 
-private fun ruleChange(now: SettingsFile.Rules, wanted: SettingsFile.Rules, here: Int, people: Int, asksFirst: Boolean): SettingsChange {
-    // Settings says no more of the rules in Ask first than that they are not
-    // used for recording; what they are changed to is said all the same.
+private fun ruleChange(now: SettingsFile.Rules, wanted: SettingsFile.Rules, here: Int, people: Int, notRecording: String?): SettingsChange {
+    // Settings says no more of the rules in Ask first, or with phone calls
+    // off, than that they are not used for recording; what they are changed to is said all the same.
     fun words(rules: SettingsFile.Rules, chosen: Int) =
-        rulesSummary(rulesState(rules, chosen, asksFirst = false)).let {
-            if (it.nothing && asksFirst) RulesSummary(Strings.get(R.string.settingsplan_nobody)) else it
+        rulesSummary(rulesState(rules, chosen, recording = notRecording == null)).let {
+            if (it.nothing && notRecording != null) RulesSummary(Strings.get(R.string.settingsplan_nobody)) else it
         }
     val to = words(wanted, people)
     val from = words(now, here)
@@ -243,7 +250,7 @@ private fun ruleChange(now: SettingsFile.Rules, wanted: SettingsFile.Rules, here
         } else {
             to.text
         },
-        note = if (asksFirst) Strings.get(R.string.settingsplan_decides_only_whom) else null,
+        note = notRecording?.let { Strings.get(R.string.settingsplan_decides_only_whom_it, it) },
         alarm = to.nothing,
     )
 }

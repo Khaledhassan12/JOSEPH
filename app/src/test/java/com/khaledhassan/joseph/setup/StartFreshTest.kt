@@ -6,6 +6,7 @@ import com.khaledhassan.joseph.adb.AdbIdentity
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.capture.FakeRecorder
 import com.khaledhassan.joseph.capture.HeldWork
+import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.TestPhone
 import com.khaledhassan.joseph.recorder.BackgroundKill
 import com.khaledhassan.joseph.recorder.DebugSwitchesOff
@@ -71,6 +72,7 @@ class StartFreshTest {
         DebugSwitchesOff.setMode(context, OffMode.HIDE_DEVELOPER_OPTIONS)
         RecorderSwitch.set(context, false)
         OffReminder.setEnabled(context, false)
+        PhoneCallsSetting.set(context, false)
         // Its reminder up, said before Remind me was switched off.
         val shade = context.getSystemService(NotificationManager::class.java)
         shade.notify(OffReminder.NOTIFICATION_ID, Notification.Builder(context, "any").setContentTitle(OffReminder.TITLE).build())
@@ -102,6 +104,8 @@ class StartFreshTest {
         // And JemRec on, as a phone set up for the first time is: until 1.21
         // it came out of the next setup off. Its reminder's hour over with it.
         assertTrue(RecorderSwitch.isOn(context))
+        // Phone calls recorded again too.
+        assertTrue(PhoneCallsSetting.of(context))
         assertTrue(work.unique(HeldWork.OFF_REMINDER).all { it.state.isFinished })
         assertNull(shadowOf(shade).getNotification(OffReminder.NOTIFICATION_ID))
         assertTrue(OffReminder.enabled(context))

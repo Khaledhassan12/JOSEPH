@@ -8,6 +8,7 @@ import android.provider.Settings
 import androidx.core.content.edit
 import com.khaledhassan.joseph.Prefs
 import com.khaledhassan.joseph.R
+import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.RecordingMode
 import com.khaledhassan.joseph.language.Strings
 
@@ -41,11 +42,12 @@ import com.khaledhassan.joseph.language.Strings
  *   told of, only once JemRec was opened. With tracking on a phone call
  *   was saved at once: Telecom binds JemRec's call service for the call
  *   (CallTracker), which brings it out of the background first. A messenger
- *   call outside Telecom has no such bind, so it is held back as tracking off
- *   is (inferred, not measured). Since 1.13.5 Telecom also binds CallTracker
- *   for apps' calls through it - WhatsApp's, Meet's (AppCalls); whether that
- *   lifts the hold for their recordings is not measured. In Ask first a call
- *   whose question cannot be put is not recorded.
+ *   call outside Telecom has no such bind: its start's wake was refused with
+ *   tracking on too (the Android 16 AVD, in Ask first, 2026-12-22). Since 1.13.5 Telecom
+ *   also binds CallTracker for apps' calls through it - WhatsApp's, Meet's
+ *   (AppCalls); whether that lifts the hold for their recordings is not
+ *   measured. In Ask first a call whose question cannot be put is not
+ *   recorded.
  *
  * JemRec cannot lift the setting itself, and does not go round it - the
  * shell could allow each wake past it, and that would be undoing the user's
@@ -68,19 +70,26 @@ object BatteryHealth {
 
     /** What it costs, in the card's and the notification's words. With
      *  exact call tracking off Android refuses every call's wake (measured,
-     *  above): in Ask first no call can be asked about, in Record every call
-     *  every call is saved only once JemRec is opened. With it on, a phone
-     *  call goes through and a messenger call outside Telecom most likely
-     *  does not (inferred); one through Telecom binds the tracker since
-     *  1.13.5, not measured either way - "some". */
-    fun words(askFirst: Boolean, trackingOff: Boolean): String {
+     *  above): in Ask first no call can be asked about, recording
+     *  automatically every call is saved only once JemRec is opened. With it
+     *  on, a phone call goes through and a messenger call outside Telecom
+     *  does not; one through Telecom binds the tracker since 1.13.5, not
+     *  measured either way - "some". With no call recorded
+     *  ([recordsCalls]: phone calls off, no messenger on) none is missed, and
+     *  it says only that the recorder stays stopped - the answering machine's,
+     *  if that is on. */
+    fun words(askFirst: Boolean, trackingOff: Boolean, recordsCalls: Boolean = true): String {
         val cost = when {
             askFirst && trackingOff -> Strings.get(R.string.batteryhealth_no_call_can_be_asked)
             askFirst -> Strings.get(R.string.batteryhealth_calls_it_cannot_ask_about)
             trackingOff -> Strings.get(R.string.batteryhealth_every_call_is_saved_only)
             else -> Strings.get(R.string.batteryhealth_some_calls_are_saved_only)
         }
-        return Strings.get(R.string.batteryhealth_android_does_not_let_a, cost)
+        return if (recordsCalls) {
+            Strings.get(R.string.batteryhealth_android_does_not_let_a, cost)
+        } else {
+            Strings.get(R.string.batteryhealth_android_does_not_let_a_no_calls)
+        }
     }
 
     /** Android's word, a question to its activity manager. */
@@ -124,12 +133,13 @@ object BatteryHealth {
      * unrecorded - and put away for its words then: once they say more, it
      * is said again. Once not restricted, a dismissal is forgotten, so the
      * next time it is, it is said. Home shows it only while JemRec is on, as
-     * the notification (HomeScreen). Preferences only: quick enough for the
-     * main thread, where a reading lands and the mode is switched.
+     * the notification (HomeScreen). Preferences, and with phone calls off
+     * Android asked of the messengers switched on, a few: quick enough for
+     * the main thread, where a reading lands and the mode is switched.
      */
     fun notice(context: Context, restricted: Boolean?): Boolean {
         restricted ?: return false
-        val askFirst = RecordingMode.of(context) == RecordingMode.ON_DEMAND
+        val askFirst = PhoneCallsSetting.asksAboutCalls(context)
         val prefs = Prefs.of(context)
         if (!restricted) {
             if (prefs.contains(KEY_DISMISSED)) prefs.edit { remove(KEY_DISMISSED) }
@@ -139,8 +149,9 @@ object BatteryHealth {
     }
 
     private fun currentWords(context: Context): String = words(
-        askFirst = RecordingMode.of(context) == RecordingMode.ON_DEMAND,
+        askFirst = PhoneCallsSetting.asksAboutCalls(context),
         trackingOff = !com.khaledhassan.joseph.calls.CallTracking.enabled(context),
+        recordsCalls = PhoneCallsSetting.recordsCalls(context),
     )
 
     fun dismissable(askFirst: Boolean): Boolean = !askFirst
@@ -183,7 +194,7 @@ object BatteryHealth {
     private fun toldOrPutAway(context: Context, words: String): Boolean {
         val prefs = Prefs.of(context)
         if (prefs.getBoolean(KEY_TOLD, false)) return true
-        val askFirst = RecordingMode.of(context) == RecordingMode.ON_DEMAND
+        val askFirst = PhoneCallsSetting.asksAboutCalls(context)
         return dismissable(askFirst) && prefs.getString(KEY_DISMISSED, null) == words
     }
 
@@ -242,7 +253,7 @@ object BatteryHealth {
     internal fun repost(context: Context, notification: android.app.Notification, words: String) {
         val prefs = Prefs.of(context)
         if (!prefs.getBoolean(KEY_TOLD, false)) return
-        val askFirst = RecordingMode.of(context) == RecordingMode.ON_DEMAND
+        val askFirst = PhoneCallsSetting.asksAboutCalls(context)
         if (dismissable(askFirst) && prefs.getString(KEY_DISMISSED, null) == words) return
         // The words again, as postOnce: a mode changed twice in between left
         // the older words over the newer (review round 5).

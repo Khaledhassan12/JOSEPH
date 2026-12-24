@@ -59,9 +59,9 @@ import com.khaledhassan.joseph.ui.theme.multitrackColors
 internal fun MultitrackHeader(state: UiState, vm: MainViewModel, answering: Boolean, panel: (@Composable () -> Unit)? = null) {
     val c = multitrackColors()
     val haptics = LocalHapticFeedback.current
-    val status = recorderStatus(state)
     val marks = marks(state, answering)
-    val instruction = instruction(state)
+    val status = recorderStatus(state, marks)
+    val instruction = instruction(state, marks)
     val word = multitrackWord(status, instruction)
     val wordColor = when (status) {
         RecorderStatus.READY -> c.armed
@@ -158,6 +158,7 @@ private fun multiWords(instruction: Instruction): String = when (instruction) {
     Instruction.START_AGAIN -> Strings.get(R.string.multitrackheader_tap_to_start_it_again)
     Instruction.TURN_ON_NOTIFICATIONS -> Strings.get(R.string.multitrackheader_tap_to_turn_on_notifications)
     Instruction.ALLOW_BACKGROUND -> Strings.get(R.string.multitrackheader_tap_to_allow_background_use)
+    Instruction.CHOOSE_CALLS -> Strings.get(R.string.multitrackheader_all_calls_off_tap)
 }
 
 /** The state in the editor's capitals: shrunk to fit one line, unless not
@@ -284,7 +285,8 @@ private fun MultiTabs(state: UiState, c: MultitrackColors, modifier: Modifier = 
 }
 
 /** Multitrack's word for the recorder: a lost link to it, in a studio's
- *  words - but Ask first unable to ask is no link lost, and only while the
+ *  words - but every call switched off, or Ask first unable to ask, is no
+ *  link lost, and only while the
  *  recorder is there is that what the header asks of the user
  *  ([Instruction.cannotAsk]: the notifications, or the Battery setting);
  *  with it down too, the link is
@@ -294,5 +296,9 @@ internal fun multitrackWord(status: RecorderStatus, instruction: Instruction?): 
     RecorderStatus.STARTING -> Strings.get(R.string.multitrackheader_arming)
     RecorderStatus.CHECKING -> Strings.get(R.string.multitrackheader_checking)
     RecorderStatus.OFF -> Strings.get(R.string.multitrackheader_disarmed)
-    RecorderStatus.CANNOT -> if (instruction?.cannotAsk == true) Strings.get(R.string.multitrackheader_can_t_ask) else Strings.get(R.string.multitrackheader_no_link)
+    RecorderStatus.CANNOT -> when {
+        instruction == Instruction.CHOOSE_CALLS -> Strings.get(R.string.multitrackheader_no_calls)
+        instruction?.cannotAsk == true -> Strings.get(R.string.multitrackheader_can_t_ask)
+        else -> Strings.get(R.string.multitrackheader_no_link)
+    }
 }

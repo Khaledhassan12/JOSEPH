@@ -37,6 +37,143 @@ class SettingsSummaryTest {
         val state = UiState(ruleContacts = Contacts.NONE, ruleOtherNumbers = false)
         assertEquals("Every call", rulesSummary(state).text)
         assertFalse(rulesSummary(state).nothing)
+        assertTrue(rulesWithoutPermission(state), rulesWithoutPermission(state).startsWith("No call is left out."))
+    }
+
+    /**
+     * Ask first asks about every call, whoever it is with, and the rules are
+     * the answering machine's alone: nothing on their screen may say a call
+     * is recorded, or none, by them (1.17.1).
+     */
+    @Test fun inAskFirstTheyAreTheAnsweringMachinesAlone() {
+        for (contacts in Contacts.entries) for (others in listOf(true, false)) for (n in 0..1) {
+            for (access in listOf(true, false)) {
+                val state = UiState(
+                    automatic = false, canReadCallLog = access, canReadContacts = access,
+                    ruleContacts = contacts, ruleOtherNumbers = others, ruleChosen = chosen("A").take(n),
+                )
+                val case = "$contacts, others $others, $n chosen, access $access"
+                assertEquals(case, "Not used for recording while Automatic recording is off", rulesSummary(state).text)
+                assertFalse(case, rulesSummary(state).nothing)
+                val sentence = "JemRec asks about each call, so for now this decides only whom the answering " +
+                    "machine answers, if it is on."
+                assertEquals(case, sentence, rulesSentence(state).text)
+                assertFalse(case, rulesSentence(state).nothing)
+                assertTrue(case, rulesWithoutPermission(state).startsWith(sentence))
+                assertEquals(case, "With Automatic recording on, this also decides which calls are recorded.", rulesFooter(state))
+            }
+        }
+    }
+
+    /** With phone calls off too, whatever the mode. */
+    @Test fun withPhoneCallsOffTheyAreTheAnsweringMachinesAlone() {
+        for (automatic in listOf(true, false)) for (access in listOf(true, false)) {
+            val state = UiState(
+                automatic = automatic, phoneCalls = false, canReadCallLog = access, canReadContacts = access,
+                ruleContacts = Contacts.NONE, ruleOtherNumbers = false,
+            )
+            val case = "automatic $automatic, access $access"
+            assertEquals(case, "Not used for recording while Phone calls is off", rulesSummary(state).text)
+            assertFalse(case, rulesSummary(state).nothing)
+            val sentence = "Phone calls are not recorded, so for now this decides only whom the answering machine answers, if it is on."
+            assertEquals(case, sentence, rulesSentence(state).text)
+            assertTrue(case, rulesWithoutPermission(state).startsWith(sentence))
+            val both = if (automatic) "" else " and Automatic recording"
+            assertEquals(case, "With Phone calls$both on, this also decides which calls are recorded.", rulesFooter(state))
+            assertEquals(
+                case, "The answering machine should not answer these contacts",
+                rulesListLine(state.copy(ruleContacts = Contacts.ALL_BUT, ruleChosen = chosen("A"))),
+            )
+        }
+    }
+
+    /** Off, Phone calls' row says what is still recorded, and is red only
+     *  where nothing is - with the header (Marks.nothingOn). */
+    @Test fun phoneCallsRowSaysWhatIsStillRecorded() {
+        val app = VoipApps.KNOWN.first { it.pkg == "com.whatsapp" }
+        val off = UiState(phoneCalls = false, voipSupported = true, voipInstalled = listOf(app))
+        val on = off.copy(voipEnabled = setOf(app.pkg))
+        val set = on.copy(phoneCalls = true)
+        assertEquals("On. Joseph records every phone call. Turn it off only if your phone records calls itself.", phoneCallsSummary(set, answering = false).text)
+        assertEquals("On. Joseph asks before each phone call. Turn it off only if your phone records calls itself.", phoneCallsSummary(set.copy(automatic = false), answering = false).text)
+        assertEquals("Off. Phone calls are not recorded. Messenger calls still are.", phoneCallsSummary(on, answering = true).text)
+        assertEquals("Off. Phone calls are not recorded. The answering machine still takes messages.", phoneCallsSummary(off, answering = true).text)
+        val nothing = phoneCallsSummary(off, answering = false)
+        assertEquals("Off. No call will be recorded at all.", nothing.text)
+        assertTrue(nothing.nothing)
+        // Android 12 and 13 record no messenger's calls, one switched on or not.
+        assertTrue(phoneCallsSummary(on.copy(voipSupported = false), answering = false).nothing)
+        // Before the first reading, no messenger is known, and no alarm.
+        assertFalse(phoneCallsSummary(off.copy(listUnread = true), answering = false).nothing)
+        for (messengers in listOf(on, off)) for (answering in listOf(true, false)) {
+            assertEquals(marks(messengers, answering).nothingOn, phoneCallsSummary(messengers, answering).nothing)
+        }
+    }
+
+    /** How it is done is tracking's to say: a call left out is never recorded
+     *  with it, and recorded then deleted without it. */
+    @Test fun theFooterSaysWhatTrackingMakesOfIt() {
+        assertTrue(rulesFooter(allowed).contains("one left out here leaves no recording"))
+        val off = rulesFooter(allowed.copy(callTracking = false))
+        assertTrue(off, off.contains("recorded all the same, and deleted as it ends"))
+    }
+
+    @Test fun theListSaysWhatItsContactsAreFor() {
+        val but = allowed.copy(ruleContacts = Contacts.ALL_BUT)
+        val only = allowed.copy(ruleContacts = Contacts.ONLY)
+        assertEquals("Add the contacts whose calls to leave out.", rulesListLine(but))
+        assertEquals("Add the contacts whose calls to record.", rulesListLine(only))
+        assertEquals("Calls with these contacts are not recorded", rulesListLine(but.copy(ruleChosen = chosen("A"))))
+        assertEquals("Calls with these contacts are recorded", rulesListLine(only.copy(ruleChosen = chosen("A"))))
+        val (asksBut, asksOnly) = listOf(but, only).map { it.copy(automatic = false) }
+        assertEquals("Add the contacts the answering machine should not answer.", rulesListLine(asksBut))
+        assertEquals("Add the contacts the answering machine should answer.", rulesListLine(asksOnly))
+        assertEquals(
+            "The answering machine should not answer these contacts",
+            rulesListLine(asksBut.copy(ruleChosen = chosen("A"))),
+        )
+        assertEquals("The answering machine should answer these contacts", rulesListLine(asksOnly.copy(ruleChosen = chosen("A"))))
+    }
+
+    /** Access taken back after a choice was made: the rules stand down for
+     *  recording, and the answering machine answers nobody it cannot name. */
+    @Test fun aChoiceWithoutAccessSaysWhatTheMachineDoes() {
+        val waits = "Until it can, the answering machine answers nobody."
+        for (automatic in listOf(true, false)) {
+            val state = UiState(automatic = automatic)
+            assertFalse(rulesWithoutPermission(state).contains(waits))
+            assertTrue(rulesWithoutPermission(state.copy(ruleOtherNumbers = false)).endsWith(waits))
+            assertTrue(rulesWithoutPermission(state.copy(ruleContacts = Contacts.NONE)).endsWith(waits))
+        }
+    }
+
+    /** Each choice, as the row and as the sentence. */
+    @Test fun eachChoiceInWords() {
+        fun says(contacts: Contacts, others: Boolean, n: Int, row: String, sentence: String) {
+            val state = allowed.copy(
+                ruleContacts = contacts, ruleOtherNumbers = others, ruleChosen = chosen("A", "B").take(n),
+            )
+            assertEquals(row, rulesSummary(state).text)
+            assertEquals(sentence, rulesSentence(state).text)
+        }
+        says(Contacts.ALL, true, 0, "Every call", "Every call is recorded.")
+        says(
+            Contacts.ALL, false, 0, "Your contacts, not other numbers",
+            "Calls with your contacts are recorded. Other numbers are not.",
+        )
+        says(
+            Contacts.ALL_BUT, false, 2, "Your contacts but 2 contacts, not other numbers",
+            "Calls with your contacts are recorded, except 2 contacts. Other numbers are not.",
+        )
+        says(
+            Contacts.NONE, true, 0, "Only numbers not in your contacts",
+            "Only calls with numbers not in your contacts are recorded.",
+        )
+        says(
+            Contacts.ONLY, true, 1, "1 contact, and numbers not in your contacts",
+            "Calls with 1 contact, and with numbers not in your contacts, are recorded.",
+        )
+        says(Contacts.ONLY, false, 2, "Only 2 contacts", "Only calls with 2 contacts are recorded.")
     }
 
     @Test fun allButNobodyIsAll() {

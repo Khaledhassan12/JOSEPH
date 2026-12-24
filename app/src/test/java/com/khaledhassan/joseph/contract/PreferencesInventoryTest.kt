@@ -85,7 +85,7 @@ class PreferencesInventoryTest {
         assertEquals(listOf("ALL", "ALL_BUT", "ONLY", "NONE"), CallRules.Contacts.entries.map { it.name })
         assertEquals(listOf("KEEP_DEBUGGING", "HIDE_DEVELOPER_OPTIONS", "ALL_DEBUGGING_OFF"), OffMode.entries.map { it.name })
         assertEquals(listOf("DEVELOPER_OPTIONS", "WIRELESS_DEBUGGING", "USB_DEBUGGING"), DebugSwitch.entries.map { it.name })
-        assertEquals(listOf("OFF", "ASK_FIRST", "AUTOMATIC", "SETUP"), CoverageHistory.State.entries.map { it.name })
+        assertEquals(listOf("OFF", "ASK_FIRST", "AUTOMATIC", "PHONE_CALLS_OFF", "SETUP"), CoverageHistory.State.entries.map { it.name })
         assertEquals(
             listOf("NEEDS_WIFI", "NETWORK_NOT_ALLOWED", "CANNOT_CONNECT", "CANNOT_START"),
             RecorderHealth.Problem.entries.map { it.name },
@@ -179,16 +179,11 @@ class PreferencesInventoryTest {
             "emergency_call_at", "emergency_resumed_at", "favourite_keys", "file_names", "folder_lost_told", "heartbeat_port", "heartbeat_version", "hide_debug_notification",
             "keep_paired_asked", "keep_paired_refused", "keep_paired_wish", "kept_recordings", "language", "light_dark", "link_token", "look", "lost_messages", "merge_split_calls", "merged_recordings", "message_recordings", "missed_seen_until",
             "name_callers", "name_directions", "name_starts", "names", "not_recorded_for", "notifications_off_dismissed", "off_mode", "off_reminder", "old_pages_done_in", "own_port", "own_port_armed_boot", "pairing_code", "port_close_failed_boot",
-            "part_recordings", "phone_calls_mono", "port_failed_boot", "port_opened_boot", "prompt_ticket", "play_through", "qs_tile_added", "recorder_down_alerted",
-            "recorder_down_cause", "recorder_down_since", "recorder_enabled", "recording_mode", "recording_quality", "update_sha",
-            "recordings_tree_uri", "rules_chosen", "rules_contacts", "rules_other_numbers", "save_failing", "save_journal", "save_kept_told", "save_write_failed",
-            "select_hint_seen", "setup_background_asked", "setup_battery_asked", "setup_complete", "setup_dev_options_confirmed", "setup_paired",
-            "sim_names", "start_without_wifi", "tracked_calls",
-            "update_apk", "update_check_auto", "update_checked_at", "update_code", "update_download", "update_download_code",
-            "update_notes", "update_nudge_at", "update_nudge_message", "update_nudge_waited", "update_page", "update_published",
-            "update_recent", "update_skipped",
-            "update_size", "update_title", "update_told", "update_version",
-            "usb_default_dismissed", "usb_default_functions", "usb_default_set_from",
+            "part_recordings", "phone_calls_mono", "port_failed_boot", "port_opened_boot", "prompt_ticket", "play_through", "qs_tile_added", "record_phone_calls", "recorder_down_alerted", "save_kept_told", "setup_battery_asked", "sim_names", "update_apk", "update_check_auto", "update_checked_at", "update_code", "update_download", "update_download_code", "update_notes", "update_nudge_at", "update_nudge_message", "update_nudge_waited", "update_page", "update_published", "update_recent", "update_sha", "update_size", "update_skipped", "update_title", "update_told", "update_version",
+            "recorder_down_cause", "recorder_down_since", "recorder_enabled", "recording_mode", "recording_quality",
+            "recordings_tree_uri", "rules_chosen", "rules_contacts", "rules_other_numbers", "save_failing", "save_journal", "save_write_failed",
+            "select_hint_seen", "setup_background_asked", "setup_complete", "setup_dev_options_confirmed", "setup_paired",
+            "start_without_wifi", "tracked_calls", "usb_default_dismissed", "usb_default_functions", "usb_default_set_from",
             "usb_default_told_words", "voip_apps", "voip_call_notes", "voip_names",
             "wireless_debugging_refused_on", "wireless_debugging_switched_on",
             "wireless_debugging_jemrecs", "wireless_debugging_off_losses", "wireless_debugging_taken_over",

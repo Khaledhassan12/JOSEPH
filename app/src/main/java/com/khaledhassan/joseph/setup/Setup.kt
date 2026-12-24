@@ -9,6 +9,7 @@ import android.provider.Settings
 import android.util.Log
 import androidx.core.content.edit
 import com.khaledhassan.joseph.Prefs
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.adb.AdbIdentity
 import com.khaledhassan.joseph.adb.AdbTransport
 import com.khaledhassan.joseph.calls.CoverageHistory
@@ -16,7 +17,9 @@ import com.khaledhassan.joseph.calls.MissedCalls
 import com.khaledhassan.joseph.capture.AudioAccess
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.capture.DebugNotificationCleaner
+import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.RecordingMode
+import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.BackgroundKill
 import com.khaledhassan.joseph.recorder.KeepPaired
 import com.khaledhassan.joseph.recorder.NetworkRevive
@@ -29,8 +32,6 @@ import com.khaledhassan.joseph.system.AutoStart
 import com.khaledhassan.joseph.system.DeviceSkin
 import com.khaledhassan.joseph.system.GlobalSettings
 import com.khaledhassan.joseph.system.ShellGrant
-import com.khaledhassan.joseph.R
-import com.khaledhassan.joseph.language.Strings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
@@ -944,6 +945,7 @@ object Setup {
 
         RecordingStore.clearTree(context)
         RecordingMode.set(context, RecordingMode.AUTOMATIC)
+        PhoneCallsSetting.set(context, true)
         // Setup asks again; until then the banner is back and nothing hides it.
         DebugNotificationCleaner.forget(context)
         // Nor what was said, or put away, of the Battery setting and of

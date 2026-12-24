@@ -3,15 +3,17 @@ package com.khaledhassan.joseph.ui
 import android.content.Context
 import androidx.core.content.edit
 import com.khaledhassan.joseph.Prefs
+import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.answering.AnsweringMachine
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.CallButton
-import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.calls.CallRules
 import com.khaledhassan.joseph.calls.CallTracking
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.calls.VoipCallNotes
+import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.RecordingMode
+import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.playback.BothEarsSetting
 import com.khaledhassan.joseph.playback.PlayThrough
 import com.khaledhassan.joseph.playback.PlayThroughSetting
@@ -19,7 +21,6 @@ import com.khaledhassan.joseph.recorder.DebugSwitchesOff
 import com.khaledhassan.joseph.recorder.OffMode
 import com.khaledhassan.joseph.recorder.OffReminder
 import com.khaledhassan.joseph.recorder.StartWithoutWifi
-import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recordings.FileNames
 import com.khaledhassan.joseph.recordings.MonoCallsSetting
 import com.khaledhassan.joseph.recordings.QualitySetting
@@ -322,6 +323,7 @@ internal object SettingsFile {
         ) {
             settings.saveAutomatic(it == RecordingMode.AUTOMATIC)
         },
+        switch(PhoneCallsSetting.KEY, Strings.get(R.string.settings_phone_calls), PhoneCallsSetting::of) { settings.savePhoneCalls(it) },
         number("answer_delay_s", section(R.string.answeringmachine_answer_after), AnsweringMachine.DELAYS, AnsweringMachine::delay, {
             Strings.plural(R.plurals.count_seconds, it, it)
         }) {

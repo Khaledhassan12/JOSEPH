@@ -53,6 +53,9 @@ enum class SettingsSpot {
     /** Phone calls in mono: the answering machine's Messages row, and what an
      *  import leaves to do, as the two below. */
     MONO,
+
+    /** Phone calls: the header's tap when no call is left to record. */
+    PHONE_CALLS,
     RECORD_BUTTON,
     START_WITHOUT_WIFI,
 }
@@ -222,6 +225,8 @@ data class UiState(
     val usingDefaultFolder: Boolean = true,
     /** True when every call is recorded without asking. */
     val automatic: Boolean = true,
+    /** The phone's own calls are recorded, or asked about (PhoneCallsSetting). */
+    val phoneCalls: Boolean = true,
     /** Ask first's button over calls, switched on (CallButton.enabled). */
     val callButton: Boolean = false,
     /**

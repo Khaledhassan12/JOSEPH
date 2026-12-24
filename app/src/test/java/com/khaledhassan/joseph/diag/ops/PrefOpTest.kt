@@ -5,6 +5,7 @@ import com.khaledhassan.joseph.Prefs
 import com.khaledhassan.joseph.calls.CallTracking
 import com.khaledhassan.joseph.calls.CoverageHistory
 import com.khaledhassan.joseph.calls.CoverageHistory.State
+import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.RecordingMode
 import com.khaledhassan.joseph.recordings.FakeFolder
 import com.khaledhassan.joseph.recordings.RecordingStore
@@ -61,6 +62,18 @@ class PrefOpTest {
         assertEquals(State.OFF, lastNoted())
         pref("recorder_enabled", bool = true)
         assertEquals(State.AUTOMATIC, lastNoted())
+    }
+
+    @Test fun phoneCallsAreNotedAsTheirSettingNotesThem() {
+        pref("record_phone_calls", bool = false)
+        assertEquals(State.PHONE_CALLS_OFF, lastNoted())
+        assertFalse(PhoneCallsSetting.of(app))
+        val back = System.currentTimeMillis()
+        // Removed, as the checks put a setting back: on, and noted so.
+        pref("record_phone_calls")
+        assertEquals(State.AUTOMATIC, lastNoted())
+        assertTrue(PhoneCallsSetting.of(app))
+        assertTrue("none made while off is missed", Prefs.of(app).getLong("calls_covered_since", 0L) >= back)
     }
 
     @Test fun trackingSwitchedOffForgetsItsCalls() {

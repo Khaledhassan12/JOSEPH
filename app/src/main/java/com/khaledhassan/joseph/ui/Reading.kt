@@ -2,6 +2,7 @@ package com.khaledhassan.joseph.ui
 
 import android.app.Application
 import com.khaledhassan.joseph.adb.AdbTransport
+import com.khaledhassan.joseph.applock.AppLock
 import com.khaledhassan.joseph.calls.AfterCall
 import com.khaledhassan.joseph.calls.CallButton
 import com.khaledhassan.joseph.calls.CallHistory
@@ -13,6 +14,7 @@ import com.khaledhassan.joseph.calls.VoipCallNotes
 import com.khaledhassan.joseph.capture.AudioAccess
 import com.khaledhassan.joseph.capture.CaptureDaemon
 import com.khaledhassan.joseph.capture.DebugNotificationCleaner
+import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.RecordingMode
 import com.khaledhassan.joseph.playback.BothEarsSetting
 import com.khaledhassan.joseph.playback.PlayThroughSetting
@@ -23,7 +25,10 @@ import com.khaledhassan.joseph.recorder.OffReminder
 import com.khaledhassan.joseph.recorder.RecorderHealth
 import com.khaledhassan.joseph.recorder.RecorderSwitch
 import com.khaledhassan.joseph.recorder.StartWithoutWifi
+import com.khaledhassan.joseph.recordings.Favourites
 import com.khaledhassan.joseph.recordings.FileNames
+import com.khaledhassan.joseph.recordings.MergeCallsSetting
+import com.khaledhassan.joseph.recordings.MergeCandidates
 import com.khaledhassan.joseph.recordings.MonoCallsSetting
 import com.khaledhassan.joseph.recordings.PlacesAnswered
 import com.khaledhassan.joseph.recordings.QualitySetting
@@ -37,10 +42,6 @@ import com.khaledhassan.joseph.system.ShellGrant
 import com.khaledhassan.joseph.system.UsbDefault
 import com.khaledhassan.joseph.ui.theme.Look
 import com.khaledhassan.joseph.ui.theme.Looks
-import com.khaledhassan.joseph.applock.AppLock
-import com.khaledhassan.joseph.recordings.Favourites
-import com.khaledhassan.joseph.recordings.MergeCallsSetting
-import com.khaledhassan.joseph.recordings.MergeCandidates
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -99,6 +100,7 @@ internal fun asSaved(app: Application, state: UiState): UiState = state.copy(
     keepPairedWaiting = KeepPaired.waiting(app),
     keepPairedRefused = KeepPaired.refused(app),
     automatic = RecordingMode.of(app) == RecordingMode.AUTOMATIC,
+    phoneCalls = PhoneCallsSetting.of(app),
     callButton = CallButton.enabled(app),
     afterCallNotice = AfterCall.enabled(app),
     playThrough = PlayThroughSetting.of(app),

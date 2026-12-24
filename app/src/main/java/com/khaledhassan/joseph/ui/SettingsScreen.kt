@@ -278,7 +278,9 @@ fun SettingsScreen(
         // The four settings the header marks carry its mark here, where their
         // icon would be: one function decides both (headerMark).
         val answer by vm.answer.state.collectAsState()
-        val headerFacts = marks(state, answer.enabled)
+        // Phone calls off is said by its own row, not in the messengers' mark
+        // ("MSG ONLY", too wide for it) nor by the mode's, set all the same.
+        val headerFacts = rowMarks(state, answer.enabled)
         val status = rowStatus(state)
         SettingsGroup(stringResource(R.string.settings_recording)) {
             row {
@@ -321,6 +323,23 @@ fun SettingsScreen(
                             onCheckedChange = vm::setCallButton,
                         )
                     }
+                }
+            }
+            row {
+                val phone = phoneCallsSummary(state, answer.enabled)
+                Box(Modifier.bringIntoViewRequester(spots.getValue(SettingsSpot.PHONE_CALLS))) {
+                    SwitchRow(
+                        title = "Phone calls",
+                        summary = phone.text,
+                        summaryColor = if (phone.nothing) {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        icon = SettingsIcons.Dialpad,
+                        checked = state.phoneCalls,
+                        onCheckedChange = vm::setPhoneCalls,
+                    )
                 }
             }
             row {
@@ -939,9 +958,19 @@ internal class RulesSummary(val text: String, val nothing: Boolean = false)
  * the two cannot disagree - they were two copies of this, and a fix to one
  * (all but nobody read "except calls with 0 contacts") had to be made twice.
  */
-private enum class RulesCase { EVERY, CONTACTS, ALL_BUT, CONTACTS_BUT, STRANGERS, SOME_AND_STRANGERS, SOME, NOTHING }
+private enum class RulesCase { PHONE_CALLS_OFF, ASKS, EVERY, CONTACTS, ALL_BUT, CONTACTS_BUT, STRANGERS, SOME_AND_STRANGERS, SOME, NOTHING }
+
+/** The rules decide only whom the answering machine answers: phone calls are
+ *  not recorded, or JemRec asks about each (CallRules.applies). */
+private fun rulesForMachineOnly(state: UiState): Boolean = !state.phoneCalls || !state.automatic
 
 private fun rulesCase(state: UiState): RulesCase {
+    if (!state.phoneCalls) return RulesCase.PHONE_CALLS_OFF
+    // Ask first asks about every call, whoever it is with (CallRules.applies):
+    // none of what follows is true of it, "no call" least of all.
+    if (!state.automatic) return RulesCase.ASKS
+    // They cannot apply without knowing who called.
+    if (!state.canReadCallLog || !state.canReadContacts) return RulesCase.EVERY
     val n = state.ruleChosen.size
     val other = state.ruleOtherNumbers
     return when (state.ruleContacts) {
@@ -964,10 +993,32 @@ private fun rulesCase(state: UiState): RulesCase {
 private fun people(state: UiState): String =
     Strings.plural(R.plurals.count_contacts, state.ruleChosen.size, state.ruleChosen.size)
 
+/** Phone calls' row: on, what is done with them and what the switch is for,
+ *  and off what is still
+ *  recorded - in red where nothing is, as the header then says it cannot
+ *  record (Marks.nothingOn). */
+internal fun phoneCallsSummary(state: UiState, answering: Boolean): RulesSummary = when {
+    // On, and unmistakable about it: this is the setting that turns the
+    // app's one job off, so it says so in full rather than in a word.
+    state.phoneCalls -> RulesSummary(
+        Strings.get(
+            if (state.automatic) R.string.settings_phone_calls_on_recorded
+            else R.string.settings_phone_calls_on_asked,
+        ),
+    )
+    // The messengers installed come with the first reading.
+    state.listUnread -> RulesSummary(Strings.get(R.string.settings_phone_calls_off_short))
+    marks(state, answering).messengers -> RulesSummary(Strings.get(R.string.settings_phone_calls_off_messengers))
+    answering -> RulesSummary(Strings.get(R.string.settings_phone_calls_off_machine))
+    else -> RulesSummary(Strings.get(R.string.settings_phone_calls_off_nothing), nothing = true)
+}
+
 internal fun rulesSummary(state: UiState): RulesSummary {
     if (!state.canReadCallLog || !state.canReadContacts) return RulesSummary(Strings.get(R.string.settings_every_call))
     val people = people(state)
     return when (rulesCase(state)) {
+        RulesCase.PHONE_CALLS_OFF -> RulesSummary(Strings.get(R.string.settings_not_used_while_phone_calls))
+        RulesCase.ASKS -> RulesSummary(Strings.get(R.string.settings_not_used_while_automatic))
         RulesCase.EVERY -> RulesSummary(Strings.get(R.string.settings_every_call))
         RulesCase.CONTACTS -> RulesSummary(Strings.get(R.string.settings_your_contacts_not_other_numbers))
         RulesCase.ALL_BUT -> RulesSummary(Strings.get(R.string.settings_everyone_but, people))
@@ -984,7 +1035,7 @@ internal fun rulesSummary(state: UiState): RulesSummary {
 internal fun rulesListLine(state: UiState): String {
     val leaveOut = state.ruleContacts == CallRules.Contacts.ALL_BUT
     return when {
-        !state.automatic -> when {
+        rulesForMachineOnly(state) -> when {
             state.ruleChosen.isEmpty() && leaveOut -> Strings.get(R.string.settings_add_the_contacts_the_machine_should_not)
             state.ruleChosen.isEmpty() -> Strings.get(R.string.settings_add_the_contacts_the_machine_should)
             leaveOut -> Strings.get(R.string.settings_the_machine_should_not_answer_these)
@@ -1001,6 +1052,8 @@ internal fun rulesListLine(state: UiState): String {
 internal fun rulesSentence(state: UiState): RulesSummary {
     val people = people(state)
     return when (rulesCase(state)) {
+        RulesCase.PHONE_CALLS_OFF -> RulesSummary(Strings.get(R.string.settings_phone_calls_off_machine_only))
+        RulesCase.ASKS -> RulesSummary(Strings.get(R.string.settings_asks_each_call_machine_only))
         RulesCase.EVERY -> RulesSummary(Strings.get(R.string.settings_every_call_is_kept))
         RulesCase.CONTACTS -> RulesSummary(Strings.get(R.string.settings_calls_with_your_contacts_are))
         RulesCase.ALL_BUT -> RulesSummary(Strings.get(R.string.settings_every_call_is_kept_except, people))
