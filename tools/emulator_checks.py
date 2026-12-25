@@ -4960,7 +4960,7 @@ def _phone_calls_off(calls):
     diag("answer", "--ez", "on", "false")
 
     sh("logcat -c")
-    on = "Recorded. Turn off if your phone records them itself"
+    on = "On. Joseph records every phone call. Turn it off only if your phone records calls itself."
     open_settings_row("Phone calls", on, "Phone calls switched on again")
     wait_log(r"session: recording mode = 1\b", 15, "the recorder told: every call")
     sh("input keyevent KEYCODE_HOME")
