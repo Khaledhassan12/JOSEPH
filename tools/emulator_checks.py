@@ -4876,7 +4876,8 @@ def phone_calls_off():
 
 def _phone_calls_off(calls):
     sh("logcat -c")
-    left = "Not recorded. Messenger calls still are" if calls else "No call will be recorded"
+    left = "Off. Phone calls are not recorded. Messenger calls still are." if calls else \
+        "Off. No call will be recorded at all."
     open_settings_row("Phone calls", left, "Phone calls switched off, and what is left said")
     wait_log(r"session: recording mode = 3\b", 15, "the recorder told: messenger calls only, automatically")
     header = "Ready to record. Records messenger calls only, automatically." if calls else \
