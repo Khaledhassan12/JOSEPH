@@ -94,6 +94,13 @@
             value="LocalNow,LocalLook,LocalLookChoice,LocalDark,LocalCallerColours,LocalRowsSelectable,LocalPlayerHere,LocalBarSides,LocalInventedLevels,LocalLabelsShrink,LocalTurnOnNotifications,LocalAppLocked" />
     </issue>
     <!--
+      Wants one ellipsis character for the three dots of "Reading the file...".
+      The English is the text JemRec always had, and moving it out of the code
+      (1.25) changed none of it.
+    -->
+    <issue id="TypographyEllipsis" severity="ignore" />
+
+    <!--
       The twelve languages beside English and Arabic came from JemRec (1.25),
       and each of them translates the strings JemRec's screens ask for - 791
       of the 1,367 here. The rest are Joseph's own screens, which JemRec has

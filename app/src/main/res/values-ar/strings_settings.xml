@@ -154,9 +154,6 @@
     <string name="settings_off_foot_away">علشان تشغّله بعيد عن الواي فاي بعد «إيقاف كل التصحيح»، شغّل «التشغيل من غير واي فاي» في الإعدادات، تحت «التصحيح».</string>
     <string name="settings_off_foot_next_time">Joseph مقفول دلوقتي، فالاختيار الجديد بيتطبّق المرة الجاية اللي تقفله فيها.</string>
     <string name="settings_theme_intro">التلاتة بيشتغلوا بنفس الطريقة، المظهر بس هو اللي بيتغيّر.</string>
-    <string name="settings_theme_memo">Memo</string>
-    <string name="settings_theme_deck">Deck</string>
-    <string name="settings_theme_multitrack">Multitrack</string>
     <string name="settings_theme_memo_about">هادي وبسيط، وزرار تسجيل كبير</string>
     <string name="settings_theme_deck_about">مسجّل جيب، وشاشة LCD، وزرار REC</string>
     <string name="settings_theme_multitrack_about">محرّر صوت، ولون لكل متصل</string>
