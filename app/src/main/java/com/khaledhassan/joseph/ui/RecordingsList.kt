@@ -447,7 +447,7 @@ internal class RecordingsList(
                 // dialog comes next - so it is counted as asked, not as failed.
                 trash.report(
                     result,
-                    done = { Strings.get(R.string.recordingslist_moved_to_recently_deleted, it) },
+                    done = { Strings.get(R.string.trash_moved, it) },
                     couldNot = { Strings.get(R.string.recordingslist_could_not_move, it) },
                     leaving = true,
                 )

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ===== Setup: the screen's heading ===== -->
+    <string name="setup_title">Configura JemRec</string>
+    <string name="setup_intro">Pochi passaggi, tutti su questo telefono.</string>
+    <string name="setup_title_one_question">Una domanda per te</string>
+    <string name="setup_intro_one_question">Ora JemRec la fa a tutti, una volta sola.</string>
+
+    <!-- ===== Setup: buttons on several cards. Other texts name them, and take the name from here. ===== -->
+
+    <!-- Button: opens the phone's Settings app. -->
+    <string name="setup_open_settings">Apri impostazioni</string>
+    <string name="setup_try_again">Riprova</string>
+    <string name="setup_report_copied">Rapporto copiato</string>
+    <string name="setup_tap_below">Tocca «%1$s» qui sotto.</string>
+
+    <!-- ===== Setup: Allow permissions ===== -->
+    <string name="setup_permissions_why">Servono a JemRec per avvisarti quando una chiamata viene registrata e per ritrovare le registrazioni fatte in passato. JemRec non usa mai il microfono.</string>
+
+    <!-- ===== Setup: USB debugging stays on, and whether to hide Android's notification about it ===== -->
+    <string name="setup_debugging_question">Android mostra una notifica ogni volta che JemRec si collega per avviare il registratore, e finché un computer è collegato via cavo. Vuoi che JemRec la nasconda?</string>
+    <string name="setup_debugging_hidden_note">Se la nascondi, niente sullo schermo ti ricorderà che il debug è attivo. Puoi cambiare questa scelta più avanti in «Impostazioni».</string>
+    <string name="setup_debugging_keep">Mostrala</string>
+    <string name="setup_debugging_hide">Nascondila</string>
+
+    <!-- ===== Setup: Keep JemRec paired ===== -->
+
+    <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
+    <string name="setup_keep_paired_title">Mantieni JemRec accoppiato</string>
+    <plurals name="setup_keep_paired_text">
+        <item quantity="one">Android dimentica l’accoppiamento di JemRec dopo %1$s giorno. Le chiamate continuano a essere registrate, ma la prossima volta che il registratore deve riavviarsi (per esempio dopo un riavvio del telefono) dovrai accoppiare di nuovo JemRec.</item>
+        <item quantity="many">Android dimentica l’accoppiamento di JemRec dopo %1$s di giorni. Le chiamate continuano a essere registrate, ma la prossima volta che il registratore deve riavviarsi (per esempio dopo un riavvio del telefono) dovrai accoppiare di nuovo JemRec.</item>
+        <item quantity="other">Android dimentica l’accoppiamento di JemRec dopo %1$s giorni. Le chiamate continuano a essere registrate, ma la prossima volta che il registratore deve riavviarsi (per esempio dopo un riavvio del telefono) dovrai accoppiare di nuovo JemRec.</item>
+    </plurals>
+    <string name="setup_keep_paired_no">Lascia così</string>
+    <string name="setup_keep_paired_yes">Mantieni accoppiato</string>
+
+    <!-- ===== Setup: Let JemRec keep running. Its middle step is the phone maker's (phone_startup_do_...) ===== -->
+    <string name="setup_background_title">Lascia funzionare JemRec in background</string>
+    <string name="setup_background_text">Questo telefono può chiudere le app in background per risparmiare batteria. Se chiude JemRec, qualche chiamata potrebbe non essere registrata finché non riapri l’app.</string>
+    <string name="setup_background_come_back">Torna a JemRec: la configurazione prosegue da sola.</string>
+    <string name="setup_background_note">JemRec non può verificare questa impostazione, quindi te lo chiede una volta sola. Puoi cambiarla più avanti da «Impostazioni».</string>
+
+    <!-- ===== Setup: Turn on Developer options ===== -->
+    <string name="setup_developer_text">Sembra una cosa da tecnici, ma non lo è, e nel telefono non cambia nulla.</string>
+    <string name="setup_developer_step_pin">Inserisci il PIN, se richiesto.</string>
+    <string name="setup_developer_step_back">Torna a JemRec: se ne accorge da solo.</string>
+    <string name="setup_developer_worked">Se compare un messaggio sulla modalità sviluppatore, ha funzionato.</string>
+    <string name="setup_developer_are_on">L’ho già attivato</string>
+
+    <!-- ===== Setup: pairing ===== -->
+    <string name="setup_pairing_title">Accoppia JemRec con questo telefono</string>
+    <string name="setup_pairing_title_debugging">Attiva il debug e accoppia JemRec</string>
+    <string name="setup_pairing_text">Android mostra il codice in una piccola finestra che si chiude se esci dalle impostazioni del telefono. Per questo il codice si scrive nella notifica di JemRec.</string>
+    <string name="setup_pairing_notifications_off">Le notifiche di JemRec sono disattivate, quindi il campo per il codice non può comparire. Attivale prima di continuare.</string>
+    <string name="setup_pairing_step_done">La notifica ti dice cosa succede dopo. Se un interruttore si è disattivato, riattivalo: JemRec si collega da solo e non serve un altro codice. Quando la notifica sparisce, è tutto pronto: torna qui.</string>
+    <string name="setup_pairing_lasts">Si fa una volta sola: il telefono ricorda l’accoppiamento anche dopo un riavvio.</string>
+    <string name="setup_pairing_show_again">Mostra di nuovo il campo per il codice</string>
+
+    <!-- ===== Setup: steps in the phone's Settings, on the pairing and the connecting card ===== -->
+
+    <!-- A step, where Developer options is in a menu. %1$s: the button (setup_open_settings); %2$s: the menu's name ("System", phone_menu_system_updates and the like). -->
+    <string name="setup_step_looks_on">Se un interruttore sembra già attivo, disattivalo e riattivalo.</string>
+
+    <!-- ===== Setup: Finish connecting ===== -->
+    <string name="setup_connect_title">Completa il collegamento</string>
+    <string name="setup_connect_text">JemRec è già accoppiato: deve solo collegarsi una volta a questo telefono. Non serve accoppiarlo di nuovo.</string>
+    <string name="setup_connect_step_stay">Resta qualche secondo in quella schermata, così JemRec si collega, poi torna qui.</string>
+
+    <!-- ===== Setup: Almost done ===== -->
+    <string name="setup_finish_title">Ci siamo quasi</string>
+    <string name="setup_finish_text">JemRec è accoppiato e ora sta avviando il registratore. Ci vogliono pochi secondi, e tu non devi fare altro.</string>
+    <string name="setup_finish_failed">JemRec è accoppiato, ma il registratore non si è avviato: %1$s</string>
+
+    <!-- ===== Setup: the pairing notification ===== -->
+
+    <!-- The notification channel's name, in the phone's list of JemRec's notifications. -->
+    <string name="setup_pairing_channel">Accoppiamento</string>
+    <string name="setup_pairing_notification_title">JemRec: accoppiamento</string>
+    <string name="setup_pairing_notification_short">Apri la finestra con il codice, poi scrivilo qui.</string>
+    <string name="setup_pairing_code_hint">Codice a 6 cifre</string>
+    <string name="setup_enter_code">Scrivi il codice</string>
+    <string name="setup_pairing_under_way">Accoppiamento…</string>
+    <string name="setup_pairing_not_six_digits">Non sono sei cifre. Riprova.</string>
+    <string name="setup_pairing_failed">Accoppiamento non riuscito. Riapri la finestra per avere un nuovo codice e riprova.</string>
+    <string name="setup_pairing_timed_out">L’accoppiamento ha richiesto troppo tempo. Riapri la finestra per avere un nuovo codice e riprova.</string>
+    <string name="setup_pairing_connect_timed_out">Accoppiato! Ma JemRec non è riuscito a collegarsi in tempo. Riaprilo per finire: ti dirà quale interruttore attivare. Non serve accoppiarlo di nuovo.</string>
+    <string name="setup_pairing_finish_timed_out">JemRec è accoppiato, ma la configurazione ha richiesto troppo tempo. Riaprilo: finirà da solo. Non serve accoppiarlo di nuovo.</string>
+    <string name="setup_pairing_wrong">Qualcosa è andato storto: %1$s</string>
+    <string name="setup_pairing_starting_recorder">Accoppiato. Avvio del registratore…</string>
+    <string name="setup_pairing_recorder_failed">JemRec è accoppiato, ma il registratore non si è avviato. Riapri JemRec: finirà da solo.</string>
+    <string name="setup_pairing_connecting">Accoppiato. Collegamento…</string>
+
+    <!-- ===== Setup: short lines of what JemRec just did, each after the time, under setup's card and in Diagnostics. They begin in lower case. ===== -->
+    <string name="setup_log_check_notifications">guarda tra le notifiche: puoi scrivere lì il codice</string>
+    <string name="setup_log_recorder_started">registratore avviato</string>
+
+    <!-- ===== The recorder could not be started, and why. Alone at the foot of the screen, where JemRec makes its first letter a capital. ===== -->
+
+    <!-- "Start without Wi-Fi": the name of a setting of JemRec's. "Port": a network port. -->
+    <string name="phone_not_started_wifi">impossibile avviare il registratore: serve il Wi-Fi per qualche secondo, o la porta di debug di «Avvio senza Wi-Fi» già aperta</string>
+    <string name="phone_not_started_other">impossibile avviare il registratore su questa rete</string>
+    <string name="phone_not_started_off">impossibile avviare il registratore: JemRec è disattivato o la configurazione non è finita</string>
+
+    <!-- ===== Notification: the recorder is down ===== -->
+    <string name="phone_down_title">JemRec non sta registrando le chiamate</string>
+    <string name="phone_down_wifi">Le chiamate non vengono registrate finché il telefono non resta collegato per qualche secondo a una rete Wi-Fi. Va bene qualsiasi rete, anche senza internet. JemRec riparte da solo.</string>
+    <string name="phone_down_other">JemRec non è riuscito a riavviare il registratore su questa rete. Apri JemRec o prova con un’altra rete Wi-Fi.</string>
+
+    <!-- ===== Notification: JemRec was switched off an hour ago ===== -->
+    <string name="phone_off_answering">Anche la segreteria telefonica è disattivata.</string>
+    <string name="phone_off_needs_wifi">Per attivare JemRec serve il Wi-Fi.</string>
+
+    <!-- ===== Notification: the phone stopped JemRec, or held it back. After each text: setup_tap_below, then phone_startup_do_... ===== -->
+    <string name="phone_stopped_title">Il telefono ha chiuso JemRec in background</string>
+    <string name="phone_stopped_text">Questo telefono ha chiuso JemRec in background, quindi qualche chiamata potrebbe non essere registrata.</string>
+    <string name="phone_held_back_title">Il telefono ha limitato JemRec in background</string>
+    <string name="phone_held_back_text">Per circa %1$s min questo telefono ha impedito a JemRec di riavviare il registratore, quindi qualche chiamata potrebbe non essere registrata.</string>
+
+    <!-- ===== Battery: the phone's battery setting for JemRec is "Restricted". A card on home, and a notification. ===== -->
+
+    <!-- ===== USB: what the phone does with a USB cable stops the recorder at every lock. A card on home, and a notification. ===== -->
+    <string name="phone_usb_title">Quando blocchi il telefono, il registratore si ferma</string>
+    <string name="phone_usb_mode_other">altra modalità con trasferimento di dati</string>
+    <string name="phone_usb_busy">Non si può durante una chiamata o mentre viene salvata una registrazione: riprova tra un attimo</string>
+    <string name="phone_usb_no_answer">Il registratore di JemRec non ha risposto: riprova tra un attimo</string>
+
+    <!-- ===== Android would not give JemRec a permission. After "...did not work:" in setup_finish_failed: one of the first two, then one of the other four. ===== -->
+    <string name="phone_grant_refused">Android non ha permesso a JemRec di modificare le impostazioni di debug.</string>
+    <string name="phone_grant_not_given">Android non ha dato a JemRec l’autorizzazione a modificare le impostazioni di debug, e non ha detto perché.</string>
+
+    <!-- ===== What to do on the phone maker's screen that lets apps start and run by themselves. A step in setup, and the end of a notification. ===== -->
+
+    <!-- Older Huawei phones, whose screen is called Protected apps. -->
+    <string name="phone_startup_do_protected">Cerca JemRec e attiva il suo interruttore, così è protetto.</string>
+    <string name="phone_startup_do_switch">Cerca JemRec e attiva il suo interruttore.</string>
+    <string name="phone_startup_do_any">Cerca JemRec e consentigli di avviarsi e funzionare in background.</string>
+    <string name="phone_startup_screen">Avvio delle app</string>
+
+    <!-- ===== Phone makers' own menus. Each should read as that maker's phone has it in this language. ===== -->
+
+    <!-- Honor and Huawei: the screen where an app may start by itself. -->
+    <string name="phone_menu_system_updates">Sistema e aggiornamenti</string>
+    <string name="phone_menu_autostart">Avvio automatico in background</string>
+    <string name="phone_menu_startup_manager">Avvio automatico</string>
+    <string name="phone_menu_background_startup">Background start-up</string>
+    <string name="phone_menu_battery">Batteria</string>
+
+    <!-- ===== Buttons and rows of Android's own questions and pages. Each should read as Android has it in this language. ===== -->
+
+    <!-- The button in Android's question about a permission. -->
+    <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
+</resources>

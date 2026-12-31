@@ -44,7 +44,7 @@ internal fun ShareSheets(state: UiState, vm: MainViewModel) {
         ModalBottomSheet(onDismissRequest = { vm.dismissShareChoice() }) {
             Column(Modifier.padding(bottom = 24.dp)) {
                 Text(
-                    stringResource(R.string.sharesheets_share_as),
+                    stringResource(R.string.share_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp),
                 )
@@ -57,21 +57,21 @@ internal fun ShareSheets(state: UiState, vm: MainViewModel) {
                 ListItem(
                     onClick = { haptics.tap(); vm.shareUniversal(recording) },
                     supportingContent = {
-                        Text(stringResource(R.string.sharesheets_converts_first_plays_on_iphone_mac))
+                        Text(stringResource(R.string.share_m4a_text))
                     },
                     leadingContent = {
                         Icon(Icons.Filled.Share, contentDescription = null)
                     },
-                ) { Text(stringResource(R.string.sharesheets_any_device_m4a)) }
+                ) { Text(stringResource(R.string.share_m4a)) }
                 ListItem(
                     onClick = { haptics.tap(); vm.shareOriginal(recording) },
                     supportingContent = {
-                        Text(stringResource(R.string.sharesheets_no_conversion_smaller_best_for_android))
+                        Text(stringResource(R.string.share_ogg_text))
                     },
                     leadingContent = {
                         Icon(Icons.Filled.PlayArrow, contentDescription = null)
                     },
-                ) { Text(stringResource(R.string.sharesheets_original_ogg)) }
+                ) { Text(stringResource(R.string.share_ogg)) }
             }
         }
     }
@@ -87,7 +87,7 @@ internal fun ShareSheets(state: UiState, vm: MainViewModel) {
             onDismissRequest = { vm.cancelConversion() },
             confirmButton = {
                 TextButton(onClick = { haptics.tap(); vm.cancelConversion() }) {
-                    Text(stringResource(R.string.settings_cancel))
+                    Text(stringResource(R.string.answer_no_limit_no))
                 }
             },
             text = {
@@ -96,7 +96,7 @@ internal fun ShareSheets(state: UiState, vm: MainViewModel) {
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     CircularProgressIndicator()
-                    Text(stringResource(R.string.sharesheets_converting_to_m4a))
+                    Text(stringResource(R.string.share_converting))
                 }
             },
         )

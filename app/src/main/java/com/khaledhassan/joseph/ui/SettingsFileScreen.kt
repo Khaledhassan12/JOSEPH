@@ -68,8 +68,8 @@ private fun ExportAndImport(state: UiState, save: () -> Unit, pick: () -> Unit) 
             }
             row {
                 SettingsRow(
-                    title = stringResource(R.string.settingsfile_import_settings),
-                    summary = file.importProblem ?: stringResource(R.string.settingsfile_shows_what_would_change),
+                    title = stringResource(R.string.file_import),
+                    summary = file.importProblem ?: stringResource(R.string.file_import_text),
                     summaryColor = problemColor(file.importProblem),
                     icon = SettingsIcons.Download,
                     onClick = pick,
@@ -78,7 +78,7 @@ private fun ExportAndImport(state: UiState, save: () -> Unit, pick: () -> Unit) 
             }
         }
         SettingsFooter(
-            stringResource(R.string.settingsfile_most_settings_travel),
+            stringResource(R.string.file_footer),
         )
     }
 }
@@ -94,20 +94,20 @@ private fun problemColor(problem: String?) =
  *  nobody, so "nobody is chosen" is not said of those. */
 internal fun exportSummary(state: UiState): String = when {
     !SettingsFile.needsPeople(state.ruleContacts) ->
-        Strings.get(R.string.settingsfile_saves_no_numbers_rules_not_chosen)
+        Strings.get(R.string.file_export_text_no_people)
     !state.canReadContacts ->
-        Strings.get(R.string.settingsfile_saves_without_anyone_contacts)
-    state.ruleChosen.isEmpty() -> Strings.get(R.string.settingsfile_saves_no_numbers_nobody)
+        Strings.get(R.string.file_export_text_contacts_not_read)
+    state.ruleChosen.isEmpty() -> Strings.get(R.string.file_export_text_nobody)
     // Not how many: one with no number is not in it.
-    else -> Strings.get(R.string.settingsfile_saves_with_numbers)
+    else -> Strings.get(R.string.file_export_text_people)
 }
 
 /** Over the list of an import not made yet. */
 internal fun askingWords(file: SettingsFileUi): String = when {
-    file.lookedAgain -> Strings.get(R.string.settingsfile_something_changed_looked_again)
-    file.changes.isEmpty() -> Strings.get(R.string.settingsfile_nothing_else_would_change)
+    file.lookedAgain -> Strings.get(R.string.file_asking_again)
+    file.changes.isEmpty() -> Strings.get(R.string.file_asking_nothing)
     file.changes.size == 1 -> Strings.get(R.string.settingsfile_would_change_one)
-    else -> Strings.get(R.string.settingsfile_would_change_many, file.changes.size)
+    else -> Strings.get(R.string.file_asking#0, file.changes.size)
 }
 
 @Composable
@@ -118,8 +118,8 @@ private fun Asking(file: SettingsFileUi, vm: MainViewModel, askForCallLog: () ->
         SettingsGroup {
             row {
                 SettingsRow(
-                    title = stringResource(R.string.settingsfile_allow_your_call_log_and_contacts),
-                    summary = stringResource(R.string.settingsfile_to_find_the_person, peopleInFile(file.left.people)),
+                    title = stringResource(R.string.plan_allow_title),
+                    summary = stringResource(R.string.file_allow_text#1, peopleInFile(file.left.people)),
                     icon = Icons.Filled.Person,
                     onClick = askForCallLog,
                     enabled = !file.working,
@@ -157,9 +157,9 @@ private fun Asking(file: SettingsFileUi, vm: MainViewModel, askForCallLog: () ->
     }
     NotUsed(file.notUsed)
     if (file.changes.isEmpty()) {
-        ButtonPair(listOf(Strings.get(R.string.settingsfile_cancel))) { _, modifier -> CancelButton(file, vm, modifier) }
+        ButtonPair(listOf(Strings.get(R.string.home_cancel))) { _, modifier -> CancelButton(file, vm, modifier) }
     } else {
-        ButtonPair(listOf(Strings.get(R.string.settingsfile_cancel), Strings.get(R.string.settingsfile_import))) { i, modifier ->
+        ButtonPair(listOf(Strings.get(R.string.home_cancel), Strings.get(R.string.file_import_yes))) { i, modifier ->
             if (i == 0) {
                 CancelButton(file, vm, modifier)
             } else {
@@ -167,7 +167,7 @@ private fun Asking(file: SettingsFileUi, vm: MainViewModel, askForCallLog: () ->
                     onClick = { haptics.confirm(); vm.settingsFile.import() },
                     enabled = !file.working,
                     modifier = modifier,
-                ) { ButtonLabel(Strings.get(R.string.settingsfile_import)) }
+                ) { ButtonLabel(Strings.get(R.string.file_import_yes)) }
             }
         }
     }
@@ -180,7 +180,7 @@ private fun CancelButton(file: SettingsFileUi, vm: MainViewModel, modifier: Modi
         onClick = { haptics.tap(); vm.settingsFile.cancel() },
         enabled = !file.working,
         modifier = modifier,
-    ) { ButtonLabel(Strings.get(R.string.settingsfile_cancel)) }
+    ) { ButtonLabel(Strings.get(R.string.home_cancel)) }
 }
 
 private fun peopleInFile(people: Int): String =
@@ -206,7 +206,7 @@ private fun Imported(state: UiState, vm: MainViewModel, askForCallLog: () -> Uni
         when (file.imported) {
             // Not where some of the file was not used, or somebody in it is not
             // here: that is said below.
-            0 -> if (file.notUsed.isEmpty() && file.left.missing.isEmpty()) Strings.get(R.string.settingsfile_nothing_to_change) else Strings.get(R.string.settingsfile_nothing_was_changed)
+            0 -> if (file.notUsed.isEmpty() && file.left.missing.isEmpty()) Strings.get(R.string.file_imported_same) else Strings.get(R.string.file_imported_nothing)
             1 -> Strings.get(R.string.settingsfile_one_setting_changed)
             else -> Strings.get(R.string.settingsfile_settings_changed, file.imported)
         },
@@ -214,7 +214,7 @@ private fun Imported(state: UiState, vm: MainViewModel, askForCallLog: () -> Uni
     NotUsed(file.notUsed)
     val left = leftToDo(file.left, state, answer)
     if (left.isNotEmpty()) {
-        SettingsGroup(stringResource(R.string.settingsfile_left_to_do_here)) {
+        SettingsGroup(stringResource(R.string.file_left_title)) {
             left.forEach { line ->
                 row(key = line.title) {
                     SettingsRow(
@@ -238,7 +238,7 @@ private fun Imported(state: UiState, vm: MainViewModel, askForCallLog: () -> Uni
             }
         }
     }
-    ButtonPair(listOf(Strings.get(R.string.settingsfile_done))) { _, modifier ->
-        FilledTonalButton(onClick = { haptics.tap(); vm.settingsFile.cancel() }, modifier = modifier) { ButtonLabel(Strings.get(R.string.settingsfile_done)) }
+    ButtonPair(listOf(Strings.get(R.string.settings_done))) { _, modifier ->
+        FilledTonalButton(onClick = { haptics.tap(); vm.settingsFile.cancel() }, modifier = modifier) { ButtonLabel(Strings.get(R.string.settings_done)) }
     }
 }

@@ -45,7 +45,7 @@ internal object AnnouncementNotice {
                 listOf(
                     NotificationChannel(
                         CHANNEL,
-                        Strings.get(R.string.announcement_channel),
+                        Strings.get(R.string.answer_messages_title),
                         NotificationManager.IMPORTANCE_DEFAULT,
                     ).apply {
                         description = Strings.get(R.string.announcement_channel_description)

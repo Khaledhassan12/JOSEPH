@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_off_title">تقفله وإنت بعيد عن Wi-Fi؟</string>
+    <string name="plan_off_text">Joseph مش هيقدر يشتغل تاني إلا على Wi-Fi. لحد ما تتوصّل بواحد، المكالمات مش هتتسجّل والرد الآلي هيكون مقفول.</string>
+    <string name="plan_tell_no_browser">مفيش متصفح على الموبايل ده علشان يفتحه</string>
+    <string name="plan_tell_overlay_choose">اختار Joseph واسمحله</string>
+    <string name="plan_tell_overlay_still_allowed">أندرويد لسه بيخلّي Joseph يظهر فوق التطبيقات التانية. تقدر تسحب ده من إعداداته.</string>
+    <string name="plan_tell_contact_not_added">ماقدرناش نضيف جهة الاتصال دي</string>
+    <string name="plan_tell_folder_not_kept">أندرويد ماخلّاش Joseph يحتفظ بالمجلد ده. التسجيلات لسه بتروح مكانها.</string>
+    <string name="plan_tell_tile_there">هو موجود بالفعل في الإعدادات السريعة</string>
+    <string name="file_export_text_people">بيحفظ اختياراتك في ملف، مع أرقام تليفونات الناس المتختارين في «مكالمات مين تتحفظ»</string>
+    <string name="file_export_text_no_people">بيحفظ اختياراتك في ملف. من غير أرقام تليفونات: «مكالمات مين تتحفظ» مش متظبطة على ناس معيّنين</string>
+    <string name="file_export_text_nobody">بيحفظ اختياراتك في ملف. من غير أرقام تليفونات: مفيش حد متختار في «مكالمات مين تتحفظ»</string>
+    <string name="file_export_text_contacts_not_read">بيحفظ اختياراتك في ملف، من غير أي حد اخترته: Joseph مش قادر يقرا جهات الاتصال</string>
+    <string name="file_export_not_saved">الملف ماعرفش يتحفظ. جرّب مكان تاني ليه</string>
+    <string name="file_import">استيراد الإعدادات</string>
+    <string name="file_import_text">بيوريك إيه اللي هيتغير قبل ما أي حاجة تتغير</string>
+    <string name="file_import_not_ours">ده مش ملف إعدادات Joseph</string>
+    <string name="file_import_newer">الملف ده معمول بنسخة أحدث من Joseph. حدّث Joseph على الموبايل ده الأول</string>
+    <string name="file_footer">معظم الإعدادات بتنتقل. تسجيلاتك، والترحيب، والرد الآلي وهو شغال، واقتران Joseph مش بينتقلوا، ولا اللي أندرويد بيسألك عليه في كل موبايل. بعد الاستيراد Joseph بيعرض اللي لسه محتاج يتعمل.</string>
+    <string name="file_tell_saved_without_people">الإعدادات اتحفظت، بس مش الناس اللي في «مكالمات مين تتحفظ»: Joseph ماعرفش يقرا جهات الاتصال</string>
+    <string name="file_tell_not_imported_yet">الإعدادات لسه ماتنقلتش: حاجة اتغيرت على الموبايل في الوقت ده</string>
+    <string name="file_asking_nothing">مفيش حاجة تانية في الملف هتغير إعداد هنا.</string>
+    <string name="file_asking_again">حاجة اتغيرت على الموبايل في الوقت ده. ده اللي الملف هيتغيّر بيه دلوقتي.</string>
+    <string name="plan_allow_title">اسمح بسجل المكالمات وجهات الاتصال</string>
+    <string name="file_import_yes">استيراد</string>
+    <string name="file_done">تم</string>
+    <string name="file_tracking">التتبع الدقيق للمكالمات مقفول</string>
+    <string name="file_when_off">Joseph لسه مقفول</string>
+    <string name="file_on">على مفتوح</string>
+    <string name="file_answer_at_once">على طول</string>
+    <string name="file_tracking_note">الرد الآلي بيقفل معاه</string>
+    <string name="file_delete_old_note">هنا بيروحوا لـ«المحذوف قريب» لمدة %1$s يوم. اللي متحفظ بيفضل</string>
+    <string name="file_not_here_messengers">مكالمات الماسنجر: تسجيلها محتاج أندرويد 14 أو أحدث</string>
+    <string name="file_not_here_earpiece">تشغيل التسجيلات: الموبايل ده مفيش فيه سماعة أذن</string>
+    <string name="plan_held_contacts_not_read">Joseph ماعرفش يقرا جهات الاتصال بتاعتك. اسمح بيها واستورد الملف تاني</string>
+    <string name="plan_held_people_not_here">مفيش حد من الناس اللي في الملف موجود في جهات الاتصال بتاعتك</string>
+    <string name="plan_rules_nobody">مفيش حد</string>
+    <string name="plan_rules_other_people">%1$s، بس مش نفس الناس</string>
+    <string name="plan_person_other_number">الملف فيه كمان %1$s للشخص ده، ومش في جهة الاتصال دي</string>
+    <string name="plan_person_not_here_recorded">مش من جهات الاتصال على الموبايل ده، فالمكالمات من الرقم ده بتتحفظ</string>
+    <string name="plan_person_not_here_not_recorded">مش من جهات الاتصال على الموبايل ده، فالمكالمات من الرقم ده مش بتتحفظ</string>
+    <string name="plan_person_not_here_answered">مش من جهات الاتصال على الموبايل ده، فالرد الآلي بيرد على الرقم ده</string>
+    <string name="plan_person_not_here_not_answered">مش من جهات الاتصال على الموبايل ده، فالرد الآلي مش بيرد على الرقم ده</string>
+    <string name="plan_person_taken_off">متختار على الموبايل ده، ومش في الملف: اتشال من القايمة</string>
+    <string name="file_imported_same">مفيش حاجة تتغير: الموبايل ده عنده إعدادات الملف خلاص.</string>
+    <string name="file_imported_nothing">ماحصلش أي تغيير.</string>
+    <string name="file_left_title">لسه محتاج يتعمل هنا</string>
+    <string name="plan_left_allow_several">%1$s محتاجينها</string>
+    <string name="plan_left_honor_folder">اختار %1$s</string>
+    <string name="plan_left_honor_folder_text">تطبيق Phone بتاع Honor بيشغّل التسجيلات من الفولدر ده بس</string>
+    <string name="plan_left_folder_text">لحد وقتها، بيروحوا لفولدر Recordings الافتراضي</string>
+    <string name="plan_left_people_text">لحد وقتها، هيفضل زي ما هو على الموبايل ده</string>
+    <string name="plan_left_missing_text">%1$s. وبعدين اختارهم في «مكالمات مين تتحفظ»</string>
+    <string name="plan_left_machine_no_greeting">سجّل ترحيب الأول، أو استخدم ملف صوتي</string>
+    <string name="plan_left_machine_greeting">الترحيب بتاعك موجود هنا خلاص</string>
+    <string name="plan_left_record_button">شغّل زرار التسجيل فوق المكالمات</string>
+    <string name="plan_left_record_button_text">لمكالمات الماسنجر. وأندرويد لازم يسمح بيه على كل موبايل</string>
+    <string name="plan_left_start_without_wifi">شغّل «يشتغل من غير واي فاي»</string>
+    <string name="plan_left_start_without_wifi_text">بيفتح بورت تصحيح على أي شبكة، فملف مش بيشغّله</string>
+    <plurals name="file_asking">
+        <item quantity="one">الملف هيتغيّر بيه %1$s إعدادات على الموبايل ده.</item>
+        <item quantity="other">الملف هيغيّر %1$s إعداد على الموبايل ده.</item>
+    </plurals>
+    <plurals name="file_allow_text">
+        <item quantity="one">عشان يلاقي الشخص اللي في الملف لـ«مكالمات مين تتحفظ». من غير كده تفضل زي ما هي هنا</item>
+        <item quantity="other">علشان يلاقي %1$s في «مكالمات مين تتحفظ». من غير كده، الحاجة دي بتفضل زي ما هي هنا</item>
+    </plurals>
+    <plurals name="plan_not_used">
+        <item quantity="one">%1$s إعدادات في الملف مش من اللي النسخة دي من Joseph تعرفها</item>
+        <item quantity="other">%1$s إعداد في الملف مش من اللي الإصدار ده من Joseph يعرف يستخدمها</item>
+    </plurals>
+    <plurals name="plan_held_left_out">
+        <item quantity="one">Joseph ماعرفش يقرا جهات الاتصال وقت ما عمل الملف، فالشخص اللي كان متختار ساعتها مش موجود فيه</item>
+        <item quantity="other">Joseph ماعرفش يقرا جهات الاتصال وقت ما عمل الملف، فـ %1$s شخص اللي كانوا متختارين ساعتها مش موجودين فيه</item>
+    </plurals>
+    <plurals name="plan_left_missing">
+        <item quantity="one">ضيف %1$s شخص ناقصين من جهات الاتصال</item>
+        <item quantity="other">ضيف %1$s شخص مش موجودين في جهات اتصالك</item>
+    </plurals>
+</resources>

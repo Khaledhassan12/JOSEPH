@@ -87,12 +87,12 @@ fun SetupScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier
         // title - setup has no app bar of its own, but its heading should not be
         // a size the rest of the app never uses.
         Text(
-            if (askingAfterSetup) Strings.get(R.string.setup_one_question) else Strings.get(R.string.setup_set_up_joseph),
+            if (askingAfterSetup) Strings.get(R.string.setup_title_one_question) else Strings.get(R.string.setup_title),
             style = MaterialTheme.typography.titleLarge,
         )
         Text(
-            if (askingAfterSetup) Strings.get(R.string.setup_joseph_now_asks_this_once)
-            else Strings.get(R.string.setup_a_few_short_steps_all),
+            if (askingAfterSetup) Strings.get(R.string.setup_intro_one_question)
+            else Strings.get(R.string.setup_intro),
             style = MaterialTheme.typography.bodyMedium,
         )
 
@@ -183,7 +183,7 @@ private fun CheckingCard() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             CircularProgressIndicator()
-            Text(stringResource(R.string.setup_checking), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.header_deck_checking), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -215,14 +215,14 @@ private fun PermissionsCard(state: UiState, permissionLauncher: PermissionReques
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(
-                stringResource(R.string.setup_they_let_joseph_show_you_when),
+                stringResource(R.string.setup_permissions_why),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Button(
                 onClick = { haptics.tap(); permissionLauncher.launch(Setup.ASK_PERMISSIONS) },
                 enabled = !state.busy,
-            ) { Text(stringResource(R.string.settings_allow)) }
+            ) { Text(stringResource(R.string.home_who_called_allow)) }
 
         }
     }
@@ -249,20 +249,20 @@ private fun DebuggingChoiceCard(state: UiState, vm: MainViewModel) {
             )
             HorizontalDivider()
             Text(
-                stringResource(R.string.setup_android_shows_a_notification_each_time),
+                stringResource(R.string.setup_debugging_question),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(
-                stringResource(R.string.setup_hidden_nothing_on_screen_reminds_you),
+                stringResource(R.string.setup_debugging_hidden_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            ButtonPair(listOf(Strings.get(R.string.setup_keep_it), Strings.get(R.string.setup_hide_it))) { i, modifier ->
+            ButtonPair(listOf(Strings.get(R.string.setup_debugging_keep), Strings.get(R.string.setup_debugging_hide))) { i, modifier ->
                 FilledTonalButton(
                     onClick = { haptics.tap(); vm.setHideDebugNotification(i == 1) },
                     enabled = !state.busy,
                     modifier = modifier,
-                ) { ButtonLabel(if (i == 0) Strings.get(R.string.setup_keep_it) else Strings.get(R.string.setup_hide_it)) }
+                ) { ButtonLabel(if (i == 0) Strings.get(R.string.setup_debugging_keep) else Strings.get(R.string.setup_debugging_hide)) }
             }
         }
     }
@@ -279,11 +279,11 @@ private fun KeepPairedCard(state: UiState, vm: MainViewModel) {
             Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(R.string.settings_keep_joseph_paired), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_paired_title), style = MaterialTheme.typography.titleMedium)
             // What happens without it, in the user's terms: not "the key
             // expires" but a pairing to do again, and when.
             Text(
-                Strings.get(R.string.setup_android_forgets_joseph_s_pairing, pairingDays(state.pairingDays)),
+                Strings.get(R.string.setup_keep_paired_text#0, pairingDays(state.pairingDays)),
                 style = MaterialTheme.typography.bodyMedium,
             )
             // Its name where a phone's Developer options show it - the
@@ -297,12 +297,12 @@ private fun KeepPairedCard(state: UiState, vm: MainViewModel) {
             )
             // Two equal buttons, neither styled as the expected one, as the
             // debugging question's.
-            ButtonPair(listOf(Strings.get(R.string.setup_leave_it), Strings.get(R.string.setup_keep_it_paired))) { i, modifier ->
+            ButtonPair(listOf(Strings.get(R.string.setup_keep_paired_no), Strings.get(R.string.setup_keep_paired_yes))) { i, modifier ->
                 FilledTonalButton(
                     onClick = { haptics.tap(); vm.setKeepPaired(i == 1) },
                     enabled = !state.busy,
                     modifier = modifier,
-                ) { ButtonLabel(if (i == 0) Strings.get(R.string.setup_leave_it) else Strings.get(R.string.setup_keep_it_paired)) }
+                ) { ButtonLabel(if (i == 0) Strings.get(R.string.setup_keep_paired_no) else Strings.get(R.string.setup_keep_paired_yes)) }
             }
         }
     }
@@ -323,14 +323,14 @@ private fun BatteryAllowlistCard(state: UiState, vm: MainViewModel) {
             Steps(
                 Strings.get(R.string.setup_battery_step_tap),
                 Strings.get(R.string.setup_battery_step_allow),
-                Strings.get(R.string.setup_come_back_to_joseph_it),
+                Strings.get(R.string.setup_background_come_back),
             )
             Text(
                 stringResource(R.string.setup_battery_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            val labels = listOf(Strings.get(R.string.recordthiscalldialog_not_now), Strings.get(R.string.setup_battery_allow))
+            val labels = listOf(Strings.get(R.string.calls_ask_not_now), Strings.get(R.string.home_empty_allow))
             ButtonPair(labels) { i, modifier ->
                 FilledTonalButton(
                     onClick = {
@@ -356,14 +356,14 @@ private fun BackgroundCard(state: UiState, vm: MainViewModel) {
             Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(R.string.setup_let_joseph_keep_running),
+            Text(stringResource(R.string.setup_background_title),
                 style = MaterialTheme.typography.titleMedium)
             // What it is, before where to tap: the worry is "will this
             // drain my battery or do something odd", and the answer is
             // that it only lets JemRec come back after the phone puts it
             // to sleep, which is what a call recorder has to do.
             Text(
-                stringResource(R.string.setup_this_phone_can_stop_apps_in),
+                stringResource(R.string.setup_background_text),
                 style = MaterialTheme.typography.bodyMedium,
             )
             // The middle step is this phone's own: what to do on the
@@ -371,10 +371,10 @@ private fun BackgroundCard(state: UiState, vm: MainViewModel) {
             Steps(
                 Strings.get(R.string.setup_tap_below, launch),
                 instruction,
-                Strings.get(R.string.setup_come_back_to_joseph_it),
+                Strings.get(R.string.setup_background_come_back),
             )
             Text(
-                stringResource(R.string.setup_joseph_cannot_check_this_setting_so),
+                stringResource(R.string.setup_background_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -386,7 +386,7 @@ private fun BackgroundCard(state: UiState, vm: MainViewModel) {
             // read the setting either way), so coming back moves setup
             // on, the way Developer options does. "Not now" skips; the
             // warning built for a background kill brings the ask back.
-            val labels = listOf(Strings.get(R.string.recordthiscalldialog_not_now), launch)
+            val labels = listOf(Strings.get(R.string.calls_ask_not_now), launch)
             ButtonPair(labels) { i, modifier ->
                 FilledTonalButton(
                     onClick = {
@@ -420,7 +420,7 @@ private fun DeveloperOptionsCard(state: UiState, vm: MainViewModel) {
             // Developer options are does not. She is not deciding whether
             // to want them, she is deciding whether this is safe.
             Text(
-                stringResource(R.string.setup_this_sounds_technical_it_is_not),
+                stringResource(R.string.setup_developer_text),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Steps(
@@ -433,16 +433,16 @@ private fun DeveloperOptionsCard(state: UiState, vm: MainViewModel) {
                 // you tap "OS version". Naming the likely places, and the
                 // one alternate label, beats naming a single path.
                 Strings.get(R.string.setup_find_build_number_and_tap),
-                Strings.get(R.string.setup_type_your_pin_if_asked),
+                Strings.get(R.string.setup_developer_step_pin),
                 // No button to tap here any more. The app re-derives the
                 // step every time it returns to the foreground, so coming
                 // back from Settings is itself what advances this - the old
                 // "I have done it" only re-ran that same check, and sat
                 // greyed while it ran.
-                Strings.get(R.string.setup_come_back_to_joseph_it_2),
+                Strings.get(R.string.setup_developer_step_back),
             )
             Text(
-                stringResource(R.string.setup_a_message_saying_you_are_now),
+                stringResource(R.string.setup_developer_worked),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -450,7 +450,7 @@ private fun DeveloperOptionsCard(state: UiState, vm: MainViewModel) {
             // last step. The destination is the label; "Open" was doing
             // nothing the button shape does not.
             Button(onClick = { haptics.tap(); Setup.openAboutPhone(context) }) {
-                Text(stringResource(R.string.setup_about_phone))
+                Text(stringResource(R.string.menu_about_phone))
             }
             // Some phones will not tell apps whether Developer options
             // are on - Android 17 on Pixels; #208's OnePlus 9R on Android
@@ -475,7 +475,7 @@ private fun DeveloperOptionsCard(state: UiState, vm: MainViewModel) {
                 TextButton(
                     onClick = { haptics.tap(); vm.confirmDeveloperOptions() },
                     enabled = !state.busy,
-                ) { Text(stringResource(R.string.setup_they_are_on_already)) }
+                ) { Text(stringResource(R.string.setup_developer_are_on)) }
                 CopySetupReport(vm)
             }
         }
@@ -494,7 +494,7 @@ private fun PairingCard(state: UiState, vm: MainViewModel) {
             val bothOn = state.usbDebugging != GlobalSettings.Reading.OFF &&
                 state.wirelessDebuggingOn
             Text(
-                if (bothOn) Strings.get(R.string.setup_pair_with_this_phone) else Strings.get(R.string.setup_turn_on_debugging_and_pair),
+                if (bothOn) Strings.get(R.string.setup_pairing_title) else Strings.get(R.string.setup_pairing_title_debugging),
                 style = MaterialTheme.typography.titleMedium,
             )
             // Back here without asking: say why, and that nothing
@@ -514,7 +514,7 @@ private fun PairingCard(state: UiState, vm: MainViewModel) {
             // somewhere other than where it appeared will otherwise
             // assume they have misread the instruction.
             Text(
-                stringResource(R.string.setup_android_shows_the_pairing_code_in),
+                stringResource(R.string.setup_pairing_text),
                 style = MaterialTheme.typography.bodyMedium,
             )
             if (!state.wirelessDebuggingOn) {
@@ -541,7 +541,7 @@ private fun PairingCard(state: UiState, vm: MainViewModel) {
             // say "swipe down".
             if (state.pairingNotificationsBlocked) {
                 Text(
-                    stringResource(R.string.setup_joseph_s_notifications_are_turned_off),
+                    stringResource(R.string.setup_pairing_notifications_off),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -550,7 +550,7 @@ private fun PairingCard(state: UiState, vm: MainViewModel) {
                         haptics.tap()
                         PairingNotification.openNotificationSettings(context)
                     },
-                ) { Text(stringResource(R.string.setup_turn_on_notifications)) }
+                ) { Text(stringResource(R.string.header_multi_notifications)) }
             }
 
             val skin = DeviceSkin.current()
@@ -571,7 +571,7 @@ private fun PairingCard(state: UiState, vm: MainViewModel) {
                         Strings.get(R.string.setup_swipe_down_from_the_top)
                     )
                     add(
-                        Strings.get(R.string.setup_the_notification_says_what_happens)
+                        Strings.get(R.string.setup_pairing_step_done)
                     )
                 }.toTypedArray()
             )
@@ -580,7 +580,7 @@ private fun PairingCard(state: UiState, vm: MainViewModel) {
             // has said it above.
             val lasts = when {
                 state.pairingKept || state.keepPairedWaiting == true ->
-                    Strings.get(R.string.setup_you_only_do_this_once)
+                    Strings.get(R.string.setup_pairing_lasts)
                 state.pairingLost -> ""
                 else -> Strings.get(R.string.setup_the_phone_remembers_it_after, pairingDays(state.pairingDays))
             }
@@ -603,7 +603,7 @@ private fun PairingCard(state: UiState, vm: MainViewModel) {
                 TextButton(
                     onClick = { haptics.tap(); vm.startPairingNotification() },
                     enabled = !state.busy,
-                ) { Text(stringResource(R.string.setup_show_the_code_field_again)) }
+                ) { Text(stringResource(R.string.setup_pairing_show_again)) }
             }
         }
     }
@@ -618,13 +618,13 @@ private fun ConnectionCard(state: UiState, vm: MainViewModel) {
             Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(R.string.setup_finish_connecting),
+            Text(stringResource(R.string.setup_connect_title),
                 style = MaterialTheme.typography.titleMedium)
             // Not over a Pair again: the pairing was turned away.
             val bothOn = state.usbDebugging != GlobalSettings.Reading.OFF && state.wirelessDebuggingOn
             if (!(bothOn && state.connectOutcome == AdbTransport.ConnectOutcome.REFUSED)) {
                 Text(
-                    stringResource(R.string.setup_already_paired_joseph_only_needs_to),
+                    stringResource(R.string.setup_connect_text),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -636,7 +636,7 @@ private fun ConnectionCard(state: UiState, vm: MainViewModel) {
                         state.usbDebugging, state.wirelessDebuggingOn,
                         mayLookOn = true,
                     ),
-                    Strings.get(R.string.setup_stay_on_that_screen_a),
+                    Strings.get(R.string.setup_connect_step_stay),
                 )
                 // Start connecting in the BACKGROUND, then open Settings -
                 // so the connect lands while the user is still on the
@@ -743,7 +743,7 @@ private fun ConnectionCard(state: UiState, vm: MainViewModel) {
 @Composable
 private fun CopySetupReport(vm: MainViewModel) {
     val haptics = LocalHapticFeedback.current
-    TextButton(onClick = { haptics.tap(); vm.copySetupReport() }) { Text(stringResource(R.string.settings_copy_a_report)) }
+    TextButton(onClick = { haptics.tap(); vm.copySetupReport() }) { Text(stringResource(R.string.settings_diagnostics_report_title)) }
 }
 
 @Composable
@@ -763,16 +763,16 @@ private fun FinishingCard(state: UiState, vm: MainViewModel) {
                 // Only while it is working: failed, nothing is until
                 // Try again, and a spinner then said otherwise.
                 if (failed == null || state.busy) CircularProgressIndicator()
-                Text(stringResource(R.string.setup_almost_done), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.setup_finish_title), style = MaterialTheme.typography.titleMedium)
             }
             if (failed == null) {
                 Text(
-                    stringResource(R.string.setup_paired_joseph_is_starting_the_recorder),
+                    stringResource(R.string.setup_finish_text),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             } else {
                 Text(
-                    Strings.get(R.string.setup_paired_but_starting_the_recorder, failed),
+                    Strings.get(R.string.setup_finish_failed, failed),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 // Most failures are a switch to turn on first (ShellGrant).
@@ -847,7 +847,7 @@ private fun debuggingSwitchesStep(
             else -> Strings.get(R.string.setup_turn_on_wireless_debugging_too)
         }
     )
-    if (mayLookOn) append(Strings.get(R.string.setup_if_a_switch_already_looks))
+    if (mayLookOn) append(Strings.get(R.string.setup_step_looks_on))
     append(
         Strings.get(R.string.setup_some_phones_switch_usb_debugging)
     )

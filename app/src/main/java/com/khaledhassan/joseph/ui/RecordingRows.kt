@@ -218,7 +218,7 @@ internal fun Modifier.rowTaps(
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val indication = if (ripple) LocalIndication.current else null
     if (!LocalRowsSelectable.current) {
-        return clickable(interactionSource = source, indication = indication, onClickLabel = Strings.get(R.string.recordingrows_play)) { haptics.tap(); events.play(recording) }
+        return clickable(interactionSource = source, indication = indication, onClickLabel = Strings.get(R.string.calls_action_play)) { haptics.tap(); events.play(recording) }
     }
     // Selecting, the row says whether it is picked - TalkBack's "Selected" -
     // and what a tap does to it: the custom control's own state, as Android
@@ -233,8 +233,8 @@ internal fun Modifier.rowTaps(
     return selection.combinedClickable(
         interactionSource = source,
         indication = indication,
-        onClickLabel = if (state.selecting) (if (picked) Strings.get(R.string.recordingrows_deselect) else Strings.get(R.string.recordingrows_select)) else Strings.get(R.string.recordingrows_play),
-        onLongClickLabel = if (state.selecting) (if (picked) Strings.get(R.string.recordingrows_deselect) else Strings.get(R.string.recordingrows_select)) else Strings.get(R.string.recordingrows_start_selecting),
+        onClickLabel = if (state.selecting) (if (picked) Strings.get(R.string.row_deselect) else Strings.get(R.string.row_select)) else Strings.get(R.string.calls_action_play),
+        onLongClickLabel = if (state.selecting) (if (picked) Strings.get(R.string.row_deselect) else Strings.get(R.string.row_select)) else Strings.get(R.string.row_start_selecting),
         onClick = {
             if (state.selecting) {
                 haptics.toggle(recording.name !in state.selected)
@@ -359,7 +359,7 @@ internal fun NameLine(label: String, favourite: Boolean, style: TextStyle, onFav
             ) {
                 Icon(
                     Icons.Filled.Star,
-                    contentDescription = if (onFavourite == null) Strings.get(R.string.recordingrows_favourite_contact) else null,
+                    contentDescription = if (onFavourite == null) Strings.get(R.string.row_favourite) else null,
                     tint = if (favourite) JemRecColors.favorite else ink.copy(alpha = 0.35f),
                     modifier = Modifier.size(16.dp).starBounce(favourite, JemRecColors.favorite),
                 )
@@ -383,7 +383,7 @@ internal fun RowMeta(recording: Recording, day: Day, style: TextStyle, tint: Col
     val names = Language.nameLocale(LocalContext.current)
     // Which app, by its own icon - unless the headline already says it
     // ("Viber call").
-    val app = recording.app?.takeIf { recording.caller != Strings.get(R.string.playback_kind_app_call, it) }
+    val app = recording.app?.takeIf { recording.caller != Strings.get(R.string.calls_app_call, it) }
     val appIcon = recording.parsedName?.app
         ?.takeIf { app != null }
         ?.let { rememberAppIcon(packagesForTag(it), 16.dp) }
@@ -440,11 +440,11 @@ internal fun DetailsLine(
             }
         }
         if (phone) {
-            Icon(Icons.Filled.Call, contentDescription = Strings.get(R.string.recordingrows_phone_call), tint = tint, modifier = Modifier.size(14.dp))
+            Icon(Icons.Filled.Call, contentDescription = Strings.get(R.string.row_phone_call), tint = tint, modifier = Modifier.size(14.dp))
         }
         if (appIcon != null) Image(appIcon, contentDescription = appName, modifier = Modifier.size(16.dp))
         if (message) {
-            Icon(messageIcon, contentDescription = Strings.get(R.string.recordingrows_message), tint = tint, modifier = Modifier.size(16.dp))
+            Icon(messageIcon, contentDescription = Strings.get(R.string.row_message), tint = tint, modifier = Modifier.size(16.dp))
         }
         if (time != null) {
             Text(
@@ -613,13 +613,13 @@ internal fun RowActions(recording: Recording, events: RowEvents, tint: Color, ke
         SmallIconButton({ haptics.tap(); events.toggleKept(recording) }, size) {
             Icon(
                 if (recording.kept) KeepIcons.Kept else KeepIcons.NotKept,
-                contentDescription = if (recording.kept) Strings.get(R.string.recordingrows_kept_tap_to_stop_keeping) else Strings.get(R.string.recordingrows_keep_never_auto_delete),
+                contentDescription = if (recording.kept) Strings.get(R.string.row_kept) else Strings.get(R.string.row_keep),
                 tint = if (recording.kept) kept else tint,
                 modifier = Modifier.size(20.dp),
             )
         }
         SmallIconButton({ haptics.tap(); events.share(recording) }, size) {
-            Icon(Icons.Filled.Share, contentDescription = Strings.get(R.string.recordingrows_share), tint = tint, modifier = Modifier.size(20.dp))
+            Icon(Icons.Filled.Share, contentDescription = Strings.get(R.string.calls_action_share), tint = tint, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -650,9 +650,9 @@ private fun EarpieceButton(earpiece: Boolean, events: RowEvents, tint: Color, on
         Icon(
             if (earpiece) EarpieceIcons.Ear else EarpieceIcons.Loudspeaker,
             contentDescription = if (earpiece) {
-                Strings.get(R.string.recordingrows_playing_through_the_earpiece_tap)
+                Strings.get(R.string.row_on_earpiece)
             } else {
-                Strings.get(R.string.recordingrows_playing_through_the_loudspeaker_tap)
+                Strings.get(R.string.row_on_speaker)
             },
             tint = if (earpiece) on else tint,
             modifier = Modifier.size(20.dp),
@@ -823,8 +823,8 @@ private fun PlayKey(
     Box(
         modifier
             .size(width, height)
-            .clickable(onClickLabel = if (playing) Strings.get(R.string.recordingrows_pause) else Strings.get(R.string.recordingrows_play)) { haptics.tap(); events.play(recording) }
-            .semantics { contentDescription = if (playing) Strings.get(R.string.recordingrows_pause) else Strings.get(R.string.recordingrows_play) },
+            .clickable(onClickLabel = if (playing) Strings.get(R.string.row_pause) else Strings.get(R.string.calls_action_play)) { haptics.tap(); events.play(recording) }
+            .semantics { contentDescription = if (playing) Strings.get(R.string.row_pause) else Strings.get(R.string.calls_action_play) },
         contentAlignment = Alignment.Center,
     ) {
         // The marks in proportion to the key, so a smaller key is not a
@@ -861,7 +861,7 @@ private fun TransportBar(
         Row {
             RowActions(recording, events, tint, kept, size = 40.dp)
             SmallIconButton({ haptics.tap(); events.stopPlaying() }, 40.dp) {
-                Icon(Icons.Filled.KeyboardArrowUp, contentDescription = Strings.get(R.string.recordingrows_collapse_player), tint = tint)
+                Icon(Icons.Filled.KeyboardArrowUp, contentDescription = Strings.get(R.string.row_collapse), tint = tint)
             }
         }
     }

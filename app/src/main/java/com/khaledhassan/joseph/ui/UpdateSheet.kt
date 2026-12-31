@@ -290,7 +290,7 @@ private fun Header(update: UpdateUi, release: Release?, installed: String, pulse
                 if (release != null) {
                     // The difference between the two, in the words of the
                     // language: "1.8.1 → 1.9.0" reads backwards in Arabic.
-                    stringResource(R.string.update_versions, installed, release.versionName)
+                    stringResource(R.string.answer_result_more, installed, release.versionName)
                 } else {
                     stringResource(R.string.update_you_have, installed)
                 },
@@ -362,7 +362,7 @@ private fun CompactLines(lines: List<ReleaseLine>, heading: String, top: Dp) {
             val said = line.line(arabic)
             if (said.isBlank()) continue
             Text(
-                stringResource(R.string.update_line, line.versionName, said),
+                stringResource(R.string.list_more, line.versionName, said),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 6.dp),
@@ -484,15 +484,15 @@ private const val SHIMMER_PX = 320f
 @Composable
 private fun buttonWords(update: UpdateUi, release: Release?): String {
     return when {
-        release == null && update.checking -> stringResource(R.string.update_checking)
-        release == null && update.failed -> stringResource(R.string.update_try_again)
+        release == null && update.checking -> stringResource(R.string.header_multi_checking)
+        release == null && update.failed -> stringResource(R.string.setup_try_again)
         release == null -> stringResource(R.string.settings_up_to_date)
         // A file that came down wrong is gone, so there is nothing to carry
         // on from: the failure's own words say Download again, and the button
         // says what the words say.
         update.phase == UpdatePhase.ERROR && update.download?.failure == UpdateDownload.Failure.CORRUPT ->
             stringResource(R.string.update_download_again)
-        update.phase == UpdatePhase.ERROR -> stringResource(R.string.update_try_again)
+        update.phase == UpdatePhase.ERROR -> stringResource(R.string.setup_try_again)
         else -> stringResource(R.string.update_install)
     }
 }

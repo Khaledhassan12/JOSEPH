@@ -14,9 +14,9 @@ import com.khaledhassan.joseph.language.Strings
 /** A choice's name: the row in Settings shows it as the setting's value, the
  *  screen as the choice - one wording, so the two cannot drift. */
 internal fun offModeTitle(mode: OffMode): String = when (mode) {
-    OffMode.KEEP_DEBUGGING -> Strings.get(R.string.whenoff_keep_debugging_on)
+    OffMode.KEEP_DEBUGGING -> Strings.get(R.string.settings_off_keep)
     OffMode.HIDE_DEVELOPER_OPTIONS -> Strings.get(R.string.whenoff_hide_developer_options)
-    OffMode.ALL_DEBUGGING_OFF -> Strings.get(R.string.whenoff_turn_all_debugging_off)
+    OffMode.ALL_DEBUGGING_OFF -> Strings.get(R.string.settings_off_all)
 }
 
 /**
@@ -36,16 +36,16 @@ internal fun offModeTitle(mode: OffMode): String = when (mode) {
  */
 internal fun offModeLines(mode: OffMode, portSet: Boolean): List<Pair<String, String>> = when (mode) {
     OffMode.KEEP_DEBUGGING -> listOf(
-        Strings.get(R.string.whenoff_label_switches_off) to Strings.get(R.string.whenoff_nothing_else),
-        Strings.get(R.string.whenoff_label_back_on) to Strings.get(R.string.whenoff_instantly_anywhere),
+        Strings.get(R.string.whenoff_label_switches_off) to Strings.get(R.string.settings_off_switches_nothing),
+        Strings.get(R.string.settings_off_label_back) to Strings.get(R.string.settings_off_back_instantly),
     )
     OffMode.HIDE_DEVELOPER_OPTIONS -> listOf(
         Strings.get(R.string.whenoff_label_switches_off) to Strings.get(R.string.whenoff_developer_options),
-        Strings.get(R.string.whenoff_label_back_on) to Strings.get(R.string.whenoff_instantly_anywhere),
+        Strings.get(R.string.settings_off_label_back) to Strings.get(R.string.settings_off_back_instantly),
     )
     OffMode.ALL_DEBUGGING_OFF -> listOf(
         Strings.get(R.string.whenoff_label_switches_off) to Strings.get(R.string.whenoff_developer_options_and_usb),
-        Strings.get(R.string.whenoff_label_back_on) to Strings.get(
+        Strings.get(R.string.settings_off_label_back) to Strings.get(
             R.string.whenoff_back_on_slow,
             Strings.get(if (portSet) R.string.whenoff_anywhere else R.string.whenoff_needs_wifi),
         ),
@@ -83,8 +83,8 @@ fun WhenOffScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifi
             SettingsGroup {
                 row {
                     SwitchRow(
-                        title = stringResource(R.string.offreminder_remind_me),
-                        summary = stringResource(R.string.offreminder_remind_me_summary),
+                        title = stringResource(R.string.settings_off_remind_title),
+                        summary = stringResource(R.string.settings_off_remind_summary),
                         checked = state.offReminder,
                         onCheckedChange = vm::setOffReminder,
                     )
@@ -116,14 +116,14 @@ internal fun whenOffFooter(state: UiState): List<String> = listOfNotNull(
         // port first: open until a restart whatever the switch says.
         state.portSet && (!state.portOurs || !state.startWithoutWifi) ->
             Strings.get(
-                R.string.whenoff_debugging_port_5555_stays_open,
+                R.string.settings_off_foot_port,
                 portWords(state.portNumber).replaceFirstChar { it.uppercase() },
             )
         state.startWithoutWifi ->
-            Strings.get(R.string.whenoff_with_start_without_wi_fi, portWords(state.portNumber))
+            Strings.get(R.string.settings_off_foot_no_wifi, portWords(state.portNumber))
         else ->
-            Strings.get(R.string.whenoff_to_turn_back_on_away)
+            Strings.get(R.string.settings_off_foot_away)
     },
-    Strings.get(R.string.whenoff_joseph_is_off_now_so)
+    Strings.get(R.string.settings_off_foot_next_time)
         .takeIf { !state.enabled },
 )

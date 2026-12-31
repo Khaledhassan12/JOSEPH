@@ -44,11 +44,11 @@ private const val RECORDER_ELSEWHERE_MS = 30_000L
 /** Why Start recorder did not start it, by the cause its revive left; null
  *  is no cause kept - JemRec off, or setup unfinished. */
 internal fun notStarted(cause: RecorderHealth.Problem?): String = when (cause) {
-    RecorderHealth.Problem.NEEDS_WIFI -> Strings.get(R.string.recorderandsetup_it_needs_wi_fi_for)
+    RecorderHealth.Problem.NEEDS_WIFI -> Strings.get(R.string.phone_not_started_wifi)
     RecorderHealth.Problem.NETWORK_NOT_ALLOWED -> Strings.get(R.string.recorderandsetup_android_has_not_allowed_wireless)
     RecorderHealth.Problem.CANNOT_CONNECT -> Strings.get(R.string.recorderandsetup_joseph_cannot_connect_to_wireless)
-    RecorderHealth.Problem.CANNOT_START -> Strings.get(R.string.recorderandsetup_it_would_not_start_on)
-    null -> Strings.get(R.string.recorderandsetup_joseph_is_off_or_setup)
+    RecorderHealth.Problem.CANNOT_START -> Strings.get(R.string.phone_not_started_other)
+    null -> Strings.get(R.string.phone_not_started_off)
 }
 
 /** A start that failed, and why: Start recorder's line, and Set to No data
@@ -452,7 +452,7 @@ internal class RecorderAndSetup(
      */
     fun startPairingNotification() = actions.run(Action.PAIR_FROM_SHADE) {
         PairingNotification.show(app)
-        log.say(Strings.get(R.string.recorderandsetup_check_your_notifications_you_can))
+        log.say(Strings.get(R.string.setup_log_check_notifications))
     }
 
     /**
@@ -496,7 +496,7 @@ internal class RecorderAndSetup(
     private suspend fun finishSetupInternal() {
         state.update { it.copy(step = SetupStep.FINISHING, finishFailed = null) }
         Setup.finish(app)
-            .onSuccess { log.say(Strings.get(R.string.recorderandsetup_recorder_started)) }
+            .onSuccess { log.say(Strings.get(R.string.setup_log_recorder_started)) }
             .onFailure {
                 log.say(Strings.get(R.string.recorderandsetup_could_not_finish_setup, it.message))
                 // The step is FINISHING again, and its spinner says there is

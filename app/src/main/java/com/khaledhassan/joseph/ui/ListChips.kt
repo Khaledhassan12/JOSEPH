@@ -40,12 +40,12 @@ internal data class ListChip(val kind: ChipKind, val source: String? = null)
 /** A chip's name in words: on the side panel's chips (WordChip), and in the
  *  line that says what narrows a list (narrowedBy) - one name for both. */
 internal fun chipName(chip: ListChip): String = when (chip.kind) {
-    ChipKind.SEARCH -> Strings.get(R.string.listchips_search)
-    ChipKind.FAVORITES -> Strings.get(R.string.listchips_favourites)
-    ChipKind.SOURCE -> chip.source.let { if (it == PHONE_SOURCE) Strings.get(R.string.listchips_phone) else VoipApps.labelForTag(it) ?: it.orEmpty() }
-    ChipKind.KEPT -> Strings.get(R.string.listchips_kept)
-    ChipKind.MESSAGES -> Strings.get(R.string.listchips_messages)
-    ChipKind.NOT_RECORDED -> Strings.get(R.string.callrows_not_recorded)
+    ChipKind.SEARCH -> Strings.get(R.string.filter_search)
+    ChipKind.FAVORITES -> Strings.get(R.string.filter_favourites)
+    ChipKind.SOURCE -> chip.source.let { if (it == PHONE_SOURCE) Strings.get(R.string.filter_phone) else VoipApps.labelForTag(it) ?: it.orEmpty() }
+    ChipKind.KEPT -> Strings.get(R.string.filter_kept)
+    ChipKind.MESSAGES -> Strings.get(R.string.calls_channel_messages)
+    ChipKind.NOT_RECORDED -> Strings.get(R.string.filter_not_recorded)
 }
 
 /**

@@ -211,7 +211,7 @@ internal class CallButtonWindow(
 
         fun add() {
             view.filterTouchesWhenObscured = true
-            view.accessibilityPaneTitle = Strings.get(R.string.recordthiscalldialog_record_this_call)
+            view.accessibilityPaneTitle = Strings.get(R.string.calls_channel_ask)
             view.setViewTreeLifecycleOwner(owner)
             view.setViewTreeSavedStateRegistryOwner(owner)
             view.addView(

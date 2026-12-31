@@ -1693,8 +1693,8 @@ class CallMonitorService : Service() {
             // (Notification.CATEGORY_SERVICE): what this is, for the shade.
             .setCategory(Notification.CATEGORY_SERVICE)
         notice.buttonTicket?.let { ticket ->
-            builder.addAction(messageAction(Strings.get(R.string.callmonitorservice_talk_to_them), R.drawable.ic_notify_call, ACTION_TALK, ticket))
-                .addAction(messageAction(Strings.get(R.string.callmonitorservice_hang_up), R.drawable.ic_notify_call_end, ACTION_HANG_UP, ticket))
+            builder.addAction(messageAction(Strings.get(R.string.calls_action_talk), R.drawable.ic_notify_call, ACTION_TALK, ticket))
+                .addAction(messageAction(Strings.get(R.string.calls_action_hang_up), R.drawable.ic_notify_call_end, ACTION_HANG_UP, ticket))
         }
         notice.recordTicket?.let { builder.addAction(RecordPrompt.keptRecord(this, it)) }
         val notification: Notification = builder
@@ -1826,7 +1826,7 @@ class CallMonitorService : Service() {
         LEGACY_CHANNEL_IDS.forEach { manager.deleteChannelWhenSafe(it) }
         val channel = NotificationChannel(
             CHANNEL_ID,
-            Strings.get(R.string.callmonitorservice_call_recording),
+            Strings.get(R.string.calls_channel_now),
             // LOW: permanently visible, so it must never make a sound.
             NotificationManager.IMPORTANCE_LOW,
         ).apply {

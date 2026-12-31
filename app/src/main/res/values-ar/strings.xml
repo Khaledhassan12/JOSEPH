@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyDashes,TypographyEllipsis,TypographyQuotes">
-    <string name="aftercall_earlier_messages">رسايل أقدم</string>
-    <string name="aftercall_messages_from_before">رسايل من قبل التحديث ده، لحد ما تتقفل</string>
-    <string name="aftercall_missed_calls">مكالمات فائتة</string>
-    <string name="aftercall_missed_calls_description">مكالمة رد عليها الرد الآلي والمتصل قفل أثناء الترحيب</string>
     <string name="app_name">Joseph</string>
     <string name="accessibility_keep_alive_description">بيخلّي Joseph شغّال بين المكالمات، علشان المسجّل يرجع من غير ما تفتح التطبيق. مابيقراش حاجة: مش بيطلب أحداث من الشاشة ومش بيقدر يقرا محتوى النوافذ.</string>
-    <string name="permissionguide_close">إغلاق</string>
     <string name="permissionguide_step">في اللستة، دوس على Joseph، وبعدين دوس «السماح».</string>
     <string name="permissionguide_on">مفعّل. Joseph بيفضل شغّال.</string>
-    <string name="missedcallnotice_call_back">اتصل تاني</string>
-    <string name="missedcallnotice_text">قفل أثناء الترحيب. مفيش رسالة.</string>
-    <string name="missedcallnotice_title">مكالمة فائتة</string>
-    <string name="missedcallnotice_title_from">مكالمة فائتة من %1$s</string>
     <string name="playback_channel">تشغيل تسجيل</string>
 
     <!-- Messages from Joseph's developer, read without an update
          (announcements). Two channels: notes, and the ones that matter. -->
-    <string name="announcement_channel">رسايل</string>
     <string name="announcement_channel_description">رسايل من اللي بيعمل Joseph، بتوصلك من غير تحديث</string>
     <string name="announcement_channel_important">رسايل مهمة</string>
     <string name="announcement_channel_important_description">تحذيرات ورسايل مستعجلة عن Joseph</string>
@@ -25,277 +15,91 @@
     <string name="message_close">تمام</string>
 
     <!-- actions -->
-    <string name="actions_add_a_contact">إضافة جهة اتصال</string>
-    <string name="actions_allow_this_wi_fi">السماح بشبكة الواي فاي دي</string>
     <string name="actions_check_setup">فحص الإعداد</string>
     <string name="actions_choose_a_folder">اختيار مجلد</string>
-    <string name="actions_copy_a_report">نسخ تقرير</string>
     <string name="actions_debugging_notification">إشعار التصحيح</string>
-    <string name="actions_delete_for_good">الحذف نهائي</string>
     <string name="actions_delete_recordings">حذف التسجيلات</string>
     <string name="actions_failed">%1$s فشل: %2$s: %3$s</string>
     <string name="actions_finish_setup">إنهاء الإعداد</string>
-    <string name="actions_keep_paired">إبقاء الاقتران</string>
     <string name="actions_messenger_caller_names">أسماء المتصلين من تطبيقات المراسلة</string>
     <string name="actions_pair_from_the_shade">الاقتران من شريط الإشعارات</string>
     <string name="actions_remove_a_contact">إزالة جهة اتصال</string>
-    <string name="actions_restore_all">استرجاع الكل</string>
-    <string name="actions_self_test">الفحص الذاتي</string>
     <string name="actions_set_the_usb_default">ضبط وضع USB الافتراضي</string>
-    <string name="actions_start_fresh">البدء من جديد</string>
-    <string name="actions_start_recorder">تشغيل المسجّل</string>
     <string name="actions_tell_the_recorder">إبلاغ المسجّل</string>
     <string name="actions_the_button_over_calls">الزرار فوق المكالمات</string>
     <string name="actions_turn_off">الإيقاف</string>
-    <string name="actions_turn_on">التشغيل</string>
     <string name="actions_use_default_folder">استخدام المجلد الافتراضي</string>
 
     <!-- aftercall -->
-    <string name="aftercall_a_call_recording_needs_a">تسجيل مكالمة محتاج نظرة</string>
-    <string name="aftercall_a_message_the_answering_machine">رسالة سجّلها الرد الآلي، مع تشغيل ومشاركة وحذف</string>
-    <string name="aftercall_after_a_call">بعد المكالمة</string>
-    <string name="aftercall_call_not_recorded">المكالمة ما اتسجلتش</string>
-    <string name="aftercall_call_recorded">المكالمة اتسجلت</string>
-    <string name="aftercall_could_not_delete_the_recording">ماقدرناش نحذف التسجيل.</string>
-    <string name="aftercall_greeting_failed">الرد الآلي ردّ على مكالمة بس ماقدرش يشغّل الترحيب بتاعك، فقفل الخط. جرّب مكالمة الاختبار من الإعدادات، الرد الآلي.</string>
     <string name="aftercall_in_parts">" في %1$s أجزاء"</string>
-    <string name="aftercall_incoming_call">مكالمة واردة</string>
     <string name="aftercall_joseph_keeps_up_to_unsaved">جوزيف بيحتفظ بحد أقصى %2$s تسجيل ما قدرش يحفظهم. عشان يفضّي مكان مسح أقدمهم من المسجّل (%1$s). فضّي مساحة أو اختار مجلد الحفظ تاني عشان التسجيلات الجديدة تتحفظ.</string>
-    <string name="aftercall_undo">تراجع</string>
-    <string name="aftercall_last_call_recorded_but_silent">آخر مكالمة اتسجلت بس من غير صوت</string>
-    <string name="aftercall_length_message">رسالة %1$s</string>
-    <string name="aftercall_message_cut_short_the_recording">رسالة %1$s، اتقطعت: التسجيل وقف قبل ما المتصل يقفل بحوالي %2$s ث</string>
-    <string name="aftercall_message_from">رسالة من %1$s</string>
-    <string name="aftercall_new_message">رسالة جديدة</string>
-    <string name="aftercall_no_audio">مفيش صوت للمكالمة اتسجل. بعض الموبايلات مابتسمحش بتسجيل المكالمات.</string>
-    <string name="aftercall_no_sound_came_through_in">" مفيش صوت في اللي اتسجل."</string>
     <string name="aftercall_no_sound_came_through_this">%1$s، %2$s%3$s. مفيش صوت اتسجل. ده بيحصل في المكالمات عبر الواي فاي، وفي بعض الموبايلات دايمًا%4$s. شغّل الفحص الذاتي علشان تتأكد من الموبايل ده.</string>
     <string name="aftercall_phone_calls_in_mono_may">؛ وفي الحالة دي، مكالمات التليفون بصوت واحد (الإعدادات، حل المشاكل) ممكن ترجّع الصوت</string>
     <string name="aftercall_oldest_unsaved_recordings_removed">اتمسحت أقدم تسجيلات ما اتحفظتش</string>
-    <string name="aftercall_open_joseph_to_delete_this">افتح Joseph علشان تحذف التسجيل ده.</string>
-    <string name="aftercall_outgoing_call">مكالمة صادرة</string>
-    <string name="aftercall_part_not_saved">جزء من مكالمة ما اتحفظش</string>
-    <string name="aftercall_recorded">اتسجلت، %1$s</string>
     <string name="aftercall_recorded_2">اتسجلت%1$s، %2$s</string>
-    <string name="aftercall_recorded_about_s_between_them">اتسجلت%1$s، %2$s؛ وحوالي %3$s ث بينهم ما اتسجلتش</string>
     <string name="aftercall_recorded_it_stopped_about_s">%1$s، %2$s اتسجلت%3$s. التسجيل وقف قبل نهاية المكالمة بحوالي %4$s ث: يا إما المسجّل اتقفل، يا إما مقدرناش ناخد صوت المكالمة.%5$s</string>
-    <string name="aftercall_recording_problems">مشاكل التسجيل</string>
     <string name="aftercall_recordings_not_saved_yet">تسجيلات لسه ما اتحفظتش: %1$s. جوزيف شايلها في أمان على المسجّل وما بيمسحهاش. غالبًا مساحة الموبايل مليانة أو مجلد الحفظ اتمسح. فضّي مساحة أو اختار المجلد تاني من الإعدادات وهتتحفظ لوحدها.</string>
     <string name="aftercall_recordings_waiting_to_be_saved">تسجيلات مستنية تتحفظ</string>
-    <string name="aftercall_short_seconds">%1$s ث</string>
-    <string name="aftercall_the_recording_of_the_call">تسجيل المكالمة اللي لسه خلصت، مع تشغيل ومشاركة وحذف</string>
-    <string name="aftercall_when_a_call_goes_unrecorded">لما مكالمة ماتتسجلش، أو حاجة توقّف Joseph عن التسجيل</string>
 
     <!-- answercontroller -->
-    <string name="answercontroller_a_test_call_is_being">مكالمة اختبار بتتجهّز بالفعل</string>
-    <string name="answercontroller_an_emergency_number_is_never">مابنتصلش برقم طوارئ في الاختبار</string>
     <string name="answercontroller_joseph_answering_machine_report">تقرير الرد الآلي في Joseph</string>
-    <string name="answercontroller_needs_exact_call_tracking_in">محتاج التتبع الدقيق للمكالمات، من الإعدادات</string>
-    <string name="answercontroller_no_answer_came_from_the">المسجّل ماردّش؛ اسأل شركة الاتصالات تاني علشان تعرف لو التغيير اتنفذ</string>
-    <string name="answercontroller_no_answer_came_in_time">ماجاش رد في الوقت المناسب</string>
-    <string name="answercontroller_no_test_call_came">ماجاتش مكالمة اختبار</string>
-    <string name="answercontroller_no_test_call_for_a">مفيش مكالمة اختبار لمدة يوم بعد مكالمة طوارئ، إلا لو رديت دلوقتي</string>
-    <string name="answercontroller_nothing_was_heard_hold_the">ماتسمعش حاجة. امسك الموبايل زي ما بتعمل في المكالمة، وتكلم.</string>
-    <string name="answercontroller_nothing_was_recorded_try_again">ماتسجلش حاجة. جرّب تاني.</string>
-    <string name="answercontroller_record_a_greeting_first">ضيف ترحيب الأول</string>
-    <string name="answercontroller_run_the_checks_below_first">شغّل الفحوصات اللي تحت الأول</string>
-    <string name="answercontroller_this_phone_failed_the_checks">الموبايل ده فشل في الفحوصات اللي تحت</string>
-    <string name="answercontroller_that_number_cannot_be_dialled">الرقم ده مايتطلبش</string>
-    <string name="answercontroller_that_was_too_short_for">ده قصير أوي للترحيب. جرّب تاني.</string>
-    <string name="answercontroller_that_was_too_long_for">ده طويل أوي للترحيب. جرّب تاني.</string>
-    <string name="answercontroller_the_answering_machine_s_checks">فحوصات الرد الآلي محتاجة المسجّل شغّال</string>
-    <string name="answercontroller_the_change_did_not_go">التغيير ماتمّش، ومفيش سبب اتذكر</string>
-    <string name="answercontroller_the_greeting_could_not_be">ماقدرناش نحفظ الترحيب. هل مساحة الموبايل مليانة؟</string>
-    <string name="answercontroller_the_greeting_did_not_reach">الترحيب ماوصلش للمكالمة؛ الاختبار الجاي هيجرّب طريقة تانية</string>
     <string name="answercontroller_the_greeting_s_take_was">تسجيل الترحيب اتوقف لما خرجت من الشاشة، وما اتحفظش</string>
-    <string name="answercontroller_the_last_test_call_is">آخر مكالمة اختبار بتتقري الأول؛ ابدأ الجاية لما تخلص</string>
-    <string name="answercontroller_the_last_test_call_is_2">آخر مكالمة اختبار لسه شغّالة</string>
-    <string name="answercontroller_the_microphone_did_not_stay">المايكروفون ماسكتش، فالمتصل كان هيسمع الأوضة</string>
-    <string name="answercontroller_the_phone_s_fixed_dialing">أرقام الاتصال الثابت في الموبايل ماسمحتش بالتغيير</string>
-    <string name="answercontroller_the_recorder_could_not_arm">المسجّل ماقدرش يجهّز مكالمة اختبار</string>
     <string name="answercontroller_the_recorder_could_not_be">ماقدرناش نسأل المسجّل المكالمة التجريبية عدّت إزاي؛ هنسأله تاني لما الشاشة دي تتفتح</string>
-    <string name="answercontroller_the_recorder_could_not_make">المسجّل ماقدرش يعمل التغيير على الموبايل ده</string>
-    <string name="answercontroller_the_recorder_could_not_start">المسجّل ماقدرش يبدأ التسجيل. هل هو شغّال؟</string>
-    <string name="answercontroller_the_recorder_did_not_answer">المسجّل ماردّش، وممكن يكون جهّز الاختبار برضه: ممكن مكالمة في الدقايق التلاتة الجايين تتردّ عليها بالترحيب بتاعك من غير ما نقراها</string>
-    <string name="answercontroller_the_recorder_did_not_answer_2">المسجّل ماردّش، وممكن يكون بيطلب المكالمة برضه؛ ومش هنقرا النتيجة</string>
-    <string name="answercontroller_the_recorder_did_not_send">المسجّل ماباعتش التسجيل. جرّب تاني.</string>
-    <string name="answercontroller_the_recorder_does_not_have">المسجّل لسه معندوش الترحيب بتاعك، جرّب تاني بعد لحظة</string>
-    <string name="answercontroller_the_recorder_no_longer_has">المسجّل مابقاش عنده مكالمة الاختبار دي</string>
-    <string name="answercontroller_the_recorder_restarted_so_no">المسجّل اتعاد تشغيله، فمفيش مكالمة اختبار مجهّزة دلوقتي</string>
-    <string name="answercontroller_the_recorder_will_drop_the">المسجّل هيشيل الترحيب في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
-    <string name="answercontroller_the_recorder_will_get_the_new_next_check">المسجّل هياخد الترحيب الجديد في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
-    <string name="answercontroller_the_recorder_will_get_the_new_when_on">المسجّل هياخد الترحيب الجديد أول ما الرد الآلي يتشغّل</string>
-    <string name="answercontroller_the_recorder_will_pick_up">المسجّل هيفعّل الرد الآلي في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
     <string name="answercontroller_the_test_call_is_still">مكالمة الاختبار لسه شغّالة؛ هنقرا النتيجة لما الشاشة دي تتفتح</string>
-    <string name="answercontroller_this_phone_or_carrier_does">الموبايل أو شركة الاتصالات مابيقبلوش التغيير ده</string>
-    <string name="answercontroller_unchanged_error">ماقدرناش نقرا تحويل المكالمات في الموبايل، فماتغيّرش حاجة</string>
-    <string name="answercontroller_unchanged_off">البريد الصوتي عند شركة الاتصالات مقفول، فمفيش حاجة تتغيّر</string>
-    <string name="answercontroller_unchanged_silent">شركة الاتصالات ماقالتش البريد الصوتي بيردّ إمتى، فماتغيّرش حاجة</string>
 
     <!-- answerdiagnostics -->
-    <string name="answerdiagnostics_an_unknown_call_type">نوع مكالمة مش معروف</string>
     <string name="answerdiagnostics_android_api">Android API %1$s</string>
     <string name="answerdiagnostics_checks">الفحوصات: %1$s</string>
-    <string name="answerdiagnostics_does_not_work_on">مابيشتغلش على %1$s</string>
     <string name="answerdiagnostics_joseph_answering_machine_report">Joseph %1$s - تقرير الرد الآلي</string>
     <string name="answerdiagnostics_not_run">ما اتشغّلش</string>
     <string name="answerdiagnostics_route">المسار: %1$s</string>
     <string name="answerdiagnostics_test_call_on">مكالمة اختبار على %1$s: %2$s%3$s</string>
     <string name="answerdiagnostics_test_calls_none_yet">مكالمات الاختبار: لسه مفيش</string>
-    <string name="answerdiagnostics_test_on_did_not_finish">الاختبار على %1$s ما خلصش</string>
-    <string name="answerdiagnostics_the_recorder_cannot_tell_when">المسجّل مش عارف يعرف إمتى تطبيق تاني بيكون في مكالمة هنا، فمش هيردّ أبدًا.</string>
-    <string name="answerdiagnostics_the_recorder_lacks_a_permission">المسجّل ناقصه إذن محتاجه هنا.</string>
-    <string name="answerdiagnostics_this_phone_does_not_let">الموبايل ده مابيخليش المسجّل يكتم المايكروفون، فالمتصل هيسمع الأوضة.</string>
-    <string name="answerdiagnostics_this_phone_has_no_way">الموبايل ده مفيهوش طريقة يشغّل بيها ترحيب جوه مكالمة: إعداد الصوت فيه مالوش خرج موسيقى أثناء المكالمة.</string>
     <string name="answerdiagnostics_through_the_mixer">" (عن طريق الميكسر)"</string>
-    <string name="answerdiagnostics_very_likely_works_on">غالبًا بيشتغل على %1$s</string>
     <string name="answerdiagnostics_volte">VoLTE</string>
     <string name="answerdiagnostics_vonr">VoNR</string>
-    <string name="answerdiagnostics_wi_fi_calling">الاتصال عبر الواي فاي</string>
-    <string name="answerdiagnostics_works_on">بيشتغل على %1$s</string>
 
     <!-- answeringmachine -->
-    <string name="answeringmachine_a_code_ending_in_is_not">الكود اللي بينتهي بـ # مش مكالمة</string>
     <string name="answeringmachine_a_messenger_or_meeting_call">في مكالمة تطبيق مراسلة أو اجتماع شغّالة</string>
-    <string name="answeringmachine_after_2_rings">بعد رنتين</string>
-    <string name="answeringmachine_after_2_rings_about_seconds">بعد رنتين (حوالي %1$s ثانية)</string>
     <string name="answeringmachine_after_seconds">بعد %1$s ثانية%2$s</string>
     <string name="answeringmachine_callers_you_dont_know_at_once">، والمتصلين اللي مش من عندك على طول</string>
-    <string name="answeringmachine_answers_callers_you_dont_know_at_once">بيرد على المتصلين اللي مش من عندك على طول، والباقي بعد %1$s ثانية</string>
-    <string name="answeringmachine_callers_you_dont_know_are_answered_at_once">المتصلين اللي مش من عندك بيترد عليهم على طول برضه.</string>
-    <string name="answeringmachine_all_of_it_from_the_start">كلها من البداية، ومن غير أي صوت من حوالين التليفون.</string>
     <string name="answeringmachine_an_emergency_service_may_be">ممكن جهة طوارئ ترجّع الاتصال</string>
-    <string name="answeringmachine_and_make_it_wait_the">، وخليه يستنى أطول مدة مسموحة، 30 ثانية: البريد الصوتي عند شركة الاتصالات هيفضل ياخد المكالمات اللي Joseph مابياخدهاش. ده إعداد شركة الاتصالات، فهيفضل حتى لو شلت Joseph.</string>
     <string name="answeringmachine_another_call_is_up">في مكالمة تانية شغّالة</string>
-    <string name="answeringmachine_answer_after">الرد بعد</string>
-    <string name="answeringmachine_answer_again">ردّ تاني</string>
-    <string name="answeringmachine_answer_again_now">ردّ تاني دلوقتي</string>
-    <string name="answeringmachine_answer_calls_again">يرد على المكالمات تاني؟</string>
-    <string name="answeringmachine_answer_on">الرد على</string>
     <string name="answeringmachine_answers_the_phone_calls_you">بيردّ على المكالمات اللي مابتردّش عليها، بعد %1$s ثانية</string>
     <string name="answeringmachine_answers_unanswered_calls_after_seconds">بيردّ على المكالمات اللي ماتردّش عليها بعد %1$s ثانية</string>
-    <string name="answeringmachine_ask_the_carrier">اسأل الشركة</string>
-    <string name="answeringmachine_asking_the_recorder_how_it">بنسأل المسجّل المكالمة عدّت إزاي...</string>
-    <string name="answeringmachine_asking_your_carrier_this_takes">بنسأل شركة الاتصالات... ده بياخد كام ثانية</string>
-    <string name="answeringmachine_best_someone_calls_you_the">الأفضل: حد يتصل بيك. المكالمة الجاية خلال تلات دقايق هتتردّ عليها بنغمة قصيرة، وبعدها الترحيب بتاعك، وبعدها بيب، أيًّا كان المتصل، وبعدين هنسألك هل سمعوا الترحيب. اطلب منهم يقولوا كام كلمة بعد البيب اللي في الآخر، مش النغمة اللي قبل الترحيب: ده بيتأكد إن الرسالة هتتسجل.</string>
-    <string name="answeringmachine_best_someone_calls_you_the_without_a_beep">الأفضل: حد يتصل بيك. المكالمة الجاية خلال تلات دقايق هتتردّ عليها بنغمة قصيرة وبعدها الترحيب بتاعك، أيًّا كان المتصل، وبعدين هنسألك هل سمعوا الترحيب. اطلب منهم يقولوا كام كلمة أول ما الترحيب يخلص، مش بعد النغمة اللي قبل الترحيب: ده بيتأكد إن الرسالة هتتسجل.</string>
-    <string name="answeringmachine_both_sims">الشريحتين</string>
-    <string name="answeringmachine_call_the_number">اتصل بالرقم</string>
-    <string name="answeringmachine_calling">بنتصل...</string>
     <string name="answeringmachine_carrier_answers_first">" - البريد الصوتي عند شركة الاتصالات بيردّ الأول، عند %1$s"</string>
-    <string name="answeringmachine_carrier_off">مقفول: مفيش حاجة بتردّ قبل Joseph</string>
-    <string name="answeringmachine_carrier_voicemail">البريد الصوتي لشركة الاتصالات</string>
-    <string name="answeringmachine_checks">الفحوصات</string>
     <string name="answeringmachine_close">إغلاق</string>
-    <string name="answeringmachine_did_the_caller_hear_your_greeting">المتصل سمع التحية بتاعتك؟</string>
-    <string name="answeringmachine_exact_call_tracking_is_off">التتبع الدقيق للمكالمات مقفول</string>
     <string name="answeringmachine_for_callers_do_not_disturb_would">للمتصلين اللي «عدم الإزعاج» كان هيسكّتهم. المتصلين اللي بيسمح بيهم بيرنوا زي العادة.</string>
-    <string name="answeringmachine_getting_the_recorder_ready">بنجهّز المسجّل...</string>
-    <string name="answeringmachine_greeting">التحية</string>
-    <string name="answeringmachine_how_long_a_caller_can_speak_after_the_beep">المدة اللي المتصل يقدر يتكلم فيها بعد الصافرة قبل ما Joseph يقفل ويحفظ الرسالة. «من غير حد أقصى» معناها يستنى المتصل يقفل أو يسكت.</string>
-    <string name="answeringmachine_how_long_a_caller_can_speak_after_your_greeting">المدة اللي المتصل يقدر يتكلم فيها بعد الترحيب بتاعك قبل ما Joseph يقفل ويحفظ الرسالة. «من غير حد أقصى» معناها يستنى المتصل يقفل أو يسكت.</string>
-    <string name="answeringmachine_how_long_it_rings_before_joseph">المدة اللي التليفون بيرن فيها قبل ما Joseph يردّ. البريد الصوتي بتاع شركة الاتصالات، لو عندك، لازم يستنى أكتر.</string>
     <string name="answeringmachine_it_answers_only_the_callers_joseph">بيردّ بس على المتصلين اللي Joseph بيسجّلهم: إعداد «مكالمات مين تتحفظ» في الإعدادات بينطبق هنا كمان.</string>
-    <string name="answeringmachine_it_answers_phone_calls_only">بيردّ على المكالمات العادية بس، مش مكالمات WhatsApp أو Telegram أو Viber أو Google Meet، وعمره ما بيردّ وأنت في مكالمة تانية أو مكالمة تطبيق أو اجتماع، أو وأنت رومينج، أو لمدة يوم بعد ما تتصل برقم طوارئ. ولو Joseph مش عارف مين المتصل، بيسيب الموبايل يرنّ.</string>
-    <string name="answeringmachine_it_stands_down_for_a_day">بيتوقف يوم كامل بعد ما تتصل برقم طوارئ</string>
-    <string name="answeringmachine_joseph_records_your_greeting_the">Joseph بيسجّل الترحيب بتاعك بنفس طريقة تسجيل المكالمات، من خلال المسجّل بتاعه، فعمره ما بيحتاج إذن المايكروفون. تجريبي: اتجرّب على موبايلين، Honor على مكالمات 2G وGalaxy S23 على الاتصال عبر الواي فاي. مكالمة الاختبار هنا هي اللي تعرّفك لو بيشتغل على موبايلك.</string>
-    <string name="answeringmachine_keep_paused">سيبه متوقف</string>
-    <string name="answeringmachine_longest_message">أطول رسالة</string>
-    <string name="answeringmachine_use_an_audio_file">استخدم ملف صوتي</string>
-    <string name="answeringmachine_reading_the_file">بيقرا الملف...</string>
-    <string name="answeringmachine_mp3_wav_ogg_or_m4a">MP3 أو WAV أو OGG أو M4A، %1$s ثانية على الأكثر</string>
-    <string name="answeringmachine_beep_after_your_greeting">صافرة بعد الترحيب</string>
-    <string name="answeringmachine_tells_callers_when_to_speak">بتقول للمتصل يبدأ يتكلم امتى</string>
-    <string name="answeringmachine_callers_hear_only_your_greeting">المتصل بيسمع الترحيب بس</string>
-    <string name="answeringmachine_never_an_emergency_number">مش رقم طوارئ أبدًا</string>
     <string name="answeringmachine_no">لأ</string>
     <string name="answeringmachine_no_greeting_recorded">مفيش ترحيب متسجّل</string>
-    <string name="answeringmachine_no_greeting_yet">مفيش ترحيب لسه</string>
-    <string name="answeringmachine_no_limit">من غير حد أقصى؟</string>
-    <string name="answeringmachine_no_limit_2">من غير حد أقصى</string>
-    <string name="answeringmachine_no_limit_it_hangs_up">من غير حد أقصى: بيقفل بعد %1$s ثانية سكوت</string>
     <string name="answeringmachine_not_a_sim_it_answers">مش شريحة بيردّ عليها</string>
-    <string name="answeringmachine_not_available_on_this_phone">مش متاح على الموبايل ده</string>
-    <string name="answeringmachine_not_answered_whose">مش بيترد عليه: «مكالمات مين تتحفظ» شايلاهم بره</string>
-    <string name="answeringmachine_needs_call_log_same_delay">محتاج سجل المكالمات وجهات الاتصال. ونفس المدة لحد وقتها.</string>
-    <string name="answeringmachine_needs_call_log_not_answered">محتاج سجل المكالمات وجهات الاتصال. ومش بيترد عليه لحد وقتها.</string>
-    <string name="answeringmachine_at_once">على طول</string>
-    <string name="answeringmachine_not_run_yet_tap_to">لسه ما اتشغّلش، اضغط علشان تشغّله</string>
-    <string name="answeringmachine_not_tested_on_this_phone">لسه ما اتجرّبش على الموبايل ده</string>
     <string name="answeringmachine_not_tested_on_this_phone_2">" - لسه ما اتجرّبش على الموبايل ده"</string>
-    <string name="answeringmachine_number_to_call">الرقم المطلوب الاتصال بيه</string>
-    <string name="answeringmachine_off_needs_exact_call_tracking">مقفول - محتاج التتبع الدقيق للمكالمات</string>
-    <string name="answeringmachine_or_joseph_calls_a_number_that">أو Joseph يتصل برقم بيردّ لوحده، زي خط معلومات شركة الاتصالات، ويقيس اللي يقدر عليه.</string>
-    <string name="answeringmachine_passed_this_phone_can_play">نجح: الموبايل ده يقدر يشغّل ترحيب جوه مكالمة. مكالمة الاختبار هي اللي تأكّد.</string>
-    <string name="answeringmachine_paused_after_an_emergency_call">متوقف بعد مكالمة طوارئ، لحد %1$s</string>
-    <string name="answeringmachine_paused_after_an_emergency_call_2">متوقف بعد مكالمة طوارئ</string>
     <string name="answeringmachine_paused_after_an_emergency_call_3">متوقف بعد مكالمة طوارئ</string>
     <string name="answeringmachine_playing_tap_to_stop">بيشتغل، اضغط علشان توقفه</string>
-    <string name="answeringmachine_record_again">سجّل تاني</string>
-    <string name="answeringmachine_record_what_callers_hear_or_use">سجّل اللي بيسمعه المتصلين، أو استخدم ملف صوتي</string>
     <string name="answeringmachine_recording_is_switched_off">التسجيل مقفول</string>
-    <string name="answeringmachine_recording_your_greeting">بنسجّل الترحيب بتاعك</string>
-    <string name="answeringmachine_sim">شريحة</string>
-    <string name="answeringmachine_someone_calling_you_is_a">اتصال حد بيك بيبقى اختبار تاني من %1$s، يعني بعد يوم من مكالمة الطوارئ: لحد وقتها، ممكن يكون المتصل هو اللي بيرجّع الاتصال.</string>
-    <string name="answeringmachine_someone_calls_me">حد بيتصل بيا</string>
-    <string name="answeringmachine_speak_now_tap_stop_when">اتكلم دلوقتي. اضغط إيقاف لما تخلص (%1$s ثانية بالكتير).</string>
-    <string name="answeringmachine_stop">إيقاف</string>
     <string name="answeringmachine_switched_off">مقفول</string>
-    <string name="answeringmachine_tap_to_ask_your_carrier">اضغط علشان تسأل شركة الاتصالات البريد الصوتي بيردّ إمتى</string>
     <string name="answeringmachine_tap_to_play_it">اضغط علشان تسمعه</string>
     <string name="answeringmachine_test_again_after_the_update">" - جرّب تاني بعد التحديث"</string>
-    <string name="answeringmachine_test_call">مكالمة تجريبية</string>
-    <string name="answeringmachine_test_on_this_phone">تجربة على التليفون ده</string>
-    <string name="answeringmachine_testing_your_greeting_is_playing">بنختبر: الترحيب بتاعك شغّال للمتصل</string>
     <string name="answeringmachine_the_caller_could_not_be">المتصل مش معروف</string>
-    <string name="answeringmachine_the_message_runs_until_the">الرسالة بتفضل لحد ما المتصل يقفل، أو لحد ما يسكت %1$s ثانية. لحد وقتها موبايلك بيبقى في المكالمة دي: مش هتقدر تعمل مكالمة من غير ما تقفلها، والمكالمات التانية بتستنى. ممكن متصل في مكان زحمة مايتحسبش ساكت أبدًا، وساعتها بتفضل لحد ما يقفل.</string>
-    <string name="answeringmachine_the_pause_ends_by_itself">" التوقف بينتهي لوحده يوم %1$s."</string>
-    <string name="answeringmachine_the_same_delay">نفس التأخير</string>
-    <string name="answeringmachine_then_it_hangs_up">%1$s، وبعدين بيقفل</string>
     <string name="answeringmachine_this_phone_and_what_the_tests">التليفون ده واللي اتفحص، علشان تبعته لما تبلّغ عن مشكلة</string>
-    <string name="answeringmachine_wait_30_seconds">استنى 30 ثانية</string>
-    <string name="answeringmachine_waiting_for_someone_to_call">بنستنى حد يتصل، لحد %1$s</string>
-    <string name="answeringmachine_waiting_for_the_recorder">بنستنى المسجّل...</string>
-    <string name="answeringmachine_when_it_answers">لما يردّ</string>
-    <string name="answeringmachine_when_it_answers_your_microphone">لما بيردّ، المايكروفون بتاعك بيتكتم والترحيب بيشتغل للمتصل. رسالته بتتحفظ زي أي تسجيل، ومعلّمة إنها رسالة، وبييجيلك إشعار. وهو بيتكلم تقدر تاخد المكالمة: «اتكلم معاه» من الإشعار، أو ألغِ الكتم من شاشة المكالمة.</string>
     <string name="answeringmachine_when_it_answers_your_microphone_then">لما بيردّ، المايكروفون بتاعك بيتكتم والترحيب بيشتغل للمتصل، وبعدين صافرة. رسالته بتتحفظ زي أي تسجيل، ومعلّمة إنها رسالة، وبييجيلك إشعار. وهو بيتكلم تقدر تاخد المكالمة: «اتكلم معاه» من الإشعار، أو ألغِ الكتم من شاشة المكالمة.</string>
     <string name="answeringmachine_whose_calls_to_keep_leaves">«مكالمات مين تتسجل» بتسيب المتصل ده بره</string>
-    <string name="answeringmachine_with_do_not_disturb_on">لما «عدم الإزعاج» يكون شغّال</string>
-    <string name="answeringmachine_yes">أيوه</string>
-    <string name="answeringmachine_you_called_an_emergency_number_if">إنت اتصلت برقم طوارئ. لو اتصلوا بيك وإنت مش قادر تردّ، الرد الآلي هيردّ عليهم بالتحية بتاعتك، بدل ما التليفون يفضل يرن لحد ما تقدر تردّ.</string>
-    <string name="answeringmachine_your_carrier_did_not_say">شركة الاتصالات ماقالتش</string>
-    <string name="answeringmachine_your_carrier_s_own_voicemail_takes">البريد الصوتي بتاع شركة الاتصالات بياخد المكالمات اللي محدش بيردّ عليها، بعد مؤقته الخاص. Joseph لازم يردّ الأول. وJoseph يقدر يطلب من الشركة تظبيط المؤقت</string>
-    <string name="answeringmachine_your_greeting">الترحيب بتاعك</string>
     <string name="answeringmachine_your_tests_were_cleared_since">اختباراتك اتمسحت: من 0.31 طريقة وصول الترحيب للمتصل بتتبع المكالمة. جرّب تاني</string>
     <string name="answeringmachine_your_volte_test_was_cleared">اختبار VoLTE بتاعك اتمسح: قبل 0.31 كان ممكن اختبار على الاتصال عبر الواي فاي يتسجّل على إنه VoLTE. جرّب تاني</string>
 
     <!-- audioaccess -->
-    <string name="audioaccess_allow_access_to_audio_files">اسمح بالوصول للملفات الصوتية علشان نعرضها.</string>
-    <string name="audioaccess_allow_access_to_photos_and">اسمح بالوصول للصور والوسائط علشان نعرضها: أندرويد 12 مفيهوش اختيار للصوت لوحده.</string>
 
     <!-- autostart -->
     <string name="autostart_app_launch">تشغيل التطبيق</string>
-    <string name="autostart_autostart">التشغيل التلقائي</string>
-    <string name="autostart_background_start_up">التشغيل في الخلفية</string>
-    <string name="autostart_battery">البطارية</string>
-    <string name="autostart_find_joseph_and_allow_it">دوّر على Joseph واسمحله يشتغل ويفضل شغّال في الخلفية.</string>
-    <string name="autostart_find_joseph_and_switch_it">دوّر على Joseph وشغّله، علشان يفضل محمي.</string>
-    <string name="autostart_find_joseph_and_turn_its">دوّر على Joseph وشغّل الزرار بتاعه.</string>
     <string name="autostart_find_joseph_switch_it_to">دوّر على Joseph، واختار «إدارة يدوية»، وسيب كل المفاتيح شغّالة.</string>
     <string name="autostart_open_background_usage_limits_then">افتح «حدود استخدام الخلفية»، وبعدين «تطبيقات ماتنامش أبدًا»، وضيف Joseph.</string>
-    <string name="autostart_start_up_settings">إعدادات التشغيل</string>
-    <string name="autostart_startup_manager">مدير بدء التشغيل</string>
     <string name="autostart_the_app_s_start_up">إعدادات بدء تشغيل التطبيق</string>
 
     <!-- avatars -->
-    <string name="avatars_unknown_caller">متصل مجهول</string>
 
     <!-- backgroundkill -->
-    <string name="backgroundkill_joseph_was_held_back_in">Joseph اتعطّل في الخلفية</string>
-    <string name="backgroundkill_joseph_was_stopped_in_the">Joseph اتوقف في الخلفية</string>
     <string name="backgroundkill_tap_below">%1$s اضغط على %2$s تحت. %3$s</string>
-    <string name="backgroundkill_this_phone_kept_joseph_from">الموبايل ده منع Joseph من إعادة تشغيل المسجّل لمدة حوالي %1$s دقيقة، فممكن مكالمة تفوت من غير تسجيل.</string>
-    <string name="backgroundkill_this_phone_stopped_joseph_in">الموبايل ده وقّف Joseph في الخلفية والمسجّل مرجعش، فممكن مكالمة تفوت من غير تسجيل.</string>
     <string name="backgroundkill_woken_by_the_recorder">صحّاه المسجّل</string>
 
     <!-- batteryhealth -->
@@ -306,792 +110,285 @@
     <string name="batteryhealth_some_calls_are_saved_only">بعض المكالمات بتتحفظ بس لما تفتحه</string>
     <string name="batteryexemption_title">اسمح لجوزيف يشتغل في الخلفية</string>
     <string name="batteryexemption_text">أندرويد ممكن يوقّف جوزيف لما الموبايل يتقفل ويفضل ساكن، فالمسجّل مش بيرجع غير لما تفتح التطبيق. اسمح مرة واحدة ويفضل جاهز حتى والشاشة مقفولة.</string>
-    <string name="batteryexemption_action">سماح</string>
     <string name="batteryhealth_title">استخدام البطارية مقيّد</string>
 
     <!-- callbuttonpill -->
-    <string name="callbuttonpill_record">تسجيل</string>
-    <string name="callbuttonpill_record_this_call">سجّل المكالمة دي</string>
-    <string name="callbuttonpill_starting">بيبدأ</string>
 
     <!-- calllogrows -->
-    <string name="calllogrows_unknown_number">رقم مجهول</string>
 
     <!-- callmonitorservice -->
     <string name="readyservice_channel">Joseph شغّال</string>
     <string name="readyservice_title">Joseph شغّال</string>
     <string name="readyservice_text">شغّال في الخلفية وجاهز لمكالماتك.</string>
-    <string name="readyservice_title_off">Joseph مقفول</string>
     <string name="readyservice_text_off">مفيش حاجة بتتسجّل. افتح Joseph وشغّله.</string>
     <string name="readyservice_down_wifi">المسجّل واقف: محتاج واي فاي كام ثانية.</string>
     <string name="readyservice_down_not_allowed">المسجّل واقف: أندرويد ماسمحش بالواي فاي ده. افتح Joseph.</string>
     <string name="readyservice_down_pairing">المسجّل واقف: الموبايل نسي الاقتران. افتح Joseph.</string>
     <string name="readyservice_down_start">المسجّل واقف: ماقدرش يشتغل تاني. افتح Joseph.</string>
-    <string name="callmonitorservice_call_recording">تسجيل المكالمة</string>
-    <string name="callmonitorservice_hang_up">إنهاء</string>
-    <string name="callmonitorservice_talk_to_them">اتكلم معاه</string>
     <string name="callmonitorservice_the_button">الزرار</string>
 
     <!-- callnotice -->
-    <string name="callnotice_cable_changed">كابل USB اتوصّل أو اتشال</string>
-    <string name="callnotice_call_in_progress">مكالمة شغّالة</string>
-    <string name="callnotice_checking_joseph">بنفحص Joseph</string>
-    <string name="callnotice_checking_recorder">بنفحص المسجّل</string>
-    <string name="callnotice_greeting_mic_muted">الترحيب بتاعك شغّال، والمايكروفون مكتوم</string>
-    <string name="callnotice_greeting_to_caller">الترحيب بتاعك شغّال للمتصل</string>
-    <string name="callnotice_handling_call">Joseph بيتعامل مع المكالمة دي</string>
-    <string name="callnotice_keeps_running">بنتأكد إنه فضل شغّال</string>
-    <string name="callnotice_not_recording">المكالمة دي مش بتتسجّل</string>
-    <string name="callnotice_recording_call">بنسجّل المكالمة</string>
-    <string name="callnotice_recording_stopped">التسجيل وقف</string>
-    <string name="callnotice_rest_not_recorded">باقي المكالمة دي مش هيتسجّل</string>
-    <string name="callnotice_saving_call">بنحفظ المكالمة دي</string>
-    <string name="callnotice_taking_message">بنسجّل رسالة</string>
-    <string name="callnotice_tap_record">اضغط تسجيل علشان تسجّلها من دلوقتي</string>
     <string name="callnotice_tap_to_see_why">اضغط علشان تعرف السبب</string>
-    <string name="callnotice_testing_machine">بنختبر الرد الآلي</string>
-    <string name="callnotice_trying_again">بنحاول تاني: الجزء ده من المكالمة مش بيتسجّل</string>
 
     <!-- callrows -->
-    <string name="callrows_answered_elsewhere">اتردّ عليها من مكان تاني</string>
-    <string name="callrows_answering_machine_test">اختبار الرد الآلي</string>
-    <string name="callrows_ask_first_not_recorded">اسأل الأول، ما اتسجلتش</string>
-    <string name="callrows_blocked">محظورة</string>
-    <string name="callrows_declined">مرفوضة</string>
-    <string name="callrows_greeting_could_not_play">الترحيب ماشتغلش</string>
-    <string name="callrows_hung_up_during_the_greeting">قفل أثناء الترحيب</string>
-    <string name="callrows_in_recently_deleted">في المحذوفات مؤخرًا</string>
-    <string name="callrows_recording_out_of_reach">التسجيل مش في متناول إيدك</string>
-    <string name="callrows_incoming">واردة</string>
-    <string name="callrows_left_out_by_your_rules">مستبعدة بقواعدك</string>
-    <string name="callrows_missed">فايتة</string>
     <string name="callrows_no_answer">ماحدش ردّ</string>
-    <string name="callrows_no_recording">مفيش تسجيل</string>
-    <string name="callrows_not_recorded">ما اتسجلتش</string>
-    <string name="callrows_outgoing">صادرة</string>
-    <string name="callrows_recorded_not_saved_yet">اتسجلت، ولسه ما اتحفظتش</string>
-    <string name="callrows_recording_deleted">التسجيل اتحذف</string>
-    <string name="callrows_recording_was_off">التسجيل كان مقفول</string>
-    <string name="callrows_too_short">قصيرة أوي</string>
-    <string name="callrows_voicemail">بريد صوتي</string>
-    <string name="callrows_you_hung_up_at_the_greeting">أنت قفلت عند الترحيب</string>
 
     <!-- callrules -->
-    <string name="callrules_unnamed_contact">جهة اتصال من غير اسم</string>
 
     <!-- calls -->
-    <string name="calls_no_calls_in_the_call_log">مفيش مكالمات في سجل المكالمات لحد دلوقتي.</string>
     <string name="calls_no_calls_match_your_search">مفيش مكالمات مطابقة للبحث.</string>
-    <string name="calls_no_calls_with_a_kept">مفيش مكالمات بتسجيل محفوظ مطابقة.</string>
     <string name="calls_no_calls_with_favourite_contacts">مفيش مكالمات مفضّلة مطابقة.</string>
-    <string name="calls_no_unrecorded_calls_match">مفيش مكالمات غير مسجّلة مطابقة.</string>
-    <string name="calls_see_every_call_here">شوف كل مكالمة هنا</string>
-    <string name="calls_this_tab_is_your_phone_s">التبويب ده هو سجل مكالمات التليفون، وجنب كل مكالمة تسجيلها، ولو المكالمة متسجّلتش بيقولك ليه. محتاج إذن قراءة سجل المكالمات، وجهات الاتصال علشان الأسماء والصور. مفيش حاجة بتخرج من التليفون.</string>
 
     <!-- deckheader -->
-    <string name="deckheader_can_t_rec">مش قادر يسجّل</string>
-    <string name="deckheader_debugging_off_rec_needs_wi">التصحيح مقفول · التسجيل محتاج واي فاي</string>
-    <string name="deckheader_off">مقفول</string>
-    <string name="deckheader_press_rec_to_record_calls">اضغط تسجيل لتسجيل المكالمات</string>
-    <string name="deckheader_rec_ready">جاهز للتسجيل</string>
-    <string name="deckheader_starting">بيبدأ</string>
 
     <!-- deviceskin -->
     <string name="deviceskin_additional_settings">إعدادات إضافية</string>
-    <string name="deviceskin_developer_options">خيارات المطوّر</string>
     <string name="deviceskin_in_the_main_settings_list">في قائمة الإعدادات الرئيسية</string>
-    <string name="deviceskin_system">النظام</string>
-    <string name="deviceskin_system_updates">النظام والتحديثات</string>
     <string name="deviceskin_under">تحت %1$s</string>
 
     <!-- folderaccess -->
     <string name="folderaccess_joseph_can_no_longer_reach">Joseph مابقاش يقدر يوصل لـ %1$s، %2$s، فالمكالمة دي اتحفظت في %3$s. اختار المجلد تاني من Joseph.</string>
-    <string name="folderaccess_recording_saved_elsewhere">التسجيل اتحفظ في مكان تاني</string>
     <string name="folderaccess_why_lost">اتنقل، أو اتمسح، أو الدرايف بتاعه اتشال، أو الإذن بتاعه اتسحب</string>
 
     <!-- headerfacts -->
-    <string name="headerfacts_1_year">سنة</string>
-    <string name="headerfacts_6_months">6 شهور</string>
-    <string name="headerfacts_allow_this_wi_fi">اسمح بالواي فاي ده</string>
-    <string name="headerfacts_ans">رد</string>
-    <string name="headerfacts_answering_machine">الرد الآلي</string>
     <string name="headerfacts_are_on">" شغّالة."</string>
-    <string name="headerfacts_ask">سؤال</string>
-    <string name="headerfacts_auto">تلقائي</string>
-    <string name="headerfacts_auto_delete_after">الحذف التلقائي بعد %1$s</string>
-    <string name="headerfacts_cannot_record_android_has_not">مش قادر يسجّل. أندرويد ماسمحش بالواي فاي ده.</string>
-    <string name="headerfacts_cannot_record_ask_first_asks">مش قادر يسجّل. «اسأل الأول» بيسأل في إشعار، والإشعارات مقفولة.</string>
     <string name="headerfacts_cannot_record_join_any_wi">مش قادر يسجّل. اتصل بأي واي فاي، وهيرجع يشتغل لوحده.</string>
-    <string name="headerfacts_cannot_record_the_recorder_did">مش قادر يسجّل. المسجّل ماشتغلش؛ شغّله تاني.</string>
     <string name="headerfacts_cannot_record_wireless_debugging_turns">مش قادر يسجّل. التصحيح اللاسلكي بيرفض Joseph؛ اقرن تاني.</string>
     <string name="headerfacts_cannot_record_with_the_battery">مش قادر يسجّل. مع تقييد استخدام البطارية، «اسأل الأول» مايقدرش يسأل.</string>
-    <string name="headerfacts_checking">بنفحص.</string>
-    <string name="headerfacts_del">حذف %1$s</string>
-    <string name="headerfacts_del_2">حذف</string>
-    <string name="headerfacts_list_and">%1$s و%2$s</string>
     <string name="headerfacts_list_separator">"، "</string>
-    <string name="headerfacts_messenger_calls">مكالمات تطبيقات المراسلة</string>
-    <string name="headerfacts_msg">رسائل</string>
-    <string name="headerfacts_off_calls_are_not_recorded">مقفول. المكالمات مش بتتسجّل.</string>
-    <string name="headerfacts_off_with_debugging_off_calls">مقفول، والتصحيح مقفول. المكالمات مش بتتسجّل؛ والتشغيل محتاج واي فاي.</string>
-    <string name="headerfacts_off_with_debugging_off_calls_2">مقفول، والتصحيح مقفول. المكالمات مش بتتسجّل.</string>
-    <string name="headerfacts_one_are_on">%1$s شغّالة.</string>
     <string name="headerfacts_one_is_on">%1$s شغّال.</string>
     <string name="headerfacts_pair_again">اقرن تاني</string>
-    <string name="headerfacts_ready_to_record_asks_before">جاهز للتسجيل. بيسأل قبل كل مكالمة.</string>
     <string name="headerfacts_ready_to_record_records_every">جاهز للتسجيل. بيسجّل كل مكالمة.</string>
-    <string name="headerfacts_short_1_year">سنة</string>
-    <string name="headerfacts_short_6_months">6 شهور</string>
-    <string name="headerfacts_short_days">%1$s ي</string>
-    <string name="headerfacts_start_the_recorder_again">شغّل المسجّل تاني</string>
-    <string name="headerfacts_starting">بيبدأ.</string>
 
     <!-- headerparts -->
-    <string name="headerparts_calls">المكالمات</string>
     <string name="headerparts_record_calls">تسجيل المكالمات</string>
-    <string name="headerparts_recordings">التسجيلات</string>
 
     <!-- home -->
     <string name="home_all_of_them_go_to">كلهم (%1$s) هيروحوا لـ «المحذوفات مؤخرًا» في الإعدادات، وتقدر ترجّعهم خلال %2$s يوم.</string>
-    <string name="home_ask_first_asks_whether_to">«اسأل الأول» بيسألك هل تسجّل كل مكالمة في إشعار، فطول ما إشعارات Joseph مقفولة، مفيش مكالمة بتتسجّل. ومش هيقدر يبلّغك لما حاجة توقّفه عن التسجيل.</string>
-    <string name="home_ask_first_cannot_ask">«اسأل الأول» مايقدرش يسأل</string>
-    <string name="home_ask_first_s_question_will">سؤال «اسأل الأول» مش هيظهر</string>
-    <string name="home_ask_first_s_question_will_2">سؤال «اسأل الأول» مش هيفضل ظاهر</string>
-    <string name="home_cancel_selection">إلغاء التحديد</string>
-    <string name="home_choose_again">اختار تاني</string>
-    <string name="home_delete">حذف</string>
     <string name="home_delete_recordings">تحذف التسجيلات (%1$s)؟</string>
-    <string name="home_delete_selected">حذف المحدد</string>
-    <string name="home_delete_this_recording">تحذف التسجيل ده؟</string>
-    <string name="home_honor_s_phone_app_plays">" تطبيق الهاتف في Honor بيشغّل بس التسجيلات اللي في Sounds/CallRecord."</string>
-    <string name="home_if_a_call_goes_unrecorded">لو مكالمة ماتسجلتش، أو حاجة وقّفت Joseph عن التسجيل، مش هيقدر يبلّغك: إشعارات «مشاكل التسجيل» مقفولة من إعدادات أندرويد.</string>
-    <string name="home_if_joseph_was_installed_on_this">"لو كان Joseph متثبّت على التليفون ده قبل كده، المكالمات اللي سجّلها وقتها لسه موجودة هنا. "</string>
-    <string name="home_it_goes_to_recently_deleted">هيروح لـ «المحذوفات مؤخرًا» في الإعدادات، وتقدر ترجّعه خلال %1$s يوم.</string>
-    <string name="home_its_question_record_this_call">سؤاله «تسجّل المكالمة دي؟» بييجي في إشعار، والإشعار ده مقفول من إعدادات أندرويد، فمفيش مكالمة بتتسجّل.</string>
-    <string name="home_joseph_can_label_each_recording_with">Joseph يقدر يكتب على كل تسجيل اسم جهة الاتصال وصورتها، أو الرقم لو مش في جهات الاتصال. ده معناه إذن لقراءة سجل المكالمات، اللي فيه الاسم، وجهات الاتصال، اللي فيها الصورة. وسجل المكالمات كمان بيخلّي Joseph يقولك لو مكالمة عدّت من غير تسجيل.
-
-مفيش حاجة تانية بتتغيّر، وتقدر ترفض أي واحد منهم.</string>
     <string name="home_joseph_can_no_longer_reach">Joseph مابقاش يقدر يوصل لـ %1$s، %2$s. التسجيلات الجديدة هتروح لمجلد Recordings العادي لحد ما تختاره تاني، واللي جواه مش هيظهر هنا.%3$s</string>
-    <string name="home_joseph_s_full_screen_notifications">إشعارات Joseph بملء الشاشة مقفولة من إعدادات أندرويد، فأثناء المكالمة «تسجّل المكالمة دي؟» بتفضل على الشاشة دقيقة بدل ما تفضل لحد ما تردّ عليها، وبعدين تستنى في شريط الإشعارات، وسهل تفوتك.</string>
-    <string name="home_joseph_still_asks_with_its">Joseph لسه بيسأل بالزرار بتاعه فوق المكالمات، بس مش هيقدر يبلّغك بحاجة: لا إن مكالمة اتسجلت، ولا إن حاجة وقّفته عن التسجيل.</string>
-    <string name="home_joseph_still_records_your_calls">Joseph لسه بيسجّل مكالماتك، بس مش هيقدر يبلّغك بحاجة: لا إن مكالمة اتسجلت، ولا إن حاجة وقّفته عن التسجيل.</string>
-    <string name="home_keep_selected">احتفاظ بالمحدد</string>
-    <string name="home_n_selected">%1$s محدد</string>
-    <string name="home_no_kept_recordings_match">مفيش تسجيلات محفوظة مطابقة.</string>
-    <string name="home_no_messages_match">مفيش رسائل مطابقة.</string>
-    <string name="home_no_recordings_match_your_search">مفيش تسجيلات مطابقة للبحث أو الفلتر.</string>
     <string name="home_no_recordings_yet">مفيش تسجيلات لحد دلوقتي</string>
-    <string name="home_no_starred_recordings_match">مفيش تسجيلات بنجمة مطابقة.</string>
-    <string name="home_notifications_are_off">الإشعارات مقفولة</string>
-    <string name="home_open_app_info">فتح معلومات التطبيق</string>
-    <string name="home_problem_alerts_are_off">تنبيهات المشاكل مقفولة</string>
-    <string name="home_record_this_call_is_set">«تسجّل المكالمة دي؟» مضبوطة إنها ماتظهرش من إعدادات أندرويد، فأثناء المكالمة بتستنى في شريط الإشعارات وسهل تفوتك، والمكالمة اللي ماتردّش عليها ماتتسجلش.</string>
-    <string name="home_select_all">تحديد الكل</string>
-    <string name="home_select_recordings">حدد تسجيلات</string>
-    <string name="home_stop_keeping_selected">إلغاء الاحتفاظ بالمحدد</string>
-    <string name="home_tap_a_photo_or_press">اضغط على صورة، أو اضغط مطولًا على مكالمة، علشان تحدد تسجيلات</string>
-    <string name="home_turn_on">تشغيل</string>
-    <string name="home_use_the_standard_folder">استخدام المجلد العادي</string>
-    <string name="home_your_recordings_folder_cannot_be_reached">مجلد التسجيلات مش قادر يتوصّل ليه</string>
 
     <!-- listchips -->
-    <string name="listchips_favourites">المفضلة</string>
-    <string name="listchips_kept">المحفوظة</string>
-    <string name="listchips_messages">الرسائل</string>
-    <string name="listchips_phone">الهاتف</string>
-    <string name="listchips_search">بحث</string>
     <string name="listchips_u201c_u201d">\u201C%1$s\u201D</string>
 
     <!-- listparts -->
-    <string name="listparts_no_matches">مفيش نتايج</string>
 
     <!-- main -->
-    <string name="main_settings">الإعدادات</string>
 
     <!-- mainviewmodel -->
-    <string name="mainviewmodel_that_recording_is_no_longer">التسجيل ده مابقاش موجود</string>
-    <string name="mainviewmodel_could_not_reach_the_folder_that">Joseph مش قادر يوصل للفولدر اللي فيه التسجيل ده</string>
 
     <!-- memoheader -->
-    <string name="memoheader_answering_machine_on">الرد الآلي شغّال</string>
-    <string name="memoheader_asks_each_call">بيسأل في كل مكالمة</string>
-    <string name="memoheader_auto_delete_after">الحذف التلقائي بعد %1$s</string>
     <string name="memoheader_battery_restricted_tap_to_allow">البطارية مقيّدة · اضغط للسماح</string>
-    <string name="memoheader_cannot_record">مش قادر يسجّل</string>
-    <string name="memoheader_debugging_off_turn_on_over">التصحيح مقفول · شغّله عبر الواي فاي</string>
-    <string name="memoheader_join_any_wi_fi_to">اتصل بأي واي فاي علشان يكمّل</string>
-    <string name="memoheader_messenger_calls_on">مكالمات المراسلة شغّالة</string>
     <string name="memoheader_ready_to_record">جاهز للتسجيل</string>
-    <string name="memoheader_starting">بيبدأ...</string>
-    <string name="memoheader_tap_the_button_to_record">اضغط الزرار علشان تسجّل المكالمات</string>
-    <string name="memoheader_tap_to_allow_this_wi">اضغط علشان تسمح بالواي فاي ده</string>
-    <string name="memoheader_tap_to_pair_again">اضغط علشان تقرن تاني</string>
-    <string name="memoheader_tap_to_start_it_again">اضغط علشان تشغّله تاني</string>
-    <string name="memoheader_tap_to_turn_on_notifications">اضغط علشان تشغّل الإشعارات</string>
 
     <!-- missedcalls -->
-    <string name="missedcalls_a_call_was_not_recorded">مكالمة ما اتسجلتش</string>
-    <string name="missedcalls_calls_were_not_recorded">المكالمات اللي ما اتسجلتش: %1$s</string>
     <string name="missedcalls_n_and_more">\n…و%1$s كمان</string>
     <string name="missedcalls_n_nrun_the_self_test">\n\nشغّل الفحص الذاتي علشان تعرف السبب.</string>
 
     <!-- multitrackheader -->
-    <string name="multitrackheader_armed">جاهز</string>
-    <string name="multitrackheader_arming">بيتجهّز</string>
-    <string name="multitrackheader_can_t_ask">مايقدرش يسأل</string>
-    <string name="multitrackheader_checking">بيفحص</string>
-    <string name="multitrackheader_debugging_off_on_needs_wi">التصحيح مقفول · التشغيل محتاج واي فاي</string>
-    <string name="multitrackheader_disarmed">متوقف</string>
-    <string name="multitrackheader_join_any_wi_fi_resumes">اتصل بأي واي فاي · هيكمّل لوحده</string>
-    <string name="multitrackheader_no_link">مفيش اتصال</string>
-    <string name="multitrackheader_tap_the_button_to_record">اضغط الزرار لتسجيل المكالمات</string>
-    <string name="multitrackheader_tap_to_allow_background_use">اضغط للسماح بالعمل في الخلفية</string>
-    <string name="multitrackheader_tap_to_allow_this_wi">اضغط للسماح بالواي فاي ده</string>
-    <string name="multitrackheader_tap_to_pair_again">اضغط للاقتران تاني</string>
-    <string name="multitrackheader_tap_to_start_it_again">اضغط لتشغيله تاني</string>
-    <string name="multitrackheader_tap_to_turn_on_notifications">اضغط لتشغيل الإشعارات</string>
 
     <!-- narrowing -->
-    <string name="narrowing_clear_search">مسح البحث</string>
-    <string name="narrowing_only_calls">مكالمات %1$s بس</string>
-    <string name="narrowing_only_calls_not_recorded">المكالمات غير المسجّلة بس</string>
-    <string name="narrowing_only_calls_whose_recording_is">المكالمات اللي تسجيلها محفوظ بس</string>
     <string name="narrowing_only_calls_with_favourite_contacts">المكالمات المفضّلة بس</string>
-    <string name="narrowing_only_messages">الرسائل بس</string>
-    <string name="narrowing_only_phone_calls">المكالمات العادية بس</string>
-    <string name="narrowing_only_recordings_marked_to_keep">التسجيلات المعلّمة للاحتفاظ بس</string>
-    <string name="narrowing_search_by_name_or_number">ابحث بالاسم أو الرقم</string>
-    <string name="narrowing_search_calls">بحث في المكالمات</string>
-    <string name="narrowing_search_recordings">بحث في التسجيلات</string>
-    <string name="narrowing_show_all">إظهار الكل</string>
     <string name="narrowing_shown_of">%1$s · %2$s من %3$s</string>
 
     <!-- pairingnotification -->
-    <string name="pairingnotification_6_digit_code">كود من 6 أرقام</string>
-    <string name="pairingnotification_enter_code">اكتب الكود</string>
     <string name="pairingnotification_in_settings_open_wireless_debugging">من الإعدادات، افتح «التصحيح اللاسلكي» واضغط «إقران الجهاز بكود الإقران». وبعدين اسحب الشريط ده لتحت فوقه واكتب الأرقام الستة هنا، مش لازم تسيب النافذة.</string>
-    <string name="pairingnotification_joseph_pairing">Joseph، الاقتران</string>
-    <string name="pairingnotification_open_the_pairing_dialog_then">افتح نافذة الاقتران، وبعدين اكتب الكود هنا.</string>
-    <string name="pairingnotification_pairing">الاقتران</string>
 
     <!-- pairingservice -->
     <string name="pairingservice_no_pairing_dialog_found_open">ماوجدناش نافذة اقتران. افتحها من الإعدادات واضغط «اكتب الكود» تاني.</string>
-    <string name="pairingservice_not_six_digits">ده مش 6 أرقام. جرّب تاني.</string>
-    <string name="pairingservice_paired_but_setup_did_not">اتقرن، بس الإعداد ماخلصش في الوقت. افتح Joseph تاني وهيكمّل لوحده. مش لازم تقرن تاني.</string>
-    <string name="pairingservice_paired_but_the_recorder_did">اتقرن، بس المسجّل ماشتغلش. افتح Joseph تاني وهيكمّل لوحده.</string>
-    <string name="pairingservice_paired_connecting">اتقرن. بنتصل…</string>
     <string name="pairingservice_paired_connecting_if_this_takes">اتقرن. بنتصل… لو ده طوّل، اتأكد إن تصحيح USB شغّال كمان.</string>
-    <string name="pairingservice_paired_i_could_not_connect">اتقرن! مقدرتش أتصل في الوقت. افتح Joseph علشان تخلّص، وهيقولك أنهي مفتاح تشغّله. مش لازم تقرن تاني.</string>
     <string name="pairingservice_paired_in_developer_options_turn">اتقرن! من خيارات المطوّر شغّل تصحيح USB والتصحيح اللاسلكي، بأي ترتيب. هتصل أول ما الاتنين يشتغلوا.</string>
-    <string name="pairingservice_paired_starting_the_recorder">اتقرن. بنشغّل المسجّل…</string>
     <string name="pairingservice_paired_usb_debugging_switched_itself">اتقرن! تصحيح USB قفل لوحده، شغّله تاني (فوق التصحيح اللاسلكي بكام صف). بحاول أتصل في نفس الوقت…</string>
     <string name="pairingservice_paired_wireless_debugging_is_off">اتقرن! التصحيح اللاسلكي مقفول، شغّله تاني، وتصحيح USB كمان لو مش شغّال. بحاول أتصل في نفس الوقت…</string>
     <string name="pairingservice_paired_wireless_debugging_switched_itself">اتقرن! التصحيح اللاسلكي قفل لوحده، شغّله تاني. بحاول أتصل في نفس الوقت…</string>
-    <string name="pairingservice_pairing_did_not_finish_in">الاقتران ماخلصش في الوقت. افتح النافذة تاني علشان تاخد كود جديد وجرّب تاني.</string>
-    <string name="pairingservice_pairing_failed_reopen_the_dialog">الاقتران فشل. افتح النافذة تاني علشان تاخد كود جديد وجرّب تاني.</string>
-    <string name="pairingservice_pairing_state">بنقرن…</string>
-    <string name="pairingservice_something_went_wrong">حصلت مشكلة: %1$s</string>
 
     <!-- playback -->
-    <string name="playback_a_recording_does_not_play">التسجيل مابيشتغلش أثناء مكالمة</string>
-    <string name="playback_a_recording_does_not_play_2">التسجيل مابيشتغلش وقت تسجيل الترحيب بتاعك</string>
-    <string name="playback_could_not_play_that_recording">ماقدرناش نشغّل التسجيل ده</string>
-    <string name="playback_kind_app_call">مكالمة %1$s</string>
-    <string name="playback_kind_message">رسالة</string>
-    <string name="playback_kind_phone_call">مكالمة هاتف</string>
-    <string name="playback_locked_title">تسجيل مكالمة</string>
 
     <!-- recorderandsetup -->
     <string name="recorderandsetup_allow_this_wi_fi_failed">السماح بالواي فاي ده فشل: %1$s: %2$s</string>
     <string name="recorderandsetup_android_has_not_allowed_wireless">أندرويد ماسمحش بالتصحيح اللاسلكي على الواي فاي ده</string>
-    <string name="recorderandsetup_check_your_notifications_you_can">بص على إشعاراتك، تقدر تكتب الكود هناك</string>
     <string name="recorderandsetup_could_not_finish_setup">ماقدرناش نخلّص الإعداد: %1$s</string>
     <string name="recorderandsetup_could_not_reset">ماقدرناش نعيد الضبط: %1$s</string>
     <string name="recorderandsetup_could_not_start_the_recorder">ماقدرناش نشغّل المسجّل: %1$s</string>
     <string name="recorderandsetup_could_not_switch_wireless_debugging">ماقدرناش نشغّل التصحيح اللاسلكي، افتحه من خيارات المطوّر واسمح بالشبكة دي</string>
-    <string name="recorderandsetup_it_needs_wi_fi_for">محتاج واي فاي كام ثانية، أو «التشغيل من غير منفذ الواي فاي»</string>
-    <string name="recorderandsetup_it_would_not_start_on">ماشتغلش على الشبكة دي</string>
     <string name="recorderandsetup_joseph_cannot_connect_to_wireless">Joseph مش قادر يتصل بالتصحيح اللاسلكي، يمكن الاقتران راح</string>
-    <string name="recorderandsetup_joseph_is_off_or_setup">Joseph مقفول، أو الإعداد ماخلصش</string>
     <string name="recorderandsetup_recorder_running_on_127_0">المسجّل شغّال على 127.0.0.1:%1$s</string>
-    <string name="recorderandsetup_recorder_started">المسجّل اشتغل</string>
     <string name="recorderandsetup_something_went_wrong">حصلت مشكلة</string>
 
     <!-- recorderhealth -->
     <string name="recorderhealth_android_has_not_allowed_wireless">أندرويد ماسمحش بالتصحيح اللاسلكي على الواي فاي ده، وJoseph محتاجه كام ثانية علشان يعيد تشغيل المسجّل. اضغط «السماح بالواي فاي ده»، وعلّم «السماح دايمًا» على الشبكة دي، واضغط «سماح».</string>
-    <string name="offreminder_still_off">Joseph لسه مقفول</string>
     <string name="offreminder_calls_not_recorded">المكالمات مش بتتسجل.</string>
     <string name="offreminder_answering_machine_off">الرد الآلي مقفول كمان.</string>
-    <string name="offreminder_needs_wifi">تشغيل Joseph محتاج واي فاي.</string>
-    <string name="offreminder_remind_me">فكرني</string>
-    <string name="offreminder_remind_me_summary">إشعار بعد ساعة، لو Joseph لسه مقفول</string>
-    <string name="recorderhealth_calls_are_not_being_recorded">المكالمات مش بتتسجّل لحد ما الموبايل يتوصّل بواي فاي كام ثانية. أي شبكة تنفع، مش لازم فيها إنترنت. وJoseph بيشتغل تاني لوحده.</string>
     <string name="recorderhealth_joseph_cannot_connect_to_wireless">Joseph مش قادر يتصل بالتصحيح اللاسلكي. ممكن الموبايل يكون نسي الاقتران. الاقتران تاني بياخد دقيقة.</string>
-    <string name="recorderhealth_joseph_could_not_restart_the">Joseph ماقدرش يعيد تشغيل المسجّل على الشبكة دي. افتح Joseph، أو جرّب شبكة واي فاي تانية.</string>
-    <string name="recorderhealth_joseph_is_not_recording_calls">Joseph مش بيسجّل المكالمات</string>
 
     <!-- recordertile -->
-    <string name="recordertile_joseph_off">Joseph، مقفول</string>
-    <string name="recordertile_joseph_off_with_debugging_off">Joseph، مقفول، والتصحيح مقفول</string>
-    <string name="recordertile_joseph_recording_calls">Joseph، بيسجّل المكالمات</string>
-    <string name="recordertile_off_debugging_off">مقفول، والتصحيح مقفول</string>
-    <string name="recordertile_recording_calls">بيسجّل المكالمات</string>
 
     <!-- recording -->
-    <string name="recording_today">النهارده %1$s</string>
 
     <!-- recordingrows -->
-    <string name="recordingrows_collapse_player">طيّ المشغّل</string>
-    <string name="recordingrows_deselect">إلغاء التحديد</string>
-    <string name="recordingrows_favourite_contact">جهة اتصال مفضّلة</string>
     <string name="recordingrows_add_to_favourites">ضيف للمفضلة</string>
     <string name="recordingrows_remove_from_favourites">شيل من المفضلة</string>
-    <string name="recordingrows_keep_never_auto_delete">احتفاظ: ماتتحذفش تلقائيًا</string>
-    <string name="recordingrows_kept_tap_to_stop_keeping">محفوظ، اضغط لإلغاء الاحتفاظ</string>
-    <string name="recordingrows_message">رسالة</string>
     <string name="recordingrows_not_selected">مش محدد</string>
-    <string name="recordingrows_pause">إيقاف مؤقت</string>
-    <string name="recordingrows_phone_call">مكالمة هاتف</string>
-    <string name="recordingrows_play">تشغيل</string>
-    <string name="recordingrows_playing_through_the_earpiece_tap">بيشتغل من سماعة الأذن، اضغط لمكبّر الصوت</string>
-    <string name="recordingrows_playing_through_the_loudspeaker_tap">بيشتغل من مكبّر الصوت، اضغط لسماعة الأذن</string>
-    <string name="recordingrows_select">تحديد</string>
     <string name="recordingrows_selected">محدد</string>
-    <string name="recordingrows_share">مشاركة</string>
     <string name="recordingrows_sim">الشريحة: %1$s</string>
     <string name="recordingrows_part_of">الجزء %1$d من %2$d</string>
-    <string name="recordingrows_start_selecting">ابدأ التحديد</string>
 
     <!-- recordingslist -->
     <string name="recordingslist_could_not_move">ماقدرناش ننقل %1$s</string>
-    <string name="recordingslist_moved_to_recently_deleted">اتنقل %1$s لـ «المحذوفات مؤخرًا»</string>
 
     <!-- recordingstore -->
     <string name="recordingstore_joseph_s_own_storage">مساحة Joseph الخاصة</string>
 
     <!-- recordprompt -->
-    <string name="recordprompt_asked_at_the_start_of">بيتسأل في أول المكالمة لما التسجيل التلقائي مقفول</string>
-    <string name="recordprompt_call_in_progress">مكالمة %1$s شغّالة.</string>
-    <string name="recordprompt_incoming_call_in_progress">مكالمة واردة شغّالة.</string>
-    <string name="recordprompt_outgoing_call_in_progress">مكالمة صادرة شغّالة.</string>
 
     <!-- recordthiscalldialog -->
-    <string name="recordthiscalldialog_not_now">مش دلوقتي</string>
-    <string name="recordthiscalldialog_record_this_call">تسجّل المكالمة دي؟</string>
 
     <!-- reports -->
-    <string name="reports_report_copied">التقرير اتنسخ</string>
 
     <!-- settings -->
     <string name="settings_1_recording_restorable_for_days">تسجيل واحد، ينفع يترجّع خلال %1$s يوم</string>
     <string name="settings_20261020_165705_out_447700900123_ogg">20261020_165705_out_+447700900123.ogg</string>
     <string name="settings_20261020_165705_out_priya_raman">20261020_165705_out_Priya Raman.ogg</string>
-    <string name="settings_a_folder_you_chose">مجلد اخترته.</string>
     <string name="settings_a_folder_you_chose_but">مجلد اخترته، بس Joseph مابقاش يقدر يوصله: %1$s. لحد ما تختاره تاني، التسجيلات الجديدة هتروح لمجلد Recordings العادي، واللي جواه مش هيظهر.</string>
-    <string name="settings_a_notification_with_play_share_and">إشعار فيه تشغيل ومشاركة وحذف</string>
-    <string name="settings_about">حول</string>
-    <string name="settings_about_mb_an_hour">%1$s، حوالي %2$s ميجا في الساعة</string>
     <string name="settings_accessibility_note">أقوى طريقة تخلي Joseph شغّال، وإنت لوحدك اللي بتشغّلها.</string>
-    <string name="settings_adb_session_open_only_needed">جلسة ADB مفتوحة. مطلوبة بس لتشغيل المسجّل.</string>
     <string name="settings_add_a_contact">إضافة جهة اتصال</string>
-    <string name="settings_add_the_contacts_whose_calls">ضيف جهات الاتصال اللي مكالماتها تتساب.</string>
     <string name="settings_add_the_contacts_whose_calls_2">ضيف جهات الاتصال اللي مكالماتها تتحفظ.</string>
-    <string name="settings_add_the_contacts_the_machine_should_not">ضيف جهات الاتصال اللي الرد الآلي مش المفروض يرد عليها.</string>
-    <string name="settings_add_the_contacts_the_machine_should">ضيف جهات الاتصال اللي الرد الآلي المفروض يرد عليها.</string>
-    <string name="settings_the_machine_should_not_answer_these">الرد الآلي مش المفروض يرد على جهات الاتصال دي</string>
-    <string name="settings_the_machine_should_answer_these">الرد الآلي المفروض يرد على جهات الاتصال دي</string>
-    <string name="settings_all">الكل</string>
-    <string name="settings_all_but">الكل ما عدا</string>
-    <string name="settings_allow">سماح</string>
     <string name="settings_allow_joseph_in_so_it">اسمح لـ Joseph في %1$s، علشان يقدر يشتغل تاني لوحده بعد إعادة التشغيل، والموبايل ماينهيهوش في الخلفية</string>
-    <string name="settings_and_hidden_numbers">والأرقام المخفية</string>
-    <string name="settings_and_numbers_not_in_your">%1$s، والأرقام اللي مش في جهات اتصالك</string>
     <string name="settings_android_12_does_not_let">"أندرويد 12 مابيخليش التطبيق يرجّع الأذونات اللي سمحت بيها: خدها بنفسك من إعدادات أندرويد، معلومات التطبيق، الأذونات، لو عايزها تتشال. "</string>
-    <string name="settings_android_forgets_joseph_s_pairing">أندرويد بينسى اقتران Joseph بعد %1$s من ما بيتعمل. وساعتها Joseph لازم يقرن تاني</string>
     <string name="settings_answering_machine">الرد الآلي</string>
     <string name="settings_as_every_recording_was_before">%1$s، زي كل التسجيلات قبل Joseph 1.2.</string>
-    <string name="settings_as_set_no_call_will">بالضبط ده، مفيش مكالمة هتتحفظ.</string>
     <string name="settings_asks_github_for_a_newer_version">بيدوّر على نسخة أحدث</string>
-    <string name="settings_asks_with_a_button_on_the">بيسألك بزرار على شاشة المكالمة بدل النافذة المنبثقة</string>
     <string name="settings_asks_with_a_notification_when_a">بيسألك بإشعار لما المكالمة تبدأ. الثواني الأولى مش بتتحفظ.</string>
-    <string name="settings_auto_delete_old_recordings">حذف التسجيلات القديمة تلقائيًا</string>
-    <string name="settings_auto_delete_short_calls">حذف المكالمات القصيرة تلقائيًا</string>
     <string name="settings_background_priority">الأولوية في الخلفية</string>
-    <string name="settings_both_sides_are_recorded_the">الطرفين بيتسجّلوا، زي المكالمات العادية. كل تطبيق مقفول لحد ما تشغّله. أي تطبيق ممكن يرفض تسجيل مكالماته، وأندرويد بيحترم ده. تسجيلاتهم بتبقى في Recordings، ومعلّمة بأيقونة التطبيق؛ «مكالمات مين تتسجل» مش بتنطبق عليهم، مفتاح كل تطبيق هو القاعدة.</string>
-    <string name="settings_both_sides_in_both_ears">الطرفين في الودنين</string>
-    <string name="settings_caller_names">أسماء المتصلين</string>
     <string name="settings_calls_with_and_with_numbers">المكالمات مع %1$s، ومع الأرقام اللي مش في جهات اتصالك، بتتحفظ.</string>
-    <string name="settings_calls_with_these_contacts_are">مكالمات جهات الاتصال دي ماتتحفظش</string>
     <string name="settings_calls_with_these_contacts_are_2">مكالمات جهات الاتصال دي بتتحفظ</string>
-    <string name="settings_calls_with_your_contacts_are">مكالمات جهات اتصالك بتتحفظ. الأرقام التانية لأ.</string>
-    <string name="settings_calls_with_your_contacts_are_2">مكالمات جهات اتصالك بتتحفظ، ما عدا %1$s. الأرقام التانية لأ.</string>
-    <string name="settings_cancel">إلغاء</string>
-    <string name="settings_change">تغيير</string>
     <string name="settings_check_updates">تحقّق من التحديثات</string>
     <string name="settings_check_updates_automatically">تحقّق من التحديثات تلقائيًا</string>
     <string name="settings_checking_for_updates">بيتحقق من وجود نسخة جديدة…</string>
     <string name="settings_checks_github_every_few_hours">بيدوّر على نسخة جديدة كل 15 دقيقة ولما Joseph يفتح، لما يكون الموبايل متصل بالإنترنت. مفيش أي حاجة عنك بتتبعت.</string>
     <string name="settings_choose_the_folder">اختار المجلد</string>
-    <string name="settings_copy_a_report">نسخ تقرير</string>
-    <string name="settings_could_not_change_this_android">ماقدرناش نغيّر ده: أندرويد رفض</string>
     <string name="settings_could_not_check_updates">مش قادر يدوّر على نسخة أحدث</string>
     <string name="settings_could_not_turn_this_on">ماقدرناش نشغّل ده: المسجّل ماردّش. جرّب تاني لما Joseph يبقى جاهز للتسجيل.</string>
-    <string name="settings_could_not_turn_this_on_2">ماقدرناش نشغّل ده: أندرويد رفض.</string>
-    <string name="settings_date_and_time">التاريخ والوقت</string>
     <string name="settings_debugging">التصحيح</string>
     <string name="settings_debugging_port_5555_is_closed">%1$s مقفول طول ما التصحيح مقفول. بيتفتح مع التصحيح، وبعدين بيتقفل لما Joseph يبقى على واي فاي بيسمح بالتصحيح اللاسلكي</string>
     <string name="settings_debugging_port_5555_is_closed_2">%1$s مقفول طول ما التصحيح مقفول. تشغيل Joseph بيفتحه تاني، بواي فاي أو من غيره</string>
-    <string name="settings_debugging_port_5555_is_open">%1$s مفتوح لأي شبكة الموبايل بيتصل بيها. بعد إعادة التشغيل، Joseph محتاج واي فاي مرة واحدة</string>
     <string name="settings_debugging_port_5555_is_still">%1$s لسه مفتوح. بيتقفل المرة الجاية اللي Joseph يبقى فيها على واي فاي بيسمح بالتصحيح اللاسلكي، أو لما الموبايل يتعاد تشغيله</string>
-    <string name="settings_diagnostics">التشخيص</string>
-    <string name="settings_your_settings">إعداداتك</string>
-    <string name="settings_export_or_import_settings">تصدير أو استيراد الإعدادات</string>
     <string name="settingsfile_the_name_offered_for_the">Joseph-settings-%1$s.json</string>
-    <string name="settingsfile_the_file_could_not_be_saved">الملف ماعرفش يتحفظ. جرّب مكان تاني ليه</string>
     <string name="settingsfile_the_settings_file_could_not">ملف الإعدادات ماعرفش يتحفظ</string>
-    <string name="settingsfile_settings_saved_but_not_the_people">الإعدادات اتحفظت، بس مش الناس اللي في «مكالمات مين تتحفظ»: Joseph ماعرفش يقرا جهات الاتصال</string>
     <string name="settingsfile_settings_saved">الإعدادات اتحفظت</string>
-    <string name="settingsfile_that_file_could_not_be_read">الملف ده ماعرفش يتقرا. انقله للموبايل وجرّب تاني</string>
-    <string name="settingsfile_that_is_not_a_joseph_settings_file">ده مش ملف إعدادات Joseph</string>
-    <string name="settingsfile_a_newer_joseph_made_that_file">الملف ده معمول بنسخة أحدث من Joseph. حدّث Joseph على الموبايل ده الأول</string>
-    <string name="settingsfile_the_settings_are_not_imported_yet">الإعدادات لسه ماتنقلتش: حاجة اتغيرت على الموبايل في الوقت ده</string>
     <string name="settingsfile_export_settings">تصدير الإعدادات</string>
-    <string name="settingsfile_import_settings">استيراد الإعدادات</string>
-    <string name="settingsfile_shows_what_would_change">بيوريك إيه اللي هيتغير قبل ما أي حاجة تتغير</string>
-    <string name="settingsfile_most_settings_travel">معظم الإعدادات بتنتقل. تسجيلاتك، والترحيب، والرد الآلي وهو شغال، واقتران Joseph مش بينتقلوا، ولا اللي أندرويد بيسألك عليه في كل موبايل. بعد الاستيراد Joseph بيعرض اللي لسه محتاج يتعمل.</string>
-    <string name="settingsfile_saves_no_numbers_rules_not_chosen">بيحفظ اختياراتك في ملف. من غير أرقام تليفونات: «مكالمات مين تتحفظ» مش متظبطة على ناس معيّنين</string>
-    <string name="settingsfile_saves_without_anyone_contacts">بيحفظ اختياراتك في ملف، من غير أي حد اخترته: Joseph مش قادر يقرا جهات الاتصال</string>
-    <string name="settingsfile_saves_no_numbers_nobody">بيحفظ اختياراتك في ملف. من غير أرقام تليفونات: مفيش حد متختار في «مكالمات مين تتحفظ»</string>
-    <string name="settingsfile_saves_with_numbers">بيحفظ اختياراتك في ملف، مع أرقام تليفونات الناس المتختارين في «مكالمات مين تتحفظ»</string>
-    <string name="settingsfile_something_changed_looked_again">حاجة اتغيرت على الموبايل في الوقت ده. ده اللي الملف هيتغيّر بيه دلوقتي.</string>
-    <string name="settingsfile_nothing_else_would_change">مفيش حاجة تانية في الملف هتغير إعداد هنا.</string>
     <string name="settingsfile_would_change_one">الملف هيتغيّر بيه إعداد واحد على الموبايل ده.</string>
-    <string name="settingsfile_would_change_many">الملف هيتغيّر بيه %1$s إعدادات على الموبايل ده.</string>
-    <string name="settingsfile_allow_your_call_log_and_contacts">اسمح بسجل المكالمات وجهات الاتصال</string>
-    <string name="settingsfile_to_find_the_person">علشان يلاقي %1$s في «مكالمات مين تتحفظ». من غير كده، الحاجة دي بتفضل زي ما هي هنا</string>
-    <string name="settingsfile_cancel">إلغاء</string>
-    <string name="settingsfile_import">استيراد</string>
-    <string name="settingsfile_done">تم</string>
     <string name="settingsfile_the_person_in_the_file">الشخص اللي في الملف</string>
     <string name="settingsfile_the_people_in_the_file">%1$s شخص اللي في الملف</string>
-    <string name="settingsfile_nothing_to_change">مفيش حاجة تتغير: الموبايل ده عنده إعدادات الملف خلاص.</string>
-    <string name="settingsfile_nothing_was_changed">ماحصلش أي تغيير.</string>
     <string name="settingsfile_one_setting_changed">إعداد واحد اتغير.</string>
     <string name="settingsfile_settings_changed">%1$s إعدادات اتغيرت.</string>
-    <string name="settingsfile_left_to_do_here">لسه محتاج يتعمل هنا</string>
     <string name="settingsplan_one_setting_not_usable">إعداد واحد في الملف مش من الإعدادات اللي النسخة دي من Joseph تعرفها</string>
-    <string name="settingsplan_settings_not_usable">%1$s إعدادات في الملف مش من اللي النسخة دي من Joseph تعرفها</string>
     <string name="settingsplan_rules_held">«مكالمات مين تتحفظ» هتفضل زي ما هي هنا: %1$s</string>
     <string name="settingsplan_file_has_nobody">الملف مفيش فيه حد Joseph يقدر يدوّر عليه</string>
-    <string name="settingsplan_contacts_unread_one">Joseph ماعرفش يقرا جهات الاتصال وقت ما عمل الملف، فالشخص اللي كان متختار ساعتها مش موجود فيه</string>
-    <string name="settingsplan_contacts_unread_many">Joseph ماعرفش يقرا جهات الاتصال وقت ما عمل الملف، فـ %1$s شخص اللي كانوا متختارين ساعتها مش موجودين فيه</string>
-    <string name="settingsplan_allow_contacts_and_import">Joseph ماعرفش يقرا جهات الاتصال بتاعتك. اسمح بيها واستورد الملف تاني</string>
     <string name="settingsplan_contacts_did_not_answer">جهات الاتصال مارضيتش تجاوب. استورد الملف تاني</string>
     <string name="settingsplan_person_not_in_contacts">الشخص اللي في الملف مش في جهات الاتصال بتاعتك</string>
-    <string name="settingsplan_none_in_contacts">مفيش حد من الناس اللي في الملف موجود في جهات الاتصال بتاعتك</string>
-    <string name="settingsplan_stranger_machine_answers">مش من جهات الاتصال على الموبايل ده، فالرد الآلي بيرد على الرقم ده</string>
-    <string name="settingsplan_stranger_machine_does_not">مش من جهات الاتصال على الموبايل ده، فالرد الآلي مش بيرد على الرقم ده</string>
-    <string name="settingsplan_stranger_kept">مش من جهات الاتصال على الموبايل ده، فالمكالمات من الرقم ده بتتحفظ</string>
-    <string name="settingsplan_stranger_not_kept">مش من جهات الاتصال على الموبايل ده، فالمكالمات من الرقم ده مش بتتحفظ</string>
-    <string name="settingsplan_chosen_here_not_in_file">متختار على الموبايل ده، ومش في الملف: اتشال من القايمة</string>
     <string name="settingsplan_and_one_more_number">" ورقم واحد كمان"</string>
     <string name="settingsplan_and_more_numbers">" و%1$s أرقام كمان"</string>
-    <string name="settingsplan_also_has_numbers">الملف فيه كمان %1$s للشخص ده، ومش في جهة الاتصال دي</string>
-    <string name="settingsplan_nobody">مفيش حد</string>
-    <string name="settingsplan_not_the_same_ones">%1$s، بس مش نفس الناس</string>
-    <string name="settingsplan_and_more">" و%1$s كمان"</string>
-    <string name="settingsplan_the_answering_machine">الرد الآلي</string>
     <string name="settingsplan_what_waits_needs_them">%1$s محتاجينها</string>
-    <string name="settingsplan_what_waits_need_them">%1$s محتاجينها</string>
-    <string name="settingsplan_choose_honor_folder">اختار %1$s</string>
-    <string name="settingsplan_honor_folder_only">تطبيق Phone بتاع Honor بيشغّل التسجيلات من الفولدر ده بس</string>
     <string name="settingsplan_choose_folder">اختار فولدر التسجيلات بتاعك</string>
-    <string name="settingsplan_until_then_standard_folder">لحد وقتها، بيروحوا لفولدر Recordings الافتراضي</string>
     <string name="settingsplan_choose_people">اختار الناس في «مكالمات مين تتحفظ»</string>
-    <string name="settingsplan_until_then_unchanged">لحد وقتها، هيفضل زي ما هو على الموبايل ده</string>
     <string name="settingsplan_add_one_person">ضيف شخص واحد ناقص من جهات الاتصال</string>
-    <string name="settingsplan_add_people">ضيف %1$s شخص ناقصين من جهات الاتصال</string>
-    <string name="settingsplan_then_choose_them">%1$s. وبعدين اختارهم في «مكالمات مين تتحفظ»</string>
     <string name="settingsplan_turn_on_machine">شغّل الرد الآلي</string>
-    <string name="settingsplan_record_greeting_or_file">سجّل ترحيب الأول، أو استخدم ملف صوتي</string>
-    <string name="settingsplan_greeting_here">الترحيب بتاعك موجود هنا خلاص</string>
-    <string name="settingsplan_turn_on_record_button">شغّل زرار التسجيل فوق المكالمات</string>
     <string name="settingsplan_android_must_allow">أندرويد لازم يسمح بيه على كل موبايل</string>
-    <string name="settingsplan_turn_on_caller_names">شغّل «بيّن مين اتصل»</string>
-    <string name="settingsplan_for_messenger_calls_allow">لمكالمات الماسنجر. وأندرويد لازم يسمح بيه على كل موبايل</string>
-    <string name="settingsplan_turn_on_start_without_wifi">شغّل «يشتغل من غير واي فاي»</string>
-    <string name="settingsplan_port_open_to_any_network">بيفتح بورت تصحيح على أي شبكة، فملف مش بيشغّله</string>
     <string name="settingsplan_mono_if_needed">مكالمات التليفون مونو، لو محتاجها</string>
-    <string name="settingsplan_mono_if_only_your_voice">شغّلها لو مكالمات التليفون فيها صوتك بس هنا كمان</string>
-    <string name="settingsfile_section_row">%1$s: %2$s</string>
-    <string name="settingsfile_on">شغال</string>
-    <string name="settingsfile_light_or_dark">فاتح ولا غامق</string>
-    <string name="settingsfile_numbers_not_in_your_contacts">أرقام مش من جهات الاتصال بتاعتك</string>
-    <string name="settingsfile_at_once">على طول</string>
-    <string name="settingsfile_to_the_trash">هنا بيروحوا لـ«المحذوف قريب» لمدة %1$s يوم. اللي متحفظ بيفضل</string>
     <string name="settingsfile_older_ones">الأقدم %1$s</string>
     <string name="settingsfile_shorter_ones">الأقصر %1$s</string>
-    <string name="settingsfile_machine_goes_off">الرد الآلي بيقفل معاه</string>
-    <string name="settingsfile_messenger_needs_android_14">مكالمات الماسنجر: تسجيلها محتاج أندرويد 14 أو أحدث</string>
-    <string name="settingsfile_no_earpiece">تشغيل التسجيلات: الموبايل ده مفيش فيه سماعة أذن</string>
     <string name="settingsfile_no_honor_app">أسماء الملفات: الموبايل ده مفيش فيه تطبيق Phone بتاع Honor</string>
-    <string name="settings_for_a_new_phone_or_after">لموبايل جديد، أو بعد إعادة التثبيت</string>
     <string name="settings_one_thing_left_to_do">حاجة واحدة لسه محتاجة تتعمل هنا</string>
-    <string name="settings_things_left_to_do">%1$s حاجات لسه محتاجة تتعمل هنا</string>
-    <string name="settings_each_ear_hears_the_whole_call">كل ودن بتسمع المكالمة كاملة</string>
-    <string name="settings_each_recording_labelled_with_the_contact">كل تسجيل يظهر عليه اسم جهة الاتصال وصورتها، أو الرقم، وتنبيه لو مكالمة عدّت من غير تسجيل. محتاج سجل المكالمات وجهات الاتصال. وبينطبق على التسجيلات اللي عندك دلوقتي.</string>
-    <string name="settings_each_side_of_the_call_in">كل طرف من المكالمة في ودن لوحده، زي ما اتسجّل</string>
-    <string name="settings_earpiece">سماعة الأذن</string>
-    <string name="settings_edit_the_quick_settings_panel_and">عدّل لوحة الإعدادات السريعة واسحب Joseph لمكانه</string>
-    <string name="settings_empty">فاضية</string>
-    <string name="settings_every_call">كل مكالمة</string>
-    <string name="settings_every_call_is_kept">كل مكالمة بتتحفظ.</string>
-    <string name="settings_every_call_is_kept_except">كل مكالمة بتتحفظ، ما عدا المكالمات مع %1$s.</string>
     <string name="settings_every_call_is_kept_to_leave">كل المكالمات بتتحفظ. علشان تستبعد بعضها، زي إنك تحفظ مكالمات جهات الاتصال بس، أو الكل ما عدا كام واحد، Joseph محتاج يقرأ سجل المكالمات وجهات الاتصال علشان يعرف المكالمة كانت مع مين.</string>
     <string name="settings_every_call_without_asking">كل مكالمة، من غير ما يسألك</string>
-    <string name="settings_everyone_but">كل الناس ما عدا %1$s</string>
-    <string name="settings_everyone_else">باقي الناس</string>
-    <string name="settings_exact_call_tracking">التتبع الدقيق للمكالمات</string>
-    <string name="settings_file_names">أسماء الملفات</string>
-    <string name="settings_for_calls_recorded_from_now_on">للمكالمات اللي هتتسجّل من دلوقتي. التسجيلات اللي اتعملت قبل كده بتفضل زي ما هي.</string>
-    <string name="settings_for_honor_s_phone_app">لتطبيق الهاتف في Honor</string>
     <string name="settings_forget_its_pairing_and_stop">ينسى الاقتران ويوقّف المسجّل. الإعداد هيبدأ تاني من أول خطوة.\n\n%1$sاللي الإعداد اداه عبر التصحيح، يعني تغيير الإعدادات والوصول للإشعارات، هيفضل لحد ما تحذف Joseph، وهو مش هيستخدمه لحد ما تعمل الإعداد تاني.\n\nالتطبيق هيتقفل. افتحه تاني علشان تعمل الإعداد.\n\nتسجيلاتك مش هتتحذف.</string>
-    <string name="settings_from_each_app_s_call">من إشعار مكالمة كل تطبيق</string>
-    <string name="settings_headphones_or_bluetooth_when_they_are">السماعات أو البلوتوث، لما تكون متوصّلة، ليها الأولوية دايمًا. زرار المشغّل بينقل التسجيل اللي شغّال لحد التسجيل اللي بعده.</string>
-    <string name="settings_hide_the_debugging_notification">إخفاء إشعار التصحيح</string>
-    <string name="settings_high">عالية</string>
-    <string name="settings_highest">الأعلى</string>
-    <string name="settings_hold_the_phone_to_your">قرّب الموبايل من ودنك لسماعة الأذن، وبعّده لمكبّر الصوت</string>
-    <string name="settings_holding_the_phone_to_your">تقريب الموبايل من ودنك مابيغيّرش حاجة</string>
     <string name="settings_in_ask_first_mode_a">" في وضع «اسأل الأول»، المكالمة اللي بتضغط عليها تسجيل بتتحفظ دايمًا."</string>
-    <string name="settings_in_your_quick_settings_panel">موجودة في لوحة الإعدادات السريعة</string>
     <string name="settings_joseph">Joseph</string>
-    <string name="settings_joseph_version">نسخة Joseph</string>
     <string name="settings_joseph_will_hand_back_the">"Joseph هيرجّع الأذونات اللي سمحت بيها، ويقفل التصحيح اللاسلكي، "</string>
     <string name="settings_joseph_will_turn_wireless_debugging">"Joseph هيقفل التصحيح اللاسلكي، "</string>
-    <string name="settings_kbps_about_mb_an_hour">%1$s كيلوبت/ث، حوالي %2$s ميجا في الساعة</string>
-    <string name="settings_keep_joseph_paired">إبقاء Joseph مقترن</string>
-    <string name="settings_kept_and_trash">التسجيلات اللي بتعلّمها للاحتفاظ عمرها ما بتتشال. واللي بيتشال بيستنى الأول في «المحذوفات مؤخرًا» %1$s يوم.</string>
-    <string name="settings_look">الشكل</string>
-    <string name="settings_loudspeaker">مكبّر الصوت</string>
-    <string name="settings_loudspeaker_earpiece_at_your_ear">مكبّر الصوت، وسماعة الأذن لما تقرّبه من ودنك</string>
-    <string name="settings_messenger_calls">مكالمات تطبيقات المراسلة</string>
-    <string name="settings_needs_android_14_or_later">محتاج أندرويد 14 أو أحدث</string>
     <string name="settings_needs_your_call_log_named">محتاج سجل المكالمات. لحد وقتها الاسم بالتاريخ والوقت.</string>
     <string name="settings_needs_your_call_log_to_know">محتاج سجل المكالمات علشان يعرف كل مكالمة كانت مع مين. لحد ما تسمح، التسجيلات بتتسمّى بالتاريخ والوقت.</string>
-    <string name="settings_never">أبدًا</string>
-    <string name="settings_never_moves_to_the_loudspeaker">عمره ما بيتحوّل لمكبّر الصوت لوحده</string>
-    <string name="settings_new_recordings_only_the_ones">" التسجيلات الجديدة بس: اللي عندك بتفضل بأسمائها."</string>
-    <string name="settings_no_adb_session_normal_it">مفيش جلسة ADB. ده طبيعي، هي مطلوبة بس لتشغيل المسجّل، وبعدها بيشتغل من غيرها.</string>
-    <string name="settings_no_call_will_be_kept">مفيش مكالمة هتتحفظ</string>
     <string name="settings_no_pairing_is_forgotten_nor">مفيش اقتران بيتنسى، ولا كمبيوتر سمحت له بتصحيح USB. لما تقفله، اللي أقدم من حد أندرويد بيتشال فورًا</string>
-    <string name="settings_none">ولا واحد</string>
-    <string name="settings_none_of_the_supported_apps">مفيش ولا تطبيق من المدعومين متسطّب</string>
-    <string name="settings_none_of_whatsapp_telegram_signal_viber">مفيش ولا واحد من %1$s على التليفون ده.</string>
-    <string name="settings_not_saving_to_yet">لسه مش بنحفظ في %1$s</string>
-    <string name="settings_not_shown_display_over_other_apps">مش ظاهر: «العرض فوق التطبيقات الأخرى» مقفول لـ Joseph في إعدادات Android. اقفل الخيار ده وافتحه تاني علشان تسمح بيه</string>
-    <string name="settings_notifications_and_shortcuts">الإشعارات والاختصارات</string>
-    <string name="settings_numbers_not_in_your_contacts">أرقام مش في جهات الاتصال</string>
-    <string name="settings_off">مقفول</string>
-    <string name="settings_older_than">أقدم من %1$s</string>
     <string name="settings_only">%1$s بس</string>
-    <string name="settings_only_2">بس</string>
-    <string name="settings_only_calls_with_are_kept">المكالمات مع %1$s بس هي اللي بتتحفظ.</string>
-    <string name="settings_only_calls_with_numbers_not">المكالمات مع الأرقام اللي مش في جهات اتصالك بس هي اللي بتتحفظ.</string>
-    <string name="settings_only_numbers_not_in_your">الأرقام اللي مش في جهات اتصالك بس</string>
-    <string name="settings_only_when_a_recording_comes_out">بس لما التسجيل يطلع صامت</string>
     <string name="settings_only_while_record_every_call_is">بس وقت ما «سجّل كل مكالمة» تكون مقفولة</string>
-    <string name="settings_opens_debugging_port_5555_the">بيفتح منفذ تصحيح المرة الجاية اللي Joseph يشتغل فيها على واي فاي</string>
     <string name="settings_play_recordings">تشغيل التسجيلات</string>
-    <string name="settings_playing">التشغيل</string>
     <string name="settings_priya_raman_447700900123_20261020165705_ogg">Priya Raman@+447700900123_20261020165705.ogg</string>
-    <string name="settings_quality">الجودة</string>
-    <string name="settings_quick_settings_tile">أيقونة الإعدادات السريعة</string>
-    <string name="settings_recently_deleted">المحذوفات الأخيرة</string>
-    <string name="settings_record_button_over_calls">زرار التسجيل فوق المكالمة</string>
-    <string name="settings_record_calls_in">سجّل المكالمات في</string>
     <string name="settings_record_every_call">سجّل كل مكالمة</string>
-    <string name="settings_recorder_not_running">المسجّل مش شغّال</string>
-    <string name="settings_recorder_running">المسجّل شغّال</string>
     <string name="settings_checking_the_recorder">بنتأكد من المسجّل</string>
-    <string name="settings_recording">التسجيل</string>
     <string name="settings_recordings_are_not_going_to">التسجيلات مش رايحة لـ %1$s لسه. اختاره، وبعدين اضغط «استخدام المجلد ده» و«سماح».</string>
-    <string name="settings_recordings_restorable_for_days">%1$s تسجيل، تنفع تترجّع خلال %2$s يوم</string>
-    <string name="settings_recordings_start_when_a_call_does">التسجيل بيبدأ مع بداية المكالمة، والرنين معاه</string>
-    <string name="settings_remove">إزالة %1$s</string>
-    <string name="settings_saving">الحفظ</string>
-    <string name="settings_saving_to">مكان الحفظ</string>
-    <string name="settings_self_test">الفحص الذاتي</string>
-    <string name="settings_set_joseph_up_again_from_the">جهّز Joseph من أول خطوة. تسجيلاتك بتفضل زي ما هي.</string>
     <string name="settings_shorter_than_seconds">أقصر من %1$s ثانية</string>
-    <string name="settings_show_each_call_when_it_ends">إظهار كل مكالمة لما تخلص</string>
-    <string name="settings_show_who_called">إظهار اسم المتصل</string>
-    <string name="settings_smallest">الأصغر</string>
-    <string name="settings_standard">عادية</string>
-    <string name="settings_start_fresh">تبدأ من جديد؟</string>
-    <string name="settings_start_fresh_2">ابدأ من جديد</string>
     <string name="settings_start_recorder">تشغيل المسجّل</string>
-    <string name="settings_start_without_wi_fi">التشغيل من غير Wi-Fi</string>
-    <string name="settings_starts_each_recording_at_the_answer">بيبدأ كل تسجيل لحظة الرد، وبيتخطى المكالمات اللي محدش ردّ عليها</string>
     <string name="settings_stay_running">يفضل شغّال بين المكالمات</string>
     <string name="settings_stay_running_waiting">مفعّل في أندرويد، ولسه ما اشتغلتش.</string>
     <string name="settings_stay_running_off">مقفول. دوس علشان تشغّله من إعدادات أندرويد.</string>
     <string name="settings_stay_running_on">شغّال. أندرويد بيمسك Joseph بين المكالمات.</string>
-    <string name="settings_stays_on_the_call_screen_until">بيفضل على شاشة المكالمة لحد ما تردّ أو المكالمة تخلص</string>
-    <string name="settings_survive_a_restart">يفضل شغّال بعد إعادة التشغيل</string>
-    <string name="settings_the_answering_machine_needs_exact_call">الرد الآلي محتاج التتبع الدقيق للمكالمات علشان يرد، فهيتقفل معاه. لما ترجّع التتبع تاني، الرد الآلي هيفضل مقفول: شغّله من جديد من شاشة الرد الآلي.</string>
-    <string name="settings_the_name_honor_s_own">الاسم اللي مسجّل Honor نفسه بيستخدمه. وبعدها تطبيق الهاتف في Honor بيعرض زرار تشغيل على المكالمة في سجله، طالما التسجيلات في %1$s.</string>
-    <string name="settings_the_phone_s_standard_recordings">مجلد Recordings العادي في الموبايل. أي مدير ملفات أو تطبيق موسيقى يقدر يفتحها.</string>
-    <string name="settings_the_same_then_the_contact">نفس الشكل، وبعده اسم جهة الاتصال أو الرقم، أسهل في البحث في مدير الملفات أو على الكمبيوتر.</string>
-    <string name="settings_the_same_then_the_number">نفس الشكل، وبعده الرقم بكود الدولة، حتى لجهات الاتصال، لبرنامج بيرتّب التسجيلات بالرقم. الرقم المخفي بيسيب التاريخ والوقت؛ ومكالمة التطبيق مالهاش رقم، فاسمها بيخلص باسم التطبيق.</string>
     <string name="settings_the_two_sides_of_a">%1$s. ممكن طرفين المكالمة يتخلطوا في صوت واحد.</string>
-    <string name="settings_theme">السمة</string>
-    <string name="settings_these_are_not_phone_calls">دي مش مكالمات هاتف، فـ Joseph ماببحثش عنها في سجل المكالمات؛ بس إشعار مكالمة التطبيق نفسه هو اللي بيقول مين كان. قراءته بتحتاج الوصول للإشعارات، وأندرويد بيدّيه لكل الإشعارات، وJoseph بيحتفظ باسم المتصل بس، من إشعارات مكالمات التطبيقات دي.</string>
     <string name="settings_this_phone_and_how_its_last">التليفون ده وإزاي اتسجّلت آخر مكالمة، علشان تبعته لما تبلّغ عن مشكلة. مفيهوش أرقام ولا أسماء</string>
     <string name="settings_this_phone_would_not_close">الموبايل ده ماقفلش %1$s. وهو مقفول طول ما التصحيح مقفول، بيفتح معاه لحد ما الموبايل يتعاد تشغيله</string>
     <string name="settings_this_phone_would_not_close_2">الموبايل ده ماقفلش %1$s. بيفضل مفتوح لحد ما الموبايل يتعاد تشغيله</string>
-    <string name="settings_this_phone_would_not_open">الموبايل ده ماقدرش يفتح %1$s. Joseph هيطلبه تاني بعد إعادة التشغيل</string>
-    <string name="settings_troubleshooting">حل المشاكل</string>
-    <string name="settings_turn_both_off">اقفل الاتنين</string>
-    <string name="settings_turn_joseph_back_on_with">شغّل Joseph تاني من غير واي فاي. بيفتح منفذ تصحيح لأي شبكة الموبايل بيتصل بيها</string>
-    <string name="settings_turn_off_the_answering_machine_too">تقفل الرد الآلي كمان؟</string>
-    <string name="settings_turn_recording_on_and_off_from">شغّل التسجيل واقفله من اللوحة. اضغط علشان تضيفها.</string>
-    <string name="settings_turns_off_when_the_recorder">بيتقفل لما المسجّل يشتغل تاني</string>
-    <string name="settings_turns_on_when_the_recorder">بيتشغّل لما المسجّل يشتغل تاني</string>
     <string name="settings_usb_debugging_stays_on_for_recording">تصحيح USB بيفضل شغّال علشان التسجيل، فأي كمبيوتر سمحت له ممكن يتوصّل بالكابل</string>
-    <string name="settings_use_default">استخدم الافتراضي</string>
-    <string name="settings_whatsapp_telegram_signal_viber_and_google">مكالمات %1$s مينفعش تتسجّل على التليفون ده: نسخة Android فيه مش بتسمح للمسجّل ينسخ صوت مكالمات التطبيقات التانية. Android بيسمح بده من النسخة 14.</string>
     <string name="settings_update_ready">النسخة %1$s جاهزة</string>
     <string name="settings_up_to_date">عندك أحدث نسخة</string>
-    <string name="settings_when_joseph_is_off">لما Joseph يكون مقفول</string>
-    <string name="settings_when_the_call_began_and">وقت بداية المكالمة، واتجاهها.</string>
     <string name="settings_who_a_call_was_with">مين كان على المكالمة مش بيتعرف إلا لما تخلص، من سجل المكالمات. فكل مكالمة بتتسجّل، واللي مستبعدة هنا بتتحذف أول ما تخلص، قبل ما تتحفظ. ولو سجل المكالمات مقالش مين كان، التسجيل بيتحفظ.%1$s</string>
-    <string name="settings_whose_calls_to_keep">مكالمات مين تتحفظ</string>
-    <string name="settings_with_the_caller">مع المتصل</string>
-    <string name="settings_with_the_phone_number">مع رقم الهاتف</string>
-    <string name="settings_your_contacts">جهات اتصالك</string>
-    <string name="settings_your_contacts_but_not_other">جهات اتصالك ما عدا %1$s، مش الأرقام التانية</string>
-    <string name="settings_your_contacts_not_other_numbers">جهات اتصالك، مش الأرقام التانية</string>
 
     <!-- settingsactions -->
-    <string name="settingsactions_android_did_not_let_joseph">أندرويد ماخلّاش Joseph يحتفظ بالمجلد ده. التسجيلات لسه بتروح مكانها.</string>
-    <string name="settingsactions_android_still_lets_joseph_display">أندرويد لسه بيخلّي Joseph يظهر فوق التطبيقات التانية. تقدر تسحب ده من إعداداته.</string>
     <string name="settingsactions_auto_delete_moved_recording_s">الحذف التلقائي نقل %1$s تسجيل لـ «المحذوفات مؤخرًا»</string>
-    <string name="settingsactions_choose_joseph_and_allow_it">اختار Joseph واسمحله</string>
-    <string name="settingsactions_could_not_add_that_contact">ماقدرناش نضيف جهة الاتصال دي</string>
-    <string name="settingsactions_it_is_in_your_quick">هو موجود بالفعل في الإعدادات السريعة</string>
-    <string name="settingsactions_no_browser_on_this_phone">مفيش متصفح على الموبايل ده علشان يفتحه</string>
     <string name="settingsactions_recordings_will_be_saved_to">التسجيلات هتتحفظ في المجلد اللي اخترته</string>
     <string name="settingsactions_recordings_will_go_to_the">التسجيلات هتروح لمجلد Recordings العادي</string>
-    <string name="settingsactions_the_answering_machine_is_off">الرد الآلي اتقفل كمان: لأنه محتاج التتبع الدقيق للمكالمات</string>
     <string name="settingsactions_the_recorder_will_pick_up">المسجّل هياخد التتبع الدقيق للمكالمات في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
     <string name="settingsactions_the_recorder_will_pick_up_2">المسجّل هياخد تطبيقات المراسلة في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
     <string name="settingsactions_the_recorder_will_pick_up_3">المسجّل هياخد الجودة في الفحص الجاي بتاع Joseph، عادةً في خلال 15 دقيقة</string>
     <string name="settingsactions_this_phone_has_no_page">الموبايل ده مفيهوش صفحة تسمح بيها</string>
 
     <!-- settingsbar -->
-    <string name="settingsbar_back">رجوع</string>
 
     <!-- settingslist -->
-    <string name="settingslist_done">تم</string>
-    <string name="settingslist_language">اللغة</string>
 
     <!-- setup -->
-    <string name="setup_a_few_short_steps_all">كام خطوة قصيرة، كلها على الموبايل ده.</string>
-    <string name="setup_a_message_saying_you_are_now">رسالة بتقول إنك بقيت مطوّر معناها إن الخطوة نجحت.</string>
-    <string name="setup_about_phone">حول الهاتف</string>
     <string name="setup_allow_permissions">اسمح بالأذونات</string>
-    <string name="setup_almost_done">خلصنا تقريبًا</string>
-    <string name="setup_already_paired_joseph_only_needs_to">الاقتران تم خلاص: Joseph محتاج يوصل للتليفون ده مرة واحدة بس. مش هتقترن تاني.</string>
     <string name="setup_android_deletes_it_after_it">" أندرويد بيمسحه بعد %1$s من ما بيتعمل، إلا لو «إبقاء Joseph مقرون» شغّال في الإعدادات."</string>
-    <string name="setup_android_forgets_joseph_s_pairing">أندرويد بينسى اقتران Joseph بعد %1$s من ما بيتعمل. المكالمات لسه بتتسجّل، بس المرة الجاية اللي المسجّل يحتاج يشتغل فيها تاني، بعد إعادة تشغيل الموبايل مثلًا، هتحتاج تقرن تاني.</string>
-    <string name="setup_android_shows_a_notification_each_time">Android بيظهّر إشعار كل مرة Joseph بيتوصّل علشان يشغّل المسجّل، ولما كابل كمبيوتر يكون متوصّل. تحب Joseph يخفيه؟</string>
-    <string name="setup_android_shows_the_pairing_code_in">Android بيظهّر كود الاقتران في نافذة صغيرة بتتقفل لو خرجت من الإعدادات، فبتكتبه في إشعار Joseph بدل كده.</string>
     <string name="setup_be_on_wi_fi_first_wireless">اتأكد إنك على Wi-Fi الأول: التصحيح اللاسلكي مبيفضلش شغّال إلا مع Wi-Fi.</string>
     <string name="setup_both_switches_are_on_but">المفتاحين شغّالين، بس Joseph ماقدرش يوصل للموبايل دلوقتي. اضغط «حاول تاني».</string>
     <string name="setup_check_that_usb_debugging_is">اتأكد إن تصحيح USB شغّال كمان، والتصحيح اللاسلكي شغّال. مش محتاج كابل.</string>
-    <string name="setup_checking">جاري الفحص...</string>
-    <string name="setup_come_back_to_joseph_it">ارجع لـ Joseph، هيكمّل لوحده.</string>
-    <string name="setup_come_back_to_joseph_it_2">ارجع لـ Joseph، هيحس لوحده.</string>
     <string name="setup_find_build_number_and_tap">دوّر على «رقم الإصدار» واضغط عليه سبع مرات. في بعض الموبايلات بيبقى جوه «معلومات البرنامج» أو «الإصدار»، أو الصف نفسه اسمه «إصدار النظام».</string>
-    <string name="setup_finish_connecting">كمّل التوصيل</string>
-    <string name="setup_hidden_nothing_on_screen_reminds_you">لو اتخفى، مفيش حاجة على الشاشة هتفكّرك إن التصحيح شغّال. تقدر تغيّر ده بعدين من الإعدادات.</string>
-    <string name="setup_hide_it">إخفاؤه</string>
-    <string name="setup_if_a_switch_already_looks">" لو مفتاح شكله شغّال، اقفله وشغّله مرة."</string>
     <string name="setup_if_asked_to_allow_this">" لو سألك تسمح بالشبكة دي، علّم «السماح دايمًا»."</string>
     <string name="setup_joseph_can_turn_android_s_pairing">Joseph يقدر يقفل مهلة الاقتران في Android (الخيار اسمه Disable adb authorization timeout في خيارات المطوّر على التليفونات اللي بتظهره)، فمفيش اقتران بيتنسي، ولا كمبيوتر سمحت له بتصحيح USB. تقدر تغيّر ده بعدين من الإعدادات.</string>
-    <string name="setup_joseph_cannot_check_this_setting_so">Joseph مش قادر يتأكد من الإعداد ده، علشان كده بيسأل مرة واحدة بس. تقدر تغيّره بعدين من الإعدادات.</string>
     <string name="setup_joseph_lost_its_connection_to">Joseph فقد الاتصال بالموبايل ده (%1$s). اتأكد إن التصحيح اللاسلكي لسه شغّال، وبعدين اضغط «حاول تاني».</string>
-    <string name="setup_joseph_now_asks_this_once">Joseph دلوقتي بيسأل السؤال ده مرة واحدة لكل الناس.</string>
     <string name="setup_joseph_records_through_android_s_debugging">Joseph بيسجّل من خلال أدوات التصحيح في Android، فتصحيح USB بيفضل شغّال طول ما التطبيق متثبّت. لو اتقفل، Joseph بيشغّله تاني. التصحيح اللاسلكي بيشتغل بس لثواني قليلة وقت ما Joseph يشغّل المسجّل؛ ولو شغّلته إنت بنفسك، Joseph بيسيبه شغّال.</string>
-    <string name="setup_joseph_s_notifications_are_turned_off">إشعارات Joseph مقفولة، فخانة الكود مش هتظهر. شغّلها الأول.</string>
-    <string name="setup_keep_it">إبقاؤه</string>
-    <string name="setup_keep_it_paired">إبقاؤه مقرون</string>
     <string name="setup_battery_title">خلّي Joseph دايمًا جاهز</string>
     <string name="setup_battery_why">لما الموبايل يتقفل ويفضل ساكن، أندرويد ممكن يوقّف التطبيقات عشان يوفّر البطارية. مسجّل المكالمات لازم يكون جاهز طول الوقت، حتى والشاشة مقفولة.</string>
     <string name="setup_battery_step_tap">اضغط سماح تحت.</string>
     <string name="setup_battery_step_allow">أندرويد هيسألك مرة واحدة. اضغط سماح.</string>
     <string name="setup_battery_note">ده بس بيمنع أندرويد من إيقاف Joseph. مش هيخلّي البطارية تخلص بسرعة، وتقدر تغيّره بعدين من إعدادات أندرويد.</string>
-    <string name="setup_battery_allow">سماح</string>
-    <string name="setup_leave_it">تركه</string>
-    <string name="setup_let_joseph_keep_running">خلّي Joseph يفضل شغّال</string>
     <string name="setup_not_there_turn_them_on">" مش موجودين؟ شغّلهم الأول: حول الهاتف، وبعدين اضغط «رقم الإصدار» سبع مرات."</string>
-    <string name="setup_one_question">سؤال واحد</string>
-    <string name="setup_open_settings">افتح الإعدادات</string>
     <string name="setup_open_wireless_debugging_and_tap">افتح «التصحيح اللاسلكي» واضغط «إقران الجهاز بكود الإقران». سيب نافذة الكود مفتوحة.</string>
-    <string name="setup_pair_with_this_phone">اقرن مع الموبايل ده</string>
-    <string name="setup_paired_but_starting_the_recorder">اتقرن، بس تشغيل المسجّل ماشتغلش: %1$s</string>
-    <string name="setup_paired_joseph_is_starting_the_recorder">تم الاقتران. Joseph بيشغّل المسجّل دلوقتي. الموضوع بياخد كام ثانية، ومفيش حاجة تانية مطلوبة منك.</string>
-    <string name="setup_set_up_joseph">إعداد Joseph</string>
-    <string name="setup_show_the_code_field_again">أظهر خانة الكود تاني</string>
     <string name="setup_some_phones_switch_usb_debugging">" بعض الموبايلات بتقفل تصحيح USB كل مرة بتفتح فيها خيارات المطوّر. لو لقيته مقفول تاني لما ترجع للشاشة دي، شغّله تاني."</string>
-    <string name="setup_stay_on_that_screen_a">فضل على الشاشة دي كام ثانية علشان Joseph يتصل، وبعدين ارجع هنا.</string>
     <string name="setup_swipe_down_from_the_top">اسحب من أعلى الشاشة لتحت، واضغط «اكتب الكود» في إشعار Joseph، واكتب الأرقام الستة وابعت.</string>
     <string name="setup_tap_about_phone_below">اضغط «حول الهاتف» تحت.</string>
     <string name="setup_tap_allow_below_then_allow_to">اضغط «سماح» تحت، وبعدين وافق على كل سؤال Android بيسأله.</string>
-    <string name="setup_tap_below">اضغط %1$s تحت.</string>
     <string name="setup_tap_open_settings_below_and">اضغط «فتح الإعدادات» تحت، ودوّر على «خيارات المطوّر»، وغالبًا بتلاقيها %1$s.%2$s</string>
     <string name="setup_tap_open_settings_below_open">اضغط «فتح الإعدادات» تحت، وافتح «التصحيح اللاسلكي» (دوّر عليه في الإعدادات لو احتجت) واضغط «إقران الجهاز بكود الإقران». سيب نافذة الكود مفتوحة.</string>
     <string name="setup_the_joseph_notification_is_already">إشعار Joseph مستنيك بالفعل، ولو اختفى اسحب لتحت تاني.%1$s</string>
-    <string name="setup_the_notification_says_what_happens">الإشعار هيقولك إيه اللي هيحصل بعد كده. لو مفتاح قفل، شغّله تاني، وهيتصل لوحده من غير كود جديد. لما يقول «تم»، ارجع هنا.</string>
     <string name="setup_the_phone_remembers_it_after">" الموبايل بيفتكره بعد إعادة التشغيل، لمدة %1$s، إلا لو «إبقاء Joseph مقرون» شغّال في الإعدادات."</string>
-    <string name="setup_they_are_on_already">شغّالة من قبل كده</string>
-    <string name="setup_they_let_joseph_show_you_when">الأذونات دي بتخلّي Joseph يعرّفك لما مكالمة بتتسجّل، ويلاقي التسجيلات اللي عملها قبل كده. ومبيستخدمش الميكروفون أبدًا.</string>
-    <string name="setup_this_phone_can_stop_apps_in">التليفون ده ممكن يوقّف التطبيقات في الخلفية علشان يوفّر البطارية. لو وقّف Joseph، ممكن مكالمة تعدّي من غير تسجيل لحد ما تفتح التطبيق تاني.</string>
     <string name="setup_this_phone_does_not_tell_joseph">بعض التليفونات مش بتقول لـ Joseph لو خيارات المطوّر شغّالة. لو هي شغّالة والكارت ده لسه موجود، كمّل.</string>
     <string name="setup_this_phone_will_not_let">الموبايل ده مش هيخلّي Joseph يخلّص الإعداد لحد ما مفتاح كمان يتشغّل، في خيارات المطوّر برضه: %1$s. سيبه كده بعد كده.</string>
-    <string name="setup_this_sounds_technical_it_is_not">الكلام ده شكله تقني. بس هو مش كده، ومفيش حاجة في تليفونك هتتغيّر.</string>
-    <string name="setup_try_again">جرّب تاني</string>
-    <string name="setup_turn_on_debugging_and_pair">شغّل التصحيح واقرن</string>
     <string name="setup_turn_on_developer_options">شغّل خيارات المطوّر</string>
-    <string name="setup_turn_on_notifications">شغّل الإشعارات</string>
     <string name="setup_turn_on_usb_debugging_and">شغّل تصحيح USB والتصحيح اللاسلكي، الاتنين، بأي ترتيب. مش محتاج كابل.</string>
     <string name="setup_turn_on_usb_debugging_too">شغّل تصحيح USB كمان، والتصحيح اللاسلكي شغّال بالفعل. مش محتاج كابل.</string>
     <string name="setup_turn_on_wireless_debugging_and">شغّل التصحيح اللاسلكي، وتصحيح USB لو مش شغّال، بأي ترتيب. مش محتاج كابل.</string>
     <string name="setup_turn_on_wireless_debugging_too">شغّل التصحيح اللاسلكي كمان، وتصحيح USB شغّال بالفعل.</string>
-    <string name="setup_type_your_pin_if_asked">اكتب الـ PIN لو طلبه.</string>
     <string name="setup_usb_debugging_stays_on">تصحيح USB بيفضل شغّال</string>
     <string name="setup_while_usb_debugging_is_on_a">وقت ما تصحيح USB يكون شغّال، أي كمبيوتر سمحت له قبل كده يقدر يتوصّل بالكابل؛ ووقت ما التصحيح اللاسلكي يكون شغّال، أي كمبيوتر مقترن بالتليفون يقدر يتوصّل على نفس الـ Wi-Fi. علشان تقفل التصحيح نهائيًا، امسح Joseph الأول.</string>
     <string name="setup_wireless_debugging_is_on_but">التصحيح اللاسلكي شغّال، بس Joseph ماقدرش يوصل للموبايل دلوقتي. اتأكد إن تصحيح USB شغّال كمان، وبعدين اضغط «حاول تاني».</string>
     <string name="setup_wireless_debugging_no_longer_lets">التصحيح اللاسلكي مابقاش بيدخّل Joseph، زي ما بيحصل لما الاقتران بيتمسح.%1$s اقرن تاني علشان تسجّل المكالمات؛ تسجيلاتك وإعداداتك زي ما هي.</string>
-    <string name="setup_you_only_do_this_once">" بتعمل ده مرة واحدة بس؛ الموبايل بيفتكره بعد إعادة التشغيل."</string>
 
     <!-- sharesheets -->
-    <string name="sharesheets_any_device_m4a">أي جهاز (.m4a)</string>
-    <string name="sharesheets_converting_to_m4a">جاري التحويل إلى .m4a…</string>
-    <string name="sharesheets_converts_first_plays_on_iphone_mac">بيتحوّل الأول، وبيشتغل على iPhone وMac وWindows وأي حاجة</string>
-    <string name="sharesheets_no_conversion_smaller_best_for_android">من غير تحويل، وحجمه أصغر، وأحسن لـ Android وأجهزة الكمبيوتر</string>
-    <string name="sharesheets_original_ogg">الأصلي (.ogg)</string>
-    <string name="sharesheets_share_as">شارك كـ</string>
 
     <!-- sharing -->
-    <string name="sharing_could_not_prepare_that_recording">ماقدرناش نجهّز التسجيل ده للمشاركة</string>
-    <string name="sharing_could_not_share_that_recording">ماقدرناش نشارك التسجيل ده</string>
-    <string name="sharing_share_recording">مشاركة التسجيل</string>
 
     <!-- shellgrant -->
-    <string name="shellgrant_android_did_not_give_joseph">أندرويد ماداش Joseph إذن تغيير إعدادات التصحيح، وماقالش ليه.</string>
-    <string name="shellgrant_android_would_not_let_joseph">أندرويد ماسمحش لـ Joseph يغيّر إعدادات التصحيح.</string>
     <string name="shellgrant_some_phones_keep_a_switch">بعض الموبايلات فيها مفتاح لده في خيارات المطوّر: «تعطيل تحسين النظام» أو «تعطيل مراقبة الأذونات» في OPPO وOnePlus وrealme، و«تصحيح USB (إعدادات الأمان)» في Xiaomi. شغّل اللي موجود في موبايلك، وبعدين اضغط «حاول تاني».</string>
     <string name="shellgrant_switch">«تعطيل تحسين النظام»، في آخر قسم التطبيقات (في الموبايلات الأقدم: «تعطيل مراقبة الأذونات»؛ ولو مكتوب بس «مراقبة الأذونات»، اقفلها). مش موجود؟ غيّر لغة الموبايل للإنجليزي، وشغّله، وبعدين رجّع اللغة.</string>
     <string name="shellgrant_the_switch_for_it_in">المفتاح بتاعه في خيارات المطوّر متظبط بالفعل، فأعد تشغيل الموبايل، وبعدين افتح Joseph على واي فاي واضغط «حاول تاني».</string>
@@ -1099,26 +396,12 @@
     <string name="shellgrant_turn_on_usb_debugging_security">شغّل «تصحيح USB (إعدادات الأمان)» من خيارات المطوّر، وبعدين اضغط «حاول تاني».</string>
 
     <!-- stoppedearly -->
-    <string name="stoppedearly_recording_stopped_early">التسجيل وقف بدري</string>
-    <string name="stoppedearly_the_recording_of_stopped_about">تسجيل %1$s وقف قبل نهاية المكالمة بحوالي %2$s ث، فآخر جزء منها ما اتسجلش: يا إما المسجّل اتقفل، يا إما صوت المكالمة ماقدرناش ناخده.</string>
     <string name="stoppedearly_your_call_of">مكالمتك بتاعة %1$s</string>
     <string name="stoppedearly_your_last_call">آخر مكالمة ليك</string>
 
     <!-- theme -->
-    <string name="theme_a_pocket_recorder_an_lcd">مسجّل جيب، وشاشة LCD، وزرار REC</string>
-    <string name="theme_a_sound_editor_a_colour">محرّر صوت، ولون لكل متصل</string>
-    <string name="theme_all_three_work_the_same_only">التلاتة بيشتغلوا بنفس الطريقة، المظهر بس هو اللي بيتغيّر.</string>
-    <string name="theme_calm_and_simple_one_big">هادي وبسيط، وزرار تسجيل كبير</string>
     <string name="theme_colours_from_wallpaper">لما تختار النظام، ألوان التطبيق بتتاخد من خلفية التليفون.</string>
-    <string name="theme_dark">داكن</string>
-    <string name="theme_deck">Deck</string>
-    <string name="theme_light">فاتح</string>
     <string name="theme_light_or_dark">فاتح أو داكن</string>
-    <string name="theme_memo">Memo</string>
-    <string name="theme_multitrack">Multitrack</string>
-    <string name="theme_notifications_and_the_tile_always_follow">الإشعارات والأيقونة بيمشوا دايمًا على مظهر التليفون.</string>
-    <string name="theme_system">النظام</string>
-    <string name="theme_system_default">افتراضي النظام</string>
 
     <!-- themepre -->
     <string name="themepre_daniel_okafor">Daniel Okafor</string>
@@ -1127,92 +410,49 @@
     <string name="themepre_priya_raman">Priya Raman</string>
 
     <!-- tipcard -->
-    <string name="tipcard_dismiss_tip">إخفاء النصيحة</string>
 
     <!-- trash -->
-    <string name="trash_all_recordings_in_recently_deleted">كل التسجيلات (%1$s) في «المحذوفات مؤخرًا» هتتحذف دلوقتي، ومش هتقدر ترجّعها.</string>
-    <string name="trash_delete_all_for_good">حذف الكل نهائيًا</string>
-    <string name="trash_delete_all_for_good_2">تحذف الكل (%1$s) نهائيًا؟</string>
     <string name="trash_delete_for_good">حذف نهائيًا</string>
-    <string name="trash_delete_it_for_good">تحذفه نهائيًا؟</string>
-    <string name="trash_each_recording_here_is_removed">كل تسجيل هنا بيتشال نهائيًا بعد %1$s يوم من حذفه. لحد وقتها، «استرجاع» بيرجّعه للقائمة.</string>
-    <string name="trash_goes_u00a0in_u00a0_u00a0days">يتحذف\u00A0بعد\u00A0%1$s\u00A0يوم</string>
-    <string name="trash_goes_u00a0today">يتحذف\u00A0النهارده</string>
-    <string name="trash_goes_u00a0tomorrow">يتحذف\u00A0بكره</string>
-    <string name="trash_nothing_here_deleted_recordings_wait">مفيش حاجة هنا. التسجيلات المحذوفة بتستنى هنا %1$s يوم، وتقدر ترجّعها لحد وقتها.</string>
-    <string name="trash_restore">استعادة</string>
-    <string name="trash_restore_all">استعادة الكل</string>
-    <string name="trash_the_recording_in_recently_deleted">التسجيل في «المحذوفات مؤخرًا» هيتحذف دلوقتي، ومش هتقدر ترجّعه.</string>
 
     <!-- trashactions -->
-    <string name="trashactions_asking_android_about">بنسأل أندرويد عن %1$s</string>
-    <string name="trashactions_could_not_do">ماقدرناش نعمل %1$s</string>
-    <string name="trashactions_could_not_restore">ماقدرناش نرجّع %1$s: %2$s</string>
     <string name="trashactions_deleted_for_good">اتحذف نهائيًا</string>
-    <string name="trashactions_deleted_for_good_2">اتحذف نهائيًا %1$s</string>
     <string name="trashactions_deletion_cancelled">الحذف اتلغى</string>
     <string name="trashactions_restore_cancelled">الاسترجاع اتلغى</string>
-    <string name="trashactions_restored">اترجّع %1$s</string>
 
     <!-- turnoffquestion -->
-    <string name="turnoffquestion_joseph_can_only_turn_back_on">Joseph مش هيقدر يشتغل تاني إلا على Wi-Fi. لحد ما تتوصّل بواحد، المكالمات مش هتتسجّل والرد الآلي هيكون مقفول.</string>
     <string name="turnoffquestion_turn_off">اقفل</string>
-    <string name="turnoffquestion_turn_off_away_from_wi_fi">تقفله وإنت بعيد عن Wi-Fi؟</string>
 
     <!-- usbdefault -->
-    <string name="usbdefault_a_data_mode">وضع نقل بيانات</string>
     <string name="usbdefault_action">ضبطه على «بدون نقل بيانات»</string>
     <string name="usbdefault_default_usb_configuration_is_calls">إعداد USB الافتراضي هو %1$s: المكالمات والموبايل مقفول ممكن تفوت من غير تسجيل.</string>
     <string name="usbdefault_default_usb_configuration_is_no">إعداد USB الافتراضي هو «بدون نقل بيانات» بالفعل</string>
     <string name="usbdefault_developer_options_default_usb_configuration">إعداد «تهيئة USB الافتراضية» في خيارات المطوّر هو %1$s. ومع قفل الشاشة، أندرويد بيبدّل USB في كل قفل وفتح، وكل تبديل بيوقّف مسجّل Joseph، وممكن يفضل واقف لحد ما تفتح Joseph. المكالمات والموبايل مقفول ممكن تفوت من غير تسجيل، وقفل الموبايل أثناء مكالمة بيقطع التسجيل. مع «بدون نقل بيانات»، الكمبيوتر بيشحن الموبايل بس لحد ما تختار «نقل الملفات» من إشعار USB.%2$s</string>
-    <string name="usbdefault_file_transfer">نقل الملفات</string>
     <string name="usbdefault_joseph_could_not_change_it">Joseph ماقدرش يغيّره: اظبطه من خيارات المطوّر، تهيئة USB الافتراضية</string>
-    <string name="usbdefault_joseph_s_recorder_did_not">مسجّل Joseph ماردّش: جرّب تاني بعد لحظة</string>
     <string name="usbdefault_midi">MIDI</string>
-    <string name="usbdefault_no_data_transfer">بدون نقل بيانات</string>
-    <string name="usbdefault_not_during_a_call_or">مش وقت مكالمة، أو وقت حفظ تسجيل: جرّب تاني بعد لحظة</string>
     <string name="usbdefault_ptp">PTP</string>
     <string name="usbdefault_setting_default_usb_configuration_to">بنظبط إعداد USB الافتراضي على «بدون نقل بيانات»</string>
-    <string name="usbdefault_title">قفل الموبايل بيوقّف المسجّل</string>
     <string name="usbdefault_to_set_it_by_hand">" علشان تظبطه بإيدك: خيارات المطوّر، تهيئة USB الافتراضية، بدون نقل بيانات."</string>
-    <string name="usbdefault_usb_tethering">مشاركة الإنترنت عبر USB</string>
-    <string name="usbdefault_webcam">كاميرا ويب</string>
 
     <!-- waveformscrubber -->
-    <string name="waveformscrubber_position_in_the_recording">المكان في التسجيل</string>
     <string name="waveformscrubber_position_of">%1$s من %2$s</string>
 
     <!-- whenoff -->
     <string name="whenoff_anywhere">في أي مكان</string>
     <string name="whenoff_back_on_slow">%1$s، حوالي 15 ثانية. مفيش رد آلي لحد وقتها</string>
-    <string name="whenoff_debugging_port_5555_stays_open">%1$s بيفضل مفتوح لحد ما الموبايل يتعاد تشغيله، حتى وJoseph مقفول، إلا لو «إيقاف كل التصحيح» راح معاه.</string>
     <string name="whenoff_developer_options">خيارات المطوّر</string>
     <string name="whenoff_developer_options_and_usb">خيارات المطوّر، تصحيح USB</string>
     <string name="whenoff_hide_developer_options">إخفاء خيارات المطوّر</string>
-    <string name="whenoff_instantly_anywhere">فورًا، في أي مكان</string>
-    <string name="whenoff_joseph_is_off_now_so">Joseph مقفول دلوقتي، فالاختيار الجديد بيتطبّق المرة الجاية اللي تقفله فيها.</string>
-    <string name="whenoff_keep_debugging_on">إبقاء التصحيح شغّال</string>
-    <string name="whenoff_label_back_on">بيرجع يشتغل:</string>
     <string name="whenoff_label_switches_off">اللي بيتقفل:</string>
     <string name="whenoff_needs_wifi">محتاج واي فاي</string>
-    <string name="whenoff_nothing_else">ولا حاجة تانية</string>
     <string name="whenoff_some_banking_apps_won_t">بعض تطبيقات البنوك مابتفتحش وخيارات المطوّر أو التصحيح شغّالين. جرّب «إخفاء خيارات المطوّر» الأول؛ ولو البنك لسه رافض، «إيقاف كل التصحيح». لما ترجّع Joseph يشتغل بيشغّل تاني اللي قفله.</string>
-    <string name="whenoff_to_turn_back_on_away">علشان تشغّله بعيد عن الواي فاي بعد «إيقاف كل التصحيح»، شغّل «التشغيل من غير واي فاي» في الإعدادات، تحت «التصحيح».</string>
-    <string name="whenoff_turn_all_debugging_off">إيقاف كل التصحيح</string>
     <string name="whenoff_wireless_debugging_is_off_while">التصحيح اللاسلكي مقفول وJoseph شغّال: Joseph بيشغّله بس كام ثانية علشان يبدأ المسجّل. لو شغّلته بنفسك، آخر اختيارين بيقفلوه كمان.</string>
-    <string name="whenoff_with_start_without_wi_fi">مع تشغيل «التشغيل من غير واي فاي»، %1$s بيفضل مفتوح وJoseph مقفول، إلا لو «إيقاف كل التصحيح» راح معاه.</string>
 
     <!-- Language and hand-written entries -->
     <string name="settings_language">اللغة</string>
     <string name="language_title">اللغة</string>
     <string name="language_system">لغة التليفون</string>
     <string name="language_system_detail">عربي لو التليفون عربي، وإنجليزي في أي لغة تانية</string>
-    <string name="language_english">English</string>
     <string name="language_arabic">العربية</string>
-    <string name="day_today">النهاردة</string>
-    <string name="day_yesterday">إمبارح</string>
-    <string name="day_earlier">قبل كده</string>
-    <string name="day_other">تسجيلات تانية</string>
     <plurals name="count_days">
         <item quantity="zero">%1$s يوم</item>
         <item quantity="one">يوم</item>
@@ -1280,14 +520,12 @@
     <!-- Check Updates: the sheet, its download and the notification. -->
     <string name="update_allow_installs">أندرويد محتاج إذنك قبل ما Joseph يثبّت تحديث. فعّل «السماح من هذا المصدر» وارجع لچوزيف: هو هيكمّل لوحده.</string>
     <string name="update_also_new">جديد كمان بعد آخر تحديث عندك</string>
-    <string name="update_cancel">إلغاء</string>
     <string name="update_cancelled_note">التحميل اتلغى. اضغط ثبّت Joseph عشان تبدأ من جديد.</string>
     <string name="update_channel">التحديثات</string>
     <string name="update_channel_description">بيقولك لما تنزل نسخة أحدث من Joseph</string>
     <string name="update_channel_progress">تحميل التحديث</string>
     <string name="update_channel_progress_description">بيعرض تقدّم تحديث صغّرته</string>
     <string name="update_check_failed">مش قادر يدوّر على تحديثات. اتأكد إنك متصل بالإنترنت وجرّب تاني.</string>
-    <string name="update_checking">بيتحقق…</string>
     <string name="update_done_text">اضغط عشان تثبّت</string>
     <string name="update_done_title">Joseph %1$s اتحمّل</string>
     <string name="update_download_failed">التحميل مبدأش. جرّب تاني.</string>
@@ -1302,7 +540,6 @@
     <string name="update_failed_corrupt">الملف نزل بايظ، فمتثبتش. اضغط «نزّل تاني».</string>
     <string name="update_download_again">نزّل تاني</string>
     <string name="update_install_failed">المثبّت مفتحش. جرّب تاني.</string>
-    <string name="update_line">%1$s · %2$s</string>
     <string name="update_locked_note">سيب الشاشة دي مفتوحة لحد ما يخلص، أو اضغط تصغير.</string>
     <string name="update_minimize">تصغير</string>
     <string name="update_minimize_needs_notifications">فعّل إشعارات Joseph عشان تقدر تصغّر التحميل.</string>
@@ -1335,8 +572,6 @@
     <string name="update_status_paused">مستني النت يرجع…</string>
     <string name="update_status_starting">بنبدأ…</string>
     <string name="update_title">Joseph %1$s</string>
-    <string name="update_try_again">جرّب تاني</string>
-    <string name="update_versions">من %1$s إلى %2$s</string>
     <string name="update_whats_new">الجديد في النسخة دي</string>
     <string name="update_you_have">عندك %1$s</string>
     <string name="setup_wireless_debugging_answers_but_turns">التصحيح اللاسلكي بيرد، بس بيرفض Joseph، زي ما بيحصل لما الاقتران يتمسح. اقترن تاني، ومفيش حاجة تانية بتضيع.</string>
@@ -1352,10 +587,8 @@
     <string name="voip_names_or">أو</string>
     <string name="voip_note_imo_bluetooth">مع سماعات البلوتوث، imo ساعات بيشغّل المكالمة كصوت ميديا، وده مش بيتسجّل</string>
     <string name="voip_note_imo_lite">imo Lite ممكن يشغّل المكالمة كصوت ميديا، وده مش بيتسجّل</string>
-    <string name="voip_note_zoom">ممكن ما يتسجّلش لو خيار «الصوت الأصلي للموسيقيين» (Original sound) شغّال</string>
     <string name="voip_note_wechat">بعد ما WeChat يشارك صوت التليفون، في بث مباشر أو مشاركة شاشة، بيتسجّل صوتك إنت بس لحد ما التليفون يتعاد تشغيله</string>
     <string name="settings_phone_calls_in_mono">مكالمات التليفون مونو</string>
-    <string name="settings_phone_calls_in_mono_on">الصوتين في قناة واحدة. اقفله لو المكالمات بتطلع صامتة</string>
     <string name="settings_phone_calls_in_mono_off">شغّله لو مكالمات التليفون بتطلع بصوتك إنت بس</string>
     <string name="settings_merge_split_calls">دمج المكالمات المقسّمة</string>
     <string name="settings_merge_split_calls_what">اجمع أجزاء المكالمة في تسجيل واحد. الصوت من غير إعادة ترميز.</string>
@@ -1423,14 +656,9 @@
         <item quantity="many">اتجمعوا في تسجيل واحد، و%1$s جزء انتقلوا لـ«المحذوف قريبًا»</item>
         <item quantity="other">اتجمعوا في تسجيل واحد، و%1$s جزء انتقلوا لـ«المحذوف قريبًا»</item>
     </plurals>
-    <string name="answercontroller_not_during_a_call">مينفعش وإنت في مكالمة: المكالمة ماسكة الميكروفون. سجّله بعد المكالمة.</string>
-    <string name="answercontroller_the_recorder_thinks_a_call">المسجّل شايف إن في مكالمة لسه شغالة، ومفيش. شغّل «اختبار ذاتي» من التشخيص.</string>
-
-    <string name="widget_status_label">حالة Joseph</string>
     <string name="widget_status_description">بيوريك لو Joseph جاهز يسجّل مكالماتك.</string>
     <string name="widget_recordings_label">آخر التسجيلات</string>
     <string name="widget_recordings_description">أحدث تسجيلات مكالماتك. دوس عشان تفتح Joseph.</string>
-    <string name="widget_stats_label">إحصائيات التسجيل</string>
     <string name="widget_stats_description">عدد المكالمات اللي Joseph سجّلها وإجمالي مدتها.</string>
     <string name="widget_setup_needed">الإعداد لسه ماخلصش</string>
     <string name="widget_stat_today">النهارده</string>
@@ -1442,15 +670,9 @@
     <string name="answerdiagnostics_message_recorded">كلام المتصل بعد الترحيب اتسجل</string>
     <string name="answerdiagnostics_message_nothing">مفيش حاجة من المتصل بعد الترحيب</string>
     <string name="answerdiagnostics_message_stopped">التسجيل وقف</string>
-    <string name="answerdiagnostics_message_in_form">(%1$s)</string>
-    <string name="answerdiagnostics_problem_stopped_in_test">التسجيل وقف في اختبار %1$s</string>
-    <string name="answerdiagnostics_problem_silent_in_test">مفيش صوت بعد الترحيب بتاعك في اختبار %1$s</string>
     <string name="answerdiagnostics_problem_mixer">%1$s. مكالمات التليفون بصوت واحد مش بتتستخدم في المكالمات دي.</string>
-    <string name="answerdiagnostics_problem_refused_mono">%1$s، والموبايل ده مارضيش يسجّلها بصوت واحد.</string>
     <string name="answerdiagnostics_problem_switch_then_test">%1$s. غيّر «مكالمات التليفون بصوت واحد» %2$s، وبعدين اختبر تاني.</string>
     <string name="answerdiagnostics_problem_switch_if_spoke">%1$s. لو المتصل اتكلم، غيّر «مكالمات التليفون بصوت واحد» %2$s.</string>
-    <string name="answerdiagnostics_mono_off">على مقفول</string>
-    <string name="answerdiagnostics_mono_on">على مفتوح</string>
 
     <!-- app lock: the switch in Settings, the sheet that turns it on, and the
          screen it puts over Joseph afterwards -->
@@ -1523,42 +745,22 @@
     <string name="freespace_the_phone_is_low_on_space">مساحة الموبايل على وشك تخلص</string>
     <string name="freespace_a_recording_may_be_cut_short">التسجيل ممكن يتقطع والموبايل فيه مساحة قليلة زي كده. فضّي شوية مساحة قبل المكالمة الجاية.</string>
     <string name="batteryhealth_android_does_not_let_a_no_calls">أندرويد مش بيسمح لتطبيق مقفول على البطارية إنه يشتغل في الخلفية: المسجّل اللي بيقف ممكن يفضل واقف لحد ما تفتح Joseph. اسمحله يشتغل في الخلفية من صفحة البطارية في App info.</string>
-    <string name="callnotice_messenger_off">مكالمات التطبيق ده مقفولة من الإعدادات</string>
-    <string name="callnotice_phone_calls_off">مكالمات التليفون مقفولة من الإعدادات</string>
-    <string name="callrows_phone_calls_off">مكالمات التليفون مقفولة</string>
-    <string name="deckheader_all_calls_off_tap_to">كل المكالمات مقفولة \u00b7 دوس تختار</string>
-    <string name="headerfacts_ans_only">رد آلي بس</string>
-    <string name="headerfacts_choose_which_calls">اختار تسجّل أنهي مكالمات</string>
-    <string name="headerfacts_msg_only">ماسنجر بس</string>
-    <string name="home_joseph_cannot_tell_you_anything">Joseph مش هيقدر يقولك حاجة، ولا حتى لما حاجة تقف.</string>
-    <string name="memoheader_all_calls_off_tap">كل المكالمات مقفولة \u00b7 دوس تختار</string>
-    <string name="memoheader_asks_messengers_only">بيسأل، ماسنجر بس</string>
-    <string name="memoheader_messages_only">رسايل بس</string>
-    <string name="memoheader_messengers_only">ماسنجر بس</string>
-    <string name="multitrackheader_all_calls_off_tap">كل المكالمات مقفولة \u00b7 دوس تختار</string>
-    <string name="multitrackheader_no_calls">مفيش مكالمات</string>
     <string name="settings_asks_each_call_machine_only">مش مستخدمة في التسجيل و«التسجيل التلقائي» مقفول</string>
-    <string name="settings_not_used_while_automatic">مش مستخدمة في التسجيل و«التسجيل التلقائي» مقفول</string>
-    <string name="settings_not_used_while_phone_calls">مش مستخدمة في التسجيل و«مكالمات التليفون» مقفولة</string>
-    <string name="settings_phone_calls">مكالمات التليفون</string>
-    <string name="settings_phone_calls_off_machine_only">مكالمات التليفون مش بتتسجّل، فدلوقتي ده بيحدد بس مين الرد الآلي يرد عليه، لو شغال.</string>
     <string name="settingsplan_decides_only_whom_it">بيحدد بس مين الرد الآلي يرد عليه، %1$s</string>
     <string name="settings_phone_calls_on_recorded">مفعّل. Joseph بيسجّل كل مكالمات التليفون. اقفله بس لو تليفونك بيسجّل المكالمات بنفسه.</string>
     <string name="settings_phone_calls_on_asked">مفعّل. Joseph بيسأل قبل كل مكالمة تليفون. اقفله بس لو تليفونك بيسجّل المكالمات بنفسه.</string>
     <string name="settings_phone_calls_off_short">مقفول. مكالمات التليفون مش بتتسجّل.</string>
-    <string name="settings_phone_calls_off_messengers">مقفول. مكالمات التليفون مش بتتسجّل. مكالمات الماسنجر لسه بتتسجّل.</string>
-    <string name="settings_phone_calls_off_machine">مقفول. مكالمات التليفون مش بتتسجّل. الرد الآلي لسه بياخد رسايل.</string>
     <string name="settings_phone_calls_off_nothing">مقفول. مفيش أي مكالمة هتتسجّل خالص.</string>
-    <string name="headerfacts_ready_to_take_messages">جاهز ياخد رسايل. المكالمات مش بتتسجّل.</string>
-    <string name="headerfacts_ready_messenger_automatic">جاهز يسجّل. بيسجّل مكالمات الماسنجر بس، تلقائي.</string>
     <string name="headerfacts_ready_messenger_asks">جاهز يسجّل. مكالمات الماسنجر بس، ويسأل قبل كل واحدة.</string>
-    <string name="headerfacts_cannot_record_calls_off">مش قادر يسجّل. مكالمات التليفون والماسنجر مقفولة.</string>
-    <string name="settings_rules_footer_phone_and_auto">لما مكالمات التليفون والتسجيل التلقائي يتفتحوا، ده كمان بيحدد أنهي مكالمات بتتسجّل.</string>
-    <string name="settings_rules_footer_phone">لما مكالمات التليفون تتفتح، ده كمان بيحدد أنهي مكالمات بتتسجّل.</string>
-    <string name="settings_rules_footer_auto">لما التسجيل التلقائي يتفتح، ده كمان بيحدد أنهي مكالمات بتتسجّل.</string>
-    <string name="settings_rules_footer_tracking">جوزيف بيدور على صاحب المكالمة وهي بترن، واللي بتستبعده هنا مابيسيبش تسجيل. لو الدور ما عرفش، المكالمة بتتسجّل.</string>
-    <string name="settings_rules_footer_ends">مين اللي كان في المكالمة بيبان بس لما تخلص، من سجل المكالمات. فاللي بتستبعده هنا بيتسجّل برضه، وبيتمسح أول ما تخلص قبل ما يتخزن. لو سجل المكالمات مافيهوش حاجة عنها، أو مكالمة تانية جت وهي شغالة، التسجيل بيفضل.</string>
-    <string name="settings_rules_without_permission">مفيش مكالمة مستبعدة. عشان تستبعد بعضها - تسجّل مكالمات جهات اتصالك بس، مثلًا، أو الكل ما عدا ناس معيّنين - جوزيف محتاج يقرا سجل مكالماتك وجهات اتصالك، عشان يعرف المكالمة كانت مع مين.</string>
     <string name="settings_rules_without_permission_machine">%1$s وعشان كده، جوزيف محتاج يقرا سجل مكالماتك وجهات اتصالك، عشان يعرف مين اللي بيتصل.</string>
-    <string name="settings_rules_without_permission_nobody"> لحد ما يقدر، الرد الآلي مش بيرد على حد.</string>
+    <string name="language">ar</string>
+    <string name="language_name">العربية</string>
+    <string name="date_day">d MMM</string>
+    <string name="date_time">%1$s، %2$s</string>
+    <string name="date_day_and_time">%1$s، %2$s</string>
+    <string name="list_and">%1$s و%2$s</string>
+    <string name="list_or">%1$s أو %2$s</string>
+    <string name="list_more">و%1$s غيرهم</string>
+    <string name="text_then">%1$s %2$s</string>
+    <string name="clause_then">%1$s، %2$s</string>
 </resources>

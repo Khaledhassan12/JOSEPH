@@ -76,16 +76,16 @@ fun CallsScreen(
                     Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(stringResource(R.string.calls_see_every_call_here), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.calls_tab_title), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        stringResource(R.string.calls_this_tab_is_your_phone_s),
+                        stringResource(R.string.calls_tab_text),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     FilledTonalButton(
                         onClick = { haptics.tap(); askForCallLog() },
                         modifier = Modifier.fillMaxWidth(),
-                    ) { Text(stringResource(R.string.settings_allow)) }
+                    ) { Text(stringResource(R.string.home_who_called_allow)) }
                 }
             }
         }
@@ -155,7 +155,7 @@ fun CallsScreen(
             if (state.calls.isEmpty()) {
                 item {
                     Text(
-                        stringResource(R.string.calls_no_calls_in_the_call_log),
+                        stringResource(R.string.calls_tab_empty),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -169,9 +169,9 @@ fun CallsScreen(
                 item {
                     NoMatches(
                         when {
-                            narrowing.notRecorded -> Strings.get(R.string.calls_no_unrecorded_calls_match)
-                            narrowing.messages -> Strings.get(R.string.home_no_messages_match)
-                            narrowing.kept -> Strings.get(R.string.calls_no_calls_with_a_kept)
+                            narrowing.notRecorded -> Strings.get(R.string.calls_no_match_unrecorded)
+                            narrowing.messages -> Strings.get(R.string.home_no_match_messages)
+                            narrowing.kept -> Strings.get(R.string.calls_no_match_kept)
                             narrowing.favorites -> Strings.get(R.string.calls_no_calls_with_favourite_contacts)
                             else -> Strings.get(R.string.calls_no_calls_match_your_search)
                         },

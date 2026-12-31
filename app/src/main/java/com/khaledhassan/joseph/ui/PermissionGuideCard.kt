@@ -142,7 +142,7 @@ internal fun PermissionGuideCard(
                     colors = SwitchDefaults.colors(checkedTrackColor = lit),
                 )
                 IconButton(onClick = onClose, modifier = Modifier.size(44.dp)) {
-                    Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.permissionguide_close))
+                    Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.answer_carrier_close))
                 }
             }
         }

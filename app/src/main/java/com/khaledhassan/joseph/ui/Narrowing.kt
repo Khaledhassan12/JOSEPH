@@ -182,12 +182,12 @@ private fun ListChip(chip: ListChip, selected: Boolean, calls: Boolean, words: B
         ChipKind.KEPT -> IconFilterChip(
             selected,
             chipVector(chip.kind),
-            if (calls) Strings.get(R.string.narrowing_only_calls_whose_recording_is) else Strings.get(R.string.narrowing_only_recordings_marked_to_keep),
+            if (calls) Strings.get(R.string.filter_say_kept_calls) else Strings.get(R.string.filter_say_kept),
             tap,
         )
         // The calls the answering machine took.
-        ChipKind.MESSAGES -> IconFilterChip(selected, chipVector(chip.kind), Strings.get(R.string.narrowing_only_messages), tap)
-        ChipKind.NOT_RECORDED -> IconFilterChip(selected, chipVector(chip.kind), Strings.get(R.string.narrowing_only_calls_not_recorded), tap)
+        ChipKind.MESSAGES -> IconFilterChip(selected, chipVector(chip.kind), Strings.get(R.string.filter_say_messages), tap)
+        ChipKind.NOT_RECORDED -> IconFilterChip(selected, chipVector(chip.kind), Strings.get(R.string.filter_say_not_recorded), tap)
         // The fold-out. A filter chip in looks, a disclosure in
         // job: selected while the field is open, so the icon
         // reads as "search is showing" rather than a filter that
@@ -202,7 +202,7 @@ private fun ListChip(chip: ListChip, selected: Boolean, calls: Boolean, words: B
             label = {
                 Icon(
                     chipVector(chip.kind),
-                    contentDescription = if (calls) Strings.get(R.string.narrowing_search_calls) else Strings.get(R.string.narrowing_search_recordings),
+                    contentDescription = if (calls) Strings.get(R.string.filter_say_search_calls) else Strings.get(R.string.filter_say_search_recordings),
                     // An icon-only chip label does not inherit a
                     // visible content colour the way a text label
                     // does - untinted it came out invisible - so
@@ -301,7 +301,7 @@ internal fun NarrowingLine(by: List<String>, shown: Int, of: Int, onShowAll: () 
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
         )
-        TextButton(onClick = { haptics.tap(); onShowAll() }) { Text(stringResource(R.string.narrowing_show_all)) }
+        TextButton(onClick = { haptics.tap(); onShowAll() }) { Text(stringResource(R.string.filter_show_all)) }
     }
 }
 
@@ -402,7 +402,7 @@ internal fun NarrowingHeader(
                 enter = expandVertically() + fadeIn(),
                 exit = shrinkVertically() + fadeOut(),
             ) {
-                ListSearchField(narrowing, focus, Strings.get(R.string.narrowing_search_by_name_or_number))
+                ListSearchField(narrowing, focus, Strings.get(R.string.filter_search_hint))
             }
         }
         if (listed) NarrowingLine(narrowedBy(narrowing.on, narrowing.query), shown = shown, of = of, onShowAll = onShowAll)
@@ -454,7 +454,7 @@ private fun NarrowingPanel(narrowing: ListNarrowing, chipsShown: Boolean) {
             }
         }
         AnimatedVisibility(visible = narrowing.searchOpen, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-            ListSearchField(narrowing, focus, Strings.get(R.string.narrowing_search_by_name_or_number))
+            ListSearchField(narrowing, focus, Strings.get(R.string.filter_search_hint))
         }
     }
 }
@@ -467,7 +467,7 @@ private fun NarrowingPanel(narrowing: ListNarrowing, chipsShown: Boolean) {
 @Composable
 private fun SourceChip(source: String, selected: Boolean, onClick: () -> Unit) {
     if (source == PHONE_SOURCE) {
-        IconFilterChip(selected, chipVector(ChipKind.SOURCE), Strings.get(R.string.narrowing_only_phone_calls), onClick)
+        IconFilterChip(selected, chipVector(ChipKind.SOURCE), Strings.get(R.string.filter_say_phone), onClick)
         return
     }
     val name = VoipApps.labelForTag(source) ?: source
@@ -482,7 +482,7 @@ private fun SourceChip(source: String, selected: Boolean, onClick: () -> Unit) {
         ),
         label = {
             if (icon != null) {
-                Image(icon, contentDescription = Strings.get(R.string.narrowing_only_calls, name), modifier = Modifier.size(18.dp))
+                Image(icon, contentDescription = Strings.get(R.string.filter_say_app, name), modifier = Modifier.size(18.dp))
             } else {
                 ChipLabel(name)
             }
@@ -603,7 +603,7 @@ private fun SearchField(query: String, open: Boolean, onQuery: (String) -> Unit,
             trailingIcon = {
                 if (text.text.isNotEmpty()) {
                     IconButton(onClick = { text.clearText() }) {
-                        Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.narrowing_clear_search))
+                        Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.filter_clear))
                     }
                 }
             },

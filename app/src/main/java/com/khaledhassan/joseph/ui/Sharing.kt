@@ -81,7 +81,7 @@ internal class Sharing(
             }
             state.update { it.copy(converting = false) }
             if (m4a == null) {
-                log.tell(Strings.get(R.string.sharing_could_not_prepare_that_recording))
+                log.tell(Strings.get(R.string.list_cannot_prepare_share))
                 return@launch
             }
             val uri = AppRecordings.uriOf(app, m4a)
@@ -109,9 +109,9 @@ internal class Sharing(
             .setType(mime)
             .putExtra(Intent.EXTRA_STREAM, uri)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        val chooser = Intent.createChooser(intent, Strings.get(R.string.sharing_share_recording))
+        val chooser = Intent.createChooser(intent, Strings.get(R.string.list_share_title))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         runCatching { app.startActivity(chooser) }
-            .onFailure { log.tell(Strings.get(R.string.sharing_could_not_share_that_recording)) }
+            .onFailure { log.tell(Strings.get(R.string.list_cannot_share)) }
     }
 }

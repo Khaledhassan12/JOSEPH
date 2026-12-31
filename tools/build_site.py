@@ -3071,13 +3071,17 @@ _STEP = re.compile(r"Step (\d+) — (.*)")
 def _english_strings() -> dict:
     """The app's English texts by resource name (res/values/strings.xml), as a
     person reads them: the XML's escapes undone."""
-    xml = (ROOT / "app/src/main/res/values/strings.xml").read_text()
+    # His own strings and upstream's split files (1.25 on): the text lives in
+    # a file for each part of the app now, and the docs read them all.
+    files = sorted((ROOT / "app/src/main/res/values").glob("strings*.xml"))
     out = {}
-    for name, body in re.findall(r'<string name="(\w+)"[^>]*>(.*?)</string>', xml, re.S):
-        for a, b in (("&lt;", "<"), ("&gt;", ">"), ("&quot;", '"'), ("\\'", "'"), ('\\"', '"'),
-                     ("\\n", "\n"), ("\\u2026", "\u2026"), ("&amp;", "&")):
-            body = body.replace(a, b)
-        out[name] = body
+    for f in files:
+        xml = f.read_text()
+        for name, body in re.findall(r'<string name="(\w+)"[^>]*>(.*?)</string>', xml, re.S):
+            for a, b in (("&lt;", "<"), ("&gt;", ">"), ("&quot;", '"'), ("\\'", "'"), ('\\"', '"'),
+                         ("\\n", "\n"), ("\\u2026", "\u2026"), ("&amp;", "&")):
+                body = body.replace(a, b)
+            out[name] = body
     return out
 
 

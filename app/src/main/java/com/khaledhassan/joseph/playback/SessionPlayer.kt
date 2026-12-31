@@ -128,7 +128,7 @@ internal class SessionPlayer(
 
     private fun shown(metadata: MediaMetadata): MediaMetadata {
         val unlocked = PlaybackRules.Titles(metadata.title?.toString().orEmpty(), metadata.artist?.toString())
-        val titles = PlaybackRules.shown(unlocked, locked, Strings.get(R.string.playback_locked_title))
+        val titles = PlaybackRules.shown(unlocked, locked, Strings.get(R.string.calls_play_locked_title))
         return MediaMetadata.Builder().setTitle(titles.title).setArtist(titles.subtitle).build()
     }
 

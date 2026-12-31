@@ -163,7 +163,7 @@ internal fun WaveformScrubber(
                 )
             }
             .semantics {
-                contentDescription = Strings.get(R.string.waveformscrubber_position_in_the_recording)
+                contentDescription = Strings.get(R.string.row_position)
                 stateDescription = Strings.get(R.string.waveformscrubber_position_of, clock(position), clock(durationMs))
                 progressBarRangeInfo = ProgressBarRangeInfo(position.toFloat(), 0f..max(1, durationMs).toFloat())
                 setProgress { target ->

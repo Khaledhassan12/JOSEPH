@@ -46,7 +46,7 @@ internal fun TipCard(text: String, modifier: Modifier = Modifier, onDismiss: (()
             )
             if (onDismiss != null) {
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.tipcard_dismiss_tip))
+                    Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.settings_tip_dismiss))
                 }
             }
         }

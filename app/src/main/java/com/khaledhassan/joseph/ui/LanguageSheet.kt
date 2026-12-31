@@ -30,7 +30,7 @@ import com.khaledhassan.joseph.language.Language
 @Composable
 internal fun languageName(language: AppLanguage): String = when (language) {
     AppLanguage.SYSTEM -> stringResource(R.string.language_system)
-    AppLanguage.ENGLISH -> stringResource(R.string.language_english)
+    AppLanguage.ENGLISH -> stringResource(R.string.language_name)
     AppLanguage.ARABIC -> stringResource(R.string.language_arabic)
 }
 

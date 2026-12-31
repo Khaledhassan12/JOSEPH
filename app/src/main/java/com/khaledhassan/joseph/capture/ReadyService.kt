@@ -371,7 +371,7 @@ class ReadyService : Service() {
         internal data class Standing(@StringRes val title: Int, @StringRes val text: Int)
 
         internal fun standing(on: Boolean, cause: RecorderHealth.Problem?): Standing = when {
-            !on -> Standing(R.string.readyservice_title_off, R.string.readyservice_text_off)
+            !on -> Standing(R.string.settings_off_title, R.string.readyservice_text_off)
             cause == null -> Standing(R.string.readyservice_title, R.string.readyservice_text)
             else -> Standing(R.string.readyservice_title, when (cause) {
                 RecorderHealth.Problem.NEEDS_WIFI -> R.string.readyservice_down_wifi

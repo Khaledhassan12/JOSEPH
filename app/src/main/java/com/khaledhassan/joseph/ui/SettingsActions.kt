@@ -96,7 +96,7 @@ internal class SettingsActions(
         }
         opened.onFailure {
             Log.w("JemRec", "settings: no app to open $url - ${it.javaClass.simpleName}")
-            log.tell(Strings.get(R.string.settingsactions_no_browser_on_this_phone))
+            log.tell(Strings.get(R.string.plan_tell_no_browser))
         }
     }
 
@@ -280,13 +280,13 @@ internal class SettingsActions(
             // Said over Android's list, which names every app, not just
             // JemRec: a snackbar would wait under it.
             if (CallButton.openSettings(app)) {
-                Toast.makeText(app, Strings.get(R.string.settingsactions_choose_joseph_and_allow_it), Toast.LENGTH_LONG).show()
+                Toast.makeText(app, Strings.get(R.string.plan_tell_overlay_choose), Toast.LENGTH_LONG).show()
             } else {
                 log.tell(Strings.get(R.string.settingsactions_this_phone_has_no_page))
             }
         }
         if (!wanted && allowed) {
-            log.tell(Strings.get(R.string.settingsactions_android_still_lets_joseph_display))
+            log.tell(Strings.get(R.string.plan_tell_overlay_still_allowed))
         }
     }
 
@@ -383,7 +383,7 @@ internal class SettingsActions(
     fun addRuleContact(contact: Uri) {
         actions.run(Action.RULE_CONTACT_ADDED) {
             val added = withContext(Dispatchers.IO) { CallRules.add(app, contact) }
-            if (!added) log.tell(Strings.get(R.string.settingsactions_could_not_add_that_contact))
+            if (!added) log.tell(Strings.get(R.string.plan_tell_contact_not_added))
             reading.now()
         }
     }
@@ -429,7 +429,7 @@ internal class SettingsActions(
         // before this (SettingsDialog.TRACKING_OFF).
         if (!on && trackingOffTakesTheMachine()) {
             answer.setEnabled(false)
-            log.say(Strings.get(R.string.settingsactions_the_answering_machine_is_off))
+            log.say(Strings.get(R.string.phone_off_answering))
         }
         answer.reload()
     }
@@ -542,7 +542,7 @@ internal class SettingsActions(
             } else {
                 // Android would not let JemRec keep it: the folder before
                 // stays, and the user is told, not left to find out.
-                log.tell(Strings.get(R.string.settingsactions_android_did_not_let_joseph))
+                log.tell(Strings.get(R.string.plan_tell_folder_not_kept))
             }
             reading.now()
         }
@@ -565,7 +565,7 @@ internal class SettingsActions(
         RecorderTile.setAdded(app, added)
         state.update { it.copy(tileAdded = added) }
         if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
-            log.tell(Strings.get(R.string.settingsactions_it_is_in_your_quick))
+            log.tell(Strings.get(R.string.plan_tell_tile_there))
         }
     }
 }

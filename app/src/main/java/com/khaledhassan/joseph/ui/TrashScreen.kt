@@ -55,9 +55,9 @@ fun TrashScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier
         item {
             Text(
                 if (state.trashed.isEmpty()) {
-                    Strings.get(R.string.trash_nothing_here_deleted_recordings_wait, Trash.DAYS)
+                    Strings.get(R.string.trash_empty, Trash.DAYS)
                 } else {
-                    Strings.get(R.string.trash_each_recording_here_is_removed, Trash.DAYS)
+                    Strings.get(R.string.trash_text, Trash.DAYS)
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -77,7 +77,7 @@ fun TrashScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier
                     TextButton(
                         onClick = { haptics.tap(); vm.askEmptyTrash() },
                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                    ) { Text(stringResource(R.string.trash_delete_all_for_good)) }
+                    ) { Text(stringResource(R.string.trash_delete_all)) }
                 }
             }
         }
@@ -130,13 +130,13 @@ private fun EmptyTrashDialog(count: Int, vm: MainViewModel) {
     val haptics = LocalHapticFeedback.current
     AlertDialog(
         onDismissRequest = vm::cancelEmptyTrash,
-        title = { Text(if (count == 1) Strings.get(R.string.trash_delete_it_for_good) else Strings.get(R.string.trash_delete_all_for_good_2, count)) },
+        title = { Text(if (count == 1) Strings.get(R.string.trash_ask_one) else Strings.get(R.string.trash_ask_many#0, count)) },
         text = {
             Text(
                 if (count == 1) {
-                    Strings.get(R.string.trash_the_recording_in_recently_deleted)
+                    Strings.get(R.string.trash_ask_one_text)
                 } else {
-                    Strings.get(R.string.trash_all_recordings_in_recently_deleted, count)
+                    Strings.get(R.string.trash_ask_many_text#0, count)
                 }
             )
         },
@@ -146,7 +146,7 @@ private fun EmptyTrashDialog(count: Int, vm: MainViewModel) {
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
             ) { Text(stringResource(R.string.trash_delete_for_good)) }
         },
-        dismissButton = { TextButton(onClick = vm::cancelEmptyTrash) { Text(stringResource(R.string.settings_cancel)) } },
+        dismissButton = { TextButton(onClick = vm::cancelEmptyTrash) { Text(stringResource(R.string.answer_no_limit_no)) } },
     )
 }
 
@@ -160,8 +160,8 @@ private fun goesIn(recording: Recording): String? {
     // Non-breaking spaces: wrapped, it moves to the next line whole, not as
     // "goes in 14" over "days".
     return when {
-        days <= 0L -> Strings.get(R.string.trash_goes_u00a0today)
-        days == 1L -> Strings.get(R.string.trash_goes_u00a0tomorrow)
-        else -> Strings.get(R.string.trash_goes_u00a0in_u00a0_u00a0days, days)
+        days <= 0L -> Strings.get(R.string.trash_goes_today)
+        days == 1L -> Strings.get(R.string.trash_goes_tomorrow)
+        else -> Strings.get(R.string.trash_goes_in#0, days)
     }
 }

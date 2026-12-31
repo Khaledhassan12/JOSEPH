@@ -245,7 +245,7 @@ object AnsweringMachine {
         !r.enabled -> Decision.No(Strings.get(R.string.answeringmachine_switched_off))
         !r.greeting -> Decision.No(Strings.get(R.string.answeringmachine_no_greeting_recorded))
         !r.recorderOn -> Decision.No(Strings.get(R.string.answeringmachine_recording_is_switched_off))
-        !r.trackingOn -> Decision.No(Strings.get(R.string.answeringmachine_exact_call_tracking_is_off))
+        !r.trackingOn -> Decision.No(Strings.get(R.string.file_tracking))
         r.otherCalls > 0 -> Decision.No(Strings.get(R.string.answeringmachine_another_call_is_up))
         r.otherAppCall -> Decision.No(Strings.get(R.string.answeringmachine_a_messenger_or_meeting_call))
         r.emergencyCallback -> Decision.No(Strings.get(R.string.answeringmachine_an_emergency_service_may_be))

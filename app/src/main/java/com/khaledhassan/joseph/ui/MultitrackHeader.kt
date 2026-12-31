@@ -150,15 +150,15 @@ internal fun MultitrackHeader(state: UiState, vm: MainViewModel, answering: Bool
 }
 
 private fun multiWords(instruction: Instruction): String = when (instruction) {
-    Instruction.SWITCH_ON -> Strings.get(R.string.multitrackheader_tap_the_button_to_record)
-    Instruction.SWITCH_ON_OVER_WIFI -> Strings.get(R.string.multitrackheader_debugging_off_on_needs_wi)
-    Instruction.ALLOW_WIFI -> Strings.get(R.string.multitrackheader_tap_to_allow_this_wi)
-    Instruction.JOIN_WIFI -> Strings.get(R.string.multitrackheader_join_any_wi_fi_resumes)
-    Instruction.PAIR_AGAIN -> Strings.get(R.string.multitrackheader_tap_to_pair_again)
-    Instruction.START_AGAIN -> Strings.get(R.string.multitrackheader_tap_to_start_it_again)
-    Instruction.TURN_ON_NOTIFICATIONS -> Strings.get(R.string.multitrackheader_tap_to_turn_on_notifications)
-    Instruction.ALLOW_BACKGROUND -> Strings.get(R.string.multitrackheader_tap_to_allow_background_use)
-    Instruction.CHOOSE_CALLS -> Strings.get(R.string.multitrackheader_all_calls_off_tap)
+    Instruction.SWITCH_ON -> Strings.get(R.string.header_multi_switch_on)
+    Instruction.SWITCH_ON_OVER_WIFI -> Strings.get(R.string.header_multi_needs_wifi)
+    Instruction.ALLOW_WIFI -> Strings.get(R.string.header_deck_allow_wifi)
+    Instruction.JOIN_WIFI -> Strings.get(R.string.header_deck_join_wifi)
+    Instruction.PAIR_AGAIN -> Strings.get(R.string.header_deck_pair)
+    Instruction.START_AGAIN -> Strings.get(R.string.header_deck_start_again)
+    Instruction.TURN_ON_NOTIFICATIONS -> Strings.get(R.string.header_deck_notifications)
+    Instruction.ALLOW_BACKGROUND -> Strings.get(R.string.header_deck_battery)
+    Instruction.CHOOSE_CALLS -> Strings.get(R.string.header_multi_choose_calls)
 }
 
 /** The state in the editor's capitals: shrunk to fit one line, unless not
@@ -292,13 +292,13 @@ private fun MultiTabs(state: UiState, c: MultitrackColors, modifier: Modifier = 
  *  with it down too, the link is
  *  what is lost, as Memo and Deck say (review, 2026-11-18). */
 internal fun multitrackWord(status: RecorderStatus, instruction: Instruction?): String = when (status) {
-    RecorderStatus.READY -> Strings.get(R.string.multitrackheader_armed)
-    RecorderStatus.STARTING -> Strings.get(R.string.multitrackheader_arming)
-    RecorderStatus.CHECKING -> Strings.get(R.string.multitrackheader_checking)
-    RecorderStatus.OFF -> Strings.get(R.string.multitrackheader_disarmed)
+    RecorderStatus.READY -> Strings.get(R.string.header_multi_ready)
+    RecorderStatus.STARTING -> Strings.get(R.string.header_multi_starting)
+    RecorderStatus.CHECKING -> Strings.get(R.string.header_memo_checking)
+    RecorderStatus.OFF -> Strings.get(R.string.header_multi_off)
     RecorderStatus.CANNOT -> when {
-        instruction == Instruction.CHOOSE_CALLS -> Strings.get(R.string.multitrackheader_no_calls)
-        instruction?.cannotAsk == true -> Strings.get(R.string.multitrackheader_can_t_ask)
-        else -> Strings.get(R.string.multitrackheader_no_link)
+        instruction == Instruction.CHOOSE_CALLS -> Strings.get(R.string.header_multi_no_calls)
+        instruction?.cannotAsk == true -> Strings.get(R.string.header_multi_cannot_ask)
+        else -> Strings.get(R.string.header_multi_no_link)
     }
 }

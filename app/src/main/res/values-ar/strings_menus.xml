@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_wireless_debugging">التصحيح اللاسلكي</string>
+    <string name="menu_usb_debugging">تصحيح أخطاء USB</string>
+    <string name="menu_developer_options">خيارات المطوّر</string>
+    <string name="menu_pair_with_code">إقران الجهاز باستخدام رمز الإقران</string>
+    <string name="menu_default_usb">تكوين USB الافتراضي</string>
+    <string name="menu_no_data_transfer">بدون نقل بيانات</string>
+    <string name="menu_file_transfer">نقل الملفات</string>
+    <string name="menu_usb_tethering">مشاركة الإنترنت عبر USB</string>
+    <string name="menu_webcam">كاميرا ويب</string>
+    <string name="menu_adb_timeout">تعطيل مهلة تفويض adb</string>
+    <string name="menu_system">النظام</string>
+    <string name="menu_app_info">فتح معلومات التطبيق</string>
+    <string name="menu_build_number">رقم الإصدار</string>
+    <string name="menu_about_phone">حول الهاتف</string>
+    <string name="menu_permissions">الأذونات</string>
+    <string name="menu_restricted">مقيّد</string>
+    <string name="menu_do_not_disturb">لما «عدم الإزعاج» يكون شغّال</string>
+</resources>

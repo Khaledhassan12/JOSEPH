@@ -143,10 +143,10 @@ internal object AutoStart {
     /** The screen's own name, or null for one whose name is not known here. */
     internal fun labelFor(pkg: String?): String? = when (pkg) {
         "com.hihonor.systemmanager", "com.huawei.systemmanager" -> Strings.get(R.string.autostart_app_launch)
-        "com.miui.securitycenter" -> Strings.get(R.string.autostart_autostart)
-        "com.coloros.safecenter", "com.oppo.safe" -> Strings.get(R.string.autostart_startup_manager)
-        "com.vivo.permissionmanager", "com.iqoo.secure" -> Strings.get(R.string.autostart_background_start_up)
-        "com.samsung.android.lool" -> Strings.get(R.string.autostart_battery)
+        "com.miui.securitycenter" -> Strings.get(R.string.phone_menu_autostart)
+        "com.coloros.safecenter", "com.oppo.safe" -> Strings.get(R.string.phone_menu_startup_manager)
+        "com.vivo.permissionmanager", "com.iqoo.secure" -> Strings.get(R.string.phone_menu_background_startup)
+        "com.samsung.android.lool" -> Strings.get(R.string.phone_menu_battery)
         else -> null
     }
 
@@ -181,18 +181,18 @@ internal object AutoStart {
      * gets a capitalised generic one, where Settings' sentence ("Allow Joseph"     * in the app's start-up settings") reads [label]'s lower-case fallback.
      */
     internal fun screenFor(pkg: String?, activity: String?): Screen =
-        Screen(labelFor(pkg) ?: Strings.get(R.string.autostart_start_up_settings), instructionFor(pkg, activity))
+        Screen(labelFor(pkg) ?: Strings.get(R.string.phone_startup_screen), instructionFor(pkg, activity))
 
     internal fun instructionFor(pkg: String?, activity: String?): String = when {
         activity?.endsWith(".ProtectActivity") == true ->
-            Strings.get(R.string.autostart_find_joseph_and_switch_it)
+            Strings.get(R.string.phone_startup_do_protected)
         pkg == "com.hihonor.systemmanager" || pkg == "com.huawei.systemmanager" ->
             Strings.get(R.string.autostart_find_joseph_switch_it_to)
         pkg == "com.miui.securitycenter" || pkg == "com.coloros.safecenter" || pkg == "com.oppo.safe" ||
             pkg == "com.vivo.permissionmanager" || pkg == "com.letv.android.letvsafe" ->
-            Strings.get(R.string.autostart_find_joseph_and_turn_its)
+            Strings.get(R.string.phone_startup_do_switch)
         pkg == "com.samsung.android.lool" ->
             Strings.get(R.string.autostart_open_background_usage_limits_then)
-        else -> Strings.get(R.string.autostart_find_joseph_and_allow_it)
+        else -> Strings.get(R.string.phone_startup_do_any)
     }
 }

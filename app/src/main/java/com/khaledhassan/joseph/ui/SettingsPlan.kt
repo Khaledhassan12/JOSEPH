@@ -100,7 +100,7 @@ internal class SettingsPlan(
                 notUsed += if (unusable == 1) {
                     Strings.get(R.string.settingsplan_one_setting_not_usable)
                 } else {
-                    Strings.get(R.string.settingsplan_settings_not_usable, unusable)
+                    Strings.get(R.string.plan_not_used#0, unusable)
                 }
             }
             return SettingsPlan(
@@ -162,15 +162,15 @@ private fun rules(context: Context, wanted: SettingsFile.Rules, notRecording: St
     if (wanted.people.isNullOrEmpty()) {
         val whom = when (wanted.leftOut) {
             0 -> Strings.get(R.string.settingsplan_file_has_nobody)
-            1 -> Strings.get(R.string.settingsplan_contacts_unread_one)
-            else -> Strings.get(R.string.settingsplan_contacts_unread_many, wanted.leftOut)
+            1 -> Strings.get(R.string.plan_held_left_out#0)
+            else -> Strings.get(R.string.plan_held_left_out#1, wanted.leftOut)
         }
         return RulesPlan(held = rulesHeld(whom))
     }
     if (!CallLogLookup.photosGranted(context)) {
         return RulesPlan(
             needsContacts = true,
-            held = rulesHeld(Strings.get(R.string.settingsplan_allow_contacts_and_import)),
+            held = rulesHeld(Strings.get(R.string.plan_held_contacts_not_read)),
         )
     }
     val looked = ChosenPeople.find(context, wanted.people)
@@ -182,7 +182,7 @@ private fun rules(context: Context, wanted: SettingsFile.Rules, notRecording: St
         val nobody = if (looked.missing.size == 1) {
             Strings.get(R.string.settingsplan_person_not_in_contacts)
         } else {
-            Strings.get(R.string.settingsplan_none_in_contacts)
+            Strings.get(R.string.plan_held_people_not_here)
         }
         return RulesPlan(held = rulesHeld(nobody), missing = looked.missing)
     }
@@ -193,15 +193,15 @@ private fun rules(context: Context, wanted: SettingsFile.Rules, notRecording: St
     // A number in no contact is one of the other numbers to the rules
     // (CallRules.keeps), whoever it is.
     val stranger = when {
-        notRecording != null && wanted.others -> Strings.get(R.string.settingsplan_stranger_machine_answers)
-        notRecording != null -> Strings.get(R.string.settingsplan_stranger_machine_does_not)
-        wanted.others -> Strings.get(R.string.settingsplan_stranger_kept)
-        else -> Strings.get(R.string.settingsplan_stranger_not_kept)
+        notRecording != null && wanted.others -> Strings.get(R.string.plan_person_not_here_answered)
+        notRecording != null -> Strings.get(R.string.plan_person_not_here_not_answered)
+        wanted.others -> Strings.get(R.string.plan_person_not_here_recorded)
+        else -> Strings.get(R.string.plan_person_not_here_not_recorded)
     }
     val shown = looked.found.map { FilePerson(it.name, looked.apart[it.id]?.let(::apart)) } +
         looked.missing.map { FilePerson(it, stranger) } +
         here.filterNot { it.id in ids }.map {
-            FilePerson(it.name, Strings.get(R.string.settingsplan_chosen_here_not_in_file))
+            FilePerson(it.name, Strings.get(R.string.plan_person_taken_off))
         }
     return RulesPlan(
         ruleChange(now, wanted, here.size, looked.found.size, notRecording), looked.found, shown,
@@ -221,7 +221,7 @@ private fun apart(numbers: List<String>): String {
         1 -> Strings.get(R.string.settingsplan_and_one_more_number)
         else -> Strings.get(R.string.settingsplan_and_more_numbers, more)
     }
-    return Strings.get(R.string.settingsplan_also_has_numbers, which)
+    return Strings.get(R.string.plan_person_other_number, which)
 }
 
 /** [rules] with [chosen] people in their list, for Settings' own words of
@@ -238,15 +238,15 @@ private fun ruleChange(now: SettingsFile.Rules, wanted: SettingsFile.Rules, here
     // off, than that they are not used for recording; what they are changed to is said all the same.
     fun words(rules: SettingsFile.Rules, chosen: Int) =
         rulesSummary(rulesState(rules, chosen, recording = notRecording == null)).let {
-            if (it.nothing && notRecording != null) RulesSummary(Strings.get(R.string.settingsplan_nobody)) else it
+            if (it.nothing && notRecording != null) RulesSummary(Strings.get(R.string.plan_rules_nobody)) else it
         }
     val to = words(wanted, people)
     val from = words(now, here)
     return SettingsChange(
-        Strings.get(R.string.settings_whose_calls_to_keep), from.text,
+        Strings.get(R.string.title_whose_calls), from.text,
         // As many people, and not the same ones.
         if (wanted.needsPeople && to.text == from.text) {
-            Strings.get(R.string.settingsplan_not_the_same_ones, to.text)
+            Strings.get(R.string.plan_rules_other_people, to.text)
         } else {
             to.text
         },
@@ -260,7 +260,7 @@ private const val NUMBERS_SHOWN = 2
 
 private fun numbers(all: List<String>): String =
     all.take(NUMBERS_SHOWN).joinToString(", ") +
-        if (all.size > NUMBERS_SHOWN) Strings.get(R.string.settingsplan_and_more, all.size - NUMBERS_SHOWN) else ""
+        if (all.size > NUMBERS_SHOWN) Strings.get(R.string.calls_missed_more, all.size - NUMBERS_SHOWN) else ""
 
 /** One thing still to do by hand after an import, and where it is done. */
 internal data class LeftToDo(val place: Place, val title: String, val summary: String) {
@@ -277,25 +277,25 @@ internal fun leftToDo(left: LeftByHand, state: UiState, answer: AnswerUi): List<
     if (!state.canReadCallLog || !state.canReadContacts) {
         val rulesSet = state.ruleContacts != CallRules.Contacts.ALL || !state.ruleOtherNumbers
         val waiting = listOfNotNull(
-            Strings.get(R.string.settings_whose_calls_to_keep).takeIf { rulesSet || left.nobodyChosen },
+            Strings.get(R.string.title_whose_calls).takeIf { rulesSet || left.nobodyChosen },
             // A number is the call log's to give, a name too: the contacts
             // only add to it.
-            Strings.get(R.string.settings_file_names).takeIf { state.fileNames != FileNames.Format.DATE && !state.canReadCallLog },
-            Strings.get(R.string.settingsplan_the_answering_machine).takeIf {
+            Strings.get(R.string.settings_names_title).takeIf { state.fileNames != FileNames.Format.DATE && !state.canReadCallLog },
+            Strings.get(R.string.title_answering_machine).takeIf {
                 (answer.enabled || ByHand.MACHINE in left.had) && strangersSummary(answer, state).problem
             },
         )
         if (waiting.isNotEmpty()) {
-            val need = if (waiting.size == 1 && waiting[0] != Strings.get(R.string.settings_file_names)) {
+            val need = if (waiting.size == 1 && waiting[0] != Strings.get(R.string.settings_names_title)) {
                 R.string.settingsplan_what_waits_needs_them
             } else {
-                R.string.settingsplan_what_waits_need_them
+                R.string.plan_left_allow_several
             }
             val whatWaits = listOf(waiting.dropLast(1).joinToString(", "), waiting.last())
                 .filter(String::isNotEmpty).joinToString(" and ")
             line(
                 LeftToDo.Place.PERMISSIONS,
-                Strings.get(R.string.settingsfile_allow_your_call_log_and_contacts),
+                Strings.get(R.string.plan_allow_title),
                 Strings.get(need, whatWaits).replaceFirstChar(Char::uppercase),
             )
         }
@@ -303,14 +303,14 @@ internal fun leftToDo(left: LeftByHand, state: UiState, answer: AnswerUi): List<
     if (honorNames && state.honorDialer && !state.inHonorFolder) {
         line(
             LeftToDo.Place.HONOR_FOLDER,
-            Strings.get(R.string.settingsplan_choose_honor_folder, FileNames.HONOR_FOLDER),
-            Strings.get(R.string.settingsplan_honor_folder_only),
+            Strings.get(R.string.plan_left_honor_folder, FileNames.HONOR_FOLDER),
+            Strings.get(R.string.plan_left_honor_folder_text),
         )
     } else if (ByHand.FOLDER in left.had && state.usingDefaultFolder) {
         line(
             LeftToDo.Place.FOLDER,
             Strings.get(R.string.settingsplan_choose_folder),
-            Strings.get(R.string.settingsplan_until_then_standard_folder),
+            Strings.get(R.string.plan_left_folder_text),
         )
     }
     val peopleIn = SettingsFile.needsPeople(state.ruleContacts) && state.ruleChosen.isNotEmpty()
@@ -318,7 +318,7 @@ internal fun leftToDo(left: LeftByHand, state: UiState, answer: AnswerUi): List<
         line(
             LeftToDo.Place.WHOSE_CALLS,
             Strings.get(R.string.settingsplan_choose_people),
-            Strings.get(R.string.settingsplan_until_then_unchanged),
+            Strings.get(R.string.plan_left_people_text),
         )
     }
     if (left.missing.isNotEmpty() && state.ruleChosen.count { it.key !in left.chosen } < left.missing.size) {
@@ -327,47 +327,47 @@ internal fun leftToDo(left: LeftByHand, state: UiState, answer: AnswerUi): List<
             if (left.missing.size == 1) {
                 Strings.get(R.string.settingsplan_add_one_person)
             } else {
-                Strings.get(R.string.settingsplan_add_people, left.missing.size)
+                Strings.get(R.string.plan_left_missing#0, left.missing.size)
             },
-            Strings.get(R.string.settingsplan_then_choose_them, numbers(left.missing)),
+            Strings.get(R.string.plan_left_missing_text, numbers(left.missing)),
         )
     }
     if (ByHand.MACHINE in left.had && !answer.enabled) {
         line(
             LeftToDo.Place.MACHINE, Strings.get(R.string.settingsplan_turn_on_machine),
             if (answer.greetingSeconds == null) {
-                Strings.get(R.string.settingsplan_record_greeting_or_file)
+                Strings.get(R.string.plan_left_machine_no_greeting)
             } else {
-                Strings.get(R.string.settingsplan_greeting_here)
+                Strings.get(R.string.plan_left_machine_greeting)
             },
         )
     }
     if (ByHand.RECORD_BUTTON in left.had && !state.callButton && !state.automatic) {
         line(
             LeftToDo.Place.RECORD_BUTTON,
-            Strings.get(R.string.settingsplan_turn_on_record_button),
+            Strings.get(R.string.plan_left_record_button),
             Strings.get(R.string.settingsplan_android_must_allow),
         )
     }
     if (ByHand.CALLER_NAMES in left.had && !state.voipNames && state.voipSupported && state.voipEnabled.isNotEmpty() && state.voipInstalled.isNotEmpty()) {
         line(
             LeftToDo.Place.CALLER_NAMES,
-            Strings.get(R.string.settingsplan_turn_on_caller_names),
-            Strings.get(R.string.settingsplan_for_messenger_calls_allow),
+            Strings.get(R.string.settings_who_title),
+            Strings.get(R.string.plan_left_record_button_text),
         )
     }
     if (ByHand.START_WITHOUT_WIFI in left.had && !state.startWithoutWifi) {
         line(
             LeftToDo.Place.START_WITHOUT_WIFI,
-            Strings.get(R.string.settingsplan_turn_on_start_without_wifi),
-            Strings.get(R.string.settingsplan_port_open_to_any_network),
+            Strings.get(R.string.plan_left_start_without_wifi),
+            Strings.get(R.string.plan_left_start_without_wifi_text),
         )
     }
     if (ByHand.MONO in left.had && !state.monoCalls) {
         line(
             LeftToDo.Place.MONO,
             Strings.get(R.string.settingsplan_mono_if_needed),
-            Strings.get(R.string.settingsplan_mono_if_only_your_voice),
+            Strings.get(R.string.settings_mono_off),
         )
     }
 }

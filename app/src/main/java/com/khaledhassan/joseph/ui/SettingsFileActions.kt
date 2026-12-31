@@ -84,14 +84,14 @@ internal class SettingsFileActions(
             }
             when {
                 saved == null -> {
-                    show { it.copy(working = false, exportProblem = Strings.get(R.string.settingsfile_the_file_could_not_be_saved)) }
+                    show { it.copy(working = false, exportProblem = Strings.get(R.string.file_export_not_saved)) }
                     // Its row is on a screen left meanwhile.
                     if (!onScreen()) log.tell(Strings.get(R.string.settingsfile_the_settings_file_could_not))
                 }
                 saved === NOT_READ -> {
                     Log.i(TAG, "settings file: exported, without the chosen people")
                     show { it.copy(working = false) }
-                    log.tell(Strings.get(R.string.settingsfile_settings_saved_but_not_the_people))
+                    log.tell(Strings.get(R.string.file_tell_saved_without_people))
                 }
                 else -> {
                     Log.i(TAG, "settings file: exported, with ${saved.size} people")
@@ -139,9 +139,9 @@ internal class SettingsFileActions(
             val text = inTime { cancel -> text(uri, cancel) }
             val file = text?.let { withContext(Dispatchers.Default) { SettingsFile.read(it) } }
             when (file) {
-                null -> refused(Strings.get(R.string.settingsfile_that_file_could_not_be_read))
-                SettingsFile.Read.NotOurs -> refused(Strings.get(R.string.settingsfile_that_is_not_a_joseph_settings_file))
-                SettingsFile.Read.Newer -> refused(Strings.get(R.string.settingsfile_a_newer_joseph_made_that_file))
+                null -> refused(Strings.get(R.string.answer_file_unreadable))
+                SettingsFile.Read.NotOurs -> refused(Strings.get(R.string.file_import_not_ours))
+                SettingsFile.Read.Newer -> refused(Strings.get(R.string.file_import_newer))
                 is SettingsFile.Read.Ours -> {
                     picked = file.contents
                     ask(plan(file.contents))
@@ -212,7 +212,7 @@ internal class SettingsFileActions(
                 if (asked(plan) != shown.copy(lookedAgain = false)) {
                     Log.i(TAG, "settings file: something changed since it was read, shown again")
                     ask(plan, lookedAgain = true)
-                    if (!onScreen() && state.value.settingsFile.asking) log.tell(Strings.get(R.string.settingsfile_the_settings_are_not_imported_yet))
+                    if (!onScreen() && state.value.settingsFile.asking) log.tell(Strings.get(R.string.file_tell_not_imported_yet))
                 } else {
                     carryOut(plan)
                     picked = null

@@ -176,19 +176,19 @@ object AnswerDiagnostics {
         // goes to Settings, where the switch is.
         val stopped = m.check == MessageCheck.STOPPED
         val found = if (stopped) {
-            Strings.get(R.string.answerdiagnostics_problem_stopped_in_test, type)
+            Strings.get(R.string.answer_messages_stopped, type)
         } else {
-            Strings.get(R.string.answerdiagnostics_problem_silent_in_test, type)
+            Strings.get(R.string.answer_messages_silent, type)
         }
         val way = if (m.form == "mono") {
-            Strings.get(R.string.answerdiagnostics_mono_off)
+            Strings.get(R.string.header_deck_off)
         } else {
-            Strings.get(R.string.answerdiagnostics_mono_on)
+            Strings.get(R.string.file_on)
         }
         return when {
             type in mixer -> MessagesProblem(Strings.get(R.string.answerdiagnostics_problem_mixer, found), false)
             m.form == "stereo-refused" ->
-                MessagesProblem(Strings.get(R.string.answerdiagnostics_problem_refused_mono, found), false)
+                MessagesProblem(Strings.get(R.string.answer_messages_stopped_no_mono, found), false)
             stopped ->
                 MessagesProblem(Strings.get(R.string.answerdiagnostics_problem_switch_then_test, found, way), true)
             else ->
@@ -205,7 +205,7 @@ object AnswerDiagnostics {
         MessageCheck.RECORDED -> Strings.get(R.string.answerdiagnostics_message_recorded)
         MessageCheck.NONE -> Strings.get(R.string.answerdiagnostics_message_nothing)
         MessageCheck.STOPPED -> Strings.get(R.string.answerdiagnostics_message_stopped)
-    } + " " + Strings.get(R.string.answerdiagnostics_message_in_form, m.form)
+    } + " " + Strings.get(R.string.filter_quoted, m.form)
 
     /** What the no-call checks found. */
     data class StageOne(
@@ -226,12 +226,12 @@ object AnswerDiagnostics {
         val problem: String?
             get() = when {
                 !permissions && "mute" in missing.split(',') ->
-                    Strings.get(R.string.answerdiagnostics_this_phone_does_not_let)
+                    Strings.get(R.string.answer_checks_no_mute)
                 !permissions && "calls" in missing.split(',') ->
-                    Strings.get(R.string.answerdiagnostics_the_recorder_cannot_tell_when)
-                !permissions -> Strings.get(R.string.answerdiagnostics_the_recorder_lacks_a_permission)
+                    Strings.get(R.string.answer_checks_no_calls)
+                !permissions -> Strings.get(R.string.answer_checks_no_permission)
                 !inCallMusic && !screening && !audioUnread ->
-                    Strings.get(R.string.answerdiagnostics_this_phone_has_no_way)
+                    Strings.get(R.string.answer_checks_no_output)
                 else -> null
             }
     }
@@ -280,13 +280,13 @@ object AnswerDiagnostics {
      * from its start (2026-11-12). No mark ([wifi] 0, or -1: not read, or a recorder before
      * 0.31, which sends none) leaves the voice type to say, as before. Pure.
      */
-    fun callType(voice: Int, wifi: Int): String = if (wifi == 1) Strings.get(R.string.answerdiagnostics_wi_fi_calling) else when (voice) {
+    fun callType(voice: Int, wifi: Int): String = if (wifi == 1) Strings.get(R.string.answer_type_wifi_calling) else when (voice) {
         1, 2, 4, 7, 11, 16 -> "2G"
         3, 5, 6, 8, 9, 10, 12, 14, 15, 17 -> "3G"
         13 -> Strings.get(R.string.answerdiagnostics_volte)
-        18 -> Strings.get(R.string.answerdiagnostics_wi_fi_calling)
+        18 -> Strings.get(R.string.answer_type_wifi_calling)
         20 -> Strings.get(R.string.answerdiagnostics_vonr)
-        else -> Strings.get(R.string.answerdiagnostics_an_unknown_call_type)
+        else -> Strings.get(R.string.answer_type_unknown)
     }
 
     fun rememberStageOne(context: Context, fields: Map<String, String>) {
@@ -504,10 +504,10 @@ object AnswerDiagnostics {
             if (types.isEmpty()) return@mapNotNull null
             val on = if (types.size == 1) types[0] else types.dropLast(1).joinToString(", ") + " and " + types.last()
             when (v) {
-                Verdict.WORKS -> Strings.get(R.string.answerdiagnostics_works_on, on)
-                Verdict.LIKELY -> Strings.get(R.string.answerdiagnostics_very_likely_works_on, on)
-                Verdict.FAILS -> Strings.get(R.string.answerdiagnostics_does_not_work_on, on)
-                Verdict.INCONCLUSIVE -> Strings.get(R.string.answerdiagnostics_test_on_did_not_finish, on)
+                Verdict.WORKS -> Strings.get(R.string.answer_result_works, on)
+                Verdict.LIKELY -> Strings.get(R.string.answer_result_likely, on)
+                Verdict.FAILS -> Strings.get(R.string.answer_result_fails, on)
+                Verdict.INCONCLUSIVE -> Strings.get(R.string.answer_result_unfinished, on)
             }
         }.joinToString("; ")
     }

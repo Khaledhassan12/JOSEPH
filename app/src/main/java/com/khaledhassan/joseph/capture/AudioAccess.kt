@@ -44,9 +44,9 @@ object AudioAccess {
      */
     val askFor: String =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            Strings.get(R.string.audioaccess_allow_access_to_audio_files)
+            Strings.get(R.string.calls_audio_access)
         } else {
-            Strings.get(R.string.audioaccess_allow_access_to_photos_and)
+            Strings.get(R.string.calls_audio_access_12)
         }
 
     /** True when there is nothing left to ask for - including having nothing to ask. */

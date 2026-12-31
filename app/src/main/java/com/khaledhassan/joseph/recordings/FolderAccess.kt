@@ -65,7 +65,7 @@ internal object FolderAccess {
                 context, 3601, DeepLink.intent(context, DeepLink.Kind.CHOOSE_FOLDER),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
-            tellOnce(context, AfterCall.problem(context, Strings.get(R.string.folderaccess_recording_saved_elsewhere), text, tap, Strings.get(R.string.home_choose_again) to choose).build(), tree)
+            tellOnce(context, AfterCall.problem(context, Strings.get(R.string.calls_elsewhere_title), text, tap, Strings.get(R.string.calls_action_choose_again) to choose).build(), tree)
         }.onFailure { Log.w(TAG, "store: could not say the folder is lost", it) }
     }
 

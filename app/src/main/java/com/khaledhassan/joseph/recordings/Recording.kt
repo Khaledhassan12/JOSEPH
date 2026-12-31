@@ -256,7 +256,7 @@ internal object Recordings {
         val stamps = stamps(locale)
         val stamp = Date(millis)
         return if (stamps.day.format(stamp) == stamps.day.format(Date())) {
-            Strings.get(R.string.recording_today, stamps.time.format(stamp))
+            Strings.get(R.string.calls_when_today, stamps.time.format(stamp))
         } else {
             stamps.date.format(stamp)
         }

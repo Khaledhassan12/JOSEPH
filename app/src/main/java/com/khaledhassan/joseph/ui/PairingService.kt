@@ -167,7 +167,7 @@ class PairingService : Service() {
 
             if (!steps.pair(app, port, code)) {
                 finishWith(
-                    Strings.get(R.string.pairingservice_pairing_failed_reopen_the_dialog),
+                    Strings.get(R.string.setup_pairing_failed),
                     withReply = true,
                 )
                 return
@@ -185,7 +185,7 @@ class PairingService : Service() {
             }
 
             stage = Stage.FINISHING
-            say(Strings.get(R.string.pairingservice_paired_starting_the_recorder))
+            say(Strings.get(R.string.setup_pairing_starting_recorder))
             if (steps.finish(app)) {
                 Log.i(TAG, "pairing service: done")
                 stopForeground(STOP_FOREGROUND_REMOVE)
@@ -193,7 +193,7 @@ class PairingService : Service() {
                 stopSelf()
             } else {
                 finishWith(
-                    Strings.get(R.string.pairingservice_paired_but_the_recorder_did),
+                    Strings.get(R.string.setup_pairing_recorder_failed),
                     withReply = false,
                 )
             }
@@ -261,7 +261,7 @@ class PairingService : Service() {
                     if (usb == GlobalSettings.Reading.UNKNOWN) {
                         Strings.get(R.string.pairingservice_paired_connecting_if_this_takes)
                     } else {
-                        Strings.get(R.string.pairingservice_paired_connecting)
+                        Strings.get(R.string.setup_pairing_connecting)
                     }
                 )
             }
@@ -370,10 +370,10 @@ class PairingService : Service() {
         private const val TAG = "JemRec"
 
         /** The card's words while the code is tried. */
-        internal val PAIRING: String get() = Strings.get(R.string.pairingservice_pairing_state)
+        internal val PAIRING: String get() = Strings.get(R.string.setup_pairing_under_way)
 
         /** The card's words for a code there is no use in trying. */
-        internal val NOT_SIX_DIGITS: String get() = Strings.get(R.string.pairingservice_not_six_digits)
+        internal val NOT_SIX_DIGITS: String get() = Strings.get(R.string.setup_pairing_not_six_digits)
 
         /** The steps run takes: the real ones, except in a test. */
         @Volatile internal var steps: Steps = RealSteps
@@ -431,11 +431,11 @@ internal fun pairingCodeFrom(text: CharSequence?): String? =
  */
 internal fun timedOut(stage: PairingService.Stage): String = when (stage) {
     PairingService.Stage.PAIRING ->
-        Strings.get(R.string.pairingservice_pairing_did_not_finish_in)
+        Strings.get(R.string.setup_pairing_timed_out)
     PairingService.Stage.CONNECTING ->
-        Strings.get(R.string.pairingservice_paired_i_could_not_connect)
+        Strings.get(R.string.setup_pairing_connect_timed_out)
     PairingService.Stage.FINISHING ->
-        Strings.get(R.string.pairingservice_paired_but_setup_did_not)
+        Strings.get(R.string.setup_pairing_finish_timed_out)
 }
 
 /**
@@ -449,5 +449,5 @@ internal fun failureText(t: Throwable): String? =
     if (t is kotlin.coroutines.cancellation.CancellationException) {
         null
     } else {
-        Strings.get(R.string.pairingservice_something_went_wrong, t.message)
+        Strings.get(R.string.setup_pairing_wrong, t.message)
     }

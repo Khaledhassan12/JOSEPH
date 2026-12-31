@@ -50,15 +50,15 @@ internal object MissedCallNotice {
      *  was not recorded" up, unread (MainViewModel). */
     const val LINK = "missed-call"
 
-    val TEXT: String get() = Strings.get(R.string.missedcallnotice_text)
+    val TEXT: String get() = Strings.get(R.string.calls_hung_up_text)
 
     /** Who called, as the phone knows them - the contact's name, else the
      *  log's, else the number; none for a withheld number or a call the log
      *  does not have - and when the log dates the call. */
     internal data class Who(val label: String?, val number: String?, val at: Long)
 
-    internal fun title(who: Who) = who.label?.let { Strings.get(R.string.missedcallnotice_title_from, it) }
-        ?: Strings.get(R.string.missedcallnotice_title)
+    internal fun title(who: Who) = who.label?.let { Strings.get(R.string.calls_hung_up_title_from, it) }
+        ?: Strings.get(R.string.calls_hung_up_title)
 
     internal fun idFor(recfile: String) = ID_BASE + (recfile.hashCode() and 0xffff)
 
@@ -151,11 +151,11 @@ internal object MissedCallNotice {
                 Notification.Builder(context, AfterCall.MISSED_CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_notify_missed_call)
                     .setCategory(Notification.CATEGORY_MISSED_CALL)
-                    .setContentTitle(Strings.get(R.string.missedcallnotice_title))
+                    .setContentTitle(Strings.get(R.string.calls_hung_up_title))
                     .build(),
             )
         val back = callBack(context, who.number)
-        back?.let { builder.addAction(Notification.Action.Builder(AfterCall.actionIcon(R.drawable.ic_notify_call), Strings.get(R.string.missedcallnotice_call_back), it).build()) }
+        back?.let { builder.addAction(Notification.Action.Builder(AfterCall.actionIcon(R.drawable.ic_notify_call), Strings.get(R.string.calls_action_call_back), it).build()) }
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.notify(idFor(recfile), builder.build())
         // Whole, as the emulator checks wait for it (LogLinesTest).

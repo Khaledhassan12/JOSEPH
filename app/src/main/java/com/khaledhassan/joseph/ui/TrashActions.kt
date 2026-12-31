@@ -57,7 +57,7 @@ internal class TrashActions(
             is DeleteResult.NeedsConsent -> askAndroid(result.request, refused = RESTORE_CANCELLED)
             // A snackbar too, as Restore all's: the row stayed, and only
             // Diagnostics said why.
-            is DeleteResult.Failed -> log.tell(Strings.get(R.string.trashactions_could_not_restore, recording.name, result.error.message))
+            is DeleteResult.Failed -> log.tell(Strings.get(R.string.trash_could_not_restore, recording.name, result.error.message))
         }
         reading.now()
     }
@@ -67,7 +67,7 @@ internal class TrashActions(
         val all = state.value.trashed
         if (all.isEmpty()) return@run
         val result = withContext(Dispatchers.IO) { Trash.restoreAll(app, all) }
-        report(result, done = { Strings.get(R.string.trashactions_restored, it) }, refused = RESTORE_CANCELLED)
+        report(result, done = { Strings.get(R.string.trash_restored, it) }, refused = RESTORE_CANCELLED)
         reading.now()
     }
 
@@ -97,7 +97,7 @@ internal class TrashActions(
                 val result = withContext(Dispatchers.IO) { Trash.deleteForGood(app, still) }
                 // Any list open reads it again (RecordingsList's delete).
                 if (result.deleted > 0) RecordingLibrary.announce(Strings.get(R.string.trashactions_deleted_for_good))
-                report(result, done = { Strings.get(R.string.trashactions_deleted_for_good_2, it) }, leaving = true, forGood = true)
+                report(result, done = { Strings.get(R.string.trash_deleted_for_good, it) }, leaving = true, forGood = true)
                 reading.now()
             } finally {
                 claims.letGo(all)
@@ -115,7 +115,7 @@ internal class TrashActions(
     fun report(
         result: BulkDeleteResult,
         done: (Int) -> String,
-        couldNot: (Int) -> String = { Strings.get(R.string.trashactions_could_not_do, it) },
+        couldNot: (Int) -> String = { Strings.get(R.string.trash_could_not, it) },
         leaving: Boolean = false,
         refused: String = DELETION_CANCELLED,
         forGood: Boolean = false,
@@ -126,7 +126,7 @@ internal class TrashActions(
         val asked = result.disputed.size
         val summary = listOfNotNull(
             done(result.deleted).takeIf { result.deleted > 0 },
-            Strings.get(R.string.trashactions_asking_android_about, asked).takeIf { result.needsConsent != null && asked > 0 },
+            Strings.get(R.string.trash_asking, asked).takeIf { result.needsConsent != null && asked > 0 },
             couldNot(result.failed).takeIf { result.failed > 0 },
         ).joinToString(", ")
         if (result.failed > 0) log.tell(summary) else if (summary.isNotEmpty()) log.say(summary)

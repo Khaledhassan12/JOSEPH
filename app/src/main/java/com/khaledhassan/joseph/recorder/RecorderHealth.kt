@@ -364,15 +364,15 @@ internal object RecorderHealth {
     internal fun post(context: Context, problem: Problem, silent: Boolean = false) {
         val (text, button) = when (problem) {
             Problem.NEEDS_WIFI ->
-                Strings.get(R.string.recorderhealth_calls_are_not_being_recorded) to null
+                Strings.get(R.string.phone_down_wifi) to null
             Problem.NETWORK_NOT_ALLOWED ->
                 Strings.get(R.string.recorderhealth_android_has_not_allowed_wireless) to
-                    (Strings.get(R.string.headerfacts_allow_this_wi_fi) to DeepLink.intent(context, DeepLink.Kind.ALLOW_WIFI))
+                    (Strings.get(R.string.header_tap_allow_wifi) to DeepLink.intent(context, DeepLink.Kind.ALLOW_WIFI))
             Problem.CANNOT_CONNECT ->
                 Strings.get(R.string.recorderhealth_joseph_cannot_connect_to_wireless) to
                     (Strings.get(R.string.headerfacts_pair_again) to DeepLink.intent(context, DeepLink.Kind.PAIR_AGAIN))
             Problem.CANNOT_START ->
-                Strings.get(R.string.recorderhealth_joseph_could_not_restart_the) to null
+                Strings.get(R.string.phone_down_other) to null
         }
         // The tap: home, whose header says why; the button: the fix.
         val open = PendingIntent.getActivity(context, 0, DeepLink.home(context), PendingIntent.FLAG_IMMUTABLE)
@@ -385,7 +385,7 @@ internal object RecorderHealth {
             android.content.Intent(context, com.khaledhassan.joseph.capture.AfterCallReceiver::class.java).setAction(ACTION_DISMISSED),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val notification = AfterCall.problem(context, Strings.get(R.string.recorderhealth_joseph_is_not_recording_calls), text, open, button?.first?.let { it to fix!! })
+        val notification = AfterCall.problem(context, Strings.get(R.string.phone_down_title), text, open, button?.first?.let { it to fix!! })
             .setOnlyAlertOnce(true)
             .setDeleteIntent(gone)
             .apply {

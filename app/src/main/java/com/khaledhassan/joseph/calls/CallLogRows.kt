@@ -16,7 +16,7 @@ internal object CallLogRows {
 
     /** What a person sees for a call with neither a name nor a number: a
      *  withheld number is still worth saying so. */
-    val UNKNOWN: String get() = Strings.get(R.string.calllogrows_unknown_number)
+    val UNKNOWN: String get() = Strings.get(R.string.calls_unknown_number)
 
     /**
      * A call the answering machine took and the user never did, as the

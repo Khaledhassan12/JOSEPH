@@ -492,8 +492,8 @@ object BackgroundKill {
         Log.i(TAG, "backgroundkill: system killed Joseph at ${kill.timestampMs} (reason ${kill.reason}, $where) and the recorder is not answering; warning")
         post(
             context, screen,
-            Strings.get(R.string.backgroundkill_joseph_was_stopped_in_the),
-            Strings.get(R.string.backgroundkill_this_phone_stopped_joseph_in),
+            Strings.get(R.string.phone_stopped_title),
+            Strings.get(R.string.phone_stopped_text),
         )
     }
 
@@ -520,8 +520,8 @@ object BackgroundKill {
         Log.i(TAG, "backgroundkill: the phone held Joseph back ${tookMs / 1000} s; warning")
         post(
             context, screen,
-            Strings.get(R.string.backgroundkill_joseph_was_held_back_in),
-            Strings.get(R.string.backgroundkill_this_phone_kept_joseph_from, heldBackMinutes(tookMs)),
+            Strings.get(R.string.phone_held_back_title),
+            Strings.get(R.string.phone_held_back_text, heldBackMinutes(tookMs)),
         )
     }
 

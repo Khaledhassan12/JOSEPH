@@ -33,14 +33,14 @@ enum class DeviceSkin(
     SAMSUNG(null),
     XIAOMI(R.string.deviceskin_additional_settings),
     OPLUS(R.string.deviceskin_additional_settings), // OPPO, OnePlus, realme - one Settings family
-    HONOR(R.string.deviceskin_system_updates),
-    HUAWEI(R.string.deviceskin_system_updates),
+    HONOR(R.string.phone_menu_system_updates),
+    HUAWEI(R.string.phone_menu_system_updates),
     // Pixel and everyone who keeps Developer options under System: vivo, Sony,
     // Lenovo, ASUS, ZTE/Nubia, Transsion (Tecno/Infinix/itel), and stock.
-    STOCK(R.string.deviceskin_system),
+    STOCK(R.string.menu_system),
     // Unknown falls in with the most common location rather than refusing to
     // guess; the search fallback shown beside it covers the rest.
-    UNKNOWN(R.string.deviceskin_system);
+    UNKNOWN(R.string.menu_system);
 
     /**
      * The path to Developer options, e.g. "System & updates → Developer
@@ -51,7 +51,7 @@ enum class DeviceSkin(
         get() = toDeveloperOptionsRes?.let { Strings.get(it) }.orEmpty()
 
     val developerOptionsPath: String
-        get() = listOf(toDeveloperOptions, Strings.get(R.string.deviceskin_developer_options))
+        get() = listOf(toDeveloperOptions, Strings.get(R.string.menu_developer_options))
             .filter { it.isNotEmpty() }
             .joinToString(" → ")
 

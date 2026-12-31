@@ -110,10 +110,10 @@ internal object StoppedEarly {
                     android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_TIME,
                 ))
             }
-            val text = Strings.get(R.string.stoppedearly_the_recording_of_stopped_about, which, seconds)
+            val text = Strings.get(R.string.calls_early_call_of, which, seconds)
             AfterCall.notifyProblem(
                 context, NOTIFICATION_ID,
-                AfterCall.problem(context, Strings.get(R.string.stoppedearly_recording_stopped_early), text, tap).addExtras(AfterCall.recordingTag(name, start)).build(),
+                AfterCall.problem(context, Strings.get(R.string.calls_early_title), text, tap).addExtras(AfterCall.recordingTag(name, start)).build(),
                 "save",
             )
         }.onFailure { Log.w(TAG, "save: could not say the recording stopped early", it) }

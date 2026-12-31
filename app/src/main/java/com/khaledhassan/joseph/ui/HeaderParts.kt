@@ -160,7 +160,7 @@ private fun Modifier.keyLip(dark: Boolean) = drawBehind {
 internal fun SettingsGear(vm: MainViewModel, tint: Color) {
     val haptics = LocalHapticFeedback.current
     IconButton(onClick = { haptics.tap(); vm.showSettings() }) {
-        Icon(Icons.Filled.Settings, contentDescription = Strings.get(R.string.main_settings), tint = tint)
+        Icon(Icons.Filled.Settings, contentDescription = Strings.get(R.string.home_open_settings), tint = tint)
     }
 }
 
@@ -376,6 +376,6 @@ internal fun Modifier.countSemantics(count: Int): Modifier =
 
 /** The tabs' names, the same in every look. */
 internal fun tabLabel(tab: HomeTab): String = when (tab) {
-    HomeTab.RECORDINGS -> Strings.get(R.string.headerparts_recordings)
-    HomeTab.CALLS -> Strings.get(R.string.headerparts_calls)
+    HomeTab.RECORDINGS -> Strings.get(R.string.home_tab_recordings)
+    HomeTab.CALLS -> Strings.get(R.string.home_tab_calls)
 }

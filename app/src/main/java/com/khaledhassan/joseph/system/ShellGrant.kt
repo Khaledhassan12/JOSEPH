@@ -135,9 +135,9 @@ internal object ShellGrant {
     /** Why setup did not finish, and what to do. [monitoring]: see [monitoring]. */
     fun advice(outcome: Outcome, skin: DeviceSkin, monitoring: Boolean?): String {
         val what = if (outcome == Outcome.REFUSED) {
-            Strings.get(R.string.shellgrant_android_would_not_let_joseph)
+            Strings.get(R.string.phone_grant_refused)
         } else {
-            Strings.get(R.string.shellgrant_android_did_not_give_joseph)
+            Strings.get(R.string.phone_grant_not_given)
         }
         val todo = when {
             monitoring == true || (monitoring == null && skin == DeviceSkin.OPLUS) ->

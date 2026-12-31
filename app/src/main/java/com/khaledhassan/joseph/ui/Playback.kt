@@ -92,7 +92,7 @@ internal class Playback(
         override fun onEvents(player: Player, events: Player.Events) = showPlayback()
 
         override fun onPlayerError(error: PlaybackException) {
-            log.tell(Strings.get(R.string.playback_could_not_play_that_recording))
+            log.tell(Strings.get(R.string.list_cannot_play))
             stopPlayback()
         }
     }
@@ -112,14 +112,14 @@ internal class Playback(
         // app can hold the call's audio mode with a recording still playing.
         val pausing = state.value.playingName == recording.name && state.value.playing
         if (!pausing && inCall()) {
-            log.tell(Strings.get(R.string.playback_a_recording_does_not_play))
+            log.tell(Strings.get(R.string.list_not_during_call))
             return
         }
         // Nor while a greeting's take may have the microphone: over the
         // loudspeaker it would go into the greeting (SessionPlayer refuses
         // the media notification's Play then too).
         if (!pausing && Greeting.takeListening) {
-            log.tell(Strings.get(R.string.playback_a_recording_does_not_play_2))
+            log.tell(Strings.get(R.string.list_not_during_greeting))
             return
         }
         if (state.value.playingName != recording.name) {
@@ -155,9 +155,9 @@ internal class Playback(
         val titles = PlaybackRules.titles(
             recording.caller, recording.app, recording.message, recording.whenLabel,
             PlaybackRules.KindWords(
-                Strings.get(R.string.playback_kind_message),
-                Strings.get(R.string.playback_kind_phone_call),
-            ) { app -> Strings.get(R.string.playback_kind_app_call, app) },
+                Strings.get(R.string.calls_play_message),
+                Strings.get(R.string.calls_play_phone_call),
+            ) { app -> Strings.get(R.string.calls_app_call, app) },
         )
         return MediaItem.Builder()
             .setMediaId(recording.name)
@@ -186,7 +186,7 @@ internal class Playback(
             if (c == null) {
                 Log.e("JemRec", "playback: no session")
                 if (waiting.isNotEmpty()) {
-                    log.tell(Strings.get(R.string.playback_could_not_play_that_recording))
+                    log.tell(Strings.get(R.string.list_cannot_play))
                     stopPlayback()
                 }
                 return@addListener

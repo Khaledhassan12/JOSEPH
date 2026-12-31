@@ -11,26 +11,26 @@ import com.khaledhassan.joseph.language.Strings
  */
 @StringRes
 private fun CallNotice.Line.res(): Int = when (this) {
-        CallNotice.Line.CHECKING_JOSEPH -> R.string.callnotice_checking_joseph
-        CallNotice.Line.KEEPS_RUNNING -> R.string.callnotice_keeps_running
-        CallNotice.Line.CHECKING_RECORDER -> R.string.callnotice_checking_recorder
-        CallNotice.Line.CABLE_CHANGED -> R.string.callnotice_cable_changed
-        CallNotice.Line.TESTING_MACHINE -> R.string.callnotice_testing_machine
-        CallNotice.Line.GREETING_TO_CALLER -> R.string.callnotice_greeting_to_caller
-        CallNotice.Line.TAKING_MESSAGE -> R.string.callnotice_taking_message
-        CallNotice.Line.GREETING_MIC_MUTED -> R.string.callnotice_greeting_mic_muted
-        CallNotice.Line.RECORDING_STOPPED -> R.string.callnotice_recording_stopped
-        CallNotice.Line.TRYING_AGAIN -> R.string.callnotice_trying_again
-        CallNotice.Line.REST_NOT_RECORDED -> R.string.callnotice_rest_not_recorded
-        CallNotice.Line.RECORDING_CALL -> R.string.callnotice_recording_call
-        CallNotice.Line.SAVING_CALL -> R.string.callnotice_saving_call
-        CallNotice.Line.NOT_RECORDING -> R.string.callnotice_not_recording
-        CallNotice.Line.TAP_RECORD -> R.string.callnotice_tap_record
+        CallNotice.Line.CHECKING_JOSEPH -> R.string.calls_now_checking
+        CallNotice.Line.KEEPS_RUNNING -> R.string.calls_now_checking_text
+        CallNotice.Line.CHECKING_RECORDER -> R.string.calls_now_cable
+        CallNotice.Line.CABLE_CHANGED -> R.string.calls_now_cable_text
+        CallNotice.Line.TESTING_MACHINE -> R.string.calls_now_testing
+        CallNotice.Line.GREETING_TO_CALLER -> R.string.calls_now_testing_text
+        CallNotice.Line.TAKING_MESSAGE -> R.string.calls_now_message
+        CallNotice.Line.GREETING_MIC_MUTED -> R.string.calls_now_message_text
+        CallNotice.Line.RECORDING_STOPPED -> R.string.calls_now_stopped
+        CallNotice.Line.TRYING_AGAIN -> R.string.calls_now_stopped_trying
+        CallNotice.Line.REST_NOT_RECORDED -> R.string.calls_now_stopped_for_good
+        CallNotice.Line.RECORDING_CALL -> R.string.calls_now_recording
+        CallNotice.Line.SAVING_CALL -> R.string.calls_now_recording_text
+        CallNotice.Line.NOT_RECORDING -> R.string.calls_now_not_recording
+        CallNotice.Line.TAP_RECORD -> R.string.calls_now_not_recording_tap_record
         CallNotice.Line.TAP_TO_SEE_WHY -> R.string.callnotice_tap_to_see_why
-        CallNotice.Line.PHONE_CALLS_OFF -> R.string.callnotice_phone_calls_off
-        CallNotice.Line.MESSENGER_OFF -> R.string.callnotice_messenger_off
-        CallNotice.Line.CALL_IN_PROGRESS -> R.string.callnotice_call_in_progress
-        CallNotice.Line.HANDLING_CALL -> R.string.callnotice_handling_call
+        CallNotice.Line.PHONE_CALLS_OFF -> R.string.calls_now_not_recording_phone_calls_off
+        CallNotice.Line.MESSENGER_OFF -> R.string.calls_now_not_recording_app_off
+        CallNotice.Line.CALL_IN_PROGRESS -> R.string.calls_ask_text_app_other
+        CallNotice.Line.HANDLING_CALL -> R.string.calls_now_in_progress_text
 }
 
 /** The line's text, in the app's language. */

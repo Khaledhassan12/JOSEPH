@@ -195,7 +195,7 @@ object CallRules {
                 if (!cursor.moveToFirst()) return@use null
                 Chosen(
                     key = key,
-                    name = cursor.getString(0)?.takeIf { it.isNotBlank() } ?: Strings.get(R.string.callrules_unnamed_contact),
+                    name = cursor.getString(0)?.takeIf { it.isNotBlank() } ?: Strings.get(R.string.calls_unnamed_contact),
                     photo = cursor.getString(1)?.takeIf { it.isNotBlank() }?.toUri(),
                 )
             }

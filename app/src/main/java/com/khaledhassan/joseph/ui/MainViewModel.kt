@@ -338,13 +338,13 @@ class MainViewModel @JvmOverloads constructor(
                         // silent kept every gone recording's notice up
                         // (1.19.1's review).
                         Log.i("JemRec", "link: ${link.kind} for a recording not listed while a place did not answer; its notice kept")
-                        tell(Strings.get(R.string.mainviewmodel_could_not_reach_the_folder_that))
+                        tell(Strings.get(R.string.list_folder_unreachable))
                         return@launch
                     }
                     if (recording == null) {
                         // Gone by another way than JemRec's: a file manager's.
                         link.name?.let { Trash.left(app, it) }
-                        tell(Strings.get(R.string.mainviewmodel_that_recording_is_no_longer))
+                        tell(Strings.get(R.string.list_recording_gone))
                         return@launch
                     }
                     // Its row has to be on screen for its player to be, so

@@ -126,14 +126,14 @@ class RecorderTile : TileService() {
         tile.state = if (on) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = Strings.get(R.string.settings_joseph)
         tile.subtitle = when {
-            on -> Strings.get(R.string.recordertile_recording_calls)
-            debuggingOff -> Strings.get(R.string.recordertile_off_debugging_off)
-            else -> Strings.get(R.string.settings_off)
+            on -> Strings.get(R.string.tile_on)
+            debuggingOff -> Strings.get(R.string.tile_off_debugging)
+            else -> Strings.get(R.string.header_memo_off)
         }
         tile.contentDescription = when {
-            on -> Strings.get(R.string.recordertile_joseph_recording_calls)
-            debuggingOff -> Strings.get(R.string.recordertile_joseph_off_with_debugging_off)
-            else -> Strings.get(R.string.recordertile_joseph_off)
+            on -> Strings.get(R.string.tile_say_on)
+            debuggingOff -> Strings.get(R.string.tile_say_off_debugging)
+            else -> Strings.get(R.string.tile_say_off)
         }
         tile.updateTile()
     }

@@ -71,7 +71,7 @@ object UsbDefault {
     /** The notification's button's PendingIntent (see post). */
     internal const val SET_NONE_REQUEST = 3901
 
-    val TITLE: String get() = Strings.get(R.string.usbdefault_title)
+    val TITLE: String get() = Strings.get(R.string.phone_usb_title)
     val ACTION: String get() = Strings.get(R.string.usbdefault_action)
 
     /** Whether [functions] hold a data function: anything but debugging. */
@@ -80,13 +80,13 @@ object UsbDefault {
     /** [functions] in the words Developer options lists them in (AOSP
      *  Settings' "Use USB for" choices). */
     fun name(functions: Long): String = when {
-        functions and FUNCTION_MTP != 0L -> Strings.get(R.string.usbdefault_file_transfer)
+        functions and FUNCTION_MTP != 0L -> Strings.get(R.string.menu_file_transfer)
         functions and FUNCTION_PTP != 0L -> Strings.get(R.string.usbdefault_ptp)
-        functions and (FUNCTION_RNDIS or FUNCTION_NCM) != 0L -> Strings.get(R.string.usbdefault_usb_tethering)
+        functions and (FUNCTION_RNDIS or FUNCTION_NCM) != 0L -> Strings.get(R.string.menu_usb_tethering)
         functions and FUNCTION_MIDI != 0L -> Strings.get(R.string.usbdefault_midi)
-        functions and FUNCTION_UVC != 0L -> Strings.get(R.string.usbdefault_webcam)
-        dataMode(functions) -> Strings.get(R.string.usbdefault_a_data_mode)
-        else -> Strings.get(R.string.usbdefault_no_data_transfer)
+        functions and FUNCTION_UVC != 0L -> Strings.get(R.string.menu_webcam)
+        dataMode(functions) -> Strings.get(R.string.phone_usb_mode_other)
+        else -> Strings.get(R.string.menu_no_data_transfer)
     }
 
     /**
@@ -380,9 +380,9 @@ object UsbDefault {
         Outcome.NONE_ALREADY -> Strings.get(R.string.usbdefault_default_usb_configuration_is_no)
         // Busy is a call ringing or up, recorded or not, or a fetch - the
         // app collecting a recording, as right after every call.
-        Outcome.BUSY -> Strings.get(R.string.usbdefault_not_during_a_call_or)
+        Outcome.BUSY -> Strings.get(R.string.phone_usb_busy)
         Outcome.UNREADABLE -> Strings.get(R.string.usbdefault_joseph_could_not_change_it)
-        Outcome.NO_ANSWER -> Strings.get(R.string.usbdefault_joseph_s_recorder_did_not)
+        Outcome.NO_ANSWER -> Strings.get(R.string.phone_usb_no_answer)
         // Not "did not answer, try again in a moment": no retry starts it
         // until its cause goes - Wi-Fi, the network allowed, the pairing -
         // so in Start recorder's words for each (reviews, rounds 2 and 4).

@@ -73,17 +73,17 @@ internal fun CallButtonPill(face: Face, onRecord: () -> Unit, onNotNow: () -> Un
                         .fillMaxHeight()
                         .heightIn(min = HEIGHT)
                         .clickable(role = Role.Button) { haptics.tap(); onRecord() }
-                        .semantics(mergeDescendants = true) { contentDescription = Strings.get(R.string.callbuttonpill_record_this_call) }
+                        .semantics(mergeDescendants = true) { contentDescription = Strings.get(R.string.calls_ask_title) }
                         .padding(start = 20.dp, end = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Dot()
-                    Text(stringResource(R.string.callbuttonpill_record), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.answer_record), style = MaterialTheme.typography.titleMedium)
                 }
                 VerticalDivider(Modifier.padding(vertical = 12.dp), color = MaterialTheme.colorScheme.outlineVariant)
                 IconButton(onClick = { haptics.tap(); onNotNow() }, modifier = Modifier.padding(horizontal = 4.dp)) {
-                    Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.recordthiscalldialog_not_now))
+                    Icon(Icons.Filled.Close, contentDescription = Strings.get(R.string.calls_ask_not_now))
                 }
             }
             Face.STARTING, Face.RECORDING -> Row(
@@ -97,7 +97,7 @@ internal fun CallButtonPill(face: Face, onRecord: () -> Unit, onNotNow: () -> Un
                 // Lit once the recorder has said it records, not before.
                 if (face == Face.RECORDING) Dot(pulse = true)
                 Text(
-                    if (face == Face.RECORDING) Strings.get(R.string.settings_recording) else Strings.get(R.string.callbuttonpill_starting),
+                    if (face == Face.RECORDING) Strings.get(R.string.pill_recording) else Strings.get(R.string.header_memo_starting),
                     style = MaterialTheme.typography.titleMedium,
                 )
             }

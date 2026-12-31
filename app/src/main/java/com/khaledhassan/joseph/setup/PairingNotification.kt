@@ -67,7 +67,7 @@ object PairingNotification {
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_ID,
-                Strings.get(R.string.pairingnotification_pairing),
+                Strings.get(R.string.setup_pairing_channel),
                 // HIGH so it is easy to find in a shade opened over Settings.
                 // Silent, because it appears while the user is mid-task.
                 NotificationManager.IMPORTANCE_HIGH,
@@ -80,8 +80,8 @@ object PairingNotification {
         )
 
         val builder = Notification.Builder(context, CHANNEL_ID)
-            .setContentTitle(Strings.get(R.string.pairingnotification_joseph_pairing))
-            .setContentText(text ?: Strings.get(R.string.pairingnotification_open_the_pairing_dialog_then))
+            .setContentTitle(Strings.get(R.string.setup_pairing_notification_title))
+            .setContentText(text ?: Strings.get(R.string.setup_pairing_notification_short))
             .setStyle(
                 Notification.BigTextStyle().bigText(
                     text ?: Strings.get(R.string.pairingnotification_in_settings_open_wireless_debugging)
@@ -95,7 +95,7 @@ object PairingNotification {
 
         if (withReply) {
             val remoteInput = RemoteInput.Builder(KEY_CODE)
-                .setLabel(Strings.get(R.string.pairingnotification_6_digit_code))
+                .setLabel(Strings.get(R.string.setup_pairing_code_hint))
                 .build()
 
             // Delivered STRAIGHT to the foreground service, the way Shizuku does
@@ -113,7 +113,7 @@ object PairingNotification {
 
             builder.addAction(
                 Notification.Action.Builder(
-                    com.khaledhassan.joseph.calls.AfterCall.actionIcon(R.drawable.ic_notify_send), Strings.get(R.string.pairingnotification_enter_code), pending,
+                    com.khaledhassan.joseph.calls.AfterCall.actionIcon(R.drawable.ic_notify_send), Strings.get(R.string.setup_enter_code), pending,
                 ).addRemoteInput(remoteInput).build()
             )
         }

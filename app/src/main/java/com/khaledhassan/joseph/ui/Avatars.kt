@@ -101,7 +101,7 @@ internal fun SelectableAvatar(
             // And named: what it shows - a photo, initials, a person - says
             // nothing to a screen reader, which read "Not checked, checkbox"
             // alone (Android's "Label elements"; review, 2026-11-18).
-            .semantics { contentDescription = caller ?: Strings.get(R.string.avatars_unknown_caller) },
+            .semantics { contentDescription = caller ?: Strings.get(R.string.row_unknown_caller) },
         contentAlignment = Alignment.Center,
     ) {
         if (rotation <= 90f) {

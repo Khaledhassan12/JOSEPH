@@ -53,7 +53,7 @@ internal object WidgetViews {
             R.id.widget_empty,
             if (shown.isEmpty()) View.VISIBLE else View.GONE,
         )
-        views.setTextViewText(R.id.widget_empty, Strings.get(R.string.home_no_recordings_yet))
+        views.setTextViewText(R.id.widget_empty, Strings.get(R.string.home_empty_title))
         paint(
             views,
             palette,
@@ -106,9 +106,9 @@ internal object WidgetViews {
     }
 
     private fun statusWords(status: EngineStatus): Int = when (status) {
-        EngineStatus.READY -> R.string.memoheader_ready_to_record
-        EngineStatus.OFF -> R.string.settings_off
-        EngineStatus.CANNOT -> R.string.memoheader_cannot_record
+        EngineStatus.READY -> R.string.header_memo_ready
+        EngineStatus.OFF -> R.string.header_memo_off
+        EngineStatus.CANNOT -> R.string.header_memo_cannot
         EngineStatus.SETUP -> R.string.widget_setup_needed
     }
 

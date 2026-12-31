@@ -308,70 +308,70 @@ internal object SettingsFile {
 
     /** What a rule that removes more than the one here does: "Older ones
      *  here go to Recently deleted for 30 days. Kept ones stay". */
-    private val TO_THE_TRASH: String get() = Strings.get(R.string.settingsfile_to_the_trash, Trash.DAYS)
+    private val TO_THE_TRASH: String get() = Strings.get(R.string.file_delete_old_note, Trash.DAYS)
 
     /** The answering machine's rows, named as Settings names the screen they
      *  are on and the row itself: "Answering machine: Answer after". */
     private fun section(row: Int): String =
-        Strings.get(R.string.settingsfile_section_row, Strings.get(R.string.settings_answering_machine), Strings.get(row))
+        Strings.get(R.string.date_day_and_time, Strings.get(R.string.settings_answering_machine), Strings.get(row))
 
     /** In Settings' order. */
     val SETTINGS: List<Carried<*>> = listOf(
         choice<RecordingMode>(
             "recording_mode", Strings.get(R.string.settings_record_every_call), RecordingMode::of,
-            { _, mode -> if (mode == RecordingMode.AUTOMATIC) Strings.get(R.string.settingsfile_on) else Strings.get(R.string.settings_off) },
+            { _, mode -> if (mode == RecordingMode.AUTOMATIC) Strings.get(R.string.settings_switch_on) else Strings.get(R.string.header_memo_off) },
         ) {
             settings.saveAutomatic(it == RecordingMode.AUTOMATIC)
         },
-        switch(PhoneCallsSetting.KEY, Strings.get(R.string.settings_phone_calls), PhoneCallsSetting::of) { settings.savePhoneCalls(it) },
-        number("answer_delay_s", section(R.string.answeringmachine_answer_after), AnsweringMachine.DELAYS, AnsweringMachine::delay, {
+        switch(PhoneCallsSetting.KEY, Strings.get(R.string.settings_phone_title), PhoneCallsSetting::of) { settings.savePhoneCalls(it) },
+        number("answer_delay_s", section(R.string.answer_delay_title), AnsweringMachine.DELAYS, AnsweringMachine::delay, {
             Strings.plural(R.plurals.count_seconds, it, it)
         }) {
             answer.setDelay(it)
         },
-        switch("answer_dnd_short", section(R.string.answeringmachine_with_do_not_disturb_on), AnsweringMachine::dndShort, ::afterRings) {
+        switch("answer_dnd_short", section(R.string.menu_do_not_disturb), AnsweringMachine::dndShort, ::afterRings) {
             answer.setDndShort(it)
         },
         switch(
-            "answer_strangers_at_once", section(R.string.settingsfile_numbers_not_in_your_contacts),
+            "answer_strangers_at_once", section(R.string.answer_strangers_title),
             AnsweringMachine::strangersAtOnce, ::strangersAnswered,
         ) {
             answer.setStrangersAtOnce(it)
         },
         number(
-            "answer_longest_s", section(R.string.answeringmachine_longest_message),
+            "answer_longest_s", section(R.string.answer_longest_title),
             AnsweringMachine.LONGEST, AnsweringMachine::longest, ::longestMessage,
         ) {
             // Not AnswerController's, which sends it to the recorder there and then.
             AnsweringMachine.setLongest(app, it)
         },
         switch(
-            "answer_beep", section(R.string.answeringmachine_beep_after_your_greeting),
+            "answer_beep", section(R.string.answer_beep_title),
             AnsweringMachine::beep,
         ) { answer.setBeep(it) },
         Carried(
-            "voip_apps", Strings.get(R.string.settings_messenger_calls),
+            "voip_apps", Strings.get(R.string.title_messenger_calls),
             read = { if (VoipApps.supported(it)) VoipApps.enabled(it) else null },
             parse = ::messengers,
             json = { JSONArray(it.sorted()) },
             words = ::messengerWords,
             save = { settings.saveVoipApps(it) },
             notHere = { context, apps ->
-                if (apps.isEmpty() || VoipApps.supported(context)) null else Strings.get(R.string.settingsfile_messenger_needs_android_14)
+                if (apps.isEmpty() || VoipApps.supported(context)) null else Strings.get(R.string.file_not_here_messengers)
             },
             leftOut = { value -> (value as? JSONArray)?.items()?.count { it is String && VoipApps.byPackage(it) == null } ?: 0 },
         ),
         switch(
-            "call_tracking", Strings.get(R.string.settings_exact_call_tracking), CallTracking::enabled,
+            "call_tracking", Strings.get(R.string.settings_tracking_title), CallTracking::enabled,
             note = { context, _, on ->
-                if (!on && AnsweringMachine.enabled(context)) Strings.get(R.string.settingsfile_machine_goes_off) else null
+                if (!on && AnsweringMachine.enabled(context)) Strings.get(R.string.file_tracking_note) else null
             },
         ) { settings.saveCallTracking(it) },
-        choice<Look>("look", Strings.get(R.string.settings_theme), { Looks.choice(it).look }, { _, look -> lookName(look) }) {
+        choice<Look>("look", Strings.get(R.string.title_theme), { Looks.choice(it).look }, { _, look -> lookName(look) }) {
             settings.setLook(it)
         },
         choice<LightDark>(
-            "light_dark", Strings.get(R.string.settingsfile_light_or_dark), { Looks.choice(it).lightDark },
+            "light_dark", Strings.get(R.string.settings_theme_light_dark), { Looks.choice(it).lightDark },
             { _, choice -> lightDarkSummary(choice).replaceFirstChar(Char::uppercase) },
         ) {
             settings.setLightDark(it)
@@ -386,13 +386,13 @@ internal object SettingsFile {
                 if (choice == PlayThrough.LOUDSPEAKER_AND_EAR || EarWatch.hasEarpiece(context)) {
                     null
                 } else {
-                    Strings.get(R.string.settingsfile_no_earpiece)
+                    Strings.get(R.string.file_not_here_earpiece)
                 }
             },
         ) { settings.setPlayThrough(it) },
-        switch("both_ears", Strings.get(R.string.settings_both_sides_in_both_ears), BothEarsSetting::of) { settings.setBothEars(it) },
+        switch("both_ears", Strings.get(R.string.settings_both_ears_title), BothEarsSetting::of) { settings.setBothEars(it) },
         choice<FileNames.Format>(
-            "file_names", Strings.get(R.string.settings_file_names), FileNames::format, { _, format -> fileNamesLabel(format) },
+            "file_names", Strings.get(R.string.settings_names_title), FileNames::format, { _, format -> fileNamesLabel(format) },
             notHere = { context, format ->
                 if (format != FileNames.Format.HONOR || FileNames.honorDialer(context)) {
                     null
@@ -402,48 +402,48 @@ internal object SettingsFile {
             },
         ) { settings.setFileNames(it) },
         choice<RecordingQuality>(
-            "recording_quality", Strings.get(R.string.settings_quality), QualitySetting::of,
+            "recording_quality", Strings.get(R.string.settings_quality_title), QualitySetting::of,
             { _, quality -> qualityLabel(quality) },
         ) {
             settings.saveQuality(it)
         },
         number(
-            "auto_delete_after_days", Strings.get(R.string.settings_auto_delete_old_recordings),
+            "auto_delete_after_days", Strings.get(R.string.settings_old_title),
             Retention.AGE_CHOICES, Retention::maxAgeDays, ::oldSummary,
             note = { _, now, wanted ->
                 if (wanted != 0 && (now == 0 || wanted < now)) Strings.get(R.string.settingsfile_older_ones, TO_THE_TRASH) else null
             },
         ) { settings.saveAutoDelete(afterDays = it) },
         number(
-            "auto_delete_shorter_than", Strings.get(R.string.settings_auto_delete_short_calls),
+            "auto_delete_shorter_than", Strings.get(R.string.settings_short_title),
             Retention.SHORT_CHOICES, Retention::minSeconds, ::shortSummary,
             note = { _, now, wanted ->
                 if (wanted > now) Strings.get(R.string.settingsfile_shorter_ones, TO_THE_TRASH) else null
             },
         ) { settings.saveAutoDelete(shorterThan = it) },
-        switch("after_call_notice", Strings.get(R.string.settings_show_each_call_when_it_ends), AfterCall::enabled) {
+        switch("after_call_notice", Strings.get(R.string.settings_after_call_title), AfterCall::enabled) {
             settings.setAfterCallNotice(it)
         },
         choice<OffMode>(
-            "off_mode", Strings.get(R.string.settings_when_joseph_is_off), DebugSwitchesOff::mode,
+            "off_mode", Strings.get(R.string.title_when_off), DebugSwitchesOff::mode,
             { _, mode -> offModeTitle(mode) },
         ) { recorder.setOffMode(it) },
-        switch("off_reminder", Strings.get(R.string.offreminder_remind_me), OffReminder::enabled) { recorder.setOffReminder(it) },
+        switch("off_reminder", Strings.get(R.string.settings_off_remind_title), OffReminder::enabled) { recorder.setOffReminder(it) },
     )
 
     // The answering machine's choices in its own screen's words, which are
     // private to it: SettingsFileScreenTest holds the two together.
     private fun afterRings(short: Boolean): String = if (short) {
-        Strings.get(R.string.answeringmachine_after_2_rings_about_seconds, AnsweringMachine.DND_DELAY)
+        Strings.get(R.string.answer_dnd_two_rings_choice, AnsweringMachine.DND_DELAY)
     } else {
-        Strings.get(R.string.answeringmachine_the_same_delay)
+        Strings.get(R.string.answer_same_delay)
     }
 
     private fun strangersAnswered(atOnce: Boolean): String =
-        if (atOnce) Strings.get(R.string.settingsfile_at_once) else Strings.get(R.string.answeringmachine_the_same_delay)
+        if (atOnce) Strings.get(R.string.file_answer_at_once) else Strings.get(R.string.answer_same_delay)
 
     private fun longestMessage(seconds: Int): String = when {
-        seconds == AnsweringMachine.NO_LIMIT -> Strings.get(R.string.answeringmachine_no_limit_2)
+        seconds == AnsweringMachine.NO_LIMIT -> Strings.get(R.string.answer_no_limit_title)
         seconds % 60 == 0 -> Strings.plural(R.plurals.count_minutes, seconds / 60, seconds / 60)
         else -> Strings.plural(R.plurals.count_seconds, seconds, seconds)
     }

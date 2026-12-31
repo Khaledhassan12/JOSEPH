@@ -106,7 +106,7 @@ fun HomeScreen(
         AlertDialog(
             onDismissRequest = vm::cancelDeleteSelected,
             title = {
-                Text(if (count == 1) Strings.get(R.string.home_delete_this_recording) else Strings.get(R.string.home_delete_recordings, count))
+                Text(if (count == 1) Strings.get(R.string.home_delete_one_title) else Strings.get(R.string.home_delete_recordings, count))
             },
             text = {
                 // The count again, in the sentence. A number in a title is
@@ -114,7 +114,7 @@ fun HomeScreen(
                 // read - and this is the last point at which it can be read.
                 Text(
                     if (count == 1) {
-                        Strings.get(R.string.home_it_goes_to_recently_deleted, Trash.DAYS)
+                        Strings.get(R.string.calls_moved_one, Trash.DAYS)
                     } else {
                         Strings.get(R.string.home_all_of_them_go_to, count, Trash.DAYS)
                     }
@@ -123,10 +123,10 @@ fun HomeScreen(
             confirmButton = {
                 TextButton(
                     onClick = { haptics.confirm(); vm.confirmDeleteSelected() },
-                ) { Text(stringResource(R.string.home_delete)) }
+                ) { Text(stringResource(R.string.answer_greeting_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = vm::cancelDeleteSelected) { Text(stringResource(R.string.settings_cancel)) }
+                TextButton(onClick = vm::cancelDeleteSelected) { Text(stringResource(R.string.answer_no_limit_no)) }
             },
         )
     }
@@ -276,7 +276,7 @@ fun HomeScreen(
                 NoticeCard(
                     title = Strings.get(R.string.batteryexemption_title),
                     text = Strings.get(R.string.batteryexemption_text),
-                    action = Strings.get(R.string.batteryexemption_action),
+                    action = Strings.get(R.string.answer_strangers_allow),
                     onAction = vm::askBatteryExemption,
                     onNotNow = null,
                 )
@@ -318,9 +318,9 @@ fun HomeScreen(
         if (offer) {
             item {
                 NoticeCard(
-                    title = stringResource(R.string.settings_show_who_called),
-                    text = stringResource(R.string.home_joseph_can_label_each_recording_with),
-                    action = Strings.get(R.string.settings_allow),
+                    title = stringResource(R.string.home_who_called_title),
+                    text = stringResource(R.string.home_who_called_text),
+                    action = Strings.get(R.string.home_who_called_allow),
                     onAction = askForCallLog,
                     onNotNow = vm::dismissCallLogOffer,
                 )
@@ -382,13 +382,13 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 Icons.Filled.Close,
-                                contentDescription = Strings.get(R.string.home_cancel_selection),
+                                contentDescription = Strings.get(R.string.home_select_cancel),
                                 tint = MaterialTheme.colorScheme.onSurface,
                             )
                         }
                         Text(
-                            if (state.selected.isEmpty()) Strings.get(R.string.home_select_recordings)
-                            else Strings.get(R.string.home_n_selected, state.selected.size),
+                            if (state.selected.isEmpty()) Strings.get(R.string.home_select_title)
+                            else Strings.get(R.string.home_selected#0, state.selected.size),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             // One line in the bar's fixed height, as an app
@@ -451,7 +451,7 @@ fun HomeScreen(
                             ) {
                                 Icon(
                                     if (allKept) KeepIcons.NotKept else KeepIcons.Kept,
-                                    contentDescription = if (allKept) Strings.get(R.string.home_stop_keeping_selected) else Strings.get(R.string.home_keep_selected),
+                                    contentDescription = if (allKept) Strings.get(R.string.home_keep_stop_selected) else Strings.get(R.string.home_keep_selected),
                                     tint = MaterialTheme.colorScheme.primary,
                                 )
                             }
@@ -507,7 +507,7 @@ fun HomeScreen(
                         )
                     }
                     Text(
-                        stringResource(R.string.home_no_recordings_yet),
+                        stringResource(R.string.home_empty_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -521,7 +521,7 @@ fun HomeScreen(
                         // Conditional: on a first install there is nothing from
                         // before, and saying there is would be false.
                         Text(
-                            stringResource(R.string.home_if_joseph_was_installed_on_this) + AudioAccess.askFor,
+                            stringResource(R.string.home_empty_before) + AudioAccess.askFor,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -531,7 +531,7 @@ fun HomeScreen(
                                 haptics.tap()
                                 audioPermission.launch(AudioAccess.PERMISSIONS)
                             },
-                        ) { Text(stringResource(R.string.settings_allow)) }
+                        ) { Text(stringResource(R.string.home_who_called_allow)) }
                     }
                 }
             }
@@ -539,13 +539,13 @@ fun HomeScreen(
             item {
                 NoMatches(
                     if (narrowing.messages) {
-                        Strings.get(R.string.home_no_messages_match)
+                        Strings.get(R.string.home_no_match_messages)
                     } else if (narrowing.kept) {
-                        Strings.get(R.string.home_no_kept_recordings_match)
+                        Strings.get(R.string.home_no_match_kept)
                     } else if (narrowing.favorites) {
-                        Strings.get(R.string.home_no_starred_recordings_match)
+                        Strings.get(R.string.home_no_match_starred)
                     } else {
-                        Strings.get(R.string.home_no_recordings_match_your_search)
+                        Strings.get(R.string.home_no_match)
                     },
                 )
             }
@@ -586,7 +586,7 @@ fun HomeScreen(
 @Composable
 private fun SelectTip(onDismiss: () -> Unit) {
     TipCard(
-        Strings.get(R.string.home_tap_a_photo_or_press),
+        Strings.get(R.string.home_select_tip),
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
         onDismiss = onDismiss,
     )
@@ -630,30 +630,30 @@ private fun NotificationsOffCard(
     onNotNow: () -> Unit,
 ) {
     val (title, text) = when (off) {
-        NotificationHealth.Off.ALL -> Strings.get(R.string.home_notifications_are_off) to when {
+        NotificationHealth.Off.ALL -> Strings.get(R.string.home_notify_off_title) to when {
             // Phone calls off, and no messenger on: none to ask about or keep.
             !recordsCalls ->
-                Strings.get(R.string.home_joseph_cannot_tell_you_anything)
+                Strings.get(R.string.home_notify_off_nothing)
             askFirst && !button ->
-                Strings.get(R.string.home_ask_first_asks_whether_to)
+                Strings.get(R.string.home_notify_off_ask)
             askFirst ->
-                Strings.get(R.string.home_joseph_still_asks_with_its)
+                Strings.get(R.string.home_notify_off_ask_button)
             else ->
-                Strings.get(R.string.home_joseph_still_records_your_calls)
+                Strings.get(R.string.home_notify_off_auto)
         }
-        NotificationHealth.Off.ASK_FIRST -> Strings.get(R.string.home_ask_first_cannot_ask) to
-            Strings.get(R.string.home_its_question_record_this_call)
-        NotificationHealth.Off.ASK_FIRST_QUIET -> Strings.get(R.string.home_ask_first_s_question_will) to
-            Strings.get(R.string.home_record_this_call_is_set)
-        NotificationHealth.Off.ASK_FIRST_BRIEF -> Strings.get(R.string.home_ask_first_s_question_will_2) to
-            Strings.get(R.string.home_joseph_s_full_screen_notifications)
-        NotificationHealth.Off.PROBLEMS -> Strings.get(R.string.home_problem_alerts_are_off) to
-            Strings.get(R.string.home_if_a_call_goes_unrecorded)
+        NotificationHealth.Off.ASK_FIRST -> Strings.get(R.string.home_notify_ask_off_title) to
+            Strings.get(R.string.home_notify_ask_off_text)
+        NotificationHealth.Off.ASK_FIRST_QUIET -> Strings.get(R.string.home_notify_ask_quiet_title) to
+            Strings.get(R.string.home_notify_ask_quiet_text)
+        NotificationHealth.Off.ASK_FIRST_BRIEF -> Strings.get(R.string.home_notify_ask_brief_title) to
+            Strings.get(R.string.home_notify_ask_brief_text)
+        NotificationHealth.Off.PROBLEMS -> Strings.get(R.string.home_notify_problems_title) to
+            Strings.get(R.string.home_notify_problems_text)
     }
     NoticeCard(
         title = title,
         text = text,
-        action = Strings.get(R.string.home_turn_on),
+        action = Strings.get(R.string.header_tap_notifications),
         onAction = onTurnOn,
         onNotNow = if (NotificationHealth.dismissable(off, askFirst && recordsCalls && !button)) onNotNow else null,
     )
@@ -676,7 +676,7 @@ private fun BatteryRestrictedCard(
         // App info names its page "App battery usage" (Android 17 AVD, whose
         // page has "Allow background usage"), "Battery" before.
         text = com.khaledhassan.joseph.system.BatteryHealth.words(askFirst, trackingOff, recordsCalls),
-        action = Strings.get(R.string.home_open_app_info),
+        action = Strings.get(R.string.menu_app_info),
         onAction = onOpen,
         onNotNow = if (com.khaledhassan.joseph.system.BatteryHealth.dismissable(askFirst)) onNotNow else null,
     )
@@ -701,17 +701,17 @@ internal fun UsbDefaultCard(functions: Long, didNotStay: Boolean, onSet: () -> U
 @Composable
 private fun FolderLostCard(state: UiState, choose: () -> Unit, useStandard: () -> Unit) {
     val honor = if (state.fileNames == FileNames.Format.HONOR) {
-        Strings.get(R.string.home_honor_s_phone_app_plays)
+        Strings.get(R.string.home_folder_lost_honor)
     } else {
         ""
     }
     NoticeCard(
-        title = stringResource(R.string.home_your_recordings_folder_cannot_be_reached),
+        title = stringResource(R.string.home_folder_lost_title),
         text = Strings.get(R.string.home_joseph_can_no_longer_reach, RecordingStore.chosenWords(state.folder), com.khaledhassan.joseph.recordings.FolderAccess.WHY_LOST, honor),
-        action = Strings.get(R.string.home_choose_again),
+        action = Strings.get(R.string.calls_action_choose_again),
         onAction = choose,
         onNotNow = useStandard,
-        notNow = Strings.get(R.string.home_use_the_standard_folder),
+        notNow = Strings.get(R.string.home_folder_lost_standard),
         // As the Settings folder dialog's Use default: dropped while the screen
         // is busy, so greyed. Choose again stays live: the folder picked is
         // taken at once (FOLDER_CHOSEN bypasses the busy screen).

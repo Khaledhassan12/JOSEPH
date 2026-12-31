@@ -180,7 +180,7 @@ internal fun NoMatches(why: String) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
-            stringResource(R.string.listparts_no_matches),
+            stringResource(R.string.list_no_matches),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -312,7 +312,7 @@ internal fun LookHeading(
 internal fun DirectionArrow(
     incoming: Boolean,
     tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-    description: String = if (incoming) Strings.get(R.string.callrows_incoming) else Strings.get(R.string.callrows_outgoing),
+    description: String = if (incoming) Strings.get(R.string.row_incoming) else Strings.get(R.string.row_outgoing),
 ) {
     // Right to left, the arrow is the mirror image - out up-left, in
     // down-right - as Material mirrors its call_made and call_received

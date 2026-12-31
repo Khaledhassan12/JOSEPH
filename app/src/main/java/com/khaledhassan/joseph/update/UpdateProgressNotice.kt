@@ -74,7 +74,7 @@ internal object UpdateProgressNotice {
             .addAction(
                 Notification.Action.Builder(
                     actionIcon(R.drawable.ic_notify_close),
-                    Strings.get(R.string.update_cancel),
+                    Strings.get(R.string.share_cancel),
                     cancelIntent(context),
                 ).build(),
             )

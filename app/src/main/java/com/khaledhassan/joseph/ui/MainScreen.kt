@@ -321,7 +321,7 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
             onDismissRequest = { notices.removeAt(0) },
             text = { Text(text) },
             confirmButton = {
-                TextButton(onClick = { notices.removeAt(0) }) { Text(stringResource(R.string.settingslist_done)) }
+                TextButton(onClick = { notices.removeAt(0) }) { Text(stringResource(R.string.file_done)) }
             },
         )
     }
@@ -584,16 +584,16 @@ internal fun AppHeader(state: UiState, vm: MainViewModel, panel: (@Composable ()
     }
     SettingsBar(
         title = when (state.screen) {
-            Screen.WHOSE_CALLS -> Strings.get(R.string.settings_whose_calls_to_keep)
-            Screen.MESSENGER_CALLS -> Strings.get(R.string.settings_messenger_calls)
-            Screen.DIAGNOSTICS -> Strings.get(R.string.settings_diagnostics)
+            Screen.WHOSE_CALLS -> Strings.get(R.string.title_whose_calls)
+            Screen.MESSENGER_CALLS -> Strings.get(R.string.title_messenger_calls)
+            Screen.DIAGNOSTICS -> Strings.get(R.string.title_diagnostics)
             Screen.ANSWERING_MACHINE -> Strings.get(R.string.settings_answering_machine)
-            Screen.TRASH -> Strings.get(R.string.settings_recently_deleted)
-            Screen.THEME -> Strings.get(R.string.settings_theme)
+            Screen.TRASH -> Strings.get(R.string.title_recently_deleted)
+            Screen.THEME -> Strings.get(R.string.title_theme)
             Screen.DEVELOPER -> Strings.get(R.string.settings_developer)
-            Screen.WHEN_OFF -> Strings.get(R.string.settings_when_joseph_is_off)
-            Screen.SETTINGS_FILE -> Strings.get(R.string.settings_export_or_import_settings)
-            else -> Strings.get(R.string.main_settings)
+            Screen.WHEN_OFF -> Strings.get(R.string.title_when_off)
+            Screen.SETTINGS_FILE -> Strings.get(R.string.title_settings_file)
+            else -> Strings.get(R.string.home_open_settings)
         },
         busy = state.busy,
         onBack = { haptics.tap(); vm.back() },

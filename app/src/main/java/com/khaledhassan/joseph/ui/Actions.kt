@@ -46,7 +46,7 @@ internal enum class WhenBusy {
  */
 internal enum class Action(val label: String, val whenBusy: WhenBusy, val outlivesTheScreen: Boolean = false) {
     /** Diagnostics' Self-test, greyed while busy. */
-    SELF_TEST(Strings.get(R.string.actions_self_test), WhenBusy.DROPPED),
+    SELF_TEST(Strings.get(R.string.calls_action_self_test), WhenBusy.DROPPED),
 
     /** The setup check at every return to the app: one at a time is
      *  enough, and the next return asks again. */
@@ -68,11 +68,11 @@ internal enum class Action(val label: String, val whenBusy: WhenBusy, val outliv
     FINISH_SETUP(Strings.get(R.string.actions_finish_setup), WhenBusy.DROPPED),
 
     /** Diagnostics' Start recorder, greyed. */
-    START_RECORDER(Strings.get(R.string.actions_start_recorder), WhenBusy.DROPPED),
+    START_RECORDER(Strings.get(R.string.settings_diagnostics_start), WhenBusy.DROPPED),
 
     /** Recently deleted's Restore and Restore all, greyed. */
     RESTORE("restore", WhenBusy.DROPPED),
-    RESTORE_ALL(Strings.get(R.string.actions_restore_all), WhenBusy.DROPPED),
+    RESTORE_ALL(Strings.get(R.string.trash_restore_all), WhenBusy.DROPPED),
 
     /** Auto-delete's choices, greyed in their dialogs. */
     AUTO_DELETE("auto-delete", WhenBusy.DROPPED),
@@ -84,7 +84,7 @@ internal enum class Action(val label: String, val whenBusy: WhenBusy, val outliv
     DEFAULT_FOLDER(Strings.get(R.string.actions_use_default_folder), WhenBusy.DROPPED),
 
     /** Start fresh, said yes to in its dialog. */
-    START_FRESH(Strings.get(R.string.actions_start_fresh), WhenBusy.QUEUED, outlivesTheScreen = true),
+    START_FRESH(Strings.get(R.string.settings_fresh_title), WhenBusy.QUEUED, outlivesTheScreen = true),
 
     /** Setup's Open settings and Try again on the connection card: Open
      *  settings is never greyed, and goes to Settings at once, so a connect
@@ -93,7 +93,7 @@ internal enum class Action(val label: String, val whenBusy: WhenBusy, val outliv
 
     /** The record control, which takes a tap while busy (setEnabled): the
      *  switch is saved at once, the screen's part waits. */
-    TURN_ON(Strings.get(R.string.actions_turn_on), WhenBusy.QUEUED),
+    TURN_ON(Strings.get(R.string.home_notify_turn_on), WhenBusy.QUEUED),
     TURN_OFF(Strings.get(R.string.actions_turn_off), WhenBusy.QUEUED),
 
     /** Hiding Android's debugging notification: setup's answer, and
@@ -103,7 +103,7 @@ internal enum class Action(val label: String, val whenBusy: WhenBusy, val outliv
 
     /** Keep JemRec paired (KeepPaired): setup's answer, and Settings'
      *  switch, which is not greyed, as the one above. */
-    KEEP_PAIRED(Strings.get(R.string.actions_keep_paired), WhenBusy.QUEUED, outlivesTheScreen = true),
+    KEEP_PAIRED(Strings.get(R.string.setup_keep_paired_title), WhenBusy.QUEUED, outlivesTheScreen = true),
 
     /** Set to No data transfer, the USB default card's button and its
      *  notification's (UsbDefault.setNone): the card's button is never
@@ -115,7 +115,7 @@ internal enum class Action(val label: String, val whenBusy: WhenBusy, val outliv
     CALL_BUTTON(Strings.get(R.string.actions_the_button_over_calls), WhenBusy.BYPASSES),
 
     /** Delete all for good, said yes to in its dialog. */
-    DELETE_FOR_GOOD(Strings.get(R.string.actions_delete_for_good), WhenBusy.QUEUED, outlivesTheScreen = true),
+    DELETE_FOR_GOOD(Strings.get(R.string.trash_ask_yes), WhenBusy.QUEUED, outlivesTheScreen = true),
 
     /** The selection's Delete, said yes to in its dialog. */
     DELETE_SELECTED(Strings.get(R.string.actions_delete_recordings), WhenBusy.QUEUED, outlivesTheScreen = true),
@@ -124,7 +124,7 @@ internal enum class Action(val label: String, val whenBusy: WhenBusy, val outliv
      *  the screen resumes, while the resume's check holds busy: dropped,
      *  the contact was picked and nothing was added (measured on an
      *  emulator while 0.12 was made, 2026-10-20). */
-    RULE_CONTACT_ADDED(Strings.get(R.string.actions_add_a_contact), WhenBusy.BYPASSES),
+    RULE_CONTACT_ADDED(Strings.get(R.string.settings_rules_add), WhenBusy.BYPASSES),
     FOLDER_CHOSEN(Strings.get(R.string.actions_choose_a_folder), WhenBusy.BYPASSES),
 
     /** The settings file's two pickers' answers, and its people looked for
@@ -142,7 +142,7 @@ internal enum class Action(val label: String, val whenBusy: WhenBusy, val outliv
 
     /** Diagnostics' Copy a report: the recorder asked, the clipboard
      *  written, nothing else touched. */
-    COPY_REPORT(Strings.get(R.string.actions_copy_a_report), WhenBusy.BYPASSES),
+    COPY_REPORT(Strings.get(R.string.answer_report_title), WhenBusy.BYPASSES),
 
     /** What the recorder is told when a setting changes - the recording
      *  mode, exact call tracking, the messenger apps: at once, as the next
@@ -153,7 +153,7 @@ internal enum class Action(val label: String, val whenBusy: WhenBusy, val outliv
 
     /** The header's Allow this Wi-Fi, and the alert's: taken while busy, as
      *  the record control is, and Starting while it works (allowThisWifi). */
-    ALLOW_THIS_WIFI(Strings.get(R.string.actions_allow_this_wi_fi), WhenBusy.WAITS),
+    ALLOW_THIS_WIFI(Strings.get(R.string.header_multi_allow_wifi), WhenBusy.WAITS),
 }
 
 /**

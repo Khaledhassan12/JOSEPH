@@ -98,12 +98,12 @@ data class AnswerUi(
     /** Why the switch cannot be turned on, or null when it can. */
     val blocked: String?
         get() = when {
-            stageOne == null -> Strings.get(R.string.answercontroller_run_the_checks_below_first)
+            stageOne == null -> Strings.get(R.string.answer_blocked_run_checks)
             // Which check failed is on the Checks row below, in full: said
             // here too, it took four lines of a switch row (1.14).
-            !stageOne.possible -> Strings.get(R.string.answercontroller_this_phone_failed_the_checks)
-            !callTracking -> Strings.get(R.string.answercontroller_needs_exact_call_tracking_in)
-            greetingSeconds == null -> Strings.get(R.string.answercontroller_record_a_greeting_first)
+            !stageOne.possible -> Strings.get(R.string.answer_blocked_checks_failed)
+            !callTracking -> Strings.get(R.string.answer_blocked_call_tracking)
+            greetingSeconds == null -> Strings.get(R.string.answer_blocked_no_greeting)
             else -> null
         }
 
@@ -303,7 +303,7 @@ class AnswerController(
             // the recorder has it before it can play it.
             val synced = !AnsweringMachine.enabled(app) || CaptureDaemon.syncGreeting(app)
             if (!CaptureDaemon.setAnswering(app) || !synced) {
-                val words = Strings.get(R.string.answercontroller_the_recorder_will_pick_up)
+                val words = Strings.get(R.string.answer_told_settings_later)
                 if (asked) told(words) else say(words)
             }
         }
@@ -387,9 +387,9 @@ class AnswerController(
                 // down - or, with no call on the phone, as the recorder
                 // believing in one that is over.
                 val why = when {
-                    start != DaemonClient.TakeStart.CALL -> Strings.get(R.string.answercontroller_the_recorder_could_not_start)
-                    CaptureDaemon.callUp(app) -> Strings.get(R.string.answercontroller_not_during_a_call)
-                    else -> Strings.get(R.string.answercontroller_the_recorder_thinks_a_call)
+                    start != DaemonClient.TakeStart.CALL -> Strings.get(R.string.answer_take_no_start)
+                    CaptureDaemon.callUp(app) -> Strings.get(R.string.answer_take_in_call)
+                    else -> Strings.get(R.string.answer_take_call_stuck)
                 }
                 _state.update { it.copy(greetingProblem = why) }
                 return@launch
@@ -469,7 +469,7 @@ class AnswerController(
         // Answered with nothing: the stop came before the recorder's first
         // read, or its microphone would not open - not a take unsent.
         if (length == 0L) {
-            ended(Strings.get(R.string.answercontroller_nothing_was_recorded_try_again))
+            ended(Strings.get(R.string.answer_take_empty))
             return
         }
         val pcm = CaptureDaemon.fetchTake(app)
@@ -481,7 +481,7 @@ class AnswerController(
                 val saved = withContext(Dispatchers.IO) { runCatching { Greeting.save(app, processed.pcm) } }
                 if (saved.isFailure) {
                     Log.w(TAG, "answer: the greeting could not be saved", saved.exceptionOrNull())
-                    ended(Strings.get(R.string.answercontroller_the_greeting_could_not_be))
+                    ended(Strings.get(R.string.answer_greeting_not_saved))
                     return
                 }
                 // A preview of the greeting this replaces, played while it
@@ -498,8 +498,8 @@ class AnswerController(
                 if (!sent) {
                     tell(
                         Strings.get(
-                            if (AnsweringMachine.enabled(app)) R.string.answercontroller_the_recorder_will_get_the_new_next_check
-                            else R.string.answercontroller_the_recorder_will_get_the_new_when_on,
+                            if (AnsweringMachine.enabled(app)) R.string.answer_told_greeting_later
+                            else R.string.answer_told_greeting_once_on,
                         ),
                     )
                 }
@@ -509,11 +509,11 @@ class AnswerController(
             }
             // Not sent - the recorder restarted, a socket cut, the wait out:
             // no word of the voice, which "Nothing was heard" blamed.
-            null -> ended(Strings.get(R.string.answercontroller_the_recorder_did_not_send))
-            Greeting.Take.Silent -> ended(Strings.get(R.string.answercontroller_nothing_was_heard_hold_the))
-            Greeting.Take.TooShort -> ended(Strings.get(R.string.answercontroller_that_was_too_short_for))
+            null -> ended(Strings.get(R.string.answer_take_not_sent))
+            Greeting.Take.Silent -> ended(Strings.get(R.string.answer_take_silent))
+            Greeting.Take.TooShort -> ended(Strings.get(R.string.answer_take_too_short))
             // Past the recorder's own limit: not one of its takes.
-            Greeting.Take.TooLong -> ended(Strings.get(R.string.answercontroller_that_was_too_long_for))
+            Greeting.Take.TooLong -> ended(Strings.get(R.string.answer_take_too_long))
         }
     }
 
@@ -749,7 +749,7 @@ class AnswerController(
             // compared with the machine off too) or its next start
             // (pushMode). It answers no call meanwhile: the app gives it no
             // go-ahead without a greeting (AnsweringMachine.decide).
-            if (!dropped || !off) tell(Strings.get(R.string.answercontroller_the_recorder_will_drop_the))
+            if (!dropped || !off) tell(Strings.get(R.string.answer_told_greeting_drop_later))
         }
     }
 
@@ -764,7 +764,7 @@ class AnswerController(
                 // Told only when asked: run on each opening (and each turn of
                 // the phone, which opens the screen again), it was a snackbar
                 // every time while the recorder was down.
-                (if (asked) tell else say)(Strings.get(R.string.answercontroller_the_answering_machine_s_checks))
+                (if (asked) tell else say)(Strings.get(R.string.answer_told_checks_need_recorder))
             } else {
                 AnswerDiagnostics.rememberStageOne(app, fields)
                 val stage = AnswerDiagnostics.stageOne(fields)
@@ -792,11 +792,11 @@ class AnswerController(
         // after an emergency call, when that may be them calling back. Nor is
         // an emergency number ever called for one (the screen says so too).
         if (incoming && EmergencyPause.pausedUntil(app) != null) {
-            tell(Strings.get(R.string.answercontroller_no_test_call_for_a))
+            tell(Strings.get(R.string.answer_told_no_test_paused))
             return
         }
         if (!incoming && EmergencyPause.isEmergencyNumber(app, number)) {
-            tell(Strings.get(R.string.answercontroller_an_emergency_number_is_never))
+            tell(Strings.get(R.string.answer_told_no_test_emergency))
             return
         }
         // One arming at a time, whichever screen makes it - JemRec swiped
@@ -805,7 +805,7 @@ class AnswerController(
         // arming reached it last, so two at once would be filed under each
         // other.
         if (!testArming.compareAndSet(false, true)) {
-            tell(Strings.get(R.string.answercontroller_a_test_call_is_being))
+            tell(Strings.get(R.string.answer_told_test_arming))
             // Shown here once it is - or why it was not.
             readPendingTest()
             return
@@ -817,7 +817,7 @@ class AnswerController(
         // arming in its results).
         if (AnswerDiagnostics.pendingTest(app) is AnswerDiagnostics.PendingTest.Armed) {
             testArming.set(false)
-            tell(Strings.get(R.string.answercontroller_the_last_test_call_is))
+            tell(Strings.get(R.string.answer_told_test_read_first))
             readPendingTest()
             return
         }
@@ -873,19 +873,19 @@ class AnswerController(
 
     /** Why an arming armed nothing, in words, by the recorder's [reply]. */
     private fun refusal(reply: TestArming?, incoming: Boolean): String = when (reply) {
-        TestArming.BAD_NUMBER -> Strings.get(R.string.answercontroller_that_number_cannot_be_dialled)
-        TestArming.EMERGENCY -> Strings.get(R.string.answercontroller_an_emergency_number_is_never)
-        TestArming.NO_GREETING -> Strings.get(R.string.answercontroller_the_recorder_does_not_have)
-        TestArming.BUSY -> Strings.get(R.string.answercontroller_the_last_test_call_is_2)
+        TestArming.BAD_NUMBER -> Strings.get(R.string.answer_told_test_bad_number)
+        TestArming.EMERGENCY -> Strings.get(R.string.answer_told_no_test_emergency)
+        TestArming.NO_GREETING -> Strings.get(R.string.answer_told_test_no_greeting)
+        TestArming.BUSY -> Strings.get(R.string.answer_told_test_busy)
         // It may have armed all the same, and the recorder cannot say whose
         // its results are - one before 0.31 - or cannot be asked: told, not
         // watched.
         TestArming.UNANSWERED -> if (incoming) {
-            Strings.get(R.string.answercontroller_the_recorder_did_not_answer)
+            Strings.get(R.string.answer_told_test_unanswered_incoming)
         } else {
-            Strings.get(R.string.answercontroller_the_recorder_did_not_answer_2)
+            Strings.get(R.string.answer_told_test_unanswered_outgoing)
         }
-        else -> Strings.get(R.string.answercontroller_the_recorder_could_not_arm)
+        else -> Strings.get(R.string.answer_told_test_not_armed)
     }
 
     /**
@@ -926,11 +926,11 @@ class AnswerController(
                     // A recorder started since keeps no test: nothing will
                     // come, and it is said now, not when the window is out.
                     last == "none" -> {
-                        ending = Strings.get(R.string.answercontroller_the_recorder_restarted_so_no)
+                        ending = Strings.get(R.string.answer_told_test_restarted)
                         break
                     }
                     another -> {
-                        ending = Strings.get(R.string.answercontroller_the_recorder_no_longer_has)
+                        ending = Strings.get(R.string.answer_told_test_gone)
                         break
                     }
                     last == "running" -> _state.update { it.copy(test = "running") }
@@ -942,7 +942,7 @@ class AnswerController(
                     // answered three seconds on, and is "running" once its
                     // greeting starts (ANSWER_GRACE_MS).
                     last == "armed" -> if (System.currentTimeMillis() > _state.value.testUntil + ANSWER_GRACE_MS) {
-                        ending = Strings.get(R.string.answercontroller_no_test_call_came)
+                        ending = Strings.get(R.string.answer_told_test_no_call)
                         break
                     }
                 }
@@ -1001,7 +1001,7 @@ class AnswerController(
             // stop too (1.15's review). The route is not moved for a greeting
             // a stopped recording cut short: that is not the route failing.
             if (result["mute"] == "0") {
-                told(Strings.get(R.string.answercontroller_the_microphone_did_not_stay))
+                told(Strings.get(R.string.answer_told_test_not_muted))
             } else if (!stopped) {
                 tryTheOtherRoute(type, ::told)
             }
@@ -1060,7 +1060,7 @@ class AnswerController(
         ) ?: return
         AnsweringMachine.setRoute(app, other)
         push()
-        speak(Strings.get(R.string.answercontroller_the_greeting_did_not_reach))
+        speak(Strings.get(R.string.answer_told_test_other_way))
     }
 
     /** The question put aside: not asked again. */
@@ -1100,21 +1100,21 @@ class AnswerController(
         return when {
             // The app's own wait ran out, or no recorder: the change may have
             // gone through all the same.
-            answer == null -> Strings.get(R.string.answercontroller_no_answer_came_from_the)
+            answer == null -> Strings.get(R.string.answer_told_carrier_no_answer)
             answer.startsWith("set ") -> null
-            answer.startsWith("unchanged off") -> Strings.get(R.string.answercontroller_unchanged_off)
-            answer.startsWith("unchanged error") -> Strings.get(R.string.answercontroller_unchanged_error)
-            answer.startsWith("unchanged") -> Strings.get(R.string.answercontroller_unchanged_silent)
-            answer == "error timeout" -> Strings.get(R.string.answercontroller_no_answer_came_in_time)
+            answer.startsWith("unchanged off") -> Strings.get(R.string.answer_told_carrier_off)
+            answer.startsWith("unchanged error") -> Strings.get(R.string.answer_told_carrier_unreadable)
+            answer.startsWith("unchanged") -> Strings.get(R.string.answer_told_carrier_did_not_say)
+            answer == "error timeout" -> Strings.get(R.string.answer_told_carrier_timeout)
             // TelephonyManager.CallForwardingInfoCallback's results, read from
             // Android 16's framework classes (2026-11-08): 2 the fixed dialing
             // numbers' check, 3 not supported, 1 no reason given.
-            code == 2 -> Strings.get(R.string.answercontroller_the_phone_s_fixed_dialing)
-            code == 3 -> Strings.get(R.string.answercontroller_this_phone_or_carrier_does)
-            code != null -> Strings.get(R.string.answercontroller_the_change_did_not_go)
+            code == 2 -> Strings.get(R.string.answer_told_carrier_fixed_dialing)
+            code == 3 -> Strings.get(R.string.answer_told_carrier_not_taken)
+            code != null -> Strings.get(R.string.answer_told_carrier_no_reason)
             // Not a result of the call's at all: it could not be made - an
             // exception through the recorder's reflection, no telephony.
-            else -> Strings.get(R.string.answercontroller_the_recorder_could_not_make)
+            else -> Strings.get(R.string.answer_told_carrier_recorder)
         }
     }
 

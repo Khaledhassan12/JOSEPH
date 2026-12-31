@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- The notification after a call JemRec recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is JemRec's own list of what was deleted, in Settings. -->
+    <string name="calls_who_incoming">着信</string>
+    <string name="calls_who_outgoing">発信</string>
+    <string name="calls_saved_text">録音しました（%1$s）</string>
+    <plurals name="calls_saved_text_gap">
+        <item quantity="other">%1$s 件に分けて録音しました（%2$s）。途中の約 %3$s 秒は録音されていません</item>
+    </plurals>
+    <string name="calls_action_play">再生</string>
+    <string name="calls_action_share">共有</string>
+    <string name="calls_action_undo">元に戻す</string>
+    <string name="calls_action_self_test">セルフテスト</string>
+    <string name="calls_locked_saved">通話を録音しました</string>
+    <string name="calls_locked_problem">通話の録音に問題があるかもしれません</string>
+
+    <!-- The notification of a message a caller left on the answering machine. -->
+    <string name="calls_message_title">新しい伝言</string>
+    <string name="calls_message_title_from">%1$s からの伝言</string>
+    <string name="calls_message_text">伝言（%1$s）</string>
+    <string name="calls_message_cut_short">伝言（%1$s）は途中で切れています。相手が電話を切る約 %2$s 秒前に録音が停止しました</string>
+
+    <!-- A recording that stopped before its call ended. -->
+    <string name="calls_early_title">録音が途中で停止しました</string>
+    <string name="calls_early_silent">録音された部分にも、音声が入っていません。</string>
+    <string name="calls_early_call_of">%1$s の通話は、終わる約 %2$s 秒前に録音が停止したため、最後の部分が録音されていません。録音機能が終了したか、通話の音声を取得できなかったためです。</string>
+
+    <!-- A recording with no sound in it. Its text is made of two or three of these, one after another. -->
+    <string name="calls_silent_title">通話の録音に音声が入っていません</string>
+
+    <!-- The notification once its Delete was tapped: beside an Undo button. %1$s: a number of days, always 30. -->
+    <string name="calls_moved_one">「最近削除した項目」に移動しました。%1$s 日以内なら復元できます。</string>
+    <string name="calls_note_in_trash_already">すでに「最近削除した項目」にあります。</string>
+    <string name="calls_note_not_deleted">録音を削除できませんでした。</string>
+    <string name="calls_note_open_to_delete">この録音を削除するには、JemRec を開いてください。</string>
+
+    <!-- A call that left no recording: a notification's title, and why under it. -->
+    <string name="calls_not_recorded_title">通話が録音されませんでした</string>
+    <string name="calls_not_recorded_part_title">通話の一部を保存できませんでした</string>
+    <string name="calls_not_recorded_greeting_failed">留守番電話が応答しましたが、応答メッセージを再生できなかったため、電話を切りました。「設定」の「留守番電話」で、テスト通話をしてください。</string>
+    <string name="calls_not_recorded_no_audio">通話の音声を取得できませんでした。機種によっては、通話を録音できません。</string>
+
+    <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
+    <plurals name="calls_missed_title">
+        <item quantity="other">%1$s 件の通話が録音されませんでした</item>
+    </plurals>
+    <string name="calls_missed_more">…ほか %1$s 件</string>
+
+    <!-- A caller who hung up while the answering machine's greeting played: a notification. -->
+    <string name="calls_hung_up_title">不在着信</string>
+    <string name="calls_hung_up_title_from">%1$s からの不在着信</string>
+    <string name="calls_hung_up_text">応答メッセージの途中で相手が電話を切りました。伝言はありません。</string>
+    <string name="calls_action_call_back">かけ直す</string>
+
+    <!-- The question at the start of a call, where JemRec asks before it records: a notification and a window. -->
+    <string name="calls_ask_title">この通話を録音しますか？</string>
+    <string name="calls_ask_text_incoming">相手からかかってきた電話です。</string>
+    <string name="calls_ask_text_outgoing">こちらからかけた電話です。</string>
+    <string name="calls_ask_text_app">%1$s での通話です。</string>
+    <string name="calls_ask_text_app_other">その他のアプリでの通話です。</string>
+    <string name="calls_ask_not_now">録音しない</string>
+
+    <!-- The notification that is up during a call: a title, and what it says of the call under it. -->
+    <string name="calls_now_recording">通話を録音中</string>
+    <string name="calls_now_recording_text">この通話の録音を保存しています</string>
+    <string name="calls_now_in_progress_text">JemRec が動作中です</string>
+    <string name="calls_now_stopped">録音が停止しました</string>
+    <string name="calls_now_stopped_trying">録音を再開しようとしています。再開するまでの会話は録音されません</string>
+    <string name="calls_now_stopped_for_good">この通話の残りの部分は録音されません</string>
+    <string name="calls_now_not_recording">この通話は録音していません</string>
+    <string name="calls_now_not_recording_tap_record">「録音」をタップすると、今から録音を始めます</string>
+    <string name="calls_now_not_recording_phone_calls_off">「設定」で「通常の電話を録音」がオフになっています</string>
+    <string name="calls_now_not_recording_app_off">「設定」で、このアプリの通話の録音がオフになっています</string>
+    <string name="calls_now_message">伝言を録音中</string>
+    <string name="calls_now_message_text">応答メッセージを再生しています。マイクはミュート中です</string>
+    <string name="calls_now_testing">留守番電話をテスト中</string>
+    <string name="calls_now_testing_text">相手に応答メッセージを再生しています</string>
+    <string name="calls_action_talk">電話に出る</string>
+    <string name="calls_action_hang_up">電話を切る</string>
+    <string name="calls_now_cable">録音機能を確認中</string>
+    <string name="calls_now_cable_text">USB ケーブルが抜き差しされました</string>
+    <string name="calls_now_checking">JemRec を確認中</string>
+    <string name="calls_now_checking_text">動作し続けているか確認しています</string>
+
+    <!-- The kinds of notification JemRec has, by name, and what each is for: on JemRec's page in Android's own settings. -->
+    <string name="calls_channel_after">通話の終了後</string>
+    <string name="calls_channel_after_text">終わったばかりの通話の録音。「再生」「共有」「削除」ができます</string>
+    <string name="calls_channel_missed">不在着信</string>
+    <string name="calls_channel_missed_text">留守番電話が応答し、応答メッセージの途中で相手が切った電話</string>
+    <string name="calls_channel_problems">録音のトラブル</string>
+    <string name="calls_channel_problems_text">通話が録音されなかったとき、または問題が起きて録音できなくなったとき</string>
+    <string name="calls_channel_messages">伝言</string>
+    <string name="calls_channel_messages_text">留守番電話が録音した伝言。「再生」「共有」「削除」ができます</string>
+    <string name="calls_channel_messages_old">以前の伝言</string>
+    <string name="calls_channel_messages_old_text">JemRec 1.16 より前の伝言。通知を消すと、この項目はなくなります</string>
+    <string name="calls_channel_ask">この通話を録音しますか？</string>
+    <string name="calls_channel_ask_text">「自動録音」がオフのとき、通話の開始時に確認します</string>
+    <string name="calls_channel_now">通話の録音</string>
+
+    <!-- The folder the user chose for recordings can no longer be reached: a notification. -->
+    <string name="calls_elsewhere_title">録音を別の場所に保存しました</string>
+    <string name="calls_action_choose_again">選び直す</string>
+    <string name="calls_folder_chosen">選択したフォルダ</string>
+
+    <!-- A recording and a call in the lists. -->
+    <string name="calls_unknown_number">非通知</string>
+    <string name="calls_unnamed_contact">名前のない連絡先</string>
+    <string name="calls_app_call">%1$s の通話</string>
+    <string name="calls_when_today">今日 %1$s</string>
+    <string name="calls_audio_access">表示するには、音声ファイルへのアクセスを許可してください。</string>
+    <string name="calls_audio_access_12">表示するには、写真とメディアへのアクセスを許可してください。Android 12 では、音声だけを許可することはできません。</string>
+
+    <!-- A recording playing, as Android's media controls name it: what it is, before " · " and when it was. -->
+    <string name="calls_play_message">伝言</string>
+    <string name="calls_play_phone_call">電話</string>
+    <string name="calls_play_locked_title">通話の録音</string>
+
+    <!-- In Settings, under an app in the list of messengers: why its calls may not be recorded. imo, imo Lite, Zoom and WeChat are apps. -->
+    <string name="calls_app_note_zoom">Zoom でオリジナルサウンドがオンだと、録音できないことがあります</string>
+</resources>

@@ -19,9 +19,9 @@ internal fun RecordThisCallDialog(call: String, onRecord: () -> Unit, onNotNow: 
     val haptics = LocalHapticFeedback.current
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text(stringResource(R.string.recordthiscalldialog_record_this_call)) },
+        title = { Text(stringResource(R.string.calls_channel_ask)) },
         text = { Text(call) },
-        confirmButton = { TextButton(onClick = { haptics.tap(); onRecord() }) { Text(stringResource(R.string.callbuttonpill_record)) } },
-        dismissButton = { TextButton(onClick = { haptics.tap(); onNotNow() }) { Text(stringResource(R.string.recordthiscalldialog_not_now)) } },
+        confirmButton = { TextButton(onClick = { haptics.tap(); onRecord() }) { Text(stringResource(R.string.answer_record)) } },
+        dismissButton = { TextButton(onClick = { haptics.tap(); onNotNow() }) { Text(stringResource(R.string.calls_ask_not_now)) } },
     )
 }

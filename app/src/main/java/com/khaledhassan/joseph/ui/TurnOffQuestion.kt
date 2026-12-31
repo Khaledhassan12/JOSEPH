@@ -20,13 +20,13 @@ import com.khaledhassan.joseph.R
 internal fun TurnOffAwayFromWifiDialog(onTurnOff: () -> Unit, onCancel: () -> Unit) {
     AlertDialog(
         onDismissRequest = onCancel,
-        title = { Text(stringResource(R.string.turnoffquestion_turn_off_away_from_wi_fi)) },
+        title = { Text(stringResource(R.string.plan_off_title)) },
         text = {
             Text(
-                stringResource(R.string.turnoffquestion_joseph_can_only_turn_back_on),
+                stringResource(R.string.plan_off_text),
             )
         },
         confirmButton = { TextButton(onClick = onTurnOff) { Text(stringResource(R.string.turnoffquestion_turn_off)) } },
-        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.settings_cancel)) } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.answer_no_limit_no)) } },
     )
 }

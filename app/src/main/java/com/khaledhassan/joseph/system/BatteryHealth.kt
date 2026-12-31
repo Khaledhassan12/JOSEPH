@@ -279,7 +279,7 @@ object BatteryHealth {
             com.khaledhassan.joseph.DeepLink.intent(context, com.khaledhassan.joseph.DeepLink.Kind.BATTERY_SETTINGS),
             android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        return com.khaledhassan.joseph.calls.AfterCall.problem(context, TITLE, words, home, Strings.get(R.string.home_open_app_info) to appInfo)
+        return com.khaledhassan.joseph.calls.AfterCall.problem(context, TITLE, words, home, Strings.get(R.string.menu_app_info) to appInfo)
             .setOnlyAlertOnce(quietly)
             .build()
     }

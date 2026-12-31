@@ -125,37 +125,37 @@ internal fun outcomeWords(call: CallHistory.Call): String =
 /** What became of a call with no recording, in a few words. */
 private fun statusWords(call: CallHistory.Call): String = when (call.status) {
     Status.RECORDED -> ""
-    Status.GREETING_HANGUP -> Strings.get(R.string.callrows_hung_up_during_the_greeting)
+    Status.GREETING_HANGUP -> Strings.get(R.string.call_hung_up)
     // The caller's, beside it, is missed in the call log and drawn so: the
     // words say who, or two rows read the same with two arrows (the Honor,
     // 2026-12-06). As long as the caller's: "You hung up during the
     // greeting" was cut short in Deck and Multitrack on the Honor's 359 dp
     // (the user chose these words, 2026-12-06).
-    Status.HUNG_UP_BY_YOU -> Strings.get(R.string.callrows_you_hung_up_at_the_greeting)
-    Status.GREETING_FAILED -> Strings.get(R.string.callrows_greeting_could_not_play)
-    Status.TEST_CALL -> Strings.get(R.string.callrows_answering_machine_test)
-    Status.IN_TRASH -> Strings.get(R.string.callrows_in_recently_deleted)
-    Status.DELETED -> Strings.get(R.string.callrows_recording_deleted)
-    Status.OUT_OF_REACH -> Strings.get(R.string.callrows_recording_out_of_reach)
-    Status.SKIPPED -> Strings.get(R.string.callrows_left_out_by_your_rules)
-    Status.TOO_SHORT -> Strings.get(R.string.callrows_too_short)
-    Status.PENDING -> Strings.get(R.string.callrows_recorded_not_saved_yet)
-    Status.RECORDING_OFF -> Strings.get(R.string.callrows_recording_was_off)
-    Status.PHONE_CALLS_OFF -> Strings.get(R.string.callrows_phone_calls_off)
-    Status.ASK_FIRST -> Strings.get(R.string.callrows_ask_first_not_recorded)
-    Status.NOT_RECORDED -> Strings.get(R.string.callrows_not_recorded)
-    Status.NO_RECORDING -> Strings.get(R.string.callrows_no_recording)
+    Status.HUNG_UP_BY_YOU -> Strings.get(R.string.call_hung_up_by_you)
+    Status.GREETING_FAILED -> Strings.get(R.string.call_greeting_failed)
+    Status.TEST_CALL -> Strings.get(R.string.header_say_answering)
+    Status.IN_TRASH -> Strings.get(R.string.calls_note_in_trash_already)
+    Status.DELETED -> Strings.get(R.string.call_deleted)
+    Status.OUT_OF_REACH -> Strings.get(R.string.call_out_of_reach)
+    Status.SKIPPED -> Strings.get(R.string.call_left_out)
+    Status.TOO_SHORT -> Strings.get(R.string.call_too_short)
+    Status.PENDING -> Strings.get(R.string.call_pending)
+    Status.RECORDING_OFF -> Strings.get(R.string.call_recording_off)
+    Status.PHONE_CALLS_OFF -> Strings.get(R.string.call_phone_calls_off)
+    Status.ASK_FIRST -> Strings.get(R.string.call_ask_first)
+    Status.NOT_RECORDED -> Strings.get(R.string.filter_not_recorded)
+    Status.NO_RECORDING -> Strings.get(R.string.call_no_recording)
     Status.NOT_CONNECTED -> kindWord(call)
 }
 
 private fun kindWord(call: CallHistory.Call): String = when (call.kind) {
-    Kind.INCOMING -> Strings.get(R.string.callrows_incoming)
-    Kind.OUTGOING -> if (call.status == Status.NOT_CONNECTED) Strings.get(R.string.callrows_no_answer) else Strings.get(R.string.callrows_outgoing)
-    Kind.MISSED -> Strings.get(R.string.callrows_missed)
-    Kind.DECLINED -> Strings.get(R.string.callrows_declined)
-    Kind.BLOCKED -> Strings.get(R.string.callrows_blocked)
-    Kind.VOICEMAIL -> Strings.get(R.string.callrows_voicemail)
-    Kind.OTHER -> Strings.get(R.string.callrows_answered_elsewhere)
+    Kind.INCOMING -> Strings.get(R.string.row_incoming)
+    Kind.OUTGOING -> if (call.status == Status.NOT_CONNECTED) Strings.get(R.string.callrows_no_answer) else Strings.get(R.string.row_outgoing)
+    Kind.MISSED -> Strings.get(R.string.call_missed)
+    Kind.DECLINED -> Strings.get(R.string.call_declined)
+    Kind.BLOCKED -> Strings.get(R.string.call_blocked)
+    Kind.VOICEMAIL -> Strings.get(R.string.call_voicemail)
+    Kind.OTHER -> Strings.get(R.string.call_elsewhere)
 }
 
 /** "3:21", from the call log's seconds. */

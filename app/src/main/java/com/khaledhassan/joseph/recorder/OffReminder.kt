@@ -67,8 +67,8 @@ object OffReminder {
      *  at how long that takes, not a measurement. */
     internal const val AFTER_MS = 60L * 60 * 1000
 
-    internal val TITLE: String get() = Strings.get(R.string.offreminder_still_off)
-    internal val ACTION: String get() = Strings.get(R.string.home_turn_on)
+    internal val TITLE: String get() = Strings.get(R.string.file_when_off)
+    internal val ACTION: String get() = Strings.get(R.string.header_tap_notifications)
 
     /** The group a reminder posted in a call is put in (AfterCall.silenced). */
     private const val SILENT_GROUP = "jemrec.off.silent"
@@ -150,7 +150,7 @@ object OffReminder {
     internal fun words(answeringMachine: Boolean, needsWifi: Boolean): String = listOfNotNull(
         Strings.get(R.string.offreminder_calls_not_recorded),
         Strings.get(R.string.offreminder_answering_machine_off).takeIf { answeringMachine },
-        Strings.get(R.string.offreminder_needs_wifi).takeIf { needsWifi },
+        Strings.get(R.string.phone_off_needs_wifi).takeIf { needsWifi },
     ).joinToString(" ")
 
     /**
