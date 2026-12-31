@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Home: its tabs, header buttons and list. A tab's name is also drawn in capitals. -->
+    <string name="home_open_settings">הגדרות</string>
+    <string name="home_record_switch">הקלטת שיחות</string>
+    <string name="home_tab_recordings">הקלטות</string>
+    <string name="home_tab_calls">שיחות</string>
+    <string name="home_delete_one_title">למחוק את ההקלטה?</string>
+    <string name="home_cancel">ביטול</string>
+    <string name="home_who_called_title">הצגת השם של מי שהתקשר</string>
+    <string name="home_who_called_text">ליד כל הקלטה Joseph יכול להציג את השם והתמונה של איש הקשר, או את המספר אם הוא לא באנשי הקשר שלך. לשם כך צריך הרשאה לקרוא את יומן השיחות, שבו נמצא השם, ואת אנשי הקשר, שם נמצאת התמונה. בעזרת יומן השיחות Joseph גם יכול להודיע לך אם שיחה לא הוקלטה.\n\nשום דבר אחר לא ישתנה, ואפשר לסרב לכל אחת מההרשאות.</string>
+    <string name="home_who_called_allow">אישור</string>
+    <string name="home_select_cancel">ביטול הבחירה</string>
+    <string name="home_select_title">בחירת הקלטות</string>
+    <string name="home_select_all">בחירת הכול</string>
+    <string name="home_keep_stop_selected">ביטול ההגנה על ההקלטות שנבחרו</string>
+    <string name="home_keep_selected">הגנה על ההקלטות שנבחרו</string>
+    <string name="home_delete_selected">מחיקת ההקלטות שנבחרו</string>
+    <string name="home_empty_title">עדיין אין הקלטות</string>
+    <string name="home_empty_before">אם Joseph כבר היה מותקן בטלפון הזה, השיחות שהוקלטו אז עדיין שמורות בו.</string>
+    <string name="home_empty_allow">אישור</string>
+    <string name="home_no_match_messages">לא נמצאו הודעות מתאימות.</string>
+    <string name="home_no_match_kept">לא נמצאו הקלטות מוגנות מתאימות.</string>
+    <string name="home_no_match_starred">לא נמצאו הקלטות מתאימות עם אנשי קשר מסומנים בכוכב.</string>
+    <string name="home_no_match">לא נמצאו הקלטות שמתאימות לחיפוש או לסינון.</string>
+    <string name="home_select_tip">כדי לבחור הקלטות, אפשר ללחוץ על תמונה או ללחוץ לחיצה ארוכה על הקלטה</string>
+
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <string name="home_notify_off_title">ההתראות כבויות</string>
+    <string name="home_notify_off_nothing">Joseph לא יכול להודיע לך על שום דבר, גם לא אם משהו עוצר אותו.</string>
+    <string name="home_notify_off_ask">במצב \'לשאול קודם\' Joseph שואל בהתראה, בכל שיחה, אם להקליט אותה. ההתראות שלו כבויות, ולכן שום שיחה לא מוקלטת. הוא גם לא יכול להודיע לך אם משהו מונע ממנו להקליט.</string>
+    <string name="home_notify_off_ask_button">השאלה אם להקליט עדיין מופיעה בלחצן שעל מסך השיחה, אבל Joseph לא יכול להודיע לך על כלום: לא ששיחה הוקלטה, ולא שמשהו מונע ממנו להקליט.</string>
+    <string name="home_notify_off_auto">Joseph עדיין מקליט את השיחות שלך, אבל לא יכול להודיע לך על כלום: לא ששיחה הוקלטה, ולא שמשהו מונע ממנו להקליט.</string>
+    <string name="home_notify_ask_off_title">Joseph לא יכול לשאול אם להקליט</string>
+    <string name="home_notify_ask_off_text">השאלה \'להקליט את השיחה?\' מגיעה בהתראה, וההתראה הזו כבויה בהגדרות של Android. לכן שום שיחה לא מוקלטת.</string>
+    <string name="home_notify_ask_quiet_title">השאלה אם להקליט לא תקפוץ על המסך</string>
+    <string name="home_notify_ask_quiet_text">בהגדרות של Android נקבע שההתראה \'להקליט את השיחה?\' לא תקפוץ על המסך. בזמן שיחה היא מחכה בלוח ההתראות, וקל לפספס אותה. אם לא עונים על השאלה, השיחה לא מוקלטת.</string>
+    <string name="home_notify_ask_brief_title">השאלה אם להקליט תישאר על המסך רק דקה</string>
+    <string name="home_notify_ask_brief_text">ההתראות של Joseph במסך מלא כבויות בהגדרות של Android. לכן בזמן שיחה השאלה \'להקליט את השיחה?\' נשארת על המסך דקה אחת, ולא עד שעונים עליה. אחר כך היא מחכה בלוח ההתראות, וקל לפספס אותה.</string>
+    <string name="home_notify_problems_title">ההתראות על בעיות כבויות</string>
+    <string name="home_notify_problems_text">אם שיחה לא תוקלט, או אם משהו ימנע מ-Joseph להקליט, לא תגיע אליך התראה: ההתראות מסוג \'בעיות בהקלטה\' כבויות בהגדרות של Android.</string>
+    <string name="home_notify_turn_on">הפעלה</string>
+    <string name="home_folder_lost_title">אין גישה לתיקיית ההקלטות שלך</string>
+    <string name="home_folder_lost_honor">אפליקציית הטלפון של Honor משמיעה רק הקלטות שנמצאות בתיקייה Sounds/CallRecord.</string>
+    <string name="home_folder_lost_standard">תיקיית ברירת המחדל</string>
+
+    <!-- The header in words, for Memo and for a screen reader. Memo's lines are short: the header is narrow. -->
+    <string name="header_memo_ready">מוכן להקלטה</string>
+    <string name="header_memo_starting">מתחיל לפעול…</string>
+    <string name="header_memo_checking">בודק…</string>
+    <string name="header_memo_off">כבוי</string>
+    <string name="header_memo_cannot">אי אפשר להקליט</string>
+    <string name="header_memo_switch_on">להקלטת שיחות יש ללחוץ על הלחצן</string>
+    <string name="header_memo_needs_wifi">ניפוי באגים כבוי · להפעלה צריך Wi-Fi</string>
+    <string name="header_memo_allow_wifi">לחיצה לאישור ה-Wi-Fi הזה</string>
+    <string name="header_memo_join_wifi">ההקלטה תחזור כשיהיה Wi-Fi</string>
+    <string name="header_memo_pair">לחיצה להתאמה מחדש</string>
+    <string name="header_memo_start_again">לחיצה להפעלת המקליט שוב</string>
+    <string name="header_memo_notifications">לחיצה להפעלת ההתראות</string>
+    <string name="header_memo_choose_calls">לא נבחרו שיחות · לחיצה לבחירה</string>
+    <string name="header_memo_asks">לשאול קודם</string>
+    <string name="header_memo_messages_only">רק הודעות במשיבון</string>
+    <string name="header_memo_messengers_only">רק באפליקציות</string>
+    <string name="header_memo_asks_messengers">רק באפליקציות, לשאול קודם</string>
+    <string name="header_memo_answering_on">המשיבון פועל</string>
+    <string name="header_memo_messengers_on">הקלטת שיחות באפליקציות מופעלת</string>
+    <string name="header_memo_auto_delete">מחיקה אוטומטית אחרי %1$s</string>
+
+    <!-- Deck's header: a tape deck's display and buttons, in capitals, very narrow. Keep each as short as the English. -->
+    <string name="header_deck_ready">מוכן להקלטה</string>
+    <string name="header_deck_starting">מתחיל</string>
+    <string name="header_deck_checking">בודק</string>
+    <string name="header_deck_off">כבוי</string>
+    <string name="header_deck_cannot">אין הקלטה</string>
+    <string name="header_deck_switch_on">להקלטת שיחות יש ללחוץ על REC</string>
+    <string name="header_deck_needs_wifi">ניפוי באגים כבוי · צריך Wi-Fi</string>
+    <string name="header_deck_allow_wifi">לחיצה לאישור ה-Wi-Fi הזה</string>
+    <string name="header_deck_join_wifi">ההקלטה תחזור כשיהיה Wi-Fi</string>
+    <string name="header_deck_pair">לחיצה להתאמה מחדש</string>
+    <string name="header_deck_start_again">לחיצה להפעלת המקליט שוב</string>
+    <string name="header_deck_notifications">לחיצה להפעלת ההתראות</string>
+    <string name="header_deck_battery">לחיצה לאישור פעילות ברקע</string>
+    <string name="header_deck_choose_calls">לא נבחרו שיחות · לחיצה לבחירה</string>
+
+    <!-- Multitrack's header: a studio recorder's, in capitals, narrow. Armed: ready to record as soon as there is something to. -->
+    <string name="header_multi_switch_on">להקלטת שיחות יש ללחוץ על הלחצן</string>
+    <string name="header_multi_needs_wifi">ניפוי באגים כבוי · צריך Wi-Fi</string>
+    <string name="header_multi_allow_wifi">לחיצה לאישור ה-Wi-Fi הזה</string>
+    <string name="header_multi_notifications">לחיצה להפעלת ההתראות</string>
+    <string name="header_multi_choose_calls">לא נבחרו שיחות · לחיצה לבחירה</string>
+    <string name="header_multi_ready">מוכן</string>
+    <string name="header_multi_starting">מתחיל</string>
+    <string name="header_multi_checking">בודק</string>
+    <string name="header_multi_off">כבוי</string>
+    <string name="header_multi_no_calls">אין הקלטה</string>
+    <string name="header_multi_cannot_ask">לא יכול לשאול</string>
+    <string name="header_multi_no_link">המקליט לא פועל</string>
+
+    <!-- The header's marks: tiny labels, in capitals, on a display or beside a light. At most seven letters, with "only" or a time nine: they stand in a slot of Settings too. -->
+    <string name="header_mark_auto">אוטומטי</string>
+    <string name="header_mark_ask">שואל</string>
+    <string name="header_mark_answering_only">רק משיבון</string>
+    <string name="header_mark_answering">משיבון</string>
+    <string name="header_mark_messengers_only">רק מסרים</string>
+    <string name="header_mark_messengers">מסרים</string>
+    <string name="header_mark_delete_after">%1$s</string>
+    <string name="header_mark_delete">מחיקה</string>
+    <string name="header_mark_days">%1$s יום</string>
+    <string name="header_short_months">6 חוד׳</string>
+    <string name="header_short_year">שנה</string>
+    <string name="header_months">6 חודשים</string>
+    <string name="header_year">שנה</string>
+
+    <!-- What a tap on the header's line does, read out: "double-tap to ...". -->
+    <string name="header_tap_allow_wifi">אישור ניפוי באגים ב-Wi-Fi הזה</string>
+    <string name="header_tap_start_again">הפעלת המקליט שוב</string>
+    <string name="header_tap_notifications">הפעלת ההתראות</string>
+    <string name="header_tap_choose_calls">בחירת השיחות להקלטה</string>
+
+    <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
+    <string name="header_say_off_needs_wifi">Joseph כבוי, וגם ניפוי הבאגים כבוי. שיחות לא מוקלטות, וכדי להפעיל צריך Wi-Fi.</string>
+    <string name="header_say_off_debugging">Joseph כבוי, וגם ניפוי הבאגים כבוי. שיחות לא מוקלטות.</string>
+    <string name="header_say_off">Joseph כבוי. שיחות לא מוקלטות.</string>
+    <string name="header_say_starting">Joseph מתחיל לפעול.</string>
+    <string name="header_say_auto">מוכן להקלטה. השיחות מוקלטות אוטומטית.</string>
+    <string name="header_say_asks">מוכן להקלטה. לפני כל הקלטה Joseph שואל.</string>
+    <string name="header_say_messages">המשיבון מוכן לקבל הודעות. שיחות לא מוקלטות.</string>
+    <string name="header_say_choose_calls">אי אפשר להקליט. ההקלטה כבויה גם לשיחות טלפון וגם לשיחות באפליקציות מסרים.</string>
+    <string name="header_say_allow_wifi">אי אפשר להקליט. ניפוי באגים עדיין לא אושר ברשת ה-Wi-Fi הזו.</string>
+    <string name="header_say_start_again">אי אפשר להקליט. המקליט לא התחיל לפעול, וצריך להפעיל אותו שוב.</string>
+    <string name="header_say_notifications">אי אפשר להקליט. במצב \'לשאול קודם\' Joseph שואל בהתראה, וההתראה כבויה.</string>
+    <string name="header_say_delete_on">מחיקה אוטומטית אחרי %1$s מופעלת.</string>
+    <string name="header_say_all_on">הגדרות מופעלות: %1$s.</string>
+    <string name="header_say_answering">משיבון</string>
+    <string name="header_say_messengers">הקלטת שיחות באפליקציות מסרים</string>
+
+    <!-- The screens' titles, in the bar at the top. Deck and Multitrack draw them in capitals. -->
+    <string name="title_whose_calls">את מי להקליט</string>
+    <string name="title_messenger_calls">שיחות באפליקציות מסרים</string>
+    <string name="title_diagnostics">אבחון</string>
+    <string name="title_answering_machine">משיבון</string>
+    <string name="title_recently_deleted">נמחקו לאחרונה</string>
+    <string name="title_theme">עיצוב</string>
+    <string name="title_when_off">כש-Joseph כבוי</string>
+    <string name="title_settings_file">ייצוא או ייבוא הגדרות</string>
+
+    <!-- Snackbars on home and in the lists. -->
+    <string name="list_folder_unreachable">Joseph לא הצליח לגשת לתיקייה שבה נמצאת ההקלטה</string>
+    <string name="list_recording_gone">ההקלטה הזו כבר לא קיימת</string>
+    <string name="list_cannot_play">Joseph לא הצליח להשמיע את ההקלטה</string>
+    <string name="list_not_during_call">אי אפשר להשמיע הקלטה בזמן שיחה</string>
+    <string name="list_not_during_greeting">אי אפשר להשמיע הקלטה בזמן שמקליטים את הודעת הפתיחה</string>
+    <string name="list_cannot_prepare_share">Joseph לא הצליח להכין את ההקלטה לשיתוף</string>
+    <string name="list_share_title">שיתוף ההקלטה</string>
+    <string name="list_cannot_share">Joseph לא הצליח לשתף את ההקלטה</string>
+
+    <!-- The sheet that asks in which format to share a recording. -->
+    <string name="share_title">באיזה פורמט לשתף?</string>
+    <string name="share_m4a_text">עובר המרה, ומתאים לכל מכשיר: ל-iPhone, ל-Mac, ל-Windows</string>
+    <string name="share_m4a">לכל מכשיר (M4A)</string>
+    <string name="share_ogg_text">בלי המרה, וקטן יותר - מתאים במיוחד לטלפונים עם Android ולמחשב</string>
+    <string name="share_ogg">הקובץ המקורי (OGG)</string>
+    <string name="share_cancel">ביטול</string>
+    <string name="share_converting">ממיר לפורמט M4A…</string>
+
+    <!-- The sheet that says what a recording is, from the player's Details button. Each of the next five is a name with what it names under it. -->
+
+    <!-- A row in the lists. -->
+    <string name="row_deselect">הסרה מהבחירה</string>
+    <string name="row_select">בחירה</string>
+    <string name="row_start_selecting">התחלת בחירה</string>
+    <string name="row_favourite">איש קשר מסומן בכוכב</string>
+    <string name="row_phone_call">שיחת טלפון</string>
+    <string name="row_message">הודעה</string>
+    <string name="row_kept">מוגנת מפני מחיקה אוטומטית - לחיצה לביטול ההגנה</string>
+    <string name="row_keep">הגנה מפני מחיקה אוטומטית</string>
+    <string name="row_on_earpiece">מושמעת באפרכסת - לחיצה למעבר לרמקול</string>
+    <string name="row_on_speaker">מושמעת ברמקול - לחיצה למעבר לאפרכסת</string>
+    <string name="row_collapse">כיווץ הנגן</string>
+    <string name="row_pause">השהיה</string>
+    <string name="row_position">המיקום בהקלטה</string>
+    <string name="row_unknown_caller">לא ידוע מי התקשר</string>
+    <string name="list_no_matches">אין תוצאות</string>
+    <string name="row_incoming">נכנסת</string>
+    <string name="row_outgoing">יוצאת</string>
+
+    <!-- The headings over the days of a list. Deck and Multitrack draw them in capitals. -->
+    <string name="day_today">היום</string>
+    <string name="day_yesterday">אתמול</string>
+    <string name="day_earlier">ימים קודמים</string>
+    <string name="day_other">הקלטות אחרות</string>
+
+    <!-- The filters over the lists. The words are drawn on chips on the side panel, and in the line that says what narrows a list. -->
+    <string name="filter_search">חיפוש</string>
+    <string name="filter_favourites">מועדפים</string>
+    <string name="filter_phone">טלפון</string>
+    <string name="filter_kept">מוגנות</string>
+    <string name="filter_not_recorded">לא הוקלטו</string>
+    <string name="filter_quoted">״%1$s״</string>
+
+    <!-- The same filters as icons, read out. -->
+    <string name="filter_say_kept_calls">רק שיחות שההקלטה שלהן מוגנת</string>
+    <string name="filter_say_kept">רק הקלטות מוגנות</string>
+    <string name="filter_say_messages">רק הודעות</string>
+    <string name="filter_say_not_recorded">רק שיחות שלא הוקלטו</string>
+    <string name="filter_say_search_calls">חיפוש בשיחות</string>
+    <string name="filter_say_search_recordings">חיפוש בהקלטות</string>
+    <string name="filter_show_all">הצגת הכול</string>
+    <string name="filter_search_hint">חיפוש לפי שם או מספר</string>
+    <string name="filter_say_phone">רק שיחות טלפון</string>
+    <string name="filter_say_app">רק שיחות %1$s</string>
+    <string name="filter_clear">ניקוי החיפוש</string>
+
+    <!-- The Calls tab: what became of each call, a few words under the caller's name. -->
+    <string name="call_hung_up">ניתקו בזמן הודעת הפתיחה</string>
+    <string name="call_hung_up_by_you">ניתקת בזמן הודעת הפתיחה</string>
+    <string name="call_greeting_failed">הודעת הפתיחה לא הושמעה</string>
+    <string name="call_deleted">ההקלטה נמחקה</string>
+    <string name="call_out_of_reach">אין גישה להקלטה</string>
+    <string name="call_left_out">לא הוקלטה לפי ההגדרות שלך</string>
+    <string name="call_too_short">קצרה מדי</string>
+    <string name="call_pending">הוקלטה, עדיין לא נשמרה</string>
+    <string name="call_recording_off">ההקלטה הייתה כבויה</string>
+    <string name="call_phone_calls_off">שיחות טלפון לא מוקלטות</string>
+    <string name="call_ask_first">Joseph שאל, והשיחה לא הוקלטה</string>
+    <string name="call_no_recording">אין הקלטה</string>
+    <string name="call_missed">לא נענתה</string>
+    <string name="call_declined">נדחתה</string>
+    <string name="call_blocked">נחסמה</string>
+    <string name="call_voicemail">תא קולי</string>
+    <string name="call_elsewhere">נענתה במכשיר אחר</string>
+    <string name="calls_tab_title">כאן רואים את כל השיחות</string>
+    <string name="calls_tab_text">בכרטיסייה הזו מופיע יומן השיחות של הטלפון, עם ההקלטה של כל שיחה. ואם שיחה לא הוקלטה, כתוב כאן גם למה. צריך הרשאה לקרוא את יומן השיחות, ואת אנשי הקשר בשביל השמות והתמונות. שום דבר לא יוצא מהטלפון.</string>
+    <string name="calls_tab_empty">עדיין אין שיחות ביומן השיחות.</string>
+    <string name="calls_no_match_unrecorded">לא נמצאו שיחות מתאימות שלא הוקלטו.</string>
+    <string name="calls_no_match_kept">לא נמצאו שיחות מתאימות שההקלטה שלהן מוגנת.</string>
+
+    <!-- The button over a call, and the question it stands in for. -->
+    <string name="pill_recording">מקליט</string>
+    <string name="pill_starting">מתחיל</string>
+
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
+    <string name="tile_on">מקליט שיחות</string>
+    <string name="tile_off_debugging">כבוי, גם ניפוי הבאגים</string>
+    <string name="tile_say_on">Joseph מקליט שיחות</string>
+    <string name="tile_say_off_debugging">Joseph כבוי, וגם ניפוי הבאגים כבוי</string>
+    <string name="tile_say_off">Joseph כבוי</string>
+
+    <!-- Recently deleted. -->
+    <string name="trash_could_not_restore">Joseph לא הצליח לשחזר את %1$s: %2$s</string>
+    <string name="trash_restored">שוחזרו: %1$s</string>
+    <string name="trash_deleted_for_good">נמחקו לצמיתות: %1$s</string>
+    <string name="trash_could_not">נכשלו: %1$s</string>
+    <string name="trash_asking">מחכות לאישור המערכת: %1$s</string>
+    <string name="trash_moved">הועברו למסך \'נמחקו לאחרונה\': %1$s</string>
+    <string name="trash_empty">אין כאן כלום. הקלטות שנמחקו נשארות כאן %1$s יום, ובזמן הזה אפשר לשחזר אותן.</string>
+    <string name="trash_text">כל הקלטה כאן נמחקת לצמיתות %1$s יום אחרי שהועברה לכאן. עד אז, הלחצן \'שחזור\' מחזיר אותה לרשימה.</string>
+    <string name="trash_restore_all">שחזור הכול</string>
+    <string name="trash_delete_all">מחיקת הכול לצמיתות</string>
+    <string name="trash_restore">שחזור</string>
+    <string name="trash_ask_one">למחוק את ההקלטה לצמיתות?</string>
+    <string name="trash_ask_one_text">ההקלטה שבמסך \'נמחקו לאחרונה\' תימחק עכשיו, ואי אפשר יהיה לשחזר אותה.</string>
+    <string name="trash_ask_yes">מחיקה לצמיתות</string>
+    <string name="trash_goes_today">תימחק\u00A0היום</string>
+    <string name="trash_goes_tomorrow">תימחק\u00A0מחר</string>
+</resources>

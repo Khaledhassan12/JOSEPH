@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- The question before Joseph is turned off, away from Wi-Fi: a dialog. -->
+    <string name="plan_off_title">לכבות את Joseph כשאין Wi-Fi?</string>
+    <string name="plan_off_text">בלי Wi-Fi אי אפשר יהיה להפעיל את Joseph שוב. עד שהטלפון יתחבר לרשת Wi-Fi, שיחות לא יוקלטו והמשיבון לא יפעל.</string>
+
+    <!-- Short answers at the foot of the screen to something just tapped in Settings. Each is shown with a capital first letter. -->
+    <string name="plan_tell_no_browser">אין בטלפון הזה דפדפן לפתיחת הדף</string>
+    <string name="plan_tell_overlay_choose">צריך לבחור את Joseph ברשימה ולתת לו הרשאה</string>
+    <string name="plan_tell_overlay_still_allowed">Joseph עדיין מורשה להופיע מעל אפליקציות אחרות. אפשר לבטל את זה בהגדרות של Android.</string>
+    <string name="plan_tell_contact_not_added">Joseph לא הצליח להוסיף את איש הקשר</string>
+    <string name="plan_tell_folder_not_kept">Android לא נתן ל-Joseph גישה קבועה לתיקייה הזו. ההקלטות ממשיכות להישמר במקום הקודם.</string>
+    <string name="plan_tell_tile_there">הלחצן כבר נמצא בחלונית ההגדרות המהירות</string>
+
+    <!-- The Export or import settings screen: its two rows, before a file is chosen. -->
+    <string name="file_export_text_people">שומר את הבחירות שלך בקובץ, עם מספרי הטלפון של האנשים שנבחרו בהגדרה \'את מי להקליט\'</string>
+    <string name="file_export_text_no_people">שומר את הבחירות שלך בקובץ. בלי מספרי טלפון: בהגדרה \'את מי להקליט\' לא נבחרו אנשים מסוימים</string>
+    <string name="file_export_text_nobody">שומר את הבחירות שלך בקובץ. בלי מספרי טלפון: רשימת האנשים בהגדרה \'את מי להקליט\' ריקה</string>
+    <string name="file_export_text_contacts_not_read">שומר את הבחירות שלך בקובץ, אבל בלי האנשים שבחרת: ל-Joseph אין גישה לאנשי הקשר</string>
+    <string name="file_export_not_saved">Joseph לא הצליח לשמור את הקובץ. כדאי לנסות לשמור אותו במקום אחר</string>
+    <string name="file_import">ייבוא הגדרות</string>
+    <string name="file_import_text">קודם תופיע רשימה של מה שישתנה</string>
+    <string name="file_import_not_ours">זה לא קובץ הגדרות של Joseph</string>
+    <string name="file_import_newer">הקובץ נוצר בגרסה חדשה יותר של Joseph. קודם צריך לעדכן את Joseph בטלפון הזה</string>
+    <string name="file_footer">רוב ההגדרות עוברות עם הקובץ. לא עוברים: ההקלטות, הודעת הפתיחה, ההפעלה של המשיבון, ההתאמה של Joseph עם הטלפון וההרשאות שצריך לאשר מחדש בכל טלפון. אחרי הייבוא תופיע רשימה של מה שנשאר לעשות.</string>
+    <string name="file_tell_saved_without_people">ההגדרות נשמרו, אבל בלי האנשים מההגדרה \'את מי להקליט\': ל-Joseph לא הייתה גישה לאנשי הקשר</string>
+    <string name="file_tell_not_imported_yet">ההגדרות עדיין לא יובאו: משהו השתנה בינתיים בטלפון הזה</string>
+
+    <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
+    <string name="file_asking_nothing">הקובץ לא ישנה שום הגדרה נוספת בטלפון הזה.</string>
+    <string name="file_asking_again">משהו השתנה בינתיים בטלפון הזה. עכשיו אלה ההגדרות שישתנו לפי הקובץ.</string>
+    <string name="plan_allow_title">אישור גישה ליומן השיחות ולאנשי הקשר</string>
+    <string name="file_import_yes">ייבוא</string>
+    <string name="file_done">סיום</string>
+
+    <!-- What a setting is now, and what the file would make it. The arrow points from the first to the second: in a language written from right to left it is ←. -->
+
+    <!-- The settings a file can change, by the names they have in Settings; each stands over "what it is now → what it would be". "Answering machine:" is the page the setting is on. -->
+    <string name="file_tracking">מעקב שיחות מדויק</string>
+    <string name="file_when_off">כש-Joseph כבוי</string>
+
+    <!-- Their values, before and after an arrow. -->
+    <string name="file_on">מופעל</string>
+    <string name="file_answer_at_once">מיד</string>
+
+    <!-- Under a setting's values: what else the change does. -->
+    <string name="file_tracking_note">גם המשיבון ייכבה</string>
+    <string name="file_delete_old_note">הקלטות ישנות יותר שכבר נמצאות בטלפון הזה יעברו למסך \'נמחקו לאחרונה\' למשך %1$s יום. הקלטות מוגנות יישארו</string>
+
+    <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
+    <string name="file_not_here_messengers">שיחות באפליקציות מסרים: כדי להקליט אותן צריך Android 14 ומעלה</string>
+    <string name="file_not_here_earpiece">השמעת הקלטות: בטלפון הזה אין אפרכסת</string>
+    <string name="plan_held_contacts_not_read">ההגדרה \'את מי להקליט\' לא השתנתה כאן: ל-Joseph אין גישה לאנשי הקשר. צריך לאשר אותה ולייבא את הקובץ שוב</string>
+    <string name="plan_held_people_not_here">ההגדרה \'את מי להקליט\' לא השתנתה כאן: אף אחד מהאנשים שבקובץ לא נמצא באנשי הקשר שלך</string>
+
+    <!-- A change to Whose calls to record: the setting's name, over "what it is now → what it would be". -->
+    <string name="plan_rules_nobody">את אף אחד</string>
+    <string name="plan_rules_other_people">%1$s, אבל לא אותם אנשים</string>
+    <string name="plan_person_other_number">בקובץ יש גם את המספר %1$s, שלא מופיע אצל איש הקשר הזה</string>
+    <string name="plan_person_not_here_recorded">המספר לא נמצא באנשי הקשר בטלפון הזה, ולכן שיחות עם המספר הזה יוקלטו</string>
+    <string name="plan_person_not_here_not_recorded">המספר לא נמצא באנשי הקשר בטלפון הזה, ולכן שיחות עם המספר הזה לא יוקלטו</string>
+    <string name="plan_person_not_here_answered">המספר לא נמצא באנשי הקשר בטלפון הזה, ולכן המשיבון יענה לו</string>
+    <string name="plan_person_not_here_not_answered">המספר לא נמצא באנשי הקשר בטלפון הזה, ולכן המשיבון לא יענה לו</string>
+    <string name="plan_person_taken_off">איש הקשר נבחר בטלפון הזה, אבל לא מופיע בקובץ: הוא יוסר מהרשימה</string>
+
+    <!-- The same screen after an import. -->
+    <string name="file_imported_same">אין מה לשנות: ההגדרות בטלפון הזה כבר כמו בקובץ.</string>
+    <string name="file_imported_nothing">שום דבר לא השתנה.</string>
+    <string name="file_left_title">מה נשאר לעשות כאן</string>
+    <string name="plan_left_allow_several">בשביל %1$s</string>
+    <string name="plan_left_honor_folder">בחירת התיקייה %1$s</string>
+    <string name="plan_left_honor_folder_text">אפליקציית הטלפון של Honor משמיעה הקלטות רק מהתיקייה הזו</string>
+    <string name="plan_left_folder_text">עד שתיבחר תיקייה, ההקלטות יישמרו בתיקיית ברירת המחדל, Recordings</string>
+    <string name="plan_left_people_text">עד שהם ייבחרו, ההגדרה תישאר כמו שהייתה בטלפון הזה</string>
+    <string name="plan_left_missing_text">%1$s. אחרי ההוספה, בהגדרה \'את מי להקליט\' צריך לבחור את מי שנוסף</string>
+    <string name="plan_left_machine_no_greeting">קודם צריך להקליט הודעת פתיחה, או לבחור קובץ אודיו</string>
+    <string name="plan_left_machine_greeting">הודעת הפתיחה שלך כבר כאן</string>
+    <string name="plan_left_record_button">הפעלת \'לחצן הקלטה מעל מסך השיחה\'</string>
+    <string name="plan_left_record_button_text">Android דורש לאשר את זה בכל טלפון מחדש</string>
+    <string name="plan_left_start_without_wifi">הפעלת ההגדרה \'הפעלה בלי Wi-Fi\'</string>
+    <string name="plan_left_start_without_wifi_text">ההגדרה פותחת פורט לניפוי באגים שנגיש מכל רשת, ולכן היא לא מופעלת בייבוא מקובץ</string>
+</resources>
