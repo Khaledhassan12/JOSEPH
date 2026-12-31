@@ -924,7 +924,7 @@ class BehaviourTest : ScreenTest() {
         // The call log taken back: neither row says "at once" any more.
         state = ready.copy(canReadCallLog = false)
         compose.onNodeWithText("Answers the phone calls you don't take, after 20 seconds").assertExists()
-        compose.onNodeWithText(Strings.get(R.string.answeringmachine_needs_call_log_same_delay)).performClick()
+        compose.onNodeWithText(Strings.get(R.string.answer_strangers_needs)).performClick()
         compose.onNodeWithText("Allow").performClick()
         assertEquals(1, asked)
         // Still open, for what Android's question brings: given, it goes.

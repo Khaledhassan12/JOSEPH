@@ -127,14 +127,14 @@ class MergeNameTest : ScreenTest() {
     @Test fun thePartBeingHeardDrawsThePlayerStrip() {
         val vm = viewModel(merging(heard = parts[0].name, positionMs = 40_000))
         showHome(vm)
-        compose.onNodeWithContentDescription(Strings.get(R.string.waveformscrubber_position_in_the_recording))
+        compose.onNodeWithContentDescription(Strings.get(R.string.row_position))
             .assertExists()
     }
 
     @Test fun aSheetWithNothingPlayingDrawsNoPlayer() {
         val vm = viewModel(merging())
         showHome(vm)
-        compose.onNodeWithContentDescription(Strings.get(R.string.waveformscrubber_position_in_the_recording))
+        compose.onNodeWithContentDescription(Strings.get(R.string.row_position))
             .assertDoesNotExist()
     }
 

@@ -304,7 +304,7 @@ class MissedCallNoticeTest {
         val waits = manager.getNotificationChannel("jemrec.messages.v1")
         assertNotNull("kept while a message is on it", waits)
         // Named apart from the new one meanwhile, its importance as it was.
-        assertEquals(com.khaledhassan.joseph.language.Strings.get(R.string.aftercall_earlier_messages), waits!!.name)
+        assertEquals(com.khaledhassan.joseph.language.Strings.get(R.string.calls_channel_messages_old), waits!!.name)
         assertEquals(NotificationManager.IMPORTANCE_HIGH, waits.importance)
         // Dismissed, it still waits while anything of JemRec's is up or
         // snoozed - a delete cancels every snoozed one of the app's, and the

@@ -349,7 +349,7 @@ class SettingsImportTest {
         assertEquals(
             listOf(
                 FilePerson("Mum"),
-                FilePerson("+380931234567", Strings.get(R.string.settingsplan_stranger_not_kept)),
+                FilePerson("+380931234567", Strings.get(R.string.plan_person_not_here_not_recorded)),
                 FilePerson("Neighbour", "Chosen on this phone, not in the file: taken off the list"),
             ),
             ui.people,
@@ -395,7 +395,7 @@ class SettingsImportTest {
         assertEquals(Strings.get(R.string.settings_calls_with_these_contacts_are_2), ui.peopleLine)
         edit { it.put("rules_contacts", "ALL_BUT") }
         open()
-        assertEquals(Strings.get(R.string.settings_calls_with_these_contacts_are), ui.peopleLine)
+        assertEquals(Strings.get(R.string.settings_rules_listed_left_out), ui.peopleLine)
         assertEquals("Every call" to "Everyone but 1 contact", ui.changes.single().let { it.from to it.to })
         assertNull(ui.changes.single().note)
         edit { it.put("recording_mode", "ON_DEMAND") }
@@ -426,7 +426,7 @@ class SettingsImportTest {
         edit { it.put("rules_contacts", "NONE").put("rules_other_numbers", false) }
         open()
         assertTrue(ui.changes.single().alarm)
-        assertEquals(Strings.get(R.string.settings_no_call_will_be_kept), ui.changes.single().to)
+        assertEquals(Strings.get(R.string.settings_nothing_recorded), ui.changes.single().to)
         edit { it.put("recording_mode", "ON_DEMAND") }
         open()
         assertFalse(ui.changes.first().alarm)
@@ -453,7 +453,7 @@ class SettingsImportTest {
         mum(1)
         onlyThese(true, listOf("+380501234567"), listOf("+380931234567"))
         open()
-        assertEquals(Strings.get(R.string.settingsplan_stranger_kept), ui.people[1].note)
+        assertEquals(Strings.get(R.string.plan_person_not_here_recorded), ui.people[1].note)
     }
 
     /** "Only these people" with nobody in it records no contact at all: the
@@ -490,7 +490,7 @@ class SettingsImportTest {
         assertEquals(0, ui.imported)
         assertEquals(CallRules.chosen(app).map { it.key }.toSet(), ui.left.chosen)
         assertEquals(
-            listOf(Strings.get(R.string.settingsplan_rules_held, Strings.get(R.string.settingsplan_none_in_contacts))),
+            listOf(Strings.get(R.string.settingsplan_rules_held, Strings.get(R.string.plan_held_people_not_here))),
             ui.notUsed,
         )
         fun left() = leftToDo(ui.left, vm.state.value, vm.answer.state.value).map { it.title }
@@ -672,7 +672,7 @@ class SettingsImportTest {
         settle(vm)
         assertFalse(ui.needsContacts)
         assertEquals(
-            listOf(Strings.get(R.string.settings_whose_calls_to_keep), Strings.get(R.string.settings_both_sides_in_both_ears)),
+            listOf(Strings.get(R.string.title_whose_calls), Strings.get(R.string.settings_both_ears_title)),
             ui.changes.map { it.title },
         )
         shadowOf(app).denyPermissions(Manifest.permission.READ_CONTACTS)
@@ -684,7 +684,7 @@ class SettingsImportTest {
         assertEquals(CallRules.Contacts.ALL, CallRules.contacts(app))
         assertTrue(ui.left.nobodyChosen)
         assertEquals(
-            listOf(Strings.get(R.string.settingsplan_rules_held, Strings.get(R.string.settingsplan_allow_contacts_and_import))), ui.notUsed,
+            listOf(Strings.get(R.string.settingsplan_rules_held, Strings.get(R.string.plan_held_contacts_not_read))), ui.notUsed,
         )
     }
 
@@ -794,7 +794,7 @@ class SettingsImportTest {
         open()
         assertEquals(
             listOf(
-                Strings.get(R.string.settingsfile_messenger_needs_android_14),
+                Strings.get(R.string.file_not_here_messengers),
                 Strings.get(R.string.settingsfile_no_honor_app),
                 Strings.get(R.string.settingsplan_settings_not_usable, 2),
             ),
@@ -916,11 +916,11 @@ class SettingsImportTest {
             return ui.importProblem
         }
         document.file.writeText("{}")
-        assertEquals(Strings.get(R.string.settingsfile_that_is_not_a_joseph_settings_file), problem())
+        assertEquals(Strings.get(R.string.file_import_not_ours), problem())
         document.file.writeText("x".repeat(SettingsFile.MAX_BYTES + 5))
-        assertEquals(Strings.get(R.string.settingsfile_that_is_not_a_joseph_settings_file), problem())
+        assertEquals(Strings.get(R.string.file_import_not_ours), problem())
         document.file.writeText("""{"app":"Joseph","format":2,"settings":{}}""")
-        assertEquals(Strings.get(R.string.settingsfile_a_newer_joseph_made_that_file), problem())
+        assertEquals(Strings.get(R.string.file_import_newer), problem())
         document.opening = { throw SecurityException("no longer yours") }
         assertEquals("That file could not be read. Copy it to the phone and try again", problem())
     }
@@ -967,7 +967,7 @@ class SettingsImportTest {
             edit { it.put("auto_delete_after_days", 90) }
             open()
             assertEquals(
-            Strings.get(R.string.settingsfile_older_ones, Strings.get(R.string.settingsfile_to_the_trash, 30)),
+            Strings.get(R.string.settingsfile_older_ones, Strings.get(R.string.file_delete_old_note, 30)),
             ui.changes.single().note,
         )
             assertTrue("not before Import", gone.exists())

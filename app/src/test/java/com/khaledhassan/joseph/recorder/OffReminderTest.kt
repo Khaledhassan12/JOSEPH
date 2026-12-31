@@ -138,13 +138,13 @@ class OffReminderTest {
         RecorderSwitch.set(context, false)
         theHourIsOver()
         val n = shown()!!
-        assertEquals(Strings.get(R.string.offreminder_still_off),
+        assertEquals(Strings.get(R.string.file_when_off),
                      n.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
         assertEquals(Strings.get(R.string.offreminder_calls_not_recorded), text(n))
         assertEquals(AfterCall.PROBLEM_CHANNEL_ID, n.channelId)
         assertNull("with the channel's sound", n.group)
         val button = n.actions.single()
-        assertEquals(Strings.get(R.string.home_turn_on), button.title.toString())
+        assertEquals(Strings.get(R.string.header_tap_notifications), button.title.toString())
         // Both JemRec's own window, its tap home, its button the switch; the
         // link's secret with it, which another app has not (DeepLink).
         val turnOn = shadowOf(button.actionIntent).savedIntent
@@ -220,7 +220,7 @@ class OffReminderTest {
         // are added, and in what order.
         val calls = Strings.get(R.string.offreminder_calls_not_recorded)
         val machine = Strings.get(R.string.offreminder_answering_machine_off)
-        val wifi = Strings.get(R.string.offreminder_needs_wifi)
+        val wifi = Strings.get(R.string.phone_off_needs_wifi)
         assertEquals(calls, OffReminder.words(answeringMachine = false, needsWifi = false))
         assertEquals("$calls $machine $wifi", OffReminder.words(answeringMachine = true, needsWifi = true))
         AnsweringMachine.setEnabled(context, true)
@@ -236,7 +236,7 @@ class OffReminderTest {
         assertTrue(DebugSwitchesOff.recorderGone(context))
         theHourIsOver()
         assertEquals(
-            Strings.get(R.string.offreminder_calls_not_recorded) + " " + Strings.get(R.string.offreminder_needs_wifi),
+            Strings.get(R.string.offreminder_calls_not_recorded) + " " + Strings.get(R.string.phone_off_needs_wifi),
             text(shown()),
         )
         // Not with adbd's port open, which On comes back over.

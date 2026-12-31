@@ -48,16 +48,16 @@ class AnswerSummaryTest {
         assertEquals("The same delay" to false, said(AnswerUi(), told))
         assertEquals("The same delay" to false, said(AnswerUi(), UiState()))
         assertEquals("At once" to false, said(atOnce, told))
-        val needs = Strings.get(R.string.answeringmachine_needs_call_log_same_delay) to true
+        val needs = Strings.get(R.string.answer_strangers_needs) to true
         // Contacts left out too: any caller may be one, so none is answered.
         assertEquals(
-            Strings.get(R.string.answeringmachine_needs_call_log_not_answered) to true,
+            Strings.get(R.string.answer_strangers_needs_nobody) to true,
             said(AnswerUi(enabled = true, strangersAtOnce = true), UiState(ruleContacts = CallRules.Contacts.NONE)),
         )
         assertEquals(needs, said(atOnce, UiState()))
         assertEquals(needs, said(atOnce, told.copy(canReadCallLog = false)))
         assertEquals(needs, said(atOnce, told.copy(canReadContacts = false)))
-        val leftOut = Strings.get(R.string.answeringmachine_not_answered_whose) to false
+        val leftOut = Strings.get(R.string.answer_strangers_left_out) to false
         assertEquals(leftOut, said(atOnce, told.copy(ruleOtherNumbers = false)))
         assertEquals(leftOut, said(AnswerUi(), told.copy(ruleOtherNumbers = false)))
     }

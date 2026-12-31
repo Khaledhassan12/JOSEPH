@@ -19,7 +19,7 @@ class StandingTest {
 
     @Test fun switchedOffSaysSoOnBothLines() {
         val said = ReadyService.standing(on = false, cause = null)
-        assertEquals(R.string.readyservice_title_off, said.title)
+        assertEquals(R.string.settings_off_title, said.title)
         assertEquals(R.string.readyservice_text_off, said.text)
     }
 
@@ -27,7 +27,7 @@ class StandingTest {
      *  not a fault to report. */
     @Test fun switchedOffIsNotAPlaceForACause() {
         val said = ReadyService.standing(on = false, cause = RecorderHealth.Problem.NEEDS_WIFI)
-        assertEquals(R.string.readyservice_title_off, said.title)
+        assertEquals(R.string.settings_off_title, said.title)
         assertEquals(R.string.readyservice_text_off, said.text)
     }
 
