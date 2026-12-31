@@ -21,6 +21,8 @@ internal object Repo {
 
     fun text(path: String) = file(path).readText()
 
+    fun files(path: String): List<File> = file(path).listFiles()?.toList().orEmpty()
+
     private fun tree(dir: String): String =
         file(dir).walk().filter { it.extension == "kt" || it.extension == "java" }
             .sortedBy { it.path }
@@ -29,12 +31,15 @@ internal object Repo {
     /** The app's own code, as a release has it. */
     val app: String by lazy { tree("app/src/main/java") }
 
-    /** The app's English words (res/values/strings.xml), as a person reads them: the
+    /** The app's English words (res/values/strings*.xml), as a person reads them: the
      *  texts the code once wrote as literals, now kept in resources. A contract
-     *  that looks for a word the app writes looks here as well. */
+     *  that looks for a word the app writes looks here as well. The words are
+     *  split by screen since JemRec's text layer came in (1.25), so every file
+     *  of the English is read, not the one strings.xml there used to be. */
     val words: String by lazy {
         Regex("""<(?:string|item)\b[^>]*>(.*?)</(?:string|item)>""", RegexOption.DOT_MATCHES_ALL)
-            .findAll(text("app/src/main/res/values/strings.xml"))
+            .findAll(files("app/src/main/res/values").filter { it.name.startsWith("strings") && it.extension == "xml" }
+                .sortedBy { it.name }.joinToString("\n") { it.readText() })
             .joinToString("\n") { m ->
                 m.groupValues[1].replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
                     .replace("&amp;", "&").replace("\\'", "'").replace("\\\"", "\"")

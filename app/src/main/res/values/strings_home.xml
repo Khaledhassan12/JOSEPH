@@ -216,7 +216,7 @@
     <string name="trash_moved">moved %1$s to Recently deleted</string>
     <string name="trash_empty">Nothing here. Deleted recordings wait here for %1$s days, and can be restored until then.</string>
     <string name="trash_text">Each recording here is removed for good %1$s days after it was deleted. Until then, Restore puts it back in the list.</string>
-    <string name="trash_restore_all">restore all</string>
+    <string name="trash_restore_all">Restore all</string>
     <string name="trash_delete_all">Delete all for good</string>
     <string name="trash_restore">Restore</string>
     <string name="trash_ask_one">Delete it for good?</string>
