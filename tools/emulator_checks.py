@@ -15084,6 +15084,9 @@ FILE_TAGS = [
     # The message a notification opens (1.18): the screens' checks, which are
     # the ones that look at what the app draws.
     (_A + "ui/MessageSheet.kt", ("screens",)),
+    # The text layer (1.25's words, his since): read by every screen and
+    # every notification, so the screens' checks - and nothing of its own.
+    (_A + "text/*", ("screens",)),
     (_A + "ui/*", ("screens",)),
     # The app lock: the switch in Settings, the sheet that takes the phone's
     # own protection, and the cover over the app. What the user sees, and what
