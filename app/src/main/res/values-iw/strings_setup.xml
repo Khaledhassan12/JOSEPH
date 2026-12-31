@@ -86,7 +86,7 @@
     <string name="setup_pairing_starting_recorder">ההתאמה בוצעה. מפעיל את המקליט…</string>
     <string name="setup_pairing_recorder_failed">ההתאמה בוצעה, אבל המקליט לא התחיל לפעול. יש לפתוח את Joseph שוב, ותהליך ההגדרה יסתיים מעצמו.</string>
     <string name="setup_pairing_connecting">ההתאמה בוצעה. מתחבר…</string>
-    <string name="setup_pairing_connecting_unknown">ההתאמה בוצעה. מתחבר… אם זה נמשך הרבה זמן, כדאי לבדוק שגם ההגדרה \'{wireless_debugging}\' וגם ההגדרה \'{usb_debugging}\' מופעלות.</string>
+    <string name="setup_pairing_connecting_unknown">ההתאמה בוצעה. מתחבר… אם זה נמשך הרבה זמן, כדאי לבדוק שגם ההגדרה \'%1$s\' וגם ההגדרה \'%2$s\' מופעלות.</string>
 
     <!-- ===== Setup: short lines of what Joseph just did, each after the time, under setup's card and in Diagnostics. They begin in lower case. ===== -->
     <string name="setup_log_check_notifications">אפשר להקליד את הקוד בהתראה של Joseph</string>
