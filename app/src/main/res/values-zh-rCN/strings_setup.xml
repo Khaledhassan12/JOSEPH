@@ -146,5 +146,5 @@
 
     <!-- The button in Android's question about a permission. -->
     <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
-    <string name="setup_pairing_connecting_unknown">已配对。正在连接…如果时间较长，请确认“{wireless_debugging}”和“{usb_debugging}”都已开启。</string>
+    <string name="setup_pairing_connecting_unknown">已配对。正在连接…如果时间较长，请确认“%1$s”和“%2$s”都已开启。</string>
 </resources>

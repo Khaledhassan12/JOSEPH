@@ -54,7 +54,7 @@
     <string name="setup_pairing_starting_recorder">Paired. Starting the recorder…</string>
     <string name="setup_pairing_recorder_failed">Paired, but the recorder did not start. Reopen Joseph - it will finish on its own.</string>
     <string name="setup_pairing_connecting">Paired. Connecting…</string>
-    <string name="setup_pairing_connecting_unknown">Paired. Connecting… If this takes long, check that {wireless_debugging} and {usb_debugging} are on.</string>
+    <string name="setup_pairing_connecting_unknown">Paired. Connecting… If this takes long, check that %1$s and %2$s are on.</string>
     <string name="setup_log_check_notifications">check your notifications - you can type the code there</string>
     <string name="setup_log_recorder_started">recorder started</string>
     <string name="phone_not_started_wifi">it needs Wi-Fi for a few seconds, or Start without Wi-Fi\'s port</string>

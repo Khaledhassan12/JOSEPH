@@ -146,5 +146,5 @@
 
     <!-- The button in Android's question about a permission. -->
     <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
-    <string name="setup_pairing_connecting_unknown">ペア設定が完了しました。接続しています。時間がかかる場合は、「{wireless_debugging}」と「{usb_debugging}」がオンになっているか確認してください。</string>
+    <string name="setup_pairing_connecting_unknown">ペア設定が完了しました。接続しています。時間がかかる場合は、「%1$s」と「%2$s」がオンになっているか確認してください。</string>
 </resources>

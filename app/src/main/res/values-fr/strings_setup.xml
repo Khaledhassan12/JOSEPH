@@ -146,5 +146,5 @@
 
     <!-- The button in Android's question about a permission. -->
     <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
-    <string name="setup_pairing_connecting_unknown">Joseph est associé. Connexion… Si cela dure, vérifiez que les options «\u00A0{wireless_debugging}\u00A0» et «\u00A0{usb_debugging}\u00A0» sont activées.</string>
+    <string name="setup_pairing_connecting_unknown">Joseph est associé. Connexion… Si cela dure, vérifiez que les options «\u00A0%1$s\u00A0» et «\u00A0%2$s\u00A0» sont activées.</string>
 </resources>

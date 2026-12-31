@@ -146,5 +146,5 @@
 
     <!-- The button in Android's question about a permission. -->
     <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
-    <string name="setup_pairing_connecting_unknown">Vinculado. Conectando… Si tarda mucho, comprueba que los interruptores «{wireless_debugging}» y «{usb_debugging}» estén activados.</string>
+    <string name="setup_pairing_connecting_unknown">Vinculado. Conectando… Si tarda mucho, comprueba que los interruptores «%1$s» y «%2$s» estén activados.</string>
 </resources>

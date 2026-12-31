@@ -146,5 +146,5 @@
 
     <!-- The button in Android's question about a permission. -->
     <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
-    <string name="setup_pairing_connecting_unknown">Eşleme tamam. Bağlanılıyor… Uzun sürerse “{wireless_debugging}” ve “{usb_debugging}” seçeneklerinin açık olduğundan emin olun.</string>
+    <string name="setup_pairing_connecting_unknown">Eşleme tamam. Bağlanılıyor… Uzun sürerse “%1$s” ve “%2$s” seçeneklerinin açık olduğundan emin olun.</string>
 </resources>

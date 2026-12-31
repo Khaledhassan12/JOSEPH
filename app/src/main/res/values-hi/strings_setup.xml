@@ -146,5 +146,5 @@
 
     <!-- The button in Android's question about a permission. -->
     <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
-    <string name="setup_pairing_connecting_unknown">Joseph जुड़ गया. कनेक्ट किया जा रहा है… ज़्यादा समय लगे, तो देख लें कि “{wireless_debugging}” और “{usb_debugging}”, दोनों चालू हों.</string>
+    <string name="setup_pairing_connecting_unknown">Joseph जुड़ गया. कनेक्ट किया जा रहा है… ज़्यादा समय लगे, तो देख लें कि “%1$s” और “%2$s”, दोनों चालू हों.</string>
 </resources>
