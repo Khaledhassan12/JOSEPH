@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The question before JemRec is turned off, away from Wi-Fi: a dialog. -->
-    <string name="plan_off_title">¿Desactivar JemRec sin Wi-Fi?</string>
-    <string name="plan_off_text">JemRec solo se puede volver a activar con Wi-Fi. Hasta que te conectes a una red Wi-Fi, no se grabarán las llamadas y el contestador automático estará desactivado.</string>
+    <!-- The question before Joseph is turned off, away from Wi-Fi: a dialog. -->
+    <string name="plan_off_title">¿Desactivar Joseph sin Wi-Fi?</string>
+    <string name="plan_off_text">Joseph solo se puede volver a activar con Wi-Fi. Hasta que te conectes a una red Wi-Fi, no se grabarán las llamadas y el contestador automático estará desactivado.</string>
 
     <!-- Short answers at the foot of the screen to something just tapped in Settings. Each is shown with a capital first letter. -->
     <string name="plan_tell_no_browser">No hay ningún navegador en este teléfono para abrir el enlace</string>
-    <string name="plan_tell_overlay_choose">Elige JemRec y dale permiso</string>
-    <string name="plan_tell_overlay_still_allowed">Android sigue permitiendo que JemRec se muestre sobre otras apps. Puedes quitarle ese permiso en los ajustes de Android.</string>
+    <string name="plan_tell_overlay_choose">Elige Joseph y dale permiso</string>
+    <string name="plan_tell_overlay_still_allowed">Android sigue permitiendo que Joseph se muestre sobre otras apps. Puedes quitarle ese permiso en los ajustes de Android.</string>
     <string name="plan_tell_contact_not_added">no se pudo añadir ese contacto</string>
-    <string name="plan_tell_folder_not_kept">Android no permitió que JemRec usara esa carpeta. Las grabaciones se siguen guardando donde antes.</string>
+    <string name="plan_tell_folder_not_kept">Android no permitió que Joseph usara esa carpeta. Las grabaciones se siguen guardando donde antes.</string>
     <string name="plan_tell_tile_there">el botón ya está en tu panel de ajustes rápidos</string>
 
     <!-- The Export or import settings screen: its two rows, before a file is chosen. -->
     <string name="file_export_text_people">Guarda tus ajustes en un archivo, con los números de las personas elegidas en «A quién grabar»</string>
     <string name="file_export_text_no_people">Guarda tus ajustes en un archivo. Sin números de teléfono: «A quién grabar» no usa una lista</string>
     <string name="file_export_text_nobody">Guarda tus ajustes en un archivo. Sin números de teléfono: no hay nadie elegido en «A quién grabar»</string>
-    <string name="file_export_text_contacts_not_read">Guarda tus ajustes en un archivo, sin las personas elegidas: JemRec no puede leer tus contactos</string>
+    <string name="file_export_text_contacts_not_read">Guarda tus ajustes en un archivo, sin las personas elegidas: Joseph no puede leer tus contactos</string>
     <string name="file_export_not_saved">No se pudo guardar el archivo. Prueba en otro lugar</string>
     <string name="file_import">Importar ajustes</string>
     <string name="file_import_text">Muestra qué cambiaría antes de cambiar nada</string>
-    <string name="file_import_not_ours">Ese archivo no contiene ajustes de JemRec</string>
-    <string name="file_import_newer">Ese archivo es de una versión más nueva de JemRec. Primero actualiza JemRec en este teléfono</string>
-    <string name="file_footer">El archivo incluye la mayoría de los ajustes. No incluye tus grabaciones, el saludo, la vinculación de JemRec ni los permisos que Android pide en cada teléfono, y el contestador hay que activarlo aparte. Después de importar, JemRec muestra lo que falta por hacer.</string>
-    <string name="file_tell_saved_without_people">Ajustes guardados, pero sin las personas de «A quién grabar»: JemRec no pudo leer tus contactos</string>
+    <string name="file_import_not_ours">Ese archivo no contiene ajustes de Joseph</string>
+    <string name="file_import_newer">Ese archivo es de una versión más nueva de Joseph. Primero actualiza Joseph en este teléfono</string>
+    <string name="file_footer">El archivo incluye la mayoría de los ajustes. No incluye tus grabaciones, el saludo, la vinculación de Joseph ni los permisos que Android pide en cada teléfono, y el contestador hay que activarlo aparte. Después de importar, Joseph muestra lo que falta por hacer.</string>
+    <string name="file_tell_saved_without_people">Ajustes guardados, pero sin las personas de «A quién grabar»: Joseph no pudo leer tus contactos</string>
     <string name="file_tell_not_imported_yet">Los ajustes aún no se importaron: algo cambió mientras tanto en este teléfono</string>
 
     <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
@@ -36,7 +36,7 @@
 
     <!-- The settings a file can change, by the names they have in Settings; each stands over "what it is now → what it would be". "Answering machine:" is the page the setting is on. -->
     <string name="file_tracking">Detección exacta de llamadas</string>
-    <string name="file_when_off">Al desactivar JemRec</string>
+    <string name="file_when_off">Al desactivar Joseph</string>
 
     <!-- Their values, before and after an arrow. -->
     <string name="file_on">Sí</string>
@@ -49,7 +49,7 @@
     <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
     <string name="file_not_here_messengers">Llamadas de apps de mensajería: para grabarlas hace falta Android 14 o posterior</string>
     <string name="file_not_here_earpiece">Salida de audio: este teléfono no tiene auricular integrado</string>
-    <string name="plan_held_contacts_not_read">«A quién grabar» no cambia: JemRec no pudo leer tus contactos. Da permiso e importa el archivo de nuevo</string>
+    <string name="plan_held_contacts_not_read">«A quién grabar» no cambia: Joseph no pudo leer tus contactos. Da permiso e importa el archivo de nuevo</string>
     <string name="plan_held_people_not_here">«A quién grabar» no cambia: ninguna de las personas del archivo está en tus contactos</string>
 
     <!-- A change to Whose calls to record: the setting's name, over "what it is now → what it would be". -->

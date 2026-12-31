@@ -9,7 +9,7 @@
     <string name="home_delete_one_title">यह रिकॉर्डिंग मिटाएं?</string>
     <string name="home_cancel">रद्द करें</string>
     <string name="home_who_called_title">कॉल करने वाले का नाम दिखाएं</string>
-    <string name="home_who_called_text">JemRec हर रिकॉर्डिंग पर संपर्क का नाम और फ़ोटो दिखा सकता है. अगर कॉल करने वाला आपके संपर्कों में न हो, तो उसका नंबर दिखेगा. इसके लिए दो अनुमतियां चाहिए: नाम के लिए कॉल लॉग पढ़ने की और फ़ोटो के लिए संपर्क पढ़ने की. कॉल लॉग से JemRec यह भी बता पाता है कि कोई कॉल रिकॉर्ड नहीं हुई.\n\nबाकी कुछ नहीं बदलता. चाहें, तो इनमें से किसी भी अनुमति के लिए मना कर दें.</string>
+    <string name="home_who_called_text">Joseph हर रिकॉर्डिंग पर संपर्क का नाम और फ़ोटो दिखा सकता है. अगर कॉल करने वाला आपके संपर्कों में न हो, तो उसका नंबर दिखेगा. इसके लिए दो अनुमतियां चाहिए: नाम के लिए कॉल लॉग पढ़ने की और फ़ोटो के लिए संपर्क पढ़ने की. कॉल लॉग से Joseph यह भी बता पाता है कि कोई कॉल रिकॉर्ड नहीं हुई.\n\nबाकी कुछ नहीं बदलता. चाहें, तो इनमें से किसी भी अनुमति के लिए मना कर दें.</string>
     <string name="home_who_called_allow">अनुमति दें</string>
     <string name="home_select_cancel">चुनना रद्द करें</string>
     <string name="home_select_title">रिकॉर्डिंग चुनें</string>
@@ -18,7 +18,7 @@
     <string name="home_keep_selected">चुनी गई रिकॉर्डिंग संभालकर रखें</string>
     <string name="home_delete_selected">चुनी गई रिकॉर्डिंग मिटाएं</string>
     <string name="home_empty_title">अभी कोई रिकॉर्डिंग नहीं है</string>
-    <string name="home_empty_before">अगर इस फ़ोन पर JemRec पहले भी इंस्टॉल था, तो उस समय की रिकॉर्डिंग अब भी फ़ोन में हैं.</string>
+    <string name="home_empty_before">अगर इस फ़ोन पर Joseph पहले भी इंस्टॉल था, तो उस समय की रिकॉर्डिंग अब भी फ़ोन में हैं.</string>
     <string name="home_empty_allow">अनुमति दें</string>
     <string name="home_no_match_messages">कोई मैसेज नहीं मिला.</string>
     <string name="home_no_match_kept">संभालकर रखी गई कोई रिकॉर्डिंग नहीं मिली.</string>
@@ -26,20 +26,20 @@
     <string name="home_no_match">आपकी खोज या फ़िल्टर से मेल खाने वाली कोई रिकॉर्डिंग नहीं मिली.</string>
     <string name="home_select_tip">रिकॉर्डिंग चुनने के लिए फ़ोटो पर टैप करें या रिकॉर्डिंग को दबाकर रखें</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
-    <string name="home_notify_off_title">JemRec की सूचनाएं बंद हैं</string>
-    <string name="home_notify_off_nothing">JemRec आपको कुछ नहीं बता पाएगा. किसी वजह से वह काम करना बंद कर दे, तो भी आपको पता नहीं चलेगा.</string>
-    <string name="home_notify_off_ask">JemRec हर कॉल रिकॉर्ड करने से पहले सूचना में पूछता है. उसकी सूचनाएं बंद हैं, इसलिए कोई कॉल रिकॉर्ड नहीं हो रही. किसी वजह से कॉल रिकॉर्ड होना बंद हो जाए, तो भी JemRec आपको नहीं बता पाएगा.</string>
-    <string name="home_notify_off_ask_button">JemRec अब भी कॉल स्क्रीन पर बटन दिखाकर पूछता है, लेकिन आपको और कुछ नहीं बता सकता: न यह कि कॉल रिकॉर्ड हुई, न यह कि किसी वजह से कॉल रिकॉर्ड होना बंद हो गया.</string>
-    <string name="home_notify_off_auto">JemRec अब भी आपकी कॉल रिकॉर्ड करता है, लेकिन आपको कुछ नहीं बता सकता: न यह कि कॉल रिकॉर्ड हुई, न यह कि किसी वजह से कॉल रिकॉर्ड होना बंद हो गया.</string>
-    <string name="home_notify_ask_off_title">JemRec कॉल पर पूछ नहीं पा रहा</string>
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <string name="home_notify_off_title">Joseph की सूचनाएं बंद हैं</string>
+    <string name="home_notify_off_nothing">Joseph आपको कुछ नहीं बता पाएगा. किसी वजह से वह काम करना बंद कर दे, तो भी आपको पता नहीं चलेगा.</string>
+    <string name="home_notify_off_ask">Joseph हर कॉल रिकॉर्ड करने से पहले सूचना में पूछता है. उसकी सूचनाएं बंद हैं, इसलिए कोई कॉल रिकॉर्ड नहीं हो रही. किसी वजह से कॉल रिकॉर्ड होना बंद हो जाए, तो भी Joseph आपको नहीं बता पाएगा.</string>
+    <string name="home_notify_off_ask_button">Joseph अब भी कॉल स्क्रीन पर बटन दिखाकर पूछता है, लेकिन आपको और कुछ नहीं बता सकता: न यह कि कॉल रिकॉर्ड हुई, न यह कि किसी वजह से कॉल रिकॉर्ड होना बंद हो गया.</string>
+    <string name="home_notify_off_auto">Joseph अब भी आपकी कॉल रिकॉर्ड करता है, लेकिन आपको कुछ नहीं बता सकता: न यह कि कॉल रिकॉर्ड हुई, न यह कि किसी वजह से कॉल रिकॉर्ड होना बंद हो गया.</string>
+    <string name="home_notify_ask_off_title">Joseph कॉल पर पूछ नहीं पा रहा</string>
     <string name="home_notify_ask_off_text">“यह कॉल रिकॉर्ड करें?” वाला सवाल सूचना में आता है, और यह सूचना Android की सेटिंग में बंद है. इसलिए कोई कॉल रिकॉर्ड नहीं हो रही.</string>
     <string name="home_notify_ask_quiet_title">“यह कॉल रिकॉर्ड करें?” वाला सवाल स्क्रीन पर नहीं दिखेगा</string>
     <string name="home_notify_ask_quiet_text">Android की सेटिंग में “यह कॉल रिकॉर्ड करें?” सूचना का स्क्रीन पर दिखना बंद है. इसलिए कॉल के दौरान यह सिर्फ़ सूचना पैनल में रहती है और नज़र से छूट सकती है. इसका जवाब न दिया जाए, तो कॉल रिकॉर्ड नहीं होती.</string>
     <string name="home_notify_ask_brief_title">“यह कॉल रिकॉर्ड करें?” वाला सवाल स्क्रीन पर बना नहीं रहेगा</string>
-    <string name="home_notify_ask_brief_text">Android की सेटिंग में JemRec की फ़ुल-स्क्रीन सूचनाएं बंद हैं. इसलिए कॉल के दौरान “यह कॉल रिकॉर्ड करें?” वाला सवाल आपके जवाब देने तक नहीं, सिर्फ़ एक मिनट स्क्रीन पर रहता है. फिर यह सूचना पैनल में चला जाता है और नज़र से छूट सकता है.</string>
+    <string name="home_notify_ask_brief_text">Android की सेटिंग में Joseph की फ़ुल-स्क्रीन सूचनाएं बंद हैं. इसलिए कॉल के दौरान “यह कॉल रिकॉर्ड करें?” वाला सवाल आपके जवाब देने तक नहीं, सिर्फ़ एक मिनट स्क्रीन पर रहता है. फिर यह सूचना पैनल में चला जाता है और नज़र से छूट सकता है.</string>
     <string name="home_notify_problems_title">गड़बड़ी की सूचनाएं बंद हैं</string>
-    <string name="home_notify_problems_text">कोई कॉल रिकॉर्ड न हो या किसी वजह से कॉल रिकॉर्ड होना बंद हो जाए, तो JemRec आपको नहीं बता पाएगा: उसकी “रिकॉर्डिंग में गड़बड़ी” सूचनाएं Android की सेटिंग में बंद हैं.</string>
+    <string name="home_notify_problems_text">कोई कॉल रिकॉर्ड न हो या किसी वजह से कॉल रिकॉर्ड होना बंद हो जाए, तो Joseph आपको नहीं बता पाएगा: उसकी “रिकॉर्डिंग में गड़बड़ी” सूचनाएं Android की सेटिंग में बंद हैं.</string>
     <string name="home_notify_turn_on">चालू करें</string>
     <string name="home_folder_lost_title">आपका रिकॉर्डिंग फ़ोल्डर नहीं खुल रहा</string>
     <string name="home_folder_lost_honor">Honor के फ़ोन ऐप में सिर्फ़ Sounds/CallRecord की रिकॉर्डिंग चलती हैं.</string>
@@ -119,17 +119,17 @@
     <string name="header_tap_choose_calls">चुनें कि कौन सी कॉल रिकॉर्ड करनी हैं</string>
 
     <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
-    <string name="header_say_off_needs_wifi">JemRec बंद है और डीबगिंग भी बंद है. कॉल रिकॉर्ड नहीं हो रहीं. चालू करने के लिए वाई-फ़ाई चाहिए.</string>
-    <string name="header_say_off_debugging">JemRec बंद है और डीबगिंग भी बंद है. कॉल रिकॉर्ड नहीं हो रहीं.</string>
-    <string name="header_say_off">JemRec बंद है. कॉल रिकॉर्ड नहीं हो रहीं.</string>
-    <string name="header_say_starting">JemRec शुरू हो रहा है.</string>
+    <string name="header_say_off_needs_wifi">Joseph बंद है और डीबगिंग भी बंद है. कॉल रिकॉर्ड नहीं हो रहीं. चालू करने के लिए वाई-फ़ाई चाहिए.</string>
+    <string name="header_say_off_debugging">Joseph बंद है और डीबगिंग भी बंद है. कॉल रिकॉर्ड नहीं हो रहीं.</string>
+    <string name="header_say_off">Joseph बंद है. कॉल रिकॉर्ड नहीं हो रहीं.</string>
+    <string name="header_say_starting">Joseph शुरू हो रहा है.</string>
     <string name="header_say_auto">रिकॉर्डिंग के लिए तैयार. कॉल अपने-आप रिकॉर्ड होंगी.</string>
-    <string name="header_say_asks">रिकॉर्डिंग के लिए तैयार. JemRec हर कॉल रिकॉर्ड करने से पहले पूछेगा.</string>
+    <string name="header_say_asks">रिकॉर्डिंग के लिए तैयार. Joseph हर कॉल रिकॉर्ड करने से पहले पूछेगा.</string>
     <string name="header_say_messages">मैसेज लेने के लिए तैयार. कॉल रिकॉर्ड नहीं हो रहीं.</string>
     <string name="header_say_choose_calls">रिकॉर्डिंग नहीं हो सकती. फ़ोन कॉल और मैसेजिंग ऐप की कॉल, दोनों की रिकॉर्डिंग बंद है.</string>
     <string name="header_say_allow_wifi">रिकॉर्डिंग नहीं हो सकती. Android ने इस वाई-फ़ाई पर डीबगिंग की अनुमति नहीं दी है.</string>
     <string name="header_say_start_again">रिकॉर्डिंग नहीं हो सकती. रिकॉर्डर शुरू नहीं हुआ. उसे फिर से शुरू करें.</string>
-    <string name="header_say_notifications">रिकॉर्डिंग नहीं हो सकती. JemRec सूचना में पूछता है और वह सूचना बंद है.</string>
+    <string name="header_say_notifications">रिकॉर्डिंग नहीं हो सकती. Joseph सूचना में पूछता है और वह सूचना बंद है.</string>
     <string name="header_say_delete_on">रिकॉर्डिंग %1$s बाद अपने-आप मिट जाएंगी.</string>
     <string name="header_say_all_on">%1$s चालू हैं.</string>
     <string name="header_say_answering">आंसरिंग मशीन</string>
@@ -142,11 +142,11 @@
     <string name="title_answering_machine">आंसरिंग मशीन</string>
     <string name="title_recently_deleted">ट्रैश</string>
     <string name="title_theme">थीम</string>
-    <string name="title_when_off">JemRec बंद होने पर</string>
+    <string name="title_when_off">Joseph बंद होने पर</string>
     <string name="title_settings_file">सेटिंग एक्सपोर्ट या इंपोर्ट करें</string>
 
     <!-- Snackbars on home and in the lists. -->
-    <string name="list_folder_unreachable">JemRec वह फ़ोल्डर नहीं खोल सका जिसमें यह रिकॉर्डिंग है</string>
+    <string name="list_folder_unreachable">Joseph वह फ़ोल्डर नहीं खोल सका जिसमें यह रिकॉर्डिंग है</string>
     <string name="list_recording_gone">यह रिकॉर्डिंग अब मौजूद नहीं है</string>
     <string name="list_cannot_play">यह रिकॉर्डिंग नहीं चल पाई</string>
     <string name="list_not_during_call">कॉल के दौरान रिकॉर्डिंग नहीं सुनी जा सकती</string>
@@ -240,12 +240,12 @@
     <string name="pill_recording">रिकॉर्ड हो रही है</string>
     <string name="pill_starting">शुरू हो रही है</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">कॉल रिकॉर्डिंग चालू</string>
     <string name="tile_off_debugging">बंद, डीबगिंग भी बंद</string>
-    <string name="tile_say_on">JemRec, कॉल रिकॉर्डिंग चालू है</string>
-    <string name="tile_say_off_debugging">JemRec बंद है, डीबगिंग भी बंद है</string>
-    <string name="tile_say_off">JemRec बंद है</string>
+    <string name="tile_say_on">Joseph, कॉल रिकॉर्डिंग चालू है</string>
+    <string name="tile_say_off_debugging">Joseph बंद है, डीबगिंग भी बंद है</string>
+    <string name="tile_say_off">Joseph बंद है</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">%1$s वापस नहीं लाई जा सकी: %2$s</string>

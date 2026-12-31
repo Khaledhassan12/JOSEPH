@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The notification after a call JemRec recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is JemRec's own list of what was deleted, in Settings. -->
+    <!-- The notification after a call Joseph recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is Joseph's own list of what was deleted, in Settings. -->
     <string name="calls_who_incoming">Appel entrant</string>
     <string name="calls_who_outgoing">Appel sortant</string>
     <string name="calls_saved_text">Enregistré, %1$s</string>
@@ -30,7 +30,7 @@
     <string name="calls_moved_one">Placé dans «\u00A0Supprimés récemment\u00A0». Vous pouvez le restaurer pendant %1$s jours.</string>
     <string name="calls_note_in_trash_already">Cet enregistrement est déjà dans «\u00A0Supprimés récemment\u00A0».</string>
     <string name="calls_note_not_deleted">L’enregistrement n’a pas pu être supprimé.</string>
-    <string name="calls_note_open_to_delete">Ouvrez JemRec pour supprimer cet enregistrement.</string>
+    <string name="calls_note_open_to_delete">Ouvrez Joseph pour supprimer cet enregistrement.</string>
 
     <!-- A call that left no recording: a notification's title, and why under it. -->
     <string name="calls_not_recorded_title">Appel non enregistré</string>
@@ -47,7 +47,7 @@
     <string name="calls_hung_up_text">La personne a raccroché pendant l’annonce. Aucun message.</string>
     <string name="calls_action_call_back">Rappeler</string>
 
-    <!-- The question at the start of a call, where JemRec asks before it records: a notification and a window. -->
+    <!-- The question at the start of a call, where Joseph asks before it records: a notification and a window. -->
     <string name="calls_ask_title">Enregistrer cet appel\u00A0?</string>
     <string name="calls_ask_text_incoming">Appel entrant en cours.</string>
     <string name="calls_ask_text_outgoing">Appel sortant en cours.</string>
@@ -57,8 +57,8 @@
 
     <!-- The notification that is up during a call: a title, and what it says of the call under it. -->
     <string name="calls_now_recording">Appel en cours d’enregistrement</string>
-    <string name="calls_now_recording_text">JemRec enregistre cet appel</string>
-    <string name="calls_now_in_progress_text">JemRec s’occupe de cet appel</string>
+    <string name="calls_now_recording_text">Joseph enregistre cet appel</string>
+    <string name="calls_now_in_progress_text">Joseph s’occupe de cet appel</string>
     <string name="calls_now_stopped">Enregistrement interrompu</string>
     <string name="calls_now_stopped_trying">Nouvelle tentative\u00A0: cette partie de l’appel n’est pas enregistrée</string>
     <string name="calls_now_stopped_for_good">La suite de cet appel ne sera pas enregistrée</string>
@@ -74,20 +74,20 @@
     <string name="calls_action_hang_up">Raccrocher</string>
     <string name="calls_now_cable">Vérification de l’enregistreur</string>
     <string name="calls_now_cable_text">Un câble USB a été branché ou débranché</string>
-    <string name="calls_now_checking">Vérification de JemRec</string>
-    <string name="calls_now_checking_text">JemRec s’assure qu’il fonctionne toujours</string>
+    <string name="calls_now_checking">Vérification de Joseph</string>
+    <string name="calls_now_checking_text">Joseph s’assure qu’il fonctionne toujours</string>
 
-    <!-- The kinds of notification JemRec has, by name, and what each is for: on JemRec's page in Android's own settings. -->
+    <!-- The kinds of notification Joseph has, by name, and what each is for: on Joseph's page in Android's own settings. -->
     <string name="calls_channel_after">Après un appel</string>
     <string name="calls_channel_after_text">L’enregistrement de l’appel qui vient de se terminer, avec «\u00A0Écouter\u00A0», «\u00A0Partager\u00A0» et «\u00A0Supprimer\u00A0»</string>
     <string name="calls_channel_missed">Appels manqués</string>
     <string name="calls_channel_missed_text">Un appel pris par le répondeur, où la personne a raccroché pendant l’annonce</string>
     <string name="calls_channel_problems">Problèmes d’enregistrement</string>
-    <string name="calls_channel_problems_text">Quand un appel n’a pas été enregistré ou qu’un problème empêche JemRec d’enregistrer</string>
+    <string name="calls_channel_problems_text">Quand un appel n’a pas été enregistré ou qu’un problème empêche Joseph d’enregistrer</string>
     <string name="calls_channel_messages">Messages</string>
     <string name="calls_channel_messages_text">Un message laissé sur le répondeur, avec «\u00A0Écouter\u00A0», «\u00A0Partager\u00A0» et «\u00A0Supprimer\u00A0»</string>
     <string name="calls_channel_messages_old">Anciens messages</string>
-    <string name="calls_channel_messages_old_text">Messages reçus avant JemRec 1.16, jusqu’à ce que vous fermiez leur notification</string>
+    <string name="calls_channel_messages_old_text">Messages reçus avant Joseph 1.16, jusqu’à ce que vous fermiez leur notification</string>
     <string name="calls_channel_ask">Enregistrer cet appel\u00A0?</string>
     <string name="calls_channel_ask_text">La question posée au début d’un appel quand l’enregistrement automatique est désactivé</string>
     <string name="calls_channel_now">Enregistrement des appels</string>

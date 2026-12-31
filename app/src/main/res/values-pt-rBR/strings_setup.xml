@@ -2,10 +2,10 @@
 <resources>
 
     <!-- ===== Setup: the screen's heading ===== -->
-    <string name="setup_title">Configure o JemRec</string>
+    <string name="setup_title">Configure o Joseph</string>
     <string name="setup_intro">São só alguns passos, todos neste telefone.</string>
     <string name="setup_title_one_question">Uma pergunta para você</string>
-    <string name="setup_intro_one_question">Agora o JemRec faz esta pergunta a todos, uma única vez.</string>
+    <string name="setup_intro_one_question">Agora o Joseph faz esta pergunta a todos, uma única vez.</string>
 
     <!-- ===== Setup: buttons on several cards. Other texts name them, and take the name from here. ===== -->
 
@@ -16,40 +16,40 @@
     <string name="setup_tap_below">Toque em “%1$s” abaixo.</string>
 
     <!-- ===== Setup: Allow permissions ===== -->
-    <string name="setup_permissions_why">Com elas, o JemRec pode avisar quando uma chamada está sendo gravada e encontrar as gravações que fez antes. Ele nunca usa o microfone.</string>
+    <string name="setup_permissions_why">Com elas, o Joseph pode avisar quando uma chamada está sendo gravada e encontrar as gravações que fez antes. Ele nunca usa o microfone.</string>
 
     <!-- ===== Setup: USB debugging stays on, and whether to hide Android's notification about it ===== -->
-    <string name="setup_debugging_question">O Android mostra uma notificação cada vez que o JemRec se conecta para iniciar o gravador, e também enquanto há um computador conectado por cabo. Quer que o JemRec oculte essa notificação?</string>
+    <string name="setup_debugging_question">O Android mostra uma notificação cada vez que o Joseph se conecta para iniciar o gravador, e também enquanto há um computador conectado por cabo. Quer que o Joseph oculte essa notificação?</string>
     <string name="setup_debugging_hidden_note">Se ela ficar oculta, nada na tela vai lembrar você de que a depuração está ativada. Você pode mudar isso depois em “Configurações”.</string>
     <string name="setup_debugging_keep">Mostrar</string>
     <string name="setup_debugging_hide">Ocultar</string>
 
-    <!-- ===== Setup: Keep JemRec paired ===== -->
+    <!-- ===== Setup: Keep Joseph paired ===== -->
 
-    <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
-    <string name="setup_keep_paired_title">Manter o JemRec pareado</string>
+    <!-- The card's title, and the name of the same setting in Joseph's Settings: keep both the same. -->
+    <string name="setup_keep_paired_title">Manter o Joseph pareado</string>
     <string name="setup_keep_paired_no">Deixar como está</string>
     <string name="setup_keep_paired_yes">Manter pareado</string>
 
-    <!-- ===== Setup: Let JemRec keep running. Its middle step is the phone maker's (phone_startup_do_...) ===== -->
-    <string name="setup_background_title">Mantenha o JemRec funcionando</string>
-    <string name="setup_background_text">Este telefone pode encerrar apps em segundo plano para economizar bateria. Se ele encerrar o JemRec, algumas chamadas podem não ser gravadas até você abrir o app de novo.</string>
-    <string name="setup_background_come_back">Volte ao JemRec: a configuração continua sozinha.</string>
-    <string name="setup_background_note">O JemRec não consegue verificar essa configuração, então só pede uma vez. Você pode mudá-la depois em “Configurações”.</string>
+    <!-- ===== Setup: Let Joseph keep running. Its middle step is the phone maker's (phone_startup_do_...) ===== -->
+    <string name="setup_background_title">Mantenha o Joseph funcionando</string>
+    <string name="setup_background_text">Este telefone pode encerrar apps em segundo plano para economizar bateria. Se ele encerrar o Joseph, algumas chamadas podem não ser gravadas até você abrir o app de novo.</string>
+    <string name="setup_background_come_back">Volte ao Joseph: a configuração continua sozinha.</string>
+    <string name="setup_background_note">O Joseph não consegue verificar essa configuração, então só pede uma vez. Você pode mudá-la depois em “Configurações”.</string>
 
     <!-- ===== Setup: Turn on Developer options ===== -->
     <string name="setup_developer_text">Parece técnico, mas não é, e nada muda no seu telefone.</string>
     <string name="setup_developer_step_pin">Digite seu PIN, se o telefone pedir.</string>
-    <string name="setup_developer_step_back">Volte ao JemRec: ele detecta a mudança sozinho.</string>
+    <string name="setup_developer_step_back">Volte ao Joseph: ele detecta a mudança sozinho.</string>
     <string name="setup_developer_worked">Se aparecer uma mensagem dizendo que o modo de desenvolvedor foi ativado, deu certo.</string>
     <string name="setup_developer_are_on">Já ativei</string>
 
     <!-- ===== Setup: pairing ===== -->
-    <string name="setup_pairing_title">Pareie o JemRec com este telefone</string>
-    <string name="setup_pairing_title_debugging">Ative a depuração e pareie o JemRec</string>
-    <string name="setup_pairing_text">O Android mostra o código em uma janela pequena, que se fecha se você sair das configurações do telefone. Por isso, o código é digitado na notificação do JemRec.</string>
-    <string name="setup_pairing_notifications_off">As notificações do JemRec estão desativadas, então o campo do código não pode aparecer. Primeiro ative as notificações.</string>
-    <string name="setup_pairing_step_done">A notificação diz o que fazer em seguida. Se alguma opção tiver sido desativada, ative-a de novo: o JemRec se conecta sozinho, sem precisar de outro código. Quando a notificação sumir, estará tudo pronto: volte aqui.</string>
+    <string name="setup_pairing_title">Pareie o Joseph com este telefone</string>
+    <string name="setup_pairing_title_debugging">Ative a depuração e pareie o Joseph</string>
+    <string name="setup_pairing_text">O Android mostra o código em uma janela pequena, que se fecha se você sair das configurações do telefone. Por isso, o código é digitado na notificação do Joseph.</string>
+    <string name="setup_pairing_notifications_off">As notificações do Joseph estão desativadas, então o campo do código não pode aparecer. Primeiro ative as notificações.</string>
+    <string name="setup_pairing_step_done">A notificação diz o que fazer em seguida. Se alguma opção tiver sido desativada, ative-a de novo: o Joseph se conecta sozinho, sem precisar de outro código. Quando a notificação sumir, estará tudo pronto: volte aqui.</string>
     <string name="setup_pairing_lasts">Você só precisa fazer isso uma vez: o telefone se lembra do pareamento mesmo depois de reiniciar.</string>
     <string name="setup_pairing_show_again">Mostrar o campo do código de novo</string>
 
@@ -59,20 +59,20 @@
     <string name="setup_step_looks_on">Se uma opção já aparecer ativada, desative-a e ative-a de novo.</string>
 
     <!-- ===== Setup: Finish connecting ===== -->
-    <string name="setup_connect_title">Falta só conectar o JemRec</string>
-    <string name="setup_connect_text">O JemRec já está pareado: só precisa se conectar uma vez a este telefone. Você não vai precisar parear de novo.</string>
-    <string name="setup_connect_step_stay">Fique alguns segundos nessa tela para que o JemRec se conecte e depois volte aqui.</string>
+    <string name="setup_connect_title">Falta só conectar o Joseph</string>
+    <string name="setup_connect_text">O Joseph já está pareado: só precisa se conectar uma vez a este telefone. Você não vai precisar parear de novo.</string>
+    <string name="setup_connect_step_stay">Fique alguns segundos nessa tela para que o Joseph se conecte e depois volte aqui.</string>
 
     <!-- ===== Setup: Almost done ===== -->
     <string name="setup_finish_title">Quase pronto</string>
-    <string name="setup_finish_text">O JemRec já está pareado e agora está iniciando o gravador. Leva alguns segundos, e você não precisa fazer mais nada.</string>
-    <string name="setup_finish_failed">O JemRec está pareado, mas não foi possível iniciar o gravador. %1$s</string>
+    <string name="setup_finish_text">O Joseph já está pareado e agora está iniciando o gravador. Leva alguns segundos, e você não precisa fazer mais nada.</string>
+    <string name="setup_finish_failed">O Joseph está pareado, mas não foi possível iniciar o gravador. %1$s</string>
 
     <!-- ===== Setup: the pairing notification ===== -->
 
-    <!-- The notification channel's name, in the phone's list of JemRec's notifications. -->
+    <!-- The notification channel's name, in the phone's list of Joseph's notifications. -->
     <string name="setup_pairing_channel">Pareamento</string>
-    <string name="setup_pairing_notification_title">JemRec: pareamento</string>
+    <string name="setup_pairing_notification_title">Joseph: pareamento</string>
     <string name="setup_pairing_notification_short">Abra a janela com o código e digite-o aqui.</string>
     <string name="setup_pairing_code_hint">Código de 6 dígitos</string>
     <string name="setup_enter_code">Digitar código</string>
@@ -80,57 +80,57 @@
     <string name="setup_pairing_not_six_digits">O código precisa ter seis dígitos. Tente de novo.</string>
     <string name="setup_pairing_failed">Não foi possível parear. Abra a janela de novo para ver outro código e tente mais uma vez.</string>
     <string name="setup_pairing_timed_out">O pareamento não terminou a tempo. Abra a janela de novo para ver outro código e tente mais uma vez.</string>
-    <string name="setup_pairing_connect_timed_out">Pareado! Mas o JemRec não conseguiu se conectar a tempo. Abra o app de novo para terminar: ele dirá qual opção ativar. Não é preciso parear de novo.</string>
-    <string name="setup_pairing_finish_timed_out">O JemRec está pareado, mas a configuração não terminou a tempo. Abra o app de novo: ele conclui a configuração sozinho. Não é preciso parear de novo.</string>
+    <string name="setup_pairing_connect_timed_out">Pareado! Mas o Joseph não conseguiu se conectar a tempo. Abra o app de novo para terminar: ele dirá qual opção ativar. Não é preciso parear de novo.</string>
+    <string name="setup_pairing_finish_timed_out">O Joseph está pareado, mas a configuração não terminou a tempo. Abra o app de novo: ele conclui a configuração sozinho. Não é preciso parear de novo.</string>
     <string name="setup_pairing_wrong">Algo deu errado: %1$s</string>
     <string name="setup_pairing_starting_recorder">Pareado. Iniciando o gravador…</string>
-    <string name="setup_pairing_recorder_failed">O JemRec está pareado, mas o gravador não iniciou. Abra o app de novo: ele conclui a configuração sozinho.</string>
+    <string name="setup_pairing_recorder_failed">O Joseph está pareado, mas o gravador não iniciou. Abra o app de novo: ele conclui a configuração sozinho.</string>
     <string name="setup_pairing_connecting">Pareado. Conectando…</string>
 
-    <!-- ===== Setup: short lines of what JemRec just did, each after the time, under setup's card and in Diagnostics. They begin in lower case. ===== -->
+    <!-- ===== Setup: short lines of what Joseph just did, each after the time, under setup's card and in Diagnostics. They begin in lower case. ===== -->
     <string name="setup_log_check_notifications">veja suas notificações: você pode digitar o código lá</string>
     <string name="setup_log_recorder_started">gravador iniciado</string>
 
-    <!-- ===== The recorder could not be started, and why. Alone at the foot of the screen, where JemRec makes its first letter a capital. ===== -->
+    <!-- ===== The recorder could not be started, and why. Alone at the foot of the screen, where Joseph makes its first letter a capital. ===== -->
 
-    <!-- "Start without Wi-Fi": the name of a setting of JemRec's. "Port": a network port. -->
+    <!-- "Start without Wi-Fi": the name of a setting of Joseph's. "Port": a network port. -->
     <string name="phone_not_started_wifi">não foi possível iniciar o gravador: ele precisa de Wi-Fi por alguns segundos ou da porta de depuração de “Iniciar sem Wi-Fi” já aberta</string>
     <string name="phone_not_started_other">não foi possível iniciar o gravador nesta rede</string>
-    <string name="phone_not_started_off">não foi possível iniciar o gravador: o JemRec está desativado ou a configuração não terminou</string>
+    <string name="phone_not_started_off">não foi possível iniciar o gravador: o Joseph está desativado ou a configuração não terminou</string>
 
     <!-- ===== Notification: the recorder is down ===== -->
-    <string name="phone_down_title">O JemRec não está gravando chamadas</string>
-    <string name="phone_down_wifi">As chamadas não serão gravadas até o telefone ficar alguns segundos conectado a uma rede Wi-Fi. Qualquer uma serve, mesmo sem internet. O JemRec volta a funcionar sozinho.</string>
-    <string name="phone_down_other">O JemRec não conseguiu reiniciar o gravador nesta rede. Abra o JemRec ou tente outra rede Wi-Fi.</string>
+    <string name="phone_down_title">O Joseph não está gravando chamadas</string>
+    <string name="phone_down_wifi">As chamadas não serão gravadas até o telefone ficar alguns segundos conectado a uma rede Wi-Fi. Qualquer uma serve, mesmo sem internet. O Joseph volta a funcionar sozinho.</string>
+    <string name="phone_down_other">O Joseph não conseguiu reiniciar o gravador nesta rede. Abra o Joseph ou tente outra rede Wi-Fi.</string>
 
-    <!-- ===== Notification: JemRec was switched off an hour ago ===== -->
+    <!-- ===== Notification: Joseph was switched off an hour ago ===== -->
     <string name="phone_off_answering">A secretária eletrônica também está desativada.</string>
-    <string name="phone_off_needs_wifi">Para ativar o JemRec, é preciso ter Wi-Fi.</string>
+    <string name="phone_off_needs_wifi">Para ativar o Joseph, é preciso ter Wi-Fi.</string>
 
-    <!-- ===== Notification: the phone stopped JemRec, or held it back. After each text: setup_tap_below, then phone_startup_do_... ===== -->
-    <string name="phone_stopped_title">O telefone encerrou o JemRec em segundo plano</string>
-    <string name="phone_stopped_text">Este telefone encerrou o JemRec em segundo plano, então algumas chamadas podem não ser gravadas.</string>
-    <string name="phone_held_back_title">O telefone limitou o JemRec em segundo plano</string>
-    <string name="phone_held_back_text">Este telefone impediu o JemRec de reiniciar o gravador por cerca de %1$s min, então algumas chamadas podem não ser gravadas.</string>
+    <!-- ===== Notification: the phone stopped Joseph, or held it back. After each text: setup_tap_below, then phone_startup_do_... ===== -->
+    <string name="phone_stopped_title">O telefone encerrou o Joseph em segundo plano</string>
+    <string name="phone_stopped_text">Este telefone encerrou o Joseph em segundo plano, então algumas chamadas podem não ser gravadas.</string>
+    <string name="phone_held_back_title">O telefone limitou o Joseph em segundo plano</string>
+    <string name="phone_held_back_text">Este telefone impediu o Joseph de reiniciar o gravador por cerca de %1$s min, então algumas chamadas podem não ser gravadas.</string>
 
-    <!-- ===== Battery: the phone's battery setting for JemRec is "Restricted". A card on home, and a notification. ===== -->
+    <!-- ===== Battery: the phone's battery setting for Joseph is "Restricted". A card on home, and a notification. ===== -->
 
     <!-- ===== USB: what the phone does with a USB cable stops the recorder at every lock. A card on home, and a notification. ===== -->
     <string name="phone_usb_title">Quando o telefone é bloqueado, o gravador para</string>
     <string name="phone_usb_mode_other">modo com transferência de dados</string>
     <string name="phone_usb_busy">Não é possível fazer a mudança durante uma chamada nem enquanto uma gravação está sendo salva: tente de novo daqui a pouco</string>
-    <string name="phone_usb_no_answer">O gravador do JemRec não respondeu: tente de novo daqui a pouco</string>
+    <string name="phone_usb_no_answer">O gravador do Joseph não respondeu: tente de novo daqui a pouco</string>
 
-    <!-- ===== Android would not give JemRec a permission. After "...did not work:" in setup_finish_failed: one of the first two, then one of the other four. ===== -->
-    <string name="phone_grant_refused">O Android não permitiu que o JemRec mudasse as configurações de depuração.</string>
-    <string name="phone_grant_not_given">O Android não deu ao JemRec a permissão para mudar as configurações de depuração e não informou o motivo.</string>
+    <!-- ===== Android would not give Joseph a permission. After "...did not work:" in setup_finish_failed: one of the first two, then one of the other four. ===== -->
+    <string name="phone_grant_refused">O Android não permitiu que o Joseph mudasse as configurações de depuração.</string>
+    <string name="phone_grant_not_given">O Android não deu ao Joseph a permissão para mudar as configurações de depuração e não informou o motivo.</string>
 
     <!-- ===== What to do on the phone maker's screen that lets apps start and run by themselves. A step in setup, and the end of a notification. ===== -->
 
     <!-- Older Huawei phones, whose screen is called Protected apps. -->
-    <string name="phone_startup_do_protected">Encontre o JemRec e ative a opção dele, para que fique protegido.</string>
-    <string name="phone_startup_do_switch">Encontre o JemRec e ative a opção dele.</string>
-    <string name="phone_startup_do_any">Encontre o JemRec e permita que ele inicie e funcione em segundo plano.</string>
+    <string name="phone_startup_do_protected">Encontre o Joseph e ative a opção dele, para que fique protegido.</string>
+    <string name="phone_startup_do_switch">Encontre o Joseph e ative a opção dele.</string>
+    <string name="phone_startup_do_any">Encontre o Joseph e permita que ele inicie e funcione em segundo plano.</string>
     <string name="phone_startup_screen">Início automático de apps</string>
 
     <!-- ===== Phone makers' own menus. Each should read as that maker's phone has it in this language. ===== -->
@@ -146,4 +146,5 @@
 
     <!-- The button in Android's question about a permission. -->
     <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
+    <string name="setup_pairing_connecting_unknown">Pareado. Conectando… Se demorar, confira se as opções “{wireless_debugging}” e “{usb_debugging}” estão ativadas.</string>
 </resources>

@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">何时接听</string>
     <string name="answer_delay_title">响铃多久后接听</string>
-    <string name="answer_delay_text">设置手机响铃多久后由 JemRec 接听。如果您开通了运营商的语音信箱，语音信箱的等待时间必须更长。</string>
+    <string name="answer_delay_text">设置手机响铃多久后由 Joseph 接听。如果您开通了运营商的语音信箱，语音信箱的等待时间必须更长。</string>
     <string name="answer_dnd_text_strangers">无论怎样设置，陌生来电都会立即接听。</string>
     <string name="answer_dnd_two_rings">响铃 2 声后</string>
     <string name="answer_dnd_two_rings_choice">响铃 2 声后（约 %1$s 秒）</string>
@@ -42,8 +42,8 @@
     <string name="answer_longest_title">留言时长上限</string>
     <string name="answer_longest_value">%1$s，到时挂断</string>
     <string name="answer_longest_value_no_limit">不限时长，连续 %1$s 秒没有声音时自动挂断</string>
-    <string name="answer_longest_text_beep">设置对方在提示音后最多可以说多久。到时 JemRec 会挂断并保存留言。</string>
-    <string name="answer_longest_text_greeting">设置对方在问候语播完后最多可以说多久。到时 JemRec 会挂断并保存留言。</string>
+    <string name="answer_longest_text_beep">设置对方在提示音后最多可以说多久。到时 Joseph 会挂断并保存留言。</string>
+    <string name="answer_longest_text_greeting">设置对方在问候语播完后最多可以说多久。到时 Joseph 会挂断并保存留言。</string>
     <string name="answer_no_limit">不限时长</string>
     <string name="answer_no_limit_title">要设为不限时长吗？</string>
     <string name="answer_no_limit_text">留言会一直录到对方挂断，或对方连续 %1$s 秒没有声音。在此期间，您的手机一直处于通话中：要打电话必须先结束这次通话，其他来电也只能等待。如果对方周围很吵，可能一直检测不到静音，留言就会持续到对方挂断为止。</string>
@@ -111,7 +111,7 @@
     <string name="answer_test_text_beep">最好的办法：请人给您打电话。三分钟内的下一个来电，不管是谁打来的，都会自动接听，依次播放一声短音、您的问候语和提示音；之后会问您对方是否听到了问候语。请对方等最后的提示音响过再说几句话，不要在开头的短音之后就说：这样才能确认留言录得下来。</string>
     <string name="answer_test_text_no_beep">最好的办法：请人给您打电话。三分钟内的下一个来电，不管是谁打来的，都会自动接听，依次播放一声短音和您的问候语；之后会问您对方是否听到了问候语。请对方等问候语播完再说几句话，不要在开头的短音之后就说：这样才能确认留言录得下来。</string>
     <string name="answer_test_text_paused">您拨打过紧急电话，满一天后（%1$s 起）才能再请人打来测试：在此之前，来电可能是紧急服务机构的回电。</string>
-    <string name="answer_test_text_number">也可以让 JemRec 拨打一个会自动接听的号码，例如运营商的客服热线，这样只能检测一部分项目。</string>
+    <string name="answer_test_text_number">也可以让 Joseph 拨打一个会自动接听的号码，例如运营商的客服热线，这样只能检测一部分项目。</string>
     <string name="answer_test_number">要拨打的号码</string>
     <string name="answer_test_number_code">以 # 结尾的代码不能用来通话</string>
     <string name="answer_test_number_emergency">不能使用紧急号码</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">在测试通话（%1$s）中，问候语之后没有录到声音。</string>
     <string name="answer_messages_stopped_no_mono">在测试通话（%1$s）中，录音中断了，而且这部手机无法改用单声道录制。</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">运营商语音信箱</string>
     <string name="answer_carrier_asking">正在向运营商查询…需要几秒钟</string>
     <string name="answer_carrier_not_asked">点按以向运营商查询语音信箱多久后接听</string>
-    <string name="answer_carrier_off">已关闭：不会抢在 JemRec 之前接听</string>
+    <string name="answer_carrier_off">已关闭：不会抢在 Joseph 之前接听</string>
     <string name="answer_carrier_unknown">运营商没有提供信息</string>
-    <string name="answer_carrier_text">无人接听的来电，响铃一段时间后会转到运营商的语音信箱。JemRec 必须在那之前接听。</string>
-    <string name="answer_carrier_text_wait">JemRec 可以向运营商查询这段时间有多长，并改为允许的最长时间，即 30 秒。这样，JemRec 没有接听的来电仍会转到运营商的语音信箱。这是运营商那边的设置，卸载 JemRec 后也不会改变。</string>
+    <string name="answer_carrier_text">无人接听的来电，响铃一段时间后会转到运营商的语音信箱。Joseph 必须在那之前接听。</string>
+    <string name="answer_carrier_text_wait">Joseph 可以向运营商查询这段时间有多长，并改为允许的最长时间，即 30 秒。这样，Joseph 没有接听的来电仍会转到运营商的语音信箱。这是运营商那边的设置，卸载 Joseph 后也不会改变。</string>
     <string name="answer_carrier_wait">改为 30 秒</string>
     <string name="answer_carrier_ask">向运营商查询</string>
     <string name="answer_carrier_close">关闭</string>
@@ -145,9 +145,9 @@
     <string name="answer_report_title">复制报告</string>
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
-    <string name="answer_about_message">对方的留言会像其他录音一样保存，并标记为留言，JemRec 也会发送通知告诉您。对方说话时，您仍可以自己接听：点按通知中的“亲自接听”，或在通话界面取消静音。</string>
-    <string name="answer_about_which_calls">答录机只接听普通电话，不接听 WhatsApp、Telegram、Viber 或 Google Meet 通话。您正在打电话、正在用聊天应用通话或开会、处于漫游状态，或拨打紧急电话后的一天内，答录机也不会接听。如果 JemRec 无法判断来电者是谁，就会让手机继续响铃。</string>
-    <string name="answer_about_experimental">JemRec 通过录音服务录制您的问候语，方式与录制通话相同，所以不需要麦克风权限。答录机是实验性功能，只在两部手机上测试过：一部荣耀（2G 通话）和一部 Galaxy S23（WLAN 通话）。想知道您的手机能不能用，请在这里进行测试通话。</string>
+    <string name="answer_about_message">对方的留言会像其他录音一样保存，并标记为留言，Joseph 也会发送通知告诉您。对方说话时，您仍可以自己接听：点按通知中的“亲自接听”，或在通话界面取消静音。</string>
+    <string name="answer_about_which_calls">答录机只接听普通电话，不接听 WhatsApp、Telegram、Viber 或 Google Meet 通话。您正在打电话、正在用聊天应用通话或开会、处于漫游状态，或拨打紧急电话后的一天内，答录机也不会接听。如果 Joseph 无法判断来电者是谁，就会让手机继续响铃。</string>
+    <string name="answer_about_experimental">Joseph 通过录音服务录制您的问候语，方式与录制通话相同，所以不需要麦克风权限。答录机是实验性功能，只在两部手机上测试过：一部荣耀（2G 通话）和一部 Galaxy S23（WLAN 通话）。想知道您的手机能不能用，请在这里进行测试通话。</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">拨打紧急电话后已暂停</string>
@@ -155,10 +155,10 @@
     <string name="answer_summary_needs_tracking">已关闭，需要“精确识别通话状态”</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">答录机设置会在 JemRec 下次检查时生效，通常在 15 分钟内</string>
-    <string name="answer_told_greeting_later">新的问候语会在 JemRec 下次检查时生效，通常在 15 分钟内</string>
+    <string name="answer_told_settings_later">答录机设置会在 Joseph 下次检查时生效，通常在 15 分钟内</string>
+    <string name="answer_told_greeting_later">新的问候语会在 Joseph 下次检查时生效，通常在 15 分钟内</string>
     <string name="answer_told_greeting_once_on">新的问候语会在答录机开启后生效</string>
-    <string name="answer_told_greeting_drop_later">录音服务会在 JemRec 下次检查时删除问候语，通常在 15 分钟内</string>
+    <string name="answer_told_greeting_drop_later">录音服务会在 Joseph 下次检查时删除问候语，通常在 15 分钟内</string>
     <string name="answer_told_checks_need_recorder">录音服务运行时才能进行答录机的兼容性检查</string>
     <string name="answer_told_no_test_paused">拨打紧急电话后的一天内不能测试，除非您现在恢复接听</string>
     <string name="answer_told_no_test_emergency">不会拨打紧急号码进行测试</string>

@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">Waktu menjawab</string>
     <string name="answer_delay_title">Jawab setelah</string>
-    <string name="answer_delay_text">Berapa lama ponsel berdering sebelum JemRec menjawab. Jika Anda memakai pesan suara operator, waktu tunggunya harus lebih lama dari ini.</string>
+    <string name="answer_delay_text">Berapa lama ponsel berdering sebelum Joseph menjawab. Jika Anda memakai pesan suara operator, waktu tunggunya harus lebih lama dari ini.</string>
     <string name="answer_dnd_text_strangers">Penelepon di luar kontak tetap langsung dijawab.</string>
     <string name="answer_dnd_two_rings">Setelah 2 dering</string>
     <string name="answer_dnd_two_rings_choice">Setelah 2 dering (sekitar %1$s detik)</string>
@@ -42,11 +42,11 @@
     <string name="answer_longest_title">Durasi pesan maksimal</string>
     <string name="answer_longest_value">%1$s, lalu telepon ditutup</string>
     <string name="answer_longest_value_no_limit">Tanpa batas - telepon ditutup setelah hening %1$s detik</string>
-    <string name="answer_longest_text_beep">Berapa lama penelepon bisa berbicara setelah bunyi bip sebelum JemRec menutup telepon dan menyimpan pesannya.</string>
-    <string name="answer_longest_text_greeting">Berapa lama penelepon bisa berbicara setelah salam Anda sebelum JemRec menutup telepon dan menyimpan pesannya.</string>
+    <string name="answer_longest_text_beep">Berapa lama penelepon bisa berbicara setelah bunyi bip sebelum Joseph menutup telepon dan menyimpan pesannya.</string>
+    <string name="answer_longest_text_greeting">Berapa lama penelepon bisa berbicara setelah salam Anda sebelum Joseph menutup telepon dan menyimpan pesannya.</string>
     <string name="answer_no_limit">Tanpa batas</string>
     <string name="answer_no_limit_title">Tanpa batas?</string>
-    <string name="answer_no_limit_text">Pesan terus direkam sampai penelepon menutup telepon atau diam selama %1$s detik. Selama itu ponsel Anda sedang dalam panggilan: Anda tidak bisa menelepon tanpa mengakhiri panggilan itu, dan panggilan lain harus menunggu. Jika penelepon ada di tempat ramai, JemRec mungkin tidak pernah menganggapnya diam, dan panggilan baru berakhir saat penelepon menutup telepon.</string>
+    <string name="answer_no_limit_text">Pesan terus direkam sampai penelepon menutup telepon atau diam selama %1$s detik. Selama itu ponsel Anda sedang dalam panggilan: Anda tidak bisa menelepon tanpa mengakhiri panggilan itu, dan panggilan lain harus menunggu. Jika penelepon ada di tempat ramai, Joseph mungkin tidak pernah menganggapnya diam, dan panggilan baru berakhir saat penelepon menutup telepon.</string>
     <string name="answer_no_limit_no">Batal</string>
 
     <!-- The greeting: what callers hear. -->
@@ -111,7 +111,7 @@
     <string name="answer_test_text_beep">Cara terbaik: minta seseorang menelepon Anda. Panggilan berikutnya dalam tiga menit, siapa pun peneleponnya, dijawab dengan nada pendek, salam Anda, lalu bunyi bip. Setelah itu Anda ditanya apakah penelepon mendengar salamnya. Minta penelepon mengucapkan beberapa kata setelah bunyi bip di akhir, bukan setelah nada sebelum salam: dengan begitu ketahuan apakah pesan akan terekam.</string>
     <string name="answer_test_text_no_beep">Cara terbaik: minta seseorang menelepon Anda. Panggilan berikutnya dalam tiga menit, siapa pun peneleponnya, dijawab dengan nada pendek lalu salam Anda. Setelah itu Anda ditanya apakah penelepon mendengar salamnya. Minta penelepon mengucapkan beberapa kata setelah salam selesai, bukan setelah nada sebelum salam: dengan begitu ketahuan apakah pesan akan terekam.</string>
     <string name="answer_test_text_paused">Tes dengan panggilan masuk baru bisa dilakukan lagi mulai %1$s, sehari setelah panggilan darurat Anda: sebelum itu, panggilan yang masuk mungkin dari layanan darurat yang menelepon balik.</string>
-    <string name="answer_test_text_number">Atau, JemRec bisa menelepon nomor yang menjawab otomatis, misalnya layanan informasi operator Anda, lalu memeriksa sebisanya.</string>
+    <string name="answer_test_text_number">Atau, Joseph bisa menelepon nomor yang menjawab otomatis, misalnya layanan informasi operator Anda, lalu memeriksa sebisanya.</string>
     <string name="answer_test_number">Nomor yang ditelepon</string>
     <string name="answer_test_number_code">Kode yang diakhiri # bukan nomor telepon</string>
     <string name="answer_test_number_emergency">Nomor darurat tidak boleh dipakai untuk tes</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">Hening usai salam (tes %1$s).</string>
     <string name="answer_messages_stopped_no_mono">Perekaman berhenti (tes %1$s), dan ponsel ini tidak bisa merekamnya dalam mono.</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">Pesan suara operator</string>
     <string name="answer_carrier_asking">Menanyakan ke operator… perlu beberapa detik</string>
     <string name="answer_carrier_not_asked">Ketuk untuk menanyakan ke operator kapan pesan suaranya menjawab</string>
-    <string name="answer_carrier_off">Nonaktif: tidak ada yang menjawab sebelum JemRec</string>
+    <string name="answer_carrier_off">Nonaktif: tidak ada yang menjawab sebelum Joseph</string>
     <string name="answer_carrier_unknown">Operator tidak memberikan keterangan</string>
-    <string name="answer_carrier_text">Pesan suara operator juga menjawab panggilan yang tidak diangkat, dengan waktu tunggunya sendiri. JemRec harus menjawab lebih dulu.</string>
-    <string name="answer_carrier_text_wait">JemRec bisa menanyakan waktu tunggu itu ke operator, dan memperpanjangnya sampai batas maksimal, 30 detik. Pesan suara operator tetap menjawab panggilan yang tidak dijawab JemRec. Setelan ini ada di operator, jadi tetap berlaku walau JemRec dihapus dari ponsel.</string>
+    <string name="answer_carrier_text">Pesan suara operator juga menjawab panggilan yang tidak diangkat, dengan waktu tunggunya sendiri. Joseph harus menjawab lebih dulu.</string>
+    <string name="answer_carrier_text_wait">Joseph bisa menanyakan waktu tunggu itu ke operator, dan memperpanjangnya sampai batas maksimal, 30 detik. Pesan suara operator tetap menjawab panggilan yang tidak dijawab Joseph. Setelan ini ada di operator, jadi tetap berlaku walau Joseph dihapus dari ponsel.</string>
     <string name="answer_carrier_wait">Atur ke 30 detik</string>
     <string name="answer_carrier_ask">Tanya operator</string>
     <string name="answer_carrier_close">Tutup</string>
@@ -146,8 +146,8 @@
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">Pesan penelepon disimpan seperti rekaman lain, dengan tanda pesan, dan Anda mendapat notifikasi. Selama penelepon bicara, Anda masih bisa mengambil alih: ketuk “Jawab sendiri” di notifikasi, atau aktifkan lagi mikrofon di layar panggilan.</string>
-    <string name="answer_about_which_calls">Mesin penjawab hanya menjawab panggilan telepon, bukan panggilan WhatsApp, Telegram, Viber, atau Google Meet. Mesin penjawab tidak menjawab saat Anda sedang dalam panggilan lain, panggilan aplikasi chat, atau rapat, saat roaming, dan selama sehari setelah Anda menelepon nomor darurat. Jika JemRec tidak dapat mengetahui siapa yang menelepon, ponsel dibiarkan berdering.</string>
-    <string name="answer_about_experimental">JemRec merekam salam Anda dengan cara yang sama seperti merekam panggilan, lewat perekamnya, jadi tidak pernah perlu izin mikrofon. Mesin penjawab masih eksperimental: sudah dites di dua ponsel, yaitu Honor dengan panggilan 2G dan Galaxy S23 dengan Panggilan Wi-Fi. Untuk memastikan fitur ini berfungsi di ponsel Anda, lakukan “Panggilan tes” di sini.</string>
+    <string name="answer_about_which_calls">Mesin penjawab hanya menjawab panggilan telepon, bukan panggilan WhatsApp, Telegram, Viber, atau Google Meet. Mesin penjawab tidak menjawab saat Anda sedang dalam panggilan lain, panggilan aplikasi chat, atau rapat, saat roaming, dan selama sehari setelah Anda menelepon nomor darurat. Jika Joseph tidak dapat mengetahui siapa yang menelepon, ponsel dibiarkan berdering.</string>
+    <string name="answer_about_experimental">Joseph merekam salam Anda dengan cara yang sama seperti merekam panggilan, lewat perekamnya, jadi tidak pernah perlu izin mikrofon. Mesin penjawab masih eksperimental: sudah dites di dua ponsel, yaitu Honor dengan panggilan 2G dan Galaxy S23 dengan Panggilan Wi-Fi. Untuk memastikan fitur ini berfungsi di ponsel Anda, lakukan “Panggilan tes” di sini.</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">Dijeda setelah panggilan darurat</string>
@@ -155,10 +155,10 @@
     <string name="answer_summary_needs_tracking">Nonaktif - perlu “Deteksi panggilan akurat”</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">perekam akan menerima setelan mesin penjawab saat JemRec memeriksanya lagi, biasanya dalam 15 menit</string>
-    <string name="answer_told_greeting_later">perekam akan menerima salam baru saat JemRec memeriksanya lagi, biasanya dalam 15 menit</string>
+    <string name="answer_told_settings_later">perekam akan menerima setelan mesin penjawab saat Joseph memeriksanya lagi, biasanya dalam 15 menit</string>
+    <string name="answer_told_greeting_later">perekam akan menerima salam baru saat Joseph memeriksanya lagi, biasanya dalam 15 menit</string>
     <string name="answer_told_greeting_once_on">perekam akan menerima salam baru setelah mesin penjawab aktif</string>
-    <string name="answer_told_greeting_drop_later">perekam akan menghapus salam itu saat JemRec memeriksanya lagi, biasanya dalam 15 menit</string>
+    <string name="answer_told_greeting_drop_later">perekam akan menghapus salam itu saat Joseph memeriksanya lagi, biasanya dalam 15 menit</string>
     <string name="answer_told_checks_need_recorder">pemeriksaan mesin penjawab memerlukan perekam yang berjalan</string>
     <string name="answer_told_no_test_paused">panggilan tes tidak bisa dilakukan selama sehari setelah panggilan darurat, kecuali Anda mengetuk “Mulai menjawab lagi sekarang”</string>
     <string name="answer_told_no_test_emergency">nomor darurat tidak pernah ditelepon untuk tes</string>

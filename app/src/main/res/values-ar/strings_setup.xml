@@ -83,4 +83,5 @@
     <string name="phone_menu_startup_manager">مدير بدء التشغيل</string>
     <string name="phone_menu_background_startup">التشغيل في الخلفية</string>
     <string name="phone_menu_battery">البطارية</string>
+    <string name="setup_pairing_connecting_unknown">اتقرن. بنتصل… لو ده طوّل، اتأكد إن {wireless_debugging} و{usb_debugging} شغّالين.</string>
 </resources>

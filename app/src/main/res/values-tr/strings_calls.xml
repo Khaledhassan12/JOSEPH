@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The notification after a call JemRec recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is JemRec's own list of what was deleted, in Settings. -->
+    <!-- The notification after a call Joseph recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is Joseph's own list of what was deleted, in Settings. -->
     <string name="calls_who_incoming">Gelen arama</string>
     <string name="calls_who_outgoing">Giden arama</string>
     <string name="calls_saved_text">Kaydedildi, %1$s</string>
@@ -30,12 +30,12 @@
     <string name="calls_moved_one">Kayıt “Son silinenler” bölümüne taşındı. %1$s gün içinde geri yükleyebilirsiniz.</string>
     <string name="calls_note_in_trash_already">Kayıt zaten “Son silinenler” bölümünde.</string>
     <string name="calls_note_not_deleted">Kayıt silinemedi.</string>
-    <string name="calls_note_open_to_delete">Bu kaydı silmek için JemRec’i açın.</string>
+    <string name="calls_note_open_to_delete">Bu kaydı silmek için Joseph’i açın.</string>
 
     <!-- A call that left no recording: a notification's title, and why under it. -->
     <string name="calls_not_recorded_title">Arama kaydedilmedi</string>
     <string name="calls_not_recorded_part_title">Aramanın bir kısmı kaydedilemedi</string>
-    <string name="calls_not_recorded_greeting_failed">Telesekreter bir aramayı yanıtladı ama karşılama mesajınızı dinletemediği için kapattı. JemRec ayarlarındaki “Telesekreter” sayfasında test araması yapın.</string>
+    <string name="calls_not_recorded_greeting_failed">Telesekreter bir aramayı yanıtladı ama karşılama mesajınızı dinletemediği için kapattı. Joseph ayarlarındaki “Telesekreter” sayfasında test araması yapın.</string>
     <string name="calls_not_recorded_no_audio">Aramanın sesi alınamadı. Bazı telefonlar aramaların kaydedilmesine izin vermez.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
@@ -47,7 +47,7 @@
     <string name="calls_hung_up_text">Karşılama mesajı çalarken kapattı, mesaj bırakmadı.</string>
     <string name="calls_action_call_back">Geri ara</string>
 
-    <!-- The question at the start of a call, where JemRec asks before it records: a notification and a window. -->
+    <!-- The question at the start of a call, where Joseph asks before it records: a notification and a window. -->
     <string name="calls_ask_title">Bu arama kaydedilsin mi?</string>
     <string name="calls_ask_text_incoming">Gelen arama sürüyor.</string>
     <string name="calls_ask_text_outgoing">Giden arama sürüyor.</string>
@@ -58,7 +58,7 @@
     <!-- The notification that is up during a call: a title, and what it says of the call under it. -->
     <string name="calls_now_recording">Arama kaydediliyor</string>
     <string name="calls_now_recording_text">Bu görüşme kayda alınıyor</string>
-    <string name="calls_now_in_progress_text">JemRec bu arama için çalışıyor</string>
+    <string name="calls_now_in_progress_text">Joseph bu arama için çalışıyor</string>
     <string name="calls_now_stopped">Kayıt durdu</string>
     <string name="calls_now_stopped_trying">Yeniden deneniyor. Aramanın bu kısmı kaydedilmiyor</string>
     <string name="calls_now_stopped_for_good">Aramanın geri kalanı kaydedilmiyor</string>
@@ -74,20 +74,20 @@
     <string name="calls_action_hang_up">Aramayı bitir</string>
     <string name="calls_now_cable">Kaydedici kontrol ediliyor</string>
     <string name="calls_now_cable_text">USB kablosu takıldı veya çıkarıldı</string>
-    <string name="calls_now_checking">JemRec kontrol ediliyor</string>
+    <string name="calls_now_checking">Joseph kontrol ediliyor</string>
     <string name="calls_now_checking_text">Çalışmaya devam edip etmediğine bakılıyor</string>
 
-    <!-- The kinds of notification JemRec has, by name, and what each is for: on JemRec's page in Android's own settings. -->
+    <!-- The kinds of notification Joseph has, by name, and what each is for: on Joseph's page in Android's own settings. -->
     <string name="calls_channel_after">Aramadan sonra</string>
     <string name="calls_channel_after_text">Az önce biten aramanın kaydı; “Oynat”, “Paylaş” ve “Sil” düğmeleriyle</string>
     <string name="calls_channel_missed">Cevapsız aramalar</string>
     <string name="calls_channel_missed_text">Telesekreterin yanıtladığı, arayanın karşılama mesajı çalarken kapattığı aramalar</string>
     <string name="calls_channel_problems">Kayıt sorunları</string>
-    <string name="calls_channel_problems_text">Bir arama kaydedilmediğinde veya bir sorun JemRec’in kaydını durdurduğunda</string>
+    <string name="calls_channel_problems_text">Bir arama kaydedilmediğinde veya bir sorun Joseph’in kaydını durdurduğunda</string>
     <string name="calls_channel_messages">Mesajlar</string>
     <string name="calls_channel_messages_text">Telesekreterin aldığı mesaj; “Oynat”, “Paylaş” ve “Sil” düğmeleriyle</string>
     <string name="calls_channel_messages_old">Eski mesajlar</string>
-    <string name="calls_channel_messages_old_text">JemRec 1.16 sürümünden önceki mesajlar, siz bildirim panelinden kaldırana kadar</string>
+    <string name="calls_channel_messages_old_text">Joseph 1.16 sürümünden önceki mesajlar, siz bildirim panelinden kaldırana kadar</string>
     <string name="calls_channel_ask">Bu arama kaydedilsin mi?</string>
     <string name="calls_channel_ask_text">Otomatik kayıt kapalıyken her aramanın başında sorulur</string>
     <string name="calls_channel_now">Arama kaydı</string>

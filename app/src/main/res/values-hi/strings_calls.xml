@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The notification after a call JemRec recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is JemRec's own list of what was deleted, in Settings. -->
+    <!-- The notification after a call Joseph recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is Joseph's own list of what was deleted, in Settings. -->
     <string name="calls_who_incoming">इनकमिंग कॉल</string>
     <string name="calls_who_outgoing">आउटगोइंग कॉल</string>
     <string name="calls_saved_text">रिकॉर्ड हुई, %1$s</string>
@@ -30,7 +30,7 @@
     <string name="calls_moved_one">“ट्रैश” में ले जाई गई. वहां से इसे %1$s दिन तक वापस लाया जा सकता है.</string>
     <string name="calls_note_in_trash_already">यह रिकॉर्डिंग पहले से “ट्रैश” में है.</string>
     <string name="calls_note_not_deleted">रिकॉर्डिंग नहीं मिटाई जा सकी.</string>
-    <string name="calls_note_open_to_delete">यह रिकॉर्डिंग मिटाने के लिए JemRec खोलें.</string>
+    <string name="calls_note_open_to_delete">यह रिकॉर्डिंग मिटाने के लिए Joseph खोलें.</string>
 
     <!-- A call that left no recording: a notification's title, and why under it. -->
     <string name="calls_not_recorded_title">कॉल रिकॉर्ड नहीं हुई</string>
@@ -47,7 +47,7 @@
     <string name="calls_hung_up_text">कॉलर ने ग्रीटिंग के दौरान कॉल काट दी. कोई मैसेज नहीं है.</string>
     <string name="calls_action_call_back">कॉल बैक करें</string>
 
-    <!-- The question at the start of a call, where JemRec asks before it records: a notification and a window. -->
+    <!-- The question at the start of a call, where Joseph asks before it records: a notification and a window. -->
     <string name="calls_ask_title">यह कॉल रिकॉर्ड करें?</string>
     <string name="calls_ask_text_incoming">इनकमिंग कॉल चल रही है.</string>
     <string name="calls_ask_text_outgoing">आउटगोइंग कॉल चल रही है.</string>
@@ -58,7 +58,7 @@
     <!-- The notification that is up during a call: a title, and what it says of the call under it. -->
     <string name="calls_now_recording">कॉल रिकॉर्ड हो रही है</string>
     <string name="calls_now_recording_text">यह कॉल सेव की जा रही है</string>
-    <string name="calls_now_in_progress_text">JemRec इस कॉल पर काम कर रहा है</string>
+    <string name="calls_now_in_progress_text">Joseph इस कॉल पर काम कर रहा है</string>
     <string name="calls_now_stopped">रिकॉर्डिंग रुक गई</string>
     <string name="calls_now_stopped_trying">फिर से कोशिश हो रही है - कॉल का यह हिस्सा रिकॉर्ड नहीं हो रहा</string>
     <string name="calls_now_stopped_for_good">इस कॉल का बाकी हिस्सा रिकॉर्ड नहीं होगा</string>
@@ -74,10 +74,10 @@
     <string name="calls_action_hang_up">कॉल काटें</string>
     <string name="calls_now_cable">रिकॉर्डर की जांच हो रही है</string>
     <string name="calls_now_cable_text">यूएसबी केबल लगाई या निकाली गई है</string>
-    <string name="calls_now_checking">JemRec की जांच हो रही है</string>
-    <string name="calls_now_checking_text">ताकि JemRec चलता रहे</string>
+    <string name="calls_now_checking">Joseph की जांच हो रही है</string>
+    <string name="calls_now_checking_text">ताकि Joseph चलता रहे</string>
 
-    <!-- The kinds of notification JemRec has, by name, and what each is for: on JemRec's page in Android's own settings. -->
+    <!-- The kinds of notification Joseph has, by name, and what each is for: on Joseph's page in Android's own settings. -->
     <string name="calls_channel_after">कॉल के बाद</string>
     <string name="calls_channel_after_text">अभी खत्म हुई कॉल की रिकॉर्डिंग - साथ में चलाने, शेयर करने और मिटाने के बटन</string>
     <string name="calls_channel_missed">मिस्ड कॉल</string>
@@ -87,7 +87,7 @@
     <string name="calls_channel_messages">मैसेज</string>
     <string name="calls_channel_messages_text">आंसरिंग मशीन पर आया मैसेज - साथ में चलाने, शेयर करने और मिटाने के बटन</string>
     <string name="calls_channel_messages_old">पुराने मैसेज</string>
-    <string name="calls_channel_messages_old_text">JemRec 1.16 से पहले आए मैसेज की वे सूचनाएं जो अब तक हटाई नहीं गईं</string>
+    <string name="calls_channel_messages_old_text">Joseph 1.16 से पहले आए मैसेज की वे सूचनाएं जो अब तक हटाई नहीं गईं</string>
     <string name="calls_channel_ask">यह कॉल रिकॉर्ड करें?</string>
     <string name="calls_channel_ask_text">“कॉल अपने-आप रिकॉर्ड करें” बंद हो, तो कॉल शुरू होने पर पूछा जाता है</string>
     <string name="calls_channel_now">कॉल रिकॉर्डिंग</string>

@@ -9,7 +9,7 @@
     <string name="home_delete_one_title">Supprimer cet enregistrement\u00A0?</string>
     <string name="home_cancel">Annuler</string>
     <string name="home_who_called_title">Afficher qui a appelé</string>
-    <string name="home_who_called_text">JemRec peut indiquer sur chaque enregistrement le nom et la photo du contact, ou le numéro si la personne n’est pas dans vos contacts. Il lui faut pour cela l’accès à votre journal d’appels, où il lit le nom, et à vos contacts, où il prend la photo. Grâce au journal d’appels, JemRec peut aussi vous prévenir si un appel n’a pas été enregistré.\n\nRien d’autre ne change, et vous pouvez refuser l’un ou l’autre de ces accès.</string>
+    <string name="home_who_called_text">Joseph peut indiquer sur chaque enregistrement le nom et la photo du contact, ou le numéro si la personne n’est pas dans vos contacts. Il lui faut pour cela l’accès à votre journal d’appels, où il lit le nom, et à vos contacts, où il prend la photo. Grâce au journal d’appels, Joseph peut aussi vous prévenir si un appel n’a pas été enregistré.\n\nRien d’autre ne change, et vous pouvez refuser l’un ou l’autre de ces accès.</string>
     <string name="home_who_called_allow">Autoriser</string>
     <string name="home_select_cancel">Annuler la sélection</string>
     <string name="home_select_title">Sélectionner des enregistrements</string>
@@ -18,7 +18,7 @@
     <string name="home_keep_selected">Conserver les enregistrements sélectionnés</string>
     <string name="home_delete_selected">Supprimer la sélection</string>
     <string name="home_empty_title">Aucun enregistrement pour l’instant</string>
-    <string name="home_empty_before">Si JemRec était déjà installé sur ce téléphone, les appels qu’il avait enregistrés sont toujours là.</string>
+    <string name="home_empty_before">Si Joseph était déjà installé sur ce téléphone, les appels qu’il avait enregistrés sont toujours là.</string>
     <string name="home_empty_allow">Autoriser</string>
     <string name="home_no_match_messages">Aucun message trouvé.</string>
     <string name="home_no_match_kept">Aucun enregistrement conservé n’a été trouvé.</string>
@@ -26,20 +26,20 @@
     <string name="home_no_match">Aucun enregistrement ne correspond à votre recherche ou à vos filtres.</string>
     <string name="home_select_tip">Pour sélectionner des enregistrements, appuyez sur une photo ou maintenez le doigt appuyé sur un enregistrement</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
     <string name="home_notify_off_title">Les notifications sont désactivées</string>
-    <string name="home_notify_off_nothing">JemRec ne peut plus vous prévenir, même si un problème l’empêche de fonctionner.</string>
-    <string name="home_notify_off_ask">JemRec vous demande par une notification s’il faut enregistrer chaque appel. Tant que ses notifications sont désactivées, aucun appel n’est enregistré, et JemRec ne peut pas non plus vous prévenir si un problème l’empêche d’enregistrer.</string>
-    <string name="home_notify_off_ask_button">JemRec vous demande toujours s’il faut enregistrer, avec son bouton flottant pendant les appels, mais il ne peut plus vous prévenir, ni quand un appel a été enregistré, ni quand un problème l’empêche d’enregistrer.</string>
-    <string name="home_notify_off_auto">JemRec enregistre toujours vos appels, mais il ne peut plus vous prévenir, ni quand un appel a été enregistré, ni quand un problème l’empêche d’enregistrer.</string>
-    <string name="home_notify_ask_off_title">JemRec ne peut pas vous demander s’il faut enregistrer</string>
+    <string name="home_notify_off_nothing">Joseph ne peut plus vous prévenir, même si un problème l’empêche de fonctionner.</string>
+    <string name="home_notify_off_ask">Joseph vous demande par une notification s’il faut enregistrer chaque appel. Tant que ses notifications sont désactivées, aucun appel n’est enregistré, et Joseph ne peut pas non plus vous prévenir si un problème l’empêche d’enregistrer.</string>
+    <string name="home_notify_off_ask_button">Joseph vous demande toujours s’il faut enregistrer, avec son bouton flottant pendant les appels, mais il ne peut plus vous prévenir, ni quand un appel a été enregistré, ni quand un problème l’empêche d’enregistrer.</string>
+    <string name="home_notify_off_auto">Joseph enregistre toujours vos appels, mais il ne peut plus vous prévenir, ni quand un appel a été enregistré, ni quand un problème l’empêche d’enregistrer.</string>
+    <string name="home_notify_ask_off_title">Joseph ne peut pas vous demander s’il faut enregistrer</string>
     <string name="home_notify_ask_off_text">La question «\u00A0Enregistrer cet appel\u00A0?\u00A0» s’affiche dans une notification, mais cette notification est désactivée dans les paramètres d’Android. Aucun appel n’est donc enregistré.</string>
     <string name="home_notify_ask_quiet_title">«\u00A0Enregistrer cet appel\u00A0?\u00A0» ne s’affichera pas à l’écran</string>
     <string name="home_notify_ask_quiet_text">Dans les paramètres d’Android, la notification «\u00A0Enregistrer cet appel\u00A0?\u00A0» est réglée pour ne pas s’afficher à l’écran. Pendant un appel, elle reste dans le volet des notifications, où elle passe facilement inaperçue. Si vous ne répondez pas à la question, l’appel n’est pas enregistré.</string>
     <string name="home_notify_ask_brief_title">«\u00A0Enregistrer cet appel\u00A0?\u00A0» ne restera pas à l’écran</string>
-    <string name="home_notify_ask_brief_text">Les notifications en plein écran de JemRec sont désactivées dans les paramètres d’Android. Pendant un appel, «\u00A0Enregistrer cet appel\u00A0?\u00A0» ne reste donc qu’une minute à l’écran, même si vous n’avez pas répondu. La question se retrouve ensuite dans le volet des notifications, où elle passe facilement inaperçue.</string>
+    <string name="home_notify_ask_brief_text">Les notifications en plein écran de Joseph sont désactivées dans les paramètres d’Android. Pendant un appel, «\u00A0Enregistrer cet appel\u00A0?\u00A0» ne reste donc qu’une minute à l’écran, même si vous n’avez pas répondu. La question se retrouve ensuite dans le volet des notifications, où elle passe facilement inaperçue.</string>
     <string name="home_notify_problems_title">Les alertes en cas de problème sont désactivées</string>
-    <string name="home_notify_problems_text">JemRec ne peut pas vous prévenir si un appel n’a pas été enregistré ou si un problème l’empêche d’enregistrer\u00A0: ses notifications «\u00A0Problèmes d’enregistrement\u00A0» sont désactivées dans les paramètres d’Android.</string>
+    <string name="home_notify_problems_text">Joseph ne peut pas vous prévenir si un appel n’a pas été enregistré ou si un problème l’empêche d’enregistrer\u00A0: ses notifications «\u00A0Problèmes d’enregistrement\u00A0» sont désactivées dans les paramètres d’Android.</string>
     <string name="home_notify_turn_on">Activer</string>
     <string name="home_folder_lost_title">Votre dossier d’enregistrements est inaccessible</string>
     <string name="home_folder_lost_honor">L’appli Téléphone d’Honor ne lit que les enregistrements du dossier Sounds/CallRecord.</string>
@@ -55,7 +55,7 @@
     <string name="header_memo_needs_wifi">Débogage désactivé · Wi-Fi requis</string>
     <string name="header_memo_allow_wifi">Autorisez le débogage sur ce Wi-Fi</string>
     <string name="header_memo_join_wifi">Wi-Fi requis pour reprendre</string>
-    <string name="header_memo_pair">Appuyez pour réassocier JemRec</string>
+    <string name="header_memo_pair">Appuyez pour réassocier Joseph</string>
     <string name="header_memo_start_again">Enregistreur arrêté · relancez-le</string>
     <string name="header_memo_notifications">Activez les notifications</string>
     <string name="header_memo_choose_calls">Choisissez quoi enregistrer</string>
@@ -119,17 +119,17 @@
     <string name="header_tap_choose_calls">Choisir les appels à enregistrer</string>
 
     <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
-    <string name="header_say_off_needs_wifi">JemRec est désactivé, et le débogage aussi. Les appels ne sont pas enregistrés\u00A0; pour réactiver JemRec, connectez-vous à un réseau Wi-Fi.</string>
-    <string name="header_say_off_debugging">JemRec est désactivé, et le débogage aussi. Les appels ne sont pas enregistrés.</string>
-    <string name="header_say_off">JemRec est désactivé. Les appels ne sont pas enregistrés.</string>
-    <string name="header_say_starting">JemRec démarre.</string>
+    <string name="header_say_off_needs_wifi">Joseph est désactivé, et le débogage aussi. Les appels ne sont pas enregistrés\u00A0; pour réactiver Joseph, connectez-vous à un réseau Wi-Fi.</string>
+    <string name="header_say_off_debugging">Joseph est désactivé, et le débogage aussi. Les appels ne sont pas enregistrés.</string>
+    <string name="header_say_off">Joseph est désactivé. Les appels ne sont pas enregistrés.</string>
+    <string name="header_say_starting">Joseph démarre.</string>
     <string name="header_say_auto">Prêt à enregistrer. Les appels sont enregistrés automatiquement.</string>
-    <string name="header_say_asks">Prêt à enregistrer. À chaque appel, JemRec vous demande s’il faut l’enregistrer.</string>
+    <string name="header_say_asks">Prêt à enregistrer. À chaque appel, Joseph vous demande s’il faut l’enregistrer.</string>
     <string name="header_say_messages">Prêt à prendre les messages. Les appels ne sont pas enregistrés.</string>
     <string name="header_say_choose_calls">Enregistrement impossible. Vous avez désactivé l’enregistrement des appels téléphoniques et celui des appels des applis de messagerie.</string>
     <string name="header_say_allow_wifi">Enregistrement impossible. Android n’a pas encore autorisé le débogage sur ce réseau Wi-Fi.</string>
     <string name="header_say_start_again">Enregistrement impossible. L’enregistreur n’a pas démarré\u00A0; relancez-le.</string>
-    <string name="header_say_notifications">Enregistrement impossible. JemRec vous demande par une notification s’il faut enregistrer, et cette notification est désactivée.</string>
+    <string name="header_say_notifications">Enregistrement impossible. Joseph vous demande par une notification s’il faut enregistrer, et cette notification est désactivée.</string>
     <string name="header_say_delete_on">La suppression automatique après %1$s est activée.</string>
     <string name="header_say_all_on">Fonctions activées\u00A0: %1$s.</string>
     <string name="header_say_answering">répondeur</string>
@@ -142,11 +142,11 @@
     <string name="title_answering_machine">Répondeur</string>
     <string name="title_recently_deleted">Supprimés récemment</string>
     <string name="title_theme">Thème</string>
-    <string name="title_when_off">Si JemRec est désactivé</string>
+    <string name="title_when_off">Si Joseph est désactivé</string>
     <string name="title_settings_file">Exporter ou importer</string>
 
     <!-- Snackbars on home and in the lists. -->
-    <string name="list_folder_unreachable">JemRec n’a pas accès au dossier de cet enregistrement</string>
+    <string name="list_folder_unreachable">Joseph n’a pas accès au dossier de cet enregistrement</string>
     <string name="list_recording_gone">cet enregistrement n’est plus là</string>
     <string name="list_cannot_play">impossible de lire cet enregistrement</string>
     <string name="list_not_during_call">impossible d’écouter un enregistrement pendant un appel</string>
@@ -240,12 +240,12 @@
     <string name="pill_recording">Enregistrement</string>
     <string name="pill_starting">Démarrage</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">Activé</string>
     <string name="tile_off_debugging">Désactivé, débogage aussi</string>
-    <string name="tile_say_on">JemRec activé\u00A0: les appels sont enregistrés</string>
-    <string name="tile_say_off_debugging">JemRec désactivé, et le débogage aussi</string>
-    <string name="tile_say_off">JemRec désactivé</string>
+    <string name="tile_say_on">Joseph activé\u00A0: les appels sont enregistrés</string>
+    <string name="tile_say_off_debugging">Joseph désactivé, et le débogage aussi</string>
+    <string name="tile_say_off">Joseph désactivé</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">impossible de restaurer %1$s\u00A0: %2$s</string>

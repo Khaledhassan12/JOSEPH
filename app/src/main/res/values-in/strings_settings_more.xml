@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The question before JemRec is turned off, away from Wi-Fi: a dialog. -->
+    <!-- The question before Joseph is turned off, away from Wi-Fi: a dialog. -->
     <string name="plan_off_title">Tetap nonaktifkan tanpa Wi-Fi?</string>
-    <string name="plan_off_text">JemRec hanya bisa diaktifkan lagi dengan Wi-Fi. Selama ponsel belum terhubung ke Wi-Fi, panggilan tidak direkam dan mesin penjawab nonaktif.</string>
+    <string name="plan_off_text">Joseph hanya bisa diaktifkan lagi dengan Wi-Fi. Selama ponsel belum terhubung ke Wi-Fi, panggilan tidak direkam dan mesin penjawab nonaktif.</string>
 
     <!-- Short answers at the foot of the screen to something just tapped in Settings. Each is shown with a capital first letter. -->
     <string name="plan_tell_no_browser">Tidak ada browser di ponsel ini untuk membukanya</string>
-    <string name="plan_tell_overlay_choose">Pilih JemRec, lalu izinkan</string>
-    <string name="plan_tell_overlay_still_allowed">Android masih mengizinkan JemRec tampil di atas aplikasi lain. Anda dapat mencabut izin itu di setelan Android.</string>
+    <string name="plan_tell_overlay_choose">Pilih Joseph, lalu izinkan</string>
+    <string name="plan_tell_overlay_still_allowed">Android masih mengizinkan Joseph tampil di atas aplikasi lain. Anda dapat mencabut izin itu di setelan Android.</string>
     <string name="plan_tell_contact_not_added">kontak itu tidak dapat ditambahkan</string>
-    <string name="plan_tell_folder_not_kept">Android tidak memberi JemRec akses tetap ke folder itu. Rekaman masih disimpan ke folder sebelumnya.</string>
-    <string name="plan_tell_tile_there">kartu JemRec sudah ada di panel Setelan Cepat</string>
+    <string name="plan_tell_folder_not_kept">Android tidak memberi Joseph akses tetap ke folder itu. Rekaman masih disimpan ke folder sebelumnya.</string>
+    <string name="plan_tell_tile_there">kartu Joseph sudah ada di panel Setelan Cepat</string>
 
     <!-- The Export or import settings screen: its two rows, before a file is chosen. -->
     <string name="file_export_text_people">Menyimpan setelan Anda ke file, termasuk nomor telepon orang yang dipilih di “Siapa yang direkam”</string>
     <string name="file_export_text_no_people">Menyimpan setelan Anda ke file, tanpa nomor telepon: “Siapa yang direkam” tidak memakai daftar orang</string>
     <string name="file_export_text_nobody">Menyimpan setelan Anda ke file, tanpa nomor telepon: belum ada yang dipilih di “Siapa yang direkam”</string>
-    <string name="file_export_text_contacts_not_read">Menyimpan setelan Anda ke file, tanpa orang yang dipilih: JemRec tidak dapat membaca kontak</string>
+    <string name="file_export_text_contacts_not_read">Menyimpan setelan Anda ke file, tanpa orang yang dipilih: Joseph tidak dapat membaca kontak</string>
     <string name="file_export_not_saved">File tidak dapat disimpan. Coba simpan di tempat lain</string>
     <string name="file_import">Impor setelan</string>
     <string name="file_import_text">Menampilkan dulu apa yang akan berubah</string>
-    <string name="file_import_not_ours">Itu bukan file setelan JemRec</string>
-    <string name="file_import_newer">File itu dibuat oleh JemRec versi lebih baru. Perbarui dulu JemRec di ponsel ini</string>
-    <string name="file_footer">Sebagian besar setelan ikut tersimpan di file. Yang tidak ikut: rekaman, salam, aktif tidaknya mesin penjawab, data penyambungan JemRec, dan izin yang diminta Android di setiap ponsel. Setelah impor, JemRec menampilkan apa yang masih perlu Anda lakukan.</string>
-    <string name="file_tell_saved_without_people">Setelan disimpan, tetapi tanpa orang di “Siapa yang direkam”: JemRec tidak dapat membaca kontak Anda</string>
+    <string name="file_import_not_ours">Itu bukan file setelan Joseph</string>
+    <string name="file_import_newer">File itu dibuat oleh Joseph versi lebih baru. Perbarui dulu Joseph di ponsel ini</string>
+    <string name="file_footer">Sebagian besar setelan ikut tersimpan di file. Yang tidak ikut: rekaman, salam, aktif tidaknya mesin penjawab, data penyambungan Joseph, dan izin yang diminta Android di setiap ponsel. Setelah impor, Joseph menampilkan apa yang masih perlu Anda lakukan.</string>
+    <string name="file_tell_saved_without_people">Setelan disimpan, tetapi tanpa orang di “Siapa yang direkam”: Joseph tidak dapat membaca kontak Anda</string>
     <string name="file_tell_not_imported_yet">Setelan belum diimpor: ada yang baru saja berubah di ponsel ini</string>
 
     <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
@@ -36,7 +36,7 @@
 
     <!-- The settings a file can change, by the names they have in Settings; each stands over "what it is now → what it would be". "Answering machine:" is the page the setting is on. -->
     <string name="file_tracking">Deteksi panggilan akurat</string>
-    <string name="file_when_off">Saat JemRec nonaktif</string>
+    <string name="file_when_off">Saat Joseph nonaktif</string>
 
     <!-- Their values, before and after an arrow. -->
     <string name="file_on">Aktif</string>
@@ -49,7 +49,7 @@
     <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
     <string name="file_not_here_messengers">“Panggilan aplikasi chat”: untuk merekamnya perlu Android 14 atau yang lebih baru</string>
     <string name="file_not_here_earpiece">“Putar rekaman lewat”: ponsel ini tidak punya earpiece</string>
-    <string name="plan_held_contacts_not_read">“Siapa yang direkam” tidak berubah: JemRec tidak dapat membaca kontak Anda. Izinkan aksesnya, lalu impor lagi file ini</string>
+    <string name="plan_held_contacts_not_read">“Siapa yang direkam” tidak berubah: Joseph tidak dapat membaca kontak Anda. Izinkan aksesnya, lalu impor lagi file ini</string>
     <string name="plan_held_people_not_here">“Siapa yang direkam” tidak berubah: semua orang yang ada di file tidak ada di kontak Anda</string>
 
     <!-- A change to Whose calls to record: the setting's name, over "what it is now → what it would be". -->

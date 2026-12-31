@@ -18,7 +18,7 @@
     <string name="home_keep_selected">選択した録音を保護</string>
     <string name="home_delete_selected">選択した録音を削除</string>
     <string name="home_empty_title">録音はまだありません</string>
-    <string name="home_empty_before">以前このスマートフォンで JemRec を使っていた場合は、そのときの録音が残っている可能性があります。</string>
+    <string name="home_empty_before">以前このスマートフォンで Joseph を使っていた場合は、そのときの録音が残っている可能性があります。</string>
     <string name="home_empty_allow">許可</string>
     <string name="home_no_match_messages">一致する伝言はありません。</string>
     <string name="home_no_match_kept">保護済みの録音で、一致するものはありません。</string>
@@ -26,10 +26,10 @@
     <string name="home_no_match">検索や絞り込みに一致する録音はありません。</string>
     <string name="home_select_tip">写真をタップするか録音を長押しすると、録音を選択できます</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
     <string name="home_notify_off_title">通知がオフです</string>
-    <string name="home_notify_off_nothing">JemRec からのお知らせを表示できません。問題が起きて JemRec が停止しても、通知は届きません。</string>
-    <string name="home_notify_off_ask">JemRec は通話のたびに、録音するかどうかを通知で確認します。通知がオフの間は確認できないため、通話は録音されません。問題が起きて録音できなくなっても、通知は届きません。</string>
+    <string name="home_notify_off_nothing">Joseph からのお知らせを表示できません。問題が起きて Joseph が停止しても、通知は届きません。</string>
+    <string name="home_notify_off_ask">Joseph は通話のたびに、録音するかどうかを通知で確認します。通知がオフの間は確認できないため、通話は録音されません。問題が起きて録音できなくなっても、通知は届きません。</string>
     <string name="home_notify_off_ask_button">録音するかどうかは通話画面のボタンで選べますが、通知は届きません。通話を録音したときも、問題が起きて録音できなくなったときも、お知らせできません。</string>
     <string name="home_notify_off_auto">通話の録音は続きますが、通知は届きません。通話を録音したときも、問題が起きて録音できなくなったときも、お知らせできません。</string>
     <string name="home_notify_ask_off_title">録音の確認を表示できません</string>
@@ -37,9 +37,9 @@
     <string name="home_notify_ask_quiet_title">録音の確認がポップアップ表示されません</string>
     <string name="home_notify_ask_quiet_text">「この通話を録音しますか？」の通知が、Android の設定でポップアップ表示されないようになっています。通話中は通知パネルに表示されるだけなので見落としやすく、「録音」を選ばないと通話は録音されません。</string>
     <string name="home_notify_ask_brief_title">録音の確認が画面からすぐに消えます</string>
-    <string name="home_notify_ask_brief_text">Android の設定で JemRec の全画面通知がオフになっています。そのため、通話中の「この通話を録音しますか？」は、選択しなくても 1 分で画面から消えます。その後は通知パネルに残るだけなので、見落としやすくなります。</string>
+    <string name="home_notify_ask_brief_text">Android の設定で Joseph の全画面通知がオフになっています。そのため、通話中の「この通話を録音しますか？」は、選択しなくても 1 分で画面から消えます。その後は通知パネルに残るだけなので、見落としやすくなります。</string>
     <string name="home_notify_problems_title">「録音のトラブル」の通知がオフです</string>
-    <string name="home_notify_problems_text">JemRec の「録音のトラブル」の通知が、Android の設定でオフになっています。録音されなかった通話があっても、問題が起きて録音できなくなっても、お知らせできません。</string>
+    <string name="home_notify_problems_text">Joseph の「録音のトラブル」の通知が、Android の設定でオフになっています。録音されなかった通話があっても、問題が起きて録音できなくなっても、お知らせできません。</string>
     <string name="home_notify_turn_on">オンにする</string>
     <string name="home_folder_lost_title">保存先フォルダにアクセスできません</string>
     <string name="home_folder_lost_honor">Honor の電話アプリで再生できるのは、Sounds/CallRecord にある録音だけです。</string>
@@ -119,9 +119,9 @@
     <string name="header_tap_choose_calls">録音する通話を選択</string>
 
     <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
-    <string name="header_say_off_needs_wifi">JemRec はオフです。デバッグもオフです。通話は録音されません。オンにするには Wi-Fi 接続が必要です。</string>
-    <string name="header_say_off_debugging">JemRec はオフです。デバッグもオフです。通話は録音されません。</string>
-    <string name="header_say_off">JemRec はオフです。通話は録音されません。</string>
+    <string name="header_say_off_needs_wifi">Joseph はオフです。デバッグもオフです。通話は録音されません。オンにするには Wi-Fi 接続が必要です。</string>
+    <string name="header_say_off_debugging">Joseph はオフです。デバッグもオフです。通話は録音されません。</string>
+    <string name="header_say_off">Joseph はオフです。通話は録音されません。</string>
     <string name="header_say_starting">起動しています。</string>
     <string name="header_say_auto">録音待機中です。通話を自動で録音します。</string>
     <string name="header_say_asks">録音待機中です。通話のたびに、録音するかどうかを確認します。</string>
@@ -142,7 +142,7 @@
     <string name="title_answering_machine">留守番電話</string>
     <string name="title_recently_deleted">最近削除した項目</string>
     <string name="title_theme">テーマ</string>
-    <string name="title_when_off">JemRec がオフのとき</string>
+    <string name="title_when_off">Joseph がオフのとき</string>
     <string name="title_settings_file">設定の書き出しと読み込み</string>
 
     <!-- Snackbars on home and in the lists. -->
@@ -240,12 +240,12 @@
     <string name="pill_recording">録音中</string>
     <string name="pill_starting">開始中</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">通話の録音オン</string>
     <string name="tile_off_debugging">オフ、デバッグもオフ</string>
-    <string name="tile_say_on">JemRec、通話の録音はオン</string>
-    <string name="tile_say_off_debugging">JemRec、オフ、デバッグもオフ</string>
-    <string name="tile_say_off">JemRec、オフ</string>
+    <string name="tile_say_on">Joseph、通話の録音はオン</string>
+    <string name="tile_say_off_debugging">Joseph、オフ、デバッグもオフ</string>
+    <string name="tile_say_off">Joseph、オフ</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">「%1$s」を復元できませんでした：%2$s</string>

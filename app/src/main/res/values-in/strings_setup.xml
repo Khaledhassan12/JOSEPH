@@ -2,10 +2,10 @@
 <resources>
 
     <!-- ===== Setup: the screen's heading ===== -->
-    <string name="setup_title">Siapkan JemRec</string>
+    <string name="setup_title">Siapkan Joseph</string>
     <string name="setup_intro">Beberapa langkah singkat, semuanya di ponsel ini.</string>
     <string name="setup_title_one_question">Ada satu pertanyaan</string>
-    <string name="setup_intro_one_question">JemRec kini menanyakan ini satu kali kepada semua pengguna.</string>
+    <string name="setup_intro_one_question">Joseph kini menanyakan ini satu kali kepada semua pengguna.</string>
 
     <!-- ===== Setup: buttons on several cards. Other texts name them, and take the name from here. ===== -->
 
@@ -16,40 +16,40 @@
     <string name="setup_tap_below">Ketuk “%1$s” di bawah.</string>
 
     <!-- ===== Setup: Allow permissions ===== -->
-    <string name="setup_permissions_why">Dengan izin ini, JemRec dapat menunjukkan bahwa sebuah panggilan sedang direkam, dan menemukan rekaman yang pernah dibuatnya. JemRec tidak pernah memakai mikrofon Anda.</string>
+    <string name="setup_permissions_why">Dengan izin ini, Joseph dapat menunjukkan bahwa sebuah panggilan sedang direkam, dan menemukan rekaman yang pernah dibuatnya. Joseph tidak pernah memakai mikrofon Anda.</string>
 
     <!-- ===== Setup: USB debugging stays on, and whether to hide Android's notification about it ===== -->
-    <string name="setup_debugging_question">Android menampilkan notifikasi setiap kali JemRec terhubung untuk menjalankan perekam, dan selama ponsel terhubung ke komputer dengan kabel. Sembunyikan notifikasi itu?</string>
-    <string name="setup_debugging_hidden_note">Jika disembunyikan, tidak ada tanda di layar bahwa proses debug aktif. Anda dapat mengubahnya nanti di Setelan JemRec.</string>
+    <string name="setup_debugging_question">Android menampilkan notifikasi setiap kali Joseph terhubung untuk menjalankan perekam, dan selama ponsel terhubung ke komputer dengan kabel. Sembunyikan notifikasi itu?</string>
+    <string name="setup_debugging_hidden_note">Jika disembunyikan, tidak ada tanda di layar bahwa proses debug aktif. Anda dapat mengubahnya nanti di Setelan Joseph.</string>
     <string name="setup_debugging_keep">Jangan</string>
     <string name="setup_debugging_hide">Sembunyikan</string>
 
-    <!-- ===== Setup: Keep JemRec paired ===== -->
+    <!-- ===== Setup: Keep Joseph paired ===== -->
 
-    <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
-    <string name="setup_keep_paired_title">Pertahankan penyambungan JemRec</string>
+    <!-- The card's title, and the name of the same setting in Joseph's Settings: keep both the same. -->
+    <string name="setup_keep_paired_title">Pertahankan penyambungan Joseph</string>
     <string name="setup_keep_paired_no">Tidak perlu</string>
     <string name="setup_keep_paired_yes">Pertahankan</string>
 
-    <!-- ===== Setup: Let JemRec keep running. Its middle step is the phone maker's (phone_startup_do_...) ===== -->
-    <string name="setup_background_title">Biarkan JemRec tetap berjalan</string>
-    <string name="setup_background_text">Ponsel ini bisa menghentikan aplikasi di latar belakang untuk menghemat daya. Jika JemRec dihentikan, panggilan mungkin tidak direkam sampai Anda membuka JemRec lagi.</string>
-    <string name="setup_background_come_back">Kembali ke JemRec - penyiapan berlanjut sendiri.</string>
-    <string name="setup_background_note">JemRec tidak dapat memeriksa setelan ini, jadi hanya bertanya sekali. Anda dapat mengubahnya nanti dari Setelan JemRec.</string>
+    <!-- ===== Setup: Let Joseph keep running. Its middle step is the phone maker's (phone_startup_do_...) ===== -->
+    <string name="setup_background_title">Biarkan Joseph tetap berjalan</string>
+    <string name="setup_background_text">Ponsel ini bisa menghentikan aplikasi di latar belakang untuk menghemat daya. Jika Joseph dihentikan, panggilan mungkin tidak direkam sampai Anda membuka Joseph lagi.</string>
+    <string name="setup_background_come_back">Kembali ke Joseph - penyiapan berlanjut sendiri.</string>
+    <string name="setup_background_note">Joseph tidak dapat memeriksa setelan ini, jadi hanya bertanya sekali. Anda dapat mengubahnya nanti dari Setelan Joseph.</string>
 
     <!-- ===== Setup: Turn on Developer options ===== -->
     <string name="setup_developer_text">Kedengarannya teknis, tetapi sebenarnya mudah, dan tidak ada yang berubah di ponsel Anda.</string>
     <string name="setup_developer_step_pin">Masukkan PIN Anda jika diminta.</string>
-    <string name="setup_developer_step_back">Kembali ke JemRec - penyiapan berlanjut sendiri.</string>
+    <string name="setup_developer_step_back">Kembali ke Joseph - penyiapan berlanjut sendiri.</string>
     <string name="setup_developer_worked">Jika muncul pesan bahwa Anda sekarang adalah developer, berarti berhasil.</string>
     <string name="setup_developer_are_on">Sudah aktif</string>
 
     <!-- ===== Setup: pairing ===== -->
-    <string name="setup_pairing_title">Sambungkan JemRec dengan ponsel ini</string>
+    <string name="setup_pairing_title">Sambungkan Joseph dengan ponsel ini</string>
     <string name="setup_pairing_title_debugging">Aktifkan proses debug dan sambungkan</string>
-    <string name="setup_pairing_text">Android menampilkan kode penyambungan di jendela kecil yang tertutup jika Anda keluar dari setelan ponsel. Karena itu, kodenya diketik di notifikasi JemRec.</string>
-    <string name="setup_pairing_notifications_off">Notifikasi JemRec nonaktif, jadi kolom untuk mengetik kode tidak dapat muncul. Aktifkan dulu notifikasinya.</string>
-    <string name="setup_pairing_step_done">Notifikasi itu memberi tahu langkah berikutnya. Jika ada tombol yang nonaktif sendiri, aktifkan lagi - JemRec terhubung sendiri, tanpa kode baru. Saat notifikasinya hilang, semuanya sudah siap: kembali ke sini.</string>
+    <string name="setup_pairing_text">Android menampilkan kode penyambungan di jendela kecil yang tertutup jika Anda keluar dari setelan ponsel. Karena itu, kodenya diketik di notifikasi Joseph.</string>
+    <string name="setup_pairing_notifications_off">Notifikasi Joseph nonaktif, jadi kolom untuk mengetik kode tidak dapat muncul. Aktifkan dulu notifikasinya.</string>
+    <string name="setup_pairing_step_done">Notifikasi itu memberi tahu langkah berikutnya. Jika ada tombol yang nonaktif sendiri, aktifkan lagi - Joseph terhubung sendiri, tanpa kode baru. Saat notifikasinya hilang, semuanya sudah siap: kembali ke sini.</string>
     <string name="setup_pairing_lasts">Cukup sekali; data penyambungan ini tetap tersimpan setelah ponsel di-restart.</string>
     <string name="setup_pairing_show_again">Tampilkan lagi kolom kode</string>
 
@@ -59,20 +59,20 @@
     <string name="setup_step_looks_on">Jika sebuah tombol tampak sudah aktif, nonaktifkan lalu aktifkan lagi sekali.</string>
 
     <!-- ===== Setup: Finish connecting ===== -->
-    <string name="setup_connect_title">Tinggal menghubungkan JemRec</string>
-    <string name="setup_connect_text">Sudah disambungkan - JemRec hanya perlu terhubung sekali ke ponsel ini. Anda tidak perlu menyambungkan ulang.</string>
-    <string name="setup_connect_step_stay">Tetap di layar itu beberapa detik sampai JemRec terhubung, lalu kembali ke sini.</string>
+    <string name="setup_connect_title">Tinggal menghubungkan Joseph</string>
+    <string name="setup_connect_text">Sudah disambungkan - Joseph hanya perlu terhubung sekali ke ponsel ini. Anda tidak perlu menyambungkan ulang.</string>
+    <string name="setup_connect_step_stay">Tetap di layar itu beberapa detik sampai Joseph terhubung, lalu kembali ke sini.</string>
 
     <!-- ===== Setup: Almost done ===== -->
     <string name="setup_finish_title">Hampir selesai</string>
-    <string name="setup_finish_text">Sudah disambungkan. JemRec sedang menjalankan perekam. Ini perlu beberapa detik, dan tidak ada lagi yang perlu Anda lakukan.</string>
+    <string name="setup_finish_text">Sudah disambungkan. Joseph sedang menjalankan perekam. Ini perlu beberapa detik, dan tidak ada lagi yang perlu Anda lakukan.</string>
     <string name="setup_finish_failed">Sudah disambungkan, tetapi perekam gagal dijalankan: %1$s</string>
 
     <!-- ===== Setup: the pairing notification ===== -->
 
-    <!-- The notification channel's name, in the phone's list of JemRec's notifications. -->
+    <!-- The notification channel's name, in the phone's list of Joseph's notifications. -->
     <string name="setup_pairing_channel">Penyambungan</string>
-    <string name="setup_pairing_notification_title">JemRec — penyambungan</string>
+    <string name="setup_pairing_notification_title">Joseph — penyambungan</string>
     <string name="setup_pairing_notification_short">Buka jendela kode penyambungan, lalu ketik kodenya di sini.</string>
     <string name="setup_pairing_code_hint">Kode 6 digit</string>
     <string name="setup_enter_code">Masukkan kode</string>
@@ -80,57 +80,57 @@
     <string name="setup_pairing_not_six_digits">Kodenya harus enam digit. Coba lagi.</string>
     <string name="setup_pairing_failed">Penyambungan gagal. Buka lagi jendela kode untuk mendapatkan kode baru, lalu coba lagi.</string>
     <string name="setup_pairing_timed_out">Waktu penyambungan habis. Buka lagi jendela kode untuk mendapatkan kode baru, lalu coba lagi.</string>
-    <string name="setup_pairing_connect_timed_out">Sudah disambungkan! Namun, JemRec belum berhasil terhubung. Buka lagi JemRec untuk menyelesaikannya - di sana ada petunjuk tombol mana yang perlu diaktifkan. Tidak perlu menyambungkan ulang.</string>
-    <string name="setup_pairing_finish_timed_out">Sudah disambungkan, tetapi penyiapan terlalu lama. Buka lagi JemRec - penyiapan akan selesai sendiri. Tidak perlu menyambungkan ulang.</string>
+    <string name="setup_pairing_connect_timed_out">Sudah disambungkan! Namun, Joseph belum berhasil terhubung. Buka lagi Joseph untuk menyelesaikannya - di sana ada petunjuk tombol mana yang perlu diaktifkan. Tidak perlu menyambungkan ulang.</string>
+    <string name="setup_pairing_finish_timed_out">Sudah disambungkan, tetapi penyiapan terlalu lama. Buka lagi Joseph - penyiapan akan selesai sendiri. Tidak perlu menyambungkan ulang.</string>
     <string name="setup_pairing_wrong">Terjadi masalah: %1$s</string>
     <string name="setup_pairing_starting_recorder">Sudah disambungkan. Menjalankan perekam…</string>
-    <string name="setup_pairing_recorder_failed">Sudah disambungkan, tetapi perekam tidak berjalan. Buka lagi JemRec - penyiapan akan selesai sendiri.</string>
+    <string name="setup_pairing_recorder_failed">Sudah disambungkan, tetapi perekam tidak berjalan. Buka lagi Joseph - penyiapan akan selesai sendiri.</string>
     <string name="setup_pairing_connecting">Sudah disambungkan. Menghubungkan…</string>
 
-    <!-- ===== Setup: short lines of what JemRec just did, each after the time, under setup's card and in Diagnostics. They begin in lower case. ===== -->
+    <!-- ===== Setup: short lines of what Joseph just did, each after the time, under setup's card and in Diagnostics. They begin in lower case. ===== -->
     <string name="setup_log_check_notifications">lihat notifikasi Anda - kodenya bisa diketik di sana</string>
     <string name="setup_log_recorder_started">perekam dijalankan</string>
 
-    <!-- ===== The recorder could not be started, and why. Alone at the foot of the screen, where JemRec makes its first letter a capital. ===== -->
+    <!-- ===== The recorder could not be started, and why. Alone at the foot of the screen, where Joseph makes its first letter a capital. ===== -->
 
-    <!-- "Start without Wi-Fi": the name of a setting of JemRec's. "Port": a network port. -->
+    <!-- "Start without Wi-Fi": the name of a setting of Joseph's. "Port": a network port. -->
     <string name="phone_not_started_wifi">perekam tidak dapat dijalankan: perlu Wi-Fi beberapa detik, atau port debug dari “Mulai tanpa Wi-Fi”</string>
     <string name="phone_not_started_other">perekam tidak dapat dijalankan di jaringan ini</string>
-    <string name="phone_not_started_off">perekam tidak dapat dijalankan: JemRec nonaktif, atau penyiapan belum selesai</string>
+    <string name="phone_not_started_off">perekam tidak dapat dijalankan: Joseph nonaktif, atau penyiapan belum selesai</string>
 
     <!-- ===== Notification: the recorder is down ===== -->
-    <string name="phone_down_title">JemRec tidak merekam panggilan</string>
-    <string name="phone_down_wifi">Panggilan tidak direkam sampai ponsel terhubung ke Wi-Fi selama beberapa detik. Jaringan apa pun bisa, tidak perlu ada internet. JemRec akan aktif lagi sendiri.</string>
-    <string name="phone_down_other">JemRec tidak dapat menjalankan lagi perekam di jaringan ini. Buka JemRec, atau coba jaringan Wi-Fi lain.</string>
+    <string name="phone_down_title">Joseph tidak merekam panggilan</string>
+    <string name="phone_down_wifi">Panggilan tidak direkam sampai ponsel terhubung ke Wi-Fi selama beberapa detik. Jaringan apa pun bisa, tidak perlu ada internet. Joseph akan aktif lagi sendiri.</string>
+    <string name="phone_down_other">Joseph tidak dapat menjalankan lagi perekam di jaringan ini. Buka Joseph, atau coba jaringan Wi-Fi lain.</string>
 
-    <!-- ===== Notification: JemRec was switched off an hour ago ===== -->
+    <!-- ===== Notification: Joseph was switched off an hour ago ===== -->
     <string name="phone_off_answering">Mesin penjawab juga nonaktif.</string>
-    <string name="phone_off_needs_wifi">JemRec perlu Wi-Fi untuk diaktifkan.</string>
+    <string name="phone_off_needs_wifi">Joseph perlu Wi-Fi untuk diaktifkan.</string>
 
-    <!-- ===== Notification: the phone stopped JemRec, or held it back. After each text: setup_tap_below, then phone_startup_do_... ===== -->
-    <string name="phone_stopped_title">JemRec dihentikan di latar belakang</string>
-    <string name="phone_stopped_text">Ponsel ini menghentikan JemRec di latar belakang, jadi panggilan mungkin tidak direkam.</string>
-    <string name="phone_held_back_title">JemRec dihentikan sementara di latar belakang</string>
-    <string name="phone_held_back_text">Selama sekitar %1$s menit, ponsel ini tidak membiarkan JemRec menjalankan ulang perekam, jadi panggilan mungkin tidak direkam.</string>
+    <!-- ===== Notification: the phone stopped Joseph, or held it back. After each text: setup_tap_below, then phone_startup_do_... ===== -->
+    <string name="phone_stopped_title">Joseph dihentikan di latar belakang</string>
+    <string name="phone_stopped_text">Ponsel ini menghentikan Joseph di latar belakang, jadi panggilan mungkin tidak direkam.</string>
+    <string name="phone_held_back_title">Joseph dihentikan sementara di latar belakang</string>
+    <string name="phone_held_back_text">Selama sekitar %1$s menit, ponsel ini tidak membiarkan Joseph menjalankan ulang perekam, jadi panggilan mungkin tidak direkam.</string>
 
-    <!-- ===== Battery: the phone's battery setting for JemRec is "Restricted". A card on home, and a notification. ===== -->
+    <!-- ===== Battery: the phone's battery setting for Joseph is "Restricted". A card on home, and a notification. ===== -->
 
     <!-- ===== USB: what the phone does with a USB cable stops the recorder at every lock. A card on home, and a notification. ===== -->
     <string name="phone_usb_title">Perekam berhenti saat ponsel dikunci</string>
     <string name="phone_usb_mode_other">mode transfer data</string>
     <string name="phone_usb_busy">Tidak bisa saat ada panggilan atau saat rekaman sedang disimpan: coba sebentar lagi</string>
-    <string name="phone_usb_no_answer">Perekam JemRec tidak merespons: coba sebentar lagi</string>
+    <string name="phone_usb_no_answer">Perekam Joseph tidak merespons: coba sebentar lagi</string>
 
-    <!-- ===== Android would not give JemRec a permission. After "...did not work:" in setup_finish_failed: one of the first two, then one of the other four. ===== -->
-    <string name="phone_grant_refused">Android tidak mengizinkan JemRec mengubah setelan proses debug.</string>
-    <string name="phone_grant_not_given">Android tidak memberi JemRec izin untuk mengubah setelan proses debug, tanpa menyebutkan alasannya.</string>
+    <!-- ===== Android would not give Joseph a permission. After "...did not work:" in setup_finish_failed: one of the first two, then one of the other four. ===== -->
+    <string name="phone_grant_refused">Android tidak mengizinkan Joseph mengubah setelan proses debug.</string>
+    <string name="phone_grant_not_given">Android tidak memberi Joseph izin untuk mengubah setelan proses debug, tanpa menyebutkan alasannya.</string>
 
     <!-- ===== What to do on the phone maker's screen that lets apps start and run by themselves. A step in setup, and the end of a notification. ===== -->
 
     <!-- Older Huawei phones, whose screen is called Protected apps. -->
-    <string name="phone_startup_do_protected">Cari JemRec lalu aktifkan agar terlindungi.</string>
-    <string name="phone_startup_do_switch">Cari JemRec lalu aktifkan tombolnya.</string>
-    <string name="phone_startup_do_any">Cari JemRec lalu izinkan untuk mulai sendiri dan berjalan di latar belakang.</string>
+    <string name="phone_startup_do_protected">Cari Joseph lalu aktifkan agar terlindungi.</string>
+    <string name="phone_startup_do_switch">Cari Joseph lalu aktifkan tombolnya.</string>
+    <string name="phone_startup_do_any">Cari Joseph lalu izinkan untuk mulai sendiri dan berjalan di latar belakang.</string>
     <string name="phone_startup_screen">Setelan mulai otomatis</string>
 
     <!-- ===== Phone makers' own menus. Each should read as that maker's phone has it in this language. ===== -->
@@ -146,4 +146,5 @@
 
     <!-- The button in Android's question about a permission. -->
     <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
+    <string name="setup_pairing_connecting_unknown">Sudah disambungkan. Menghubungkan… Jika terlalu lama, pastikan “{wireless_debugging}” dan “{usb_debugging}” sudah aktif.</string>
 </resources>

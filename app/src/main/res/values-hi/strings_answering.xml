@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">कब जवाब दे</string>
     <string name="answer_delay_title">कितनी देर बाद जवाब दे</string>
-    <string name="answer_delay_text">JemRec के जवाब देने से पहले फ़ोन कितनी देर बजे. अगर आपके ऑपरेटर की वॉइसमेल है, तो उसका समय इससे ज़्यादा होना चाहिए.</string>
+    <string name="answer_delay_text">Joseph के जवाब देने से पहले फ़ोन कितनी देर बजे. अगर आपके ऑपरेटर की वॉइसमेल है, तो उसका समय इससे ज़्यादा होना चाहिए.</string>
     <string name="answer_dnd_text_strangers">अनजान नंबर की कॉल का जवाब हर हाल में तुरंत दिया जाता है.</string>
     <string name="answer_dnd_two_rings">2 रिंग के बाद</string>
     <string name="answer_dnd_two_rings_choice">2 रिंग के बाद (करीब %1$s सेकंड)</string>
@@ -42,8 +42,8 @@
     <string name="answer_longest_title">मैसेज कितना लंबा हो सकता है</string>
     <string name="answer_longest_value">%1$s, फिर कॉल काट दी जाती है</string>
     <string name="answer_longest_value_no_limit">कोई सीमा नहीं - %1$s सेकंड की चुप्पी के बाद कॉल काट दी जाती है</string>
-    <string name="answer_longest_text_beep">बीप के बाद कॉल करने वाला कितनी देर बोल सकता है. उसके बाद JemRec कॉल काटकर मैसेज सेव कर लेता है.</string>
-    <string name="answer_longest_text_greeting">ग्रीटिंग के बाद कॉल करने वाला कितनी देर बोल सकता है. उसके बाद JemRec कॉल काटकर मैसेज सेव कर लेता है.</string>
+    <string name="answer_longest_text_beep">बीप के बाद कॉल करने वाला कितनी देर बोल सकता है. उसके बाद Joseph कॉल काटकर मैसेज सेव कर लेता है.</string>
+    <string name="answer_longest_text_greeting">ग्रीटिंग के बाद कॉल करने वाला कितनी देर बोल सकता है. उसके बाद Joseph कॉल काटकर मैसेज सेव कर लेता है.</string>
     <string name="answer_no_limit">कोई सीमा नहीं</string>
     <string name="answer_no_limit_title">मैसेज की सीमा हटाएं?</string>
     <string name="answer_no_limit_text">मैसेज तब तक चलेगा, जब तक कॉल करने वाला फ़ोन न रख दे या %1$s सेकंड तक चुप न रहे. तब तक आपका फ़ोन उसी कॉल में रहेगा: उसे काटे बिना कहीं कॉल नहीं की जा सकेगी, और दूसरी कॉल वेटिंग में रहेंगी. अगर कॉल करने वाला शोर वाली जगह पर हो, तो हो सकता है कि चुप्पी का पता ही न चले. तब मैसेज उसके फ़ोन रखने तक चलेगा.</string>
@@ -111,7 +111,7 @@
     <string name="answer_test_text_beep">सबसे अच्छा तरीका: कोई आपको कॉल करे. अगले तीन मिनट में जो पहली कॉल आएगी, चाहे किसी की भी हो, उसमें एक छोटी टोन, आपकी ग्रीटिंग और बीप सुनाई जाएगी - फिर आपसे पूछा जाएगा कि कॉल करने वाले को ग्रीटिंग सुनाई दी या नहीं. कॉल करने वाले से कहें कि आखिर की बीप के बाद कुछ शब्द बोले, ग्रीटिंग से पहले वाली टोन के बाद नहीं: इससे पता चलता है कि मैसेज रिकॉर्ड होगा या नहीं.</string>
     <string name="answer_test_text_no_beep">सबसे अच्छा तरीका: कोई आपको कॉल करे. अगले तीन मिनट में जो पहली कॉल आएगी, चाहे किसी की भी हो, उसमें एक छोटी टोन और आपकी ग्रीटिंग सुनाई जाएगी - फिर आपसे पूछा जाएगा कि कॉल करने वाले को ग्रीटिंग सुनाई दी या नहीं. कॉल करने वाले से कहें कि ग्रीटिंग खत्म होने के बाद कुछ शब्द बोले, उससे पहले वाली टोन के बाद नहीं: इससे पता चलता है कि मैसेज रिकॉर्ड होगा या नहीं.</string>
     <string name="answer_test_text_paused">किसी से कॉल करवाकर टेस्ट अब %1$s के बाद ही हो सकेगा, यानी आपकी इमरजेंसी कॉल के एक दिन बाद: तब तक आने वाली कॉल इमरजेंसी सेवा की भी हो सकती है.</string>
-    <string name="answer_test_text_number">या फिर JemRec खुद ऐसे नंबर पर कॉल करे जहां अपने-आप जवाब मिलता है, जैसे आपके ऑपरेटर का कस्टमर केयर, और जितनी जांच हो सके, कर ले.</string>
+    <string name="answer_test_text_number">या फिर Joseph खुद ऐसे नंबर पर कॉल करे जहां अपने-आप जवाब मिलता है, जैसे आपके ऑपरेटर का कस्टमर केयर, और जितनी जांच हो सके, कर ले.</string>
     <string name="answer_test_number">किस नंबर पर कॉल करें</string>
     <string name="answer_test_number_code"># पर खत्म होने वाला कोड कॉल नहीं लगाता</string>
     <string name="answer_test_number_emergency">इमरजेंसी नंबर कभी न डालें</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">%1$s वाले टेस्ट में ग्रीटिंग के बाद कोई आवाज़ नहीं थी.</string>
     <string name="answer_messages_stopped_no_mono">%1$s वाले टेस्ट में रिकॉर्डिंग रुक गई, और यह फ़ोन ऐसी कॉल मोनो में रिकॉर्ड नहीं कर पाया.</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">ऑपरेटर की वॉइसमेल</string>
     <string name="answer_carrier_asking">आपके ऑपरेटर से पूछा जा रहा है… इसमें कुछ सेकंड लगते हैं</string>
     <string name="answer_carrier_not_asked">ऑपरेटर की वॉइसमेल कब जवाब देती है, यह पूछने के लिए टैप करें</string>
-    <string name="answer_carrier_off">बंद है: JemRec से पहले कोई जवाब नहीं देता</string>
+    <string name="answer_carrier_off">बंद है: Joseph से पहले कोई जवाब नहीं देता</string>
     <string name="answer_carrier_unknown">आपके ऑपरेटर ने नहीं बताया</string>
-    <string name="answer_carrier_text">जो कॉल कोई नहीं उठाता, वे एक तय समय के बाद आपके ऑपरेटर की वॉइसमेल पर चली जाती हैं. JemRec को उससे पहले जवाब देना होगा.</string>
-    <string name="answer_carrier_text_wait">JemRec आपके ऑपरेटर से यह समय पूछ सकता है और उसे बढ़ाकर 30 सेकंड कर सकता है, जो सबसे ज़्यादा है - जिन कॉल का जवाब JemRec नहीं देता, वे तब भी ऑपरेटर की वॉइसमेल पर जाती रहेंगी. यह आपके ऑपरेटर की सेटिंग है, इसलिए JemRec हटाने पर भी बनी रहेगी.</string>
+    <string name="answer_carrier_text">जो कॉल कोई नहीं उठाता, वे एक तय समय के बाद आपके ऑपरेटर की वॉइसमेल पर चली जाती हैं. Joseph को उससे पहले जवाब देना होगा.</string>
+    <string name="answer_carrier_text_wait">Joseph आपके ऑपरेटर से यह समय पूछ सकता है और उसे बढ़ाकर 30 सेकंड कर सकता है, जो सबसे ज़्यादा है - जिन कॉल का जवाब Joseph नहीं देता, वे तब भी ऑपरेटर की वॉइसमेल पर जाती रहेंगी. यह आपके ऑपरेटर की सेटिंग है, इसलिए Joseph हटाने पर भी बनी रहेगी.</string>
     <string name="answer_carrier_wait">30 सेकंड पर सेट करें</string>
     <string name="answer_carrier_ask">ऑपरेटर से पूछें</string>
     <string name="answer_carrier_close">वापस जाएं</string>
@@ -146,8 +146,8 @@
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">कॉल करने वाले का मैसेज बाकी रिकॉर्डिंग की तरह सेव होता है. उस पर मैसेज का निशान रहता है और आपको सूचना मिलती है. मैसेज रिकॉर्ड होते समय भी बीच में बात शुरू की जा सकती है: सूचना में “बात करें” पर टैप करें या कॉल स्क्रीन पर म्यूट हटाएं.</string>
-    <string name="answer_about_which_calls">आंसरिंग मशीन सिर्फ़ फ़ोन कॉल का जवाब देती है, WhatsApp, Telegram, Viber या Google Meet की कॉल का नहीं. जब आप किसी और कॉल, मैसेजिंग ऐप की कॉल या मीटिंग में हों, रोमिंग में हों, या इमरजेंसी नंबर पर कॉल किए एक दिन न हुआ हो, तब भी जवाब नहीं देती. अगर JemRec यह न जान पाए कि कॉल कौन कर रहा है, तो फ़ोन बजता रहता है.</string>
-    <string name="answer_about_experimental">JemRec आपकी ग्रीटिंग भी कॉल की तरह अपने रिकॉर्डर से रिकॉर्ड करता है, इसलिए उसे माइक्रोफ़ोन की अनुमति कभी नहीं चाहिए. यह सुविधा अभी नई है और पूरी तरह परखी नहीं गई: इसे दो फ़ोन पर टेस्ट किया गया है, एक Honor पर 2G कॉल में और एक Galaxy S23 पर वाई-फ़ाई कॉलिंग में. आपके फ़ोन पर यह चलती है या नहीं, यहां की टेस्ट कॉल से पता चलेगा.</string>
+    <string name="answer_about_which_calls">आंसरिंग मशीन सिर्फ़ फ़ोन कॉल का जवाब देती है, WhatsApp, Telegram, Viber या Google Meet की कॉल का नहीं. जब आप किसी और कॉल, मैसेजिंग ऐप की कॉल या मीटिंग में हों, रोमिंग में हों, या इमरजेंसी नंबर पर कॉल किए एक दिन न हुआ हो, तब भी जवाब नहीं देती. अगर Joseph यह न जान पाए कि कॉल कौन कर रहा है, तो फ़ोन बजता रहता है.</string>
+    <string name="answer_about_experimental">Joseph आपकी ग्रीटिंग भी कॉल की तरह अपने रिकॉर्डर से रिकॉर्ड करता है, इसलिए उसे माइक्रोफ़ोन की अनुमति कभी नहीं चाहिए. यह सुविधा अभी नई है और पूरी तरह परखी नहीं गई: इसे दो फ़ोन पर टेस्ट किया गया है, एक Honor पर 2G कॉल में और एक Galaxy S23 पर वाई-फ़ाई कॉलिंग में. आपके फ़ोन पर यह चलती है या नहीं, यहां की टेस्ट कॉल से पता चलेगा.</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">इमरजेंसी कॉल की वजह से रुकी है</string>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The question before JemRec is turned off, away from Wi-Fi: a dialog. -->
-    <string name="plan_off_title">Wi-Fi に接続していません。JemRec をオフにしますか？</string>
-    <string name="plan_off_text">JemRec をオンに戻すには Wi-Fi が必要です。Wi-Fi に接続するまで、通話は録音されず、留守番電話もオフのままになります。</string>
+    <!-- The question before Joseph is turned off, away from Wi-Fi: a dialog. -->
+    <string name="plan_off_title">Wi-Fi に接続していません。Joseph をオフにしますか？</string>
+    <string name="plan_off_text">Joseph をオンに戻すには Wi-Fi が必要です。Wi-Fi に接続するまで、通話は録音されず、留守番電話もオフのままになります。</string>
 
     <!-- Short answers at the foot of the screen to something just tapped in Settings. Each is shown with a capital first letter. -->
     <string name="plan_tell_no_browser">このスマートフォンには、ページを開けるブラウザがありません</string>
-    <string name="plan_tell_overlay_choose">JemRec を選んで許可してください</string>
-    <string name="plan_tell_overlay_still_allowed">JemRec をほかのアプリの上に表示する許可は、まだ残っています。Android の設定で取り消せます。</string>
+    <string name="plan_tell_overlay_choose">Joseph を選んで許可してください</string>
+    <string name="plan_tell_overlay_still_allowed">Joseph をほかのアプリの上に表示する許可は、まだ残っています。Android の設定で取り消せます。</string>
     <string name="plan_tell_contact_not_added">その連絡先を追加できませんでした</string>
     <string name="plan_tell_folder_not_kept">そのフォルダへのアクセスが Android で許可されませんでした。録音はこれまでと同じ場所に保存されます。</string>
     <string name="plan_tell_tile_there">タイルはすでにクイック設定パネルにあります</string>
@@ -21,9 +21,9 @@
     <string name="file_export_not_saved">ファイルを保存できませんでした。別の場所をお試しください</string>
     <string name="file_import">設定を読み込む</string>
     <string name="file_import_text">変更される内容を確認してから読み込めます</string>
-    <string name="file_import_not_ours">JemRec の設定ファイルではありません</string>
-    <string name="file_import_newer">新しいバージョンの JemRec で書き出したファイルです。先にこのスマートフォンの JemRec をアップデートしてください</string>
-    <string name="file_footer">ほとんどの設定は、別のスマートフォンに引き継げます。録音、応答メッセージ、留守番電話のオン・オフ、JemRec のペア設定、スマートフォンごとに Android の許可が必要なものは引き継がれません。残りの必要な操作は、読み込み後に一覧で表示されます。</string>
+    <string name="file_import_not_ours">Joseph の設定ファイルではありません</string>
+    <string name="file_import_newer">新しいバージョンの Joseph で書き出したファイルです。先にこのスマートフォンの Joseph をアップデートしてください</string>
+    <string name="file_footer">ほとんどの設定は、別のスマートフォンに引き継げます。録音、応答メッセージ、留守番電話のオン・オフ、Joseph のペア設定、スマートフォンごとに Android の許可が必要なものは引き継がれません。残りの必要な操作は、読み込み後に一覧で表示されます。</string>
     <string name="file_tell_saved_without_people">設定を保存しましたが、連絡先を読み取れなかったため、「録音する相手」で選んだ人は含まれていません</string>
     <string name="file_tell_not_imported_yet">確認している間にこのスマートフォンの設定などが変わったため、ファイルはまだ読み込まれていません</string>
 
@@ -36,7 +36,7 @@
 
     <!-- The settings a file can change, by the names they have in Settings; each stands over "what it is now → what it would be". "Answering machine:" is the page the setting is on. -->
     <string name="file_tracking">通話状態を正確に検出</string>
-    <string name="file_when_off">JemRec がオフのとき</string>
+    <string name="file_when_off">Joseph がオフのとき</string>
 
     <!-- Their values, before and after an arrow. -->
     <string name="file_on">オン</string>

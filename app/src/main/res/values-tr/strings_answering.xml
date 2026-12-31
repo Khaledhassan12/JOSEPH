@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">Ne zaman yanıtlar</string>
     <string name="answer_delay_title">Yanıtlama süresi</string>
-    <string name="answer_delay_text">JemRec yanıtlamadan önce telefonun ne kadar çalacağını belirler. Operatörünüzün kendi sesli mesaj servisi varsa onun süresi daha uzun olmalıdır.</string>
+    <string name="answer_delay_text">Joseph yanıtlamadan önce telefonun ne kadar çalacağını belirler. Operatörünüzün kendi sesli mesaj servisi varsa onun süresi daha uzun olmalıdır.</string>
     <string name="answer_dnd_text_strangers">Tanımadığınız arayanlar her durumda hemen yanıtlanır.</string>
     <string name="answer_dnd_two_rings">2 kez çalınca</string>
     <string name="answer_dnd_two_rings_choice">2 kez çalınca (yaklaşık %1$s saniye)</string>
@@ -42,8 +42,8 @@
     <string name="answer_longest_title">En uzun mesaj süresi</string>
     <string name="answer_longest_value">%1$s, sonra aramayı bitirir</string>
     <string name="answer_longest_value_no_limit">Sınırsız. %1$s saniye sessizlikten sonra aramayı bitirir</string>
-    <string name="answer_longest_text_beep">Arayanın bip sesinden sonra ne kadar konuşabileceğini belirler. Süre dolunca JemRec aramayı bitirir ve mesajı saklar.</string>
-    <string name="answer_longest_text_greeting">Arayanın karşılama mesajınızdan sonra ne kadar konuşabileceğini belirler. Süre dolunca JemRec aramayı bitirir ve mesajı saklar.</string>
+    <string name="answer_longest_text_beep">Arayanın bip sesinden sonra ne kadar konuşabileceğini belirler. Süre dolunca Joseph aramayı bitirir ve mesajı saklar.</string>
+    <string name="answer_longest_text_greeting">Arayanın karşılama mesajınızdan sonra ne kadar konuşabileceğini belirler. Süre dolunca Joseph aramayı bitirir ve mesajı saklar.</string>
     <string name="answer_no_limit">Sınırsız</string>
     <string name="answer_no_limit_title">Süre sınırsız olsun mu?</string>
     <string name="answer_no_limit_text">Mesaj, arayan kapatana veya %1$s saniye boyunca susana kadar sürer. O zamana kadar hattınız meşgul olur: görüşmeyi bitirmeden arama yapamazsınız, gelen diğer aramalar bekler. Arayan gürültülü bir yerdeyse sustuğu hiç anlaşılmayabilir; o zaman mesaj, arayan kapatana kadar sürer.</string>
@@ -111,7 +111,7 @@
     <string name="answer_test_text_beep">En iyisi birinin sizi aramasıdır. Üç dakika içinde gelen ilk arama, kim ararsa arasın, kısa bir sinyal, karşılama mesajınız ve bip sesiyle yanıtlanır. Ardından arayanın karşılama mesajını duyup duymadığı size sorulur. Arayandan, baştaki sinyalden sonra değil, en sondaki bip sesinden sonra birkaç kelime söylemesini isteyin: böylece bırakılan mesajların kaydedilip kaydedilmediği de anlaşılır.</string>
     <string name="answer_test_text_no_beep">En iyisi birinin sizi aramasıdır. Üç dakika içinde gelen ilk arama, kim ararsa arasın, kısa bir sinyal ve karşılama mesajınızla yanıtlanır. Ardından arayanın karşılama mesajını duyup duymadığı size sorulur. Arayandan, baştaki sinyalden sonra değil, karşılama mesajınız bittikten sonra birkaç kelime söylemesini isteyin: böylece bırakılan mesajların kaydedilip kaydedilmediği de anlaşılır.</string>
     <string name="answer_test_text_paused">Birinin sizi aradığı testi, acil durum aramanızdan bir gün sonra yeniden yapabilirsiniz: %1$s. O zamana kadar sizi arayan, geri dönen acil çağrı merkezi olabilir.</string>
-    <string name="answer_test_text_number">Ya da JemRec, operatörünüzün bilgi hattı gibi otomatik yanıt veren bir numarayı arar ve ölçebildiklerini ölçer.</string>
+    <string name="answer_test_text_number">Ya da Joseph, operatörünüzün bilgi hattı gibi otomatik yanıt veren bir numarayı arar ve ölçebildiklerini ölçer.</string>
     <string name="answer_test_number">Aranacak numara</string>
     <string name="answer_test_number_code"># ile biten kodlar telefon numarası değildir</string>
     <string name="answer_test_number_emergency">Acil durum numaraları aranmaz</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">%1$s testinde bırakılan mesaj sessizdi.</string>
     <string name="answer_messages_stopped_no_mono">%1$s testinde kayıt durdu, bu telefonda mono kayıt da yapılamadı.</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">Operatörün sesli mesaj servisi</string>
     <string name="answer_carrier_asking">Operatörünüze soruluyor… Birkaç saniye sürer</string>
     <string name="answer_carrier_not_asked">Servisin ne zaman yanıtladığını operatörünüze sormak için dokunun</string>
-    <string name="answer_carrier_off">Kapalı: JemRec’ten önce yanıtlayan yok</string>
+    <string name="answer_carrier_off">Kapalı: Joseph’ten önce yanıtlayan yok</string>
     <string name="answer_carrier_unknown">Operatörünüz bilgi vermedi</string>
-    <string name="answer_carrier_text">Operatörünüzün kendi sesli mesaj servisi, kimsenin yanıtlamadığı aramaları belirli bir süre sonra yanıtlar. JemRec’in ondan önce yanıtlaması gerekir.</string>
-    <string name="answer_carrier_text_wait">JemRec bu süreyi operatörünüze sorabilir ve izin verilen en uzun süreye, 30 saniyeye çıkarabilir. JemRec’in yanıtlamadığı aramaları operatörünüzün servisi yine yanıtlar. Bu ayar operatörünüzde tutulur, JemRec’i kaldırsanız da değişmez.</string>
+    <string name="answer_carrier_text">Operatörünüzün kendi sesli mesaj servisi, kimsenin yanıtlamadığı aramaları belirli bir süre sonra yanıtlar. Joseph’in ondan önce yanıtlaması gerekir.</string>
+    <string name="answer_carrier_text_wait">Joseph bu süreyi operatörünüze sorabilir ve izin verilen en uzun süreye, 30 saniyeye çıkarabilir. Joseph’in yanıtlamadığı aramaları operatörünüzün servisi yine yanıtlar. Bu ayar operatörünüzde tutulur, Joseph’i kaldırsanız da değişmez.</string>
     <string name="answer_carrier_wait">30 saniyeye çıkar</string>
     <string name="answer_carrier_ask">Operatöre sor</string>
     <string name="answer_carrier_close">Vazgeç</string>
@@ -146,8 +146,8 @@
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">Arayanın bıraktığı mesaj diğer kayıtlar gibi saklanır, mesaj olarak işaretlenir ve size bildirim gelir. Arayan konuşurken siz de görüşmeye girebilirsiniz: bildirimdeki “Görüşmeye katıl” düğmesine dokunun veya arama ekranında mikrofonunuzu açın.</string>
-    <string name="answer_about_which_calls">Telesekreter yalnızca telefon aramalarını yanıtlar; WhatsApp, Telegram, Viber veya Google Meet aramalarını yanıtlamaz. Siz başka bir telefon görüşmesindeyken, bir uygulamada görüşme veya toplantıdayken, dolaşımdayken ve acil durum numarasını aradıktan sonra bir gün boyunca da yanıtlamaz. JemRec kimin aradığını anlayamazsa yanıtlamaz, telefon çalmaya devam eder.</string>
-    <string name="answer_about_experimental">JemRec, karşılama mesajınızı da aramalar gibi kaydedicisiyle kaydeder, bu yüzden mikrofonu kullanma iznine hiç ihtiyaç duymaz. Bu özellik deneyseldir ve iki telefonda test edildi: bir Honor’da 2G aramalarla, bir Galaxy S23’te Wi-Fi üzerinden yapılan aramalarla. Sizin telefonunuzda çalışıp çalışmadığını buradaki test aramasıyla öğrenirsiniz.</string>
+    <string name="answer_about_which_calls">Telesekreter yalnızca telefon aramalarını yanıtlar; WhatsApp, Telegram, Viber veya Google Meet aramalarını yanıtlamaz. Siz başka bir telefon görüşmesindeyken, bir uygulamada görüşme veya toplantıdayken, dolaşımdayken ve acil durum numarasını aradıktan sonra bir gün boyunca da yanıtlamaz. Joseph kimin aradığını anlayamazsa yanıtlamaz, telefon çalmaya devam eder.</string>
+    <string name="answer_about_experimental">Joseph, karşılama mesajınızı da aramalar gibi kaydedicisiyle kaydeder, bu yüzden mikrofonu kullanma iznine hiç ihtiyaç duymaz. Bu özellik deneyseldir ve iki telefonda test edildi: bir Honor’da 2G aramalarla, bir Galaxy S23’te Wi-Fi üzerinden yapılan aramalarla. Sizin telefonunuzda çalışıp çalışmadığını buradaki test aramasıyla öğrenirsiniz.</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">Acil durum aramasından sonra duraklatıldı</string>
@@ -155,10 +155,10 @@
     <string name="answer_summary_needs_tracking">Kapalı. “Arama durumu takibi” açık olmalı</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">yeni telesekreter ayarları JemRec’in bir sonraki kontrolünde geçerli olacak, genellikle 15 dakika içinde</string>
-    <string name="answer_told_greeting_later">yeni karşılama mesajı JemRec’in bir sonraki kontrolünde kullanılmaya başlayacak, genellikle 15 dakika içinde</string>
+    <string name="answer_told_settings_later">yeni telesekreter ayarları Joseph’in bir sonraki kontrolünde geçerli olacak, genellikle 15 dakika içinde</string>
+    <string name="answer_told_greeting_later">yeni karşılama mesajı Joseph’in bir sonraki kontrolünde kullanılmaya başlayacak, genellikle 15 dakika içinde</string>
     <string name="answer_told_greeting_once_on">yeni karşılama mesajı telesekreter açılınca kullanılmaya başlayacak</string>
-    <string name="answer_told_greeting_drop_later">karşılama mesajı JemRec’in bir sonraki kontrolünde kaydediciden silinecek, genellikle 15 dakika içinde</string>
+    <string name="answer_told_greeting_drop_later">karşılama mesajı Joseph’in bir sonraki kontrolünde kaydediciden silinecek, genellikle 15 dakika içinde</string>
     <string name="answer_told_checks_need_recorder">telesekreterin kontrolleri için kaydedicinin çalışması gerekir</string>
     <string name="answer_told_no_test_paused">acil durum aramasından sonra bir gün boyunca test araması yapılamaz; isterseniz önce “Duraklatmayı kaldır” satırına dokunun</string>
     <string name="answer_told_no_test_emergency">test için acil durum numaraları aranmaz</string>

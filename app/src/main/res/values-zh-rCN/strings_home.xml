@@ -9,7 +9,7 @@
     <string name="home_delete_one_title">要删除这条录音吗？</string>
     <string name="home_cancel">取消</string>
     <string name="home_who_called_title">显示对方是谁</string>
-    <string name="home_who_called_text">JemRec 可以为每条录音标注联系人的姓名和头像；对方不在通讯录中时，则显示号码。这需要读取通话记录的权限（用来获取姓名）和读取通讯录的权限（用来获取头像）。如果有通话没有录音，JemRec 还能根据通话记录提醒您。\n\n其他功能不受影响，两项权限都可以拒绝。</string>
+    <string name="home_who_called_text">Joseph 可以为每条录音标注联系人的姓名和头像；对方不在通讯录中时，则显示号码。这需要读取通话记录的权限（用来获取姓名）和读取通讯录的权限（用来获取头像）。如果有通话没有录音，Joseph 还能根据通话记录提醒您。\n\n其他功能不受影响，两项权限都可以拒绝。</string>
     <string name="home_who_called_allow">允许</string>
     <string name="home_select_cancel">取消选择</string>
     <string name="home_select_title">选择录音</string>
@@ -18,7 +18,7 @@
     <string name="home_keep_selected">保留所选录音</string>
     <string name="home_delete_selected">删除所选录音</string>
     <string name="home_empty_title">还没有录音</string>
-    <string name="home_empty_before">如果这部手机以前安装过 JemRec，当时的通话录音还在手机里。</string>
+    <string name="home_empty_before">如果这部手机以前安装过 Joseph，当时的通话录音还在手机里。</string>
     <string name="home_empty_allow">允许</string>
     <string name="home_no_match_messages">没有符合条件的留言。</string>
     <string name="home_no_match_kept">没有符合条件的已保留录音。</string>
@@ -26,20 +26,20 @@
     <string name="home_no_match">没有符合搜索或筛选条件的录音。</string>
     <string name="home_select_tip">点按头像或长按某条录音，即可选择录音</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
     <string name="home_notify_off_title">通知已关闭</string>
-    <string name="home_notify_off_nothing">JemRec 无法向您发送任何提醒，即使 JemRec 停止工作，您也不会收到通知。</string>
-    <string name="home_notify_off_ask">在“先询问”模式下，JemRec 会用通知询问每次通话是否录音。现在 JemRec 的通知已关闭，所以任何通话都不会录音；出现问题导致无法录音时，也无法提醒您。</string>
-    <string name="home_notify_off_ask_button">JemRec 仍会用通话界面上的按钮询问，但无法向您发送任何提醒：录音完成后不会通知，无法录音时也不会通知。</string>
-    <string name="home_notify_off_auto">JemRec 仍会录制通话，但无法向您发送任何提醒：录音完成后不会通知，无法录音时也不会通知。</string>
-    <string name="home_notify_ask_off_title">JemRec 无法询问是否录音</string>
-    <string name="home_notify_ask_off_text">在“先询问”模式下，JemRec 会用通知询问“要录制这次通话吗？”，但这类通知已在手机设置中关闭，所以现在任何通话都不会录音。</string>
+    <string name="home_notify_off_nothing">Joseph 无法向您发送任何提醒，即使 Joseph 停止工作，您也不会收到通知。</string>
+    <string name="home_notify_off_ask">在“先询问”模式下，Joseph 会用通知询问每次通话是否录音。现在 Joseph 的通知已关闭，所以任何通话都不会录音；出现问题导致无法录音时，也无法提醒您。</string>
+    <string name="home_notify_off_ask_button">Joseph 仍会用通话界面上的按钮询问，但无法向您发送任何提醒：录音完成后不会通知，无法录音时也不会通知。</string>
+    <string name="home_notify_off_auto">Joseph 仍会录制通话，但无法向您发送任何提醒：录音完成后不会通知，无法录音时也不会通知。</string>
+    <string name="home_notify_ask_off_title">Joseph 无法询问是否录音</string>
+    <string name="home_notify_ask_off_text">在“先询问”模式下，Joseph 会用通知询问“要录制这次通话吗？”，但这类通知已在手机设置中关闭，所以现在任何通话都不会录音。</string>
     <string name="home_notify_ask_quiet_title">询问是否录音的通知不会弹出</string>
     <string name="home_notify_ask_quiet_text">“要录制这次通话吗？”通知在手机设置中被设为不弹出。通话时，这条通知只会留在通知栏里，很容易错过；如果您没有回应，通话就不会录音。</string>
     <string name="home_notify_ask_brief_title">询问是否录音的通知只会短暂显示</string>
-    <string name="home_notify_ask_brief_text">JemRec 的全屏通知已在手机设置中关闭。通话时，“要录制这次通话吗？”只在屏幕上停留一分钟，不会一直等您选择，之后就收进通知栏，很容易错过。</string>
+    <string name="home_notify_ask_brief_text">Joseph 的全屏通知已在手机设置中关闭。通话时，“要录制这次通话吗？”只在屏幕上停留一分钟，不会一直等您选择，之后就收进通知栏，很容易错过。</string>
     <string name="home_notify_problems_title">问题提醒已关闭</string>
-    <string name="home_notify_problems_text">有通话没有录音，或 JemRec 出现问题无法录音时，您不会收到提醒：“录音问题”通知已在手机设置中关闭。</string>
+    <string name="home_notify_problems_text">有通话没有录音，或 Joseph 出现问题无法录音时，您不会收到提醒：“录音问题”通知已在手机设置中关闭。</string>
     <string name="home_notify_turn_on">开启</string>
     <string name="home_folder_lost_title">无法访问录音文件夹</string>
     <string name="home_folder_lost_honor">荣耀的电话应用只能播放 Sounds/CallRecord 文件夹里的录音。</string>
@@ -119,9 +119,9 @@
     <string name="header_tap_choose_calls">选择录制哪些通话</string>
 
     <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
-    <string name="header_say_off_needs_wifi">JemRec 已关闭，调试也已关闭。通话不会录音，连接 WLAN 后才能开启。</string>
-    <string name="header_say_off_debugging">JemRec 已关闭，调试也已关闭。通话不会录音。</string>
-    <string name="header_say_off">JemRec 已关闭。通话不会录音。</string>
+    <string name="header_say_off_needs_wifi">Joseph 已关闭，调试也已关闭。通话不会录音，连接 WLAN 后才能开启。</string>
+    <string name="header_say_off_debugging">Joseph 已关闭，调试也已关闭。通话不会录音。</string>
+    <string name="header_say_off">Joseph 已关闭。通话不会录音。</string>
     <string name="header_say_starting">正在启动。</string>
     <string name="header_say_auto">已准备好录音。通话会自动录音。</string>
     <string name="header_say_asks">已准备好录音。每次通话都会先询问。</string>
@@ -129,7 +129,7 @@
     <string name="header_say_choose_calls">无法录音。普通电话和聊天应用通话的录音都已关闭。</string>
     <string name="header_say_allow_wifi">无法录音。Android 尚未允许在此 WLAN 下调试。</string>
     <string name="header_say_start_again">无法录音。录音服务未能启动，请再次启动录音服务。</string>
-    <string name="header_say_notifications">无法录音。JemRec 用通知询问是否录音，但通知已关闭。</string>
+    <string name="header_say_notifications">无法录音。Joseph 用通知询问是否录音，但通知已关闭。</string>
     <string name="header_say_delete_on">自动删除已开启，录音存放 %1$s。</string>
     <string name="header_say_all_on">%1$s均已开启。</string>
     <string name="header_say_answering">答录机</string>
@@ -142,11 +142,11 @@
     <string name="title_answering_machine">答录机</string>
     <string name="title_recently_deleted">最近删除</string>
     <string name="title_theme">主题</string>
-    <string name="title_when_off">JemRec 关闭时</string>
+    <string name="title_when_off">Joseph 关闭时</string>
     <string name="title_settings_file">导出或导入设置</string>
 
     <!-- Snackbars on home and in the lists. -->
-    <string name="list_folder_unreachable">JemRec 无法访问该录音所在的文件夹</string>
+    <string name="list_folder_unreachable">Joseph 无法访问该录音所在的文件夹</string>
     <string name="list_recording_gone">该录音已不存在</string>
     <string name="list_cannot_play">无法播放该录音</string>
     <string name="list_not_during_call">通话期间不能播放录音</string>
@@ -240,12 +240,12 @@
     <string name="pill_recording">正在录音</string>
     <string name="pill_starting">正在启动</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">通话录音已开启</string>
     <string name="tile_off_debugging">已关闭，调试也已关闭</string>
-    <string name="tile_say_on">JemRec，通话录音已开启</string>
-    <string name="tile_say_off_debugging">JemRec 已关闭，调试也已关闭</string>
-    <string name="tile_say_off">JemRec 已关闭</string>
+    <string name="tile_say_on">Joseph，通话录音已开启</string>
+    <string name="tile_say_off_debugging">Joseph 已关闭，调试也已关闭</string>
+    <string name="tile_say_off">Joseph 已关闭</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">无法恢复 %1$s：%2$s</string>

@@ -2,10 +2,10 @@
 <resources>
 
     <!-- ===== Setup: the screen's heading ===== -->
-    <string name="setup_title">设置 JemRec</string>
+    <string name="setup_title">设置 Joseph</string>
     <string name="setup_intro">只需几个简单的步骤，全部在这部手机上完成。</string>
     <string name="setup_title_one_question">有件事想问您</string>
-    <string name="setup_intro_one_question">这是新版 JemRec 增加的询问，只会问您这一次。</string>
+    <string name="setup_intro_one_question">这是新版 Joseph 增加的询问，只会问您这一次。</string>
 
     <!-- ===== Setup: buttons on several cards. Other texts name them, and take the name from here. ===== -->
 
@@ -16,40 +16,40 @@
     <string name="setup_tap_below">点按下方的“%1$s”。</string>
 
     <!-- ===== Setup: Allow permissions ===== -->
-    <string name="setup_permissions_why">有了这些权限，JemRec 才能在录音时通知您，并找到以前的录音。JemRec 从不使用您的麦克风。</string>
+    <string name="setup_permissions_why">有了这些权限，Joseph 才能在录音时通知您，并找到以前的录音。Joseph 从不使用您的麦克风。</string>
 
     <!-- ===== Setup: USB debugging stays on, and whether to hide Android's notification about it ===== -->
-    <string name="setup_debugging_question">每次 JemRec 连接手机来启动录音服务时，以及用数据线连着电脑时，Android 都会显示一条通知。要让 JemRec 隐藏这条通知吗？</string>
+    <string name="setup_debugging_question">每次 Joseph 连接手机来启动录音服务时，以及用数据线连着电脑时，Android 都会显示一条通知。要让 Joseph 隐藏这条通知吗？</string>
     <string name="setup_debugging_hidden_note">隐藏后，屏幕上不会有任何内容提醒您调试已开启。以后可以在设置中更改。</string>
     <string name="setup_debugging_keep">保留通知</string>
     <string name="setup_debugging_hide">隐藏通知</string>
 
-    <!-- ===== Setup: Keep JemRec paired ===== -->
+    <!-- ===== Setup: Keep Joseph paired ===== -->
 
-    <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
-    <string name="setup_keep_paired_title">保持 JemRec 配对</string>
+    <!-- The card's title, and the name of the same setting in Joseph's Settings: keep both the same. -->
+    <string name="setup_keep_paired_title">保持 Joseph 配对</string>
     <string name="setup_keep_paired_no">暂不更改</string>
     <string name="setup_keep_paired_yes">保持配对</string>
 
-    <!-- ===== Setup: Let JemRec keep running. Its middle step is the phone maker's (phone_startup_do_...) ===== -->
-    <string name="setup_background_title">允许 JemRec 一直运行</string>
-    <string name="setup_background_text">这部手机可能会为了省电而停止后台应用。如果 JemRec 被停止，在您重新打开之前，通话可能不会录音。</string>
-    <string name="setup_background_come_back">返回 JemRec，会自动进入下一步。</string>
-    <string name="setup_background_note">JemRec 无法检查这项设置，所以只询问一次。以后可以在设置中更改。</string>
+    <!-- ===== Setup: Let Joseph keep running. Its middle step is the phone maker's (phone_startup_do_...) ===== -->
+    <string name="setup_background_title">允许 Joseph 一直运行</string>
+    <string name="setup_background_text">这部手机可能会为了省电而停止后台应用。如果 Joseph 被停止，在您重新打开之前，通话可能不会录音。</string>
+    <string name="setup_background_come_back">返回 Joseph，会自动进入下一步。</string>
+    <string name="setup_background_note">Joseph 无法检查这项设置，所以只询问一次。以后可以在设置中更改。</string>
 
     <!-- ===== Setup: Turn on Developer options ===== -->
     <string name="setup_developer_text">听起来很专业，其实很简单，也不会改变手机原有的功能。</string>
     <string name="setup_developer_step_pin">如果要求输入锁屏密码，请输入。</string>
-    <string name="setup_developer_step_back">返回 JemRec，会自动进入下一步。</string>
+    <string name="setup_developer_step_back">返回 Joseph，会自动进入下一步。</string>
     <string name="setup_developer_worked">如果看到您已处于开发者模式的提示，就成功了。</string>
     <string name="setup_developer_are_on">已经开启</string>
 
     <!-- ===== Setup: pairing ===== -->
     <string name="setup_pairing_title">与这部手机配对</string>
     <string name="setup_pairing_title_debugging">开启调试并配对</string>
-    <string name="setup_pairing_text">Android 会在一个小窗口中显示配对码，离开手机设置后窗口就会关闭，所以请在 JemRec 的通知中输入配对码。</string>
-    <string name="setup_pairing_notifications_off">JemRec 的通知已关闭，无法显示配对码输入框。请先开启通知。</string>
-    <string name="setup_pairing_step_done">通知会告诉您接下来怎么做。如果有开关自己关闭了，请重新开启：JemRec 会自动连接，不需要新的配对码。通知消失后就全部完成了，请回到这里。</string>
+    <string name="setup_pairing_text">Android 会在一个小窗口中显示配对码，离开手机设置后窗口就会关闭，所以请在 Joseph 的通知中输入配对码。</string>
+    <string name="setup_pairing_notifications_off">Joseph 的通知已关闭，无法显示配对码输入框。请先开启通知。</string>
+    <string name="setup_pairing_step_done">通知会告诉您接下来怎么做。如果有开关自己关闭了，请重新开启：Joseph 会自动连接，不需要新的配对码。通知消失后就全部完成了，请回到这里。</string>
     <string name="setup_pairing_lasts">只需配对一次，手机重启后仍然有效。</string>
     <string name="setup_pairing_show_again">重新显示输入框</string>
 
@@ -60,19 +60,19 @@
 
     <!-- ===== Setup: Finish connecting ===== -->
     <string name="setup_connect_title">完成连接</string>
-    <string name="setup_connect_text">已经配对，JemRec 只需要再连接一次这部手机，不用重新配对。</string>
-    <string name="setup_connect_step_stay">在该页面停留几秒，等 JemRec 完成连接，然后回到这里。</string>
+    <string name="setup_connect_text">已经配对，Joseph 只需要再连接一次这部手机，不用重新配对。</string>
+    <string name="setup_connect_step_stay">在该页面停留几秒，等 Joseph 完成连接，然后回到这里。</string>
 
     <!-- ===== Setup: Almost done ===== -->
     <string name="setup_finish_title">即将完成</string>
-    <string name="setup_finish_text">已配对。JemRec 正在启动录音服务，需要几秒钟，您不用再做任何操作。</string>
+    <string name="setup_finish_text">已配对。Joseph 正在启动录音服务，需要几秒钟，您不用再做任何操作。</string>
     <string name="setup_finish_failed">已配对，但未能启动录音服务：%1$s</string>
 
     <!-- ===== Setup: the pairing notification ===== -->
 
-    <!-- The notification channel's name, in the phone's list of JemRec's notifications. -->
+    <!-- The notification channel's name, in the phone's list of Joseph's notifications. -->
     <string name="setup_pairing_channel">配对</string>
-    <string name="setup_pairing_notification_title">JemRec 配对</string>
+    <string name="setup_pairing_notification_title">Joseph 配对</string>
     <string name="setup_pairing_notification_short">打开配对窗口，然后在这里输入配对码。</string>
     <string name="setup_pairing_code_hint">6 位配对码</string>
     <string name="setup_enter_code">输入配对码</string>
@@ -80,57 +80,57 @@
     <string name="setup_pairing_not_six_digits">配对码应为 6 位数字。请重试。</string>
     <string name="setup_pairing_failed">配对失败。请重新打开配对窗口，用新的配对码重试。</string>
     <string name="setup_pairing_timed_out">配对超时。请重新打开配对窗口，用新的配对码重试。</string>
-    <string name="setup_pairing_connect_timed_out">已配对！但 JemRec 没能及时连接。请重新打开 JemRec 完成设置，里面会说明要开启哪个开关。不用重新配对。</string>
-    <string name="setup_pairing_finish_timed_out">已配对，但设置没有及时完成。请重新打开 JemRec，设置会自动完成。不用重新配对。</string>
+    <string name="setup_pairing_connect_timed_out">已配对！但 Joseph 没能及时连接。请重新打开 Joseph 完成设置，里面会说明要开启哪个开关。不用重新配对。</string>
+    <string name="setup_pairing_finish_timed_out">已配对，但设置没有及时完成。请重新打开 Joseph，设置会自动完成。不用重新配对。</string>
     <string name="setup_pairing_wrong">出错了：%1$s</string>
     <string name="setup_pairing_starting_recorder">已配对。正在启动录音服务…</string>
-    <string name="setup_pairing_recorder_failed">已配对，但录音服务未能启动。请重新打开 JemRec，设置会自动完成。</string>
+    <string name="setup_pairing_recorder_failed">已配对，但录音服务未能启动。请重新打开 Joseph，设置会自动完成。</string>
     <string name="setup_pairing_connecting">已配对。正在连接…</string>
 
-    <!-- ===== Setup: short lines of what JemRec just did, each after the time, under setup's card and in Diagnostics. They begin in lower case. ===== -->
+    <!-- ===== Setup: short lines of what Joseph just did, each after the time, under setup's card and in Diagnostics. They begin in lower case. ===== -->
     <string name="setup_log_check_notifications">请查看通知，可以在通知中输入配对码</string>
     <string name="setup_log_recorder_started">录音服务已启动</string>
 
-    <!-- ===== The recorder could not be started, and why. Alone at the foot of the screen, where JemRec makes its first letter a capital. ===== -->
+    <!-- ===== The recorder could not be started, and why. Alone at the foot of the screen, where Joseph makes its first letter a capital. ===== -->
 
-    <!-- "Start without Wi-Fi": the name of a setting of JemRec's. "Port": a network port. -->
+    <!-- "Start without Wi-Fi": the name of a setting of Joseph's. "Port": a network port. -->
     <string name="phone_not_started_wifi">无法启动录音服务：需要连接 WLAN 几秒钟，或使用“没有 WLAN 也能启动”的端口</string>
     <string name="phone_not_started_other">无法启动录音服务：在此网络上未能启动</string>
-    <string name="phone_not_started_off">无法启动录音服务：JemRec 已关闭，或设置尚未完成</string>
+    <string name="phone_not_started_off">无法启动录音服务：Joseph 已关闭，或设置尚未完成</string>
 
     <!-- ===== Notification: the recorder is down ===== -->
-    <string name="phone_down_title">JemRec 现在无法录制通话</string>
-    <string name="phone_down_wifi">手机连接 WLAN 几秒钟后，通话录音才能恢复。任何 WLAN 都可以，不能上网也没关系。JemRec 会自动重新启动。</string>
-    <string name="phone_down_other">在此网络上，JemRec 未能重新启动录音服务。请打开 JemRec，或换一个 WLAN。</string>
+    <string name="phone_down_title">Joseph 现在无法录制通话</string>
+    <string name="phone_down_wifi">手机连接 WLAN 几秒钟后，通话录音才能恢复。任何 WLAN 都可以，不能上网也没关系。Joseph 会自动重新启动。</string>
+    <string name="phone_down_other">在此网络上，Joseph 未能重新启动录音服务。请打开 Joseph，或换一个 WLAN。</string>
 
-    <!-- ===== Notification: JemRec was switched off an hour ago ===== -->
+    <!-- ===== Notification: Joseph was switched off an hour ago ===== -->
     <string name="phone_off_answering">答录机也已关闭。</string>
-    <string name="phone_off_needs_wifi">开启 JemRec 需要连接 WLAN。</string>
+    <string name="phone_off_needs_wifi">开启 Joseph 需要连接 WLAN。</string>
 
-    <!-- ===== Notification: the phone stopped JemRec, or held it back. After each text: setup_tap_below, then phone_startup_do_... ===== -->
-    <string name="phone_stopped_title">JemRec 在后台被停止</string>
-    <string name="phone_stopped_text">这部手机停止了后台的 JemRec，通话可能不会录音。</string>
-    <string name="phone_held_back_title">JemRec 的后台运行被阻止</string>
-    <string name="phone_held_back_text">在约 %1$s 分钟内，这部手机一直阻止 JemRec 重新启动录音服务，期间的通话可能没有录音。</string>
+    <!-- ===== Notification: the phone stopped Joseph, or held it back. After each text: setup_tap_below, then phone_startup_do_... ===== -->
+    <string name="phone_stopped_title">Joseph 在后台被停止</string>
+    <string name="phone_stopped_text">这部手机停止了后台的 Joseph，通话可能不会录音。</string>
+    <string name="phone_held_back_title">Joseph 的后台运行被阻止</string>
+    <string name="phone_held_back_text">在约 %1$s 分钟内，这部手机一直阻止 Joseph 重新启动录音服务，期间的通话可能没有录音。</string>
 
-    <!-- ===== Battery: the phone's battery setting for JemRec is "Restricted". A card on home, and a notification. ===== -->
+    <!-- ===== Battery: the phone's battery setting for Joseph is "Restricted". A card on home, and a notification. ===== -->
 
     <!-- ===== USB: what the phone does with a USB cable stops the recorder at every lock. A card on home, and a notification. ===== -->
     <string name="phone_usb_title">锁屏会让录音服务停止</string>
     <string name="phone_usb_mode_other">数据传输模式</string>
     <string name="phone_usb_busy">通话期间或正在保存录音时不能更改，请稍后重试</string>
-    <string name="phone_usb_no_answer">JemRec 的录音服务没有响应，请稍后重试</string>
+    <string name="phone_usb_no_answer">Joseph 的录音服务没有响应，请稍后重试</string>
 
-    <!-- ===== Android would not give JemRec a permission. After "...did not work:" in setup_finish_failed: one of the first two, then one of the other four. ===== -->
-    <string name="phone_grant_refused">Android 不允许 JemRec 更改调试设置。</string>
-    <string name="phone_grant_not_given">Android 没有授予 JemRec 更改调试设置的权限，也没有说明原因。</string>
+    <!-- ===== Android would not give Joseph a permission. After "...did not work:" in setup_finish_failed: one of the first two, then one of the other four. ===== -->
+    <string name="phone_grant_refused">Android 不允许 Joseph 更改调试设置。</string>
+    <string name="phone_grant_not_given">Android 没有授予 Joseph 更改调试设置的权限，也没有说明原因。</string>
 
     <!-- ===== What to do on the phone maker's screen that lets apps start and run by themselves. A step in setup, and the end of a notification. ===== -->
 
     <!-- Older Huawei phones, whose screen is called Protected apps. -->
-    <string name="phone_startup_do_protected">找到 JemRec 并打开开关，让 JemRec 受到保护。</string>
-    <string name="phone_startup_do_switch">找到 JemRec，打开旁边的开关。</string>
-    <string name="phone_startup_do_any">找到 JemRec，允许自启动和后台运行。</string>
+    <string name="phone_startup_do_protected">找到 Joseph 并打开开关，让 Joseph 受到保护。</string>
+    <string name="phone_startup_do_switch">找到 Joseph，打开旁边的开关。</string>
+    <string name="phone_startup_do_any">找到 Joseph，允许自启动和后台运行。</string>
     <string name="phone_startup_screen">自启动设置</string>
 
     <!-- ===== Phone makers' own menus. Each should read as that maker's phone has it in this language. ===== -->
@@ -146,4 +146,5 @@
 
     <!-- The button in Android's question about a permission. -->
     <!-- The one in its question about debugging on this Wi-Fi network, and about a folder: most languages have one word for all three, Hebrew three. -->
+    <string name="setup_pairing_connecting_unknown">已配对。正在连接…如果时间较长，请确认“{wireless_debugging}”和“{usb_debugging}”都已开启。</string>
 </resources>

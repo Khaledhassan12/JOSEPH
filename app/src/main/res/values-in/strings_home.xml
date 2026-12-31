@@ -9,7 +9,7 @@
     <string name="home_delete_one_title">Hapus rekaman ini?</string>
     <string name="home_cancel">Batal</string>
     <string name="home_who_called_title">Tampilkan nama penelepon</string>
-    <string name="home_who_called_text">JemRec dapat menampilkan nama dan foto kontak di setiap rekaman, atau nomornya jika tidak ada di kontak Anda. Untuk itu, JemRec perlu izin membaca log panggilan (untuk nama) dan kontak (untuk foto). Dari log panggilan, JemRec juga bisa memberi tahu Anda jika ada panggilan yang tidak direkam.\n\nTidak ada hal lain yang berubah, dan Anda boleh menolak salah satu atau keduanya.</string>
+    <string name="home_who_called_text">Joseph dapat menampilkan nama dan foto kontak di setiap rekaman, atau nomornya jika tidak ada di kontak Anda. Untuk itu, Joseph perlu izin membaca log panggilan (untuk nama) dan kontak (untuk foto). Dari log panggilan, Joseph juga bisa memberi tahu Anda jika ada panggilan yang tidak direkam.\n\nTidak ada hal lain yang berubah, dan Anda boleh menolak salah satu atau keduanya.</string>
     <string name="home_who_called_allow">Izinkan</string>
     <string name="home_select_cancel">Batalkan pilihan</string>
     <string name="home_select_title">Pilih rekaman</string>
@@ -18,7 +18,7 @@
     <string name="home_keep_selected">Simpan permanen yang dipilih</string>
     <string name="home_delete_selected">Hapus yang dipilih</string>
     <string name="home_empty_title">Belum ada rekaman</string>
-    <string name="home_empty_before">Jika sebelumnya JemRec pernah diinstal, rekaman lamanya masih tersimpan di ponsel ini.</string>
+    <string name="home_empty_before">Jika sebelumnya Joseph pernah diinstal, rekaman lamanya masih tersimpan di ponsel ini.</string>
     <string name="home_empty_allow">Izinkan</string>
     <string name="home_no_match_messages">Tidak ada pesan yang cocok.</string>
     <string name="home_no_match_kept">Tidak ada yang cocok di antara rekaman yang disimpan permanen.</string>
@@ -26,20 +26,20 @@
     <string name="home_no_match">Tidak ada rekaman yang cocok dengan pencarian atau filter Anda.</string>
     <string name="home_select_tip">Untuk memilih rekaman, ketuk foto kontaknya atau tekan lama rekamannya</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
     <string name="home_notify_off_title">Notifikasi nonaktif</string>
-    <string name="home_notify_off_nothing">JemRec tidak dapat memberi tahu Anda apa pun, bahkan saat JemRec terhenti.</string>
-    <string name="home_notify_off_ask">Dalam mode “Tanya dulu”, JemRec bertanya lewat notifikasi apakah sebuah panggilan perlu direkam. Selama notifikasi JemRec nonaktif, tidak ada panggilan yang direkam, dan JemRec tidak dapat memberi tahu Anda jika perekaman terhenti.</string>
-    <string name="home_notify_off_ask_button">JemRec tetap bertanya lewat tombol di layar panggilan, tetapi tidak dapat memberi tahu Anda apa pun, baik saat panggilan selesai direkam maupun saat perekaman terhenti.</string>
-    <string name="home_notify_off_auto">JemRec tetap merekam panggilan, tetapi tidak dapat memberi tahu Anda apa pun, baik saat panggilan selesai direkam maupun saat perekaman terhenti.</string>
+    <string name="home_notify_off_nothing">Joseph tidak dapat memberi tahu Anda apa pun, bahkan saat Joseph terhenti.</string>
+    <string name="home_notify_off_ask">Dalam mode “Tanya dulu”, Joseph bertanya lewat notifikasi apakah sebuah panggilan perlu direkam. Selama notifikasi Joseph nonaktif, tidak ada panggilan yang direkam, dan Joseph tidak dapat memberi tahu Anda jika perekaman terhenti.</string>
+    <string name="home_notify_off_ask_button">Joseph tetap bertanya lewat tombol di layar panggilan, tetapi tidak dapat memberi tahu Anda apa pun, baik saat panggilan selesai direkam maupun saat perekaman terhenti.</string>
+    <string name="home_notify_off_auto">Joseph tetap merekam panggilan, tetapi tidak dapat memberi tahu Anda apa pun, baik saat panggilan selesai direkam maupun saat perekaman terhenti.</string>
     <string name="home_notify_ask_off_title">“Tanya dulu” tidak berfungsi</string>
     <string name="home_notify_ask_off_text">Pertanyaan “Rekam panggilan ini?” muncul sebagai notifikasi, dan notifikasi itu nonaktif di setelan Android. Karena itu, tidak ada panggilan yang direkam.</string>
     <string name="home_notify_ask_quiet_title">Pertanyaan “Tanya dulu” tidak muncul di layar</string>
     <string name="home_notify_ask_quiet_text">Di setelan Android, “Rekam panggilan ini?” diatur agar tidak muncul sebagai pop-up. Saat ada panggilan, pertanyaan ini hanya ada di panel notifikasi dan mudah terlewat. Panggilan tidak direkam jika Anda tidak menjawab pertanyaan ini.</string>
     <string name="home_notify_ask_brief_title">Pertanyaan “Tanya dulu” cepat hilang</string>
-    <string name="home_notify_ask_brief_text">Notifikasi layar penuh JemRec nonaktif di setelan Android. Saat ada panggilan, “Rekam panggilan ini?” hanya tampil selama satu menit, bukan sampai Anda menjawabnya. Setelah itu, pertanyaan ini hanya ada di panel notifikasi dan mudah terlewat.</string>
+    <string name="home_notify_ask_brief_text">Notifikasi layar penuh Joseph nonaktif di setelan Android. Saat ada panggilan, “Rekam panggilan ini?” hanya tampil selama satu menit, bukan sampai Anda menjawabnya. Setelah itu, pertanyaan ini hanya ada di panel notifikasi dan mudah terlewat.</string>
     <string name="home_notify_problems_title">Notifikasi “Masalah perekaman” nonaktif</string>
-    <string name="home_notify_problems_text">Jika ada panggilan yang tidak direkam atau perekaman terhenti, JemRec tidak dapat memberi tahu Anda: notifikasi “Masalah perekaman” nonaktif di setelan Android.</string>
+    <string name="home_notify_problems_text">Jika ada panggilan yang tidak direkam atau perekaman terhenti, Joseph tidak dapat memberi tahu Anda: notifikasi “Masalah perekaman” nonaktif di setelan Android.</string>
     <string name="home_notify_turn_on">Aktifkan</string>
     <string name="home_folder_lost_title">Folder rekaman Anda tidak dapat diakses</string>
     <string name="home_folder_lost_honor">Aplikasi Telepon Honor hanya memutar rekaman yang ada di folder Sounds/CallRecord.</string>
@@ -119,17 +119,17 @@
     <string name="header_tap_choose_calls">Pilih panggilan yang direkam</string>
 
     <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
-    <string name="header_say_off_needs_wifi">Nonaktif, dan proses debug juga nonaktif. Panggilan tidak direkam; JemRec perlu Wi-Fi untuk diaktifkan.</string>
+    <string name="header_say_off_needs_wifi">Nonaktif, dan proses debug juga nonaktif. Panggilan tidak direkam; Joseph perlu Wi-Fi untuk diaktifkan.</string>
     <string name="header_say_off_debugging">Nonaktif, dan proses debug juga nonaktif. Panggilan tidak direkam.</string>
     <string name="header_say_off">Nonaktif. Panggilan tidak direkam.</string>
     <string name="header_say_starting">Memulai.</string>
     <string name="header_say_auto">Siap merekam. Panggilan direkam otomatis.</string>
-    <string name="header_say_asks">Siap merekam. JemRec bertanya dulu pada setiap panggilan.</string>
+    <string name="header_say_asks">Siap merekam. Joseph bertanya dulu pada setiap panggilan.</string>
     <string name="header_say_messages">Siap menerima pesan. Panggilan tidak direkam.</string>
     <string name="header_say_choose_calls">Tidak bisa merekam. Perekaman panggilan telepon dan panggilan aplikasi chat nonaktif.</string>
     <string name="header_say_allow_wifi">Tidak bisa merekam. Android belum mengizinkan proses debug di Wi-Fi ini.</string>
     <string name="header_say_start_again">Tidak bisa merekam. Perekam tidak berjalan; jalankan lagi.</string>
-    <string name="header_say_notifications">Tidak bisa merekam. Dalam mode “Tanya dulu”, JemRec bertanya lewat notifikasi, tetapi notifikasi itu nonaktif.</string>
+    <string name="header_say_notifications">Tidak bisa merekam. Dalam mode “Tanya dulu”, Joseph bertanya lewat notifikasi, tetapi notifikasi itu nonaktif.</string>
     <string name="header_say_delete_on">Hapus otomatis aktif: setelah %1$s.</string>
     <string name="header_say_all_on">Yang aktif: %1$s.</string>
     <string name="header_say_answering">mesin penjawab</string>
@@ -142,11 +142,11 @@
     <string name="title_answering_machine">Mesin penjawab</string>
     <string name="title_recently_deleted">Baru dihapus</string>
     <string name="title_theme">Tema</string>
-    <string name="title_when_off">Saat JemRec nonaktif</string>
+    <string name="title_when_off">Saat Joseph nonaktif</string>
     <string name="title_settings_file">Ekspor &amp; impor setelan</string>
 
     <!-- Snackbars on home and in the lists. -->
-    <string name="list_folder_unreachable">JemRec tidak dapat mengakses folder tempat rekaman ini disimpan</string>
+    <string name="list_folder_unreachable">Joseph tidak dapat mengakses folder tempat rekaman ini disimpan</string>
     <string name="list_recording_gone">rekaman ini sudah tidak ada</string>
     <string name="list_cannot_play">rekaman ini tidak dapat diputar</string>
     <string name="list_not_during_call">rekaman tidak dapat diputar saat ada panggilan</string>
@@ -231,7 +231,7 @@
     <string name="call_voicemail">Pesan suara operator</string>
     <string name="call_elsewhere">Dijawab di perangkat lain</string>
     <string name="calls_tab_title">Lihat semua panggilan di sini</string>
-    <string name="calls_tab_text">Tab ini menampilkan log panggilan ponsel Anda beserta rekamannya, atau alasannya jika sebuah panggilan tidak direkam. JemRec perlu izin membaca log panggilan, serta kontak untuk nama dan foto. Tidak ada data yang keluar dari ponsel.</string>
+    <string name="calls_tab_text">Tab ini menampilkan log panggilan ponsel Anda beserta rekamannya, atau alasannya jika sebuah panggilan tidak direkam. Joseph perlu izin membaca log panggilan, serta kontak untuk nama dan foto. Tidak ada data yang keluar dari ponsel.</string>
     <string name="calls_tab_empty">Belum ada panggilan di log panggilan.</string>
     <string name="calls_no_match_unrecorded">Tidak ada yang cocok di antara panggilan yang tidak direkam.</string>
     <string name="calls_no_match_kept">Tidak ada yang cocok di antara panggilan yang rekamannya disimpan permanen.</string>
@@ -240,12 +240,12 @@
     <string name="pill_recording">Merekam</string>
     <string name="pill_starting">Memulai</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">Perekaman aktif</string>
     <string name="tile_off_debugging">Nonaktif, debug juga</string>
-    <string name="tile_say_on">JemRec, perekaman aktif</string>
-    <string name="tile_say_off_debugging">JemRec, nonaktif, proses debug juga nonaktif</string>
-    <string name="tile_say_off">JemRec, nonaktif</string>
+    <string name="tile_say_on">Joseph, perekaman aktif</string>
+    <string name="tile_say_off_debugging">Joseph, nonaktif, proses debug juga nonaktif</string>
+    <string name="tile_say_off">Joseph, nonaktif</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">gagal memulihkan %1$s: %2$s</string>

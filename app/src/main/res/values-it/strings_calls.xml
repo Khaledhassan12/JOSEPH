@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The notification after a call JemRec recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is JemRec's own list of what was deleted, in Settings. -->
+    <!-- The notification after a call Joseph recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is Joseph's own list of what was deleted, in Settings. -->
     <string name="calls_who_incoming">Chiamata in arrivo</string>
     <string name="calls_who_outgoing">Chiamata in uscita</string>
     <string name="calls_saved_text">Registrata, %1$s</string>
@@ -30,13 +30,13 @@
     <string name="calls_moved_one">La registrazione è in «Eliminate di recente». Puoi ripristinarla entro %1$s giorni.</string>
     <string name="calls_note_in_trash_already">La registrazione è già in «Eliminate di recente».</string>
     <string name="calls_note_not_deleted">Impossibile eliminare la registrazione.</string>
-    <string name="calls_note_open_to_delete">Apri JemRec per eliminare questa registrazione.</string>
+    <string name="calls_note_open_to_delete">Apri Joseph per eliminare questa registrazione.</string>
 
     <!-- A call that left no recording: a notification's title, and why under it. -->
     <string name="calls_not_recorded_title">Chiamata non registrata</string>
     <string name="calls_not_recorded_part_title">Una parte di una chiamata non è stata salvata</string>
     <string name="calls_not_recorded_greeting_failed">La segreteria telefonica ha risposto a una chiamata, ma non è riuscita a riprodurre il messaggio di benvenuto e ha riagganciato. Fai la «Chiamata di prova» in «Impostazioni», «Segreteria telefonica».</string>
-    <string name="calls_not_recorded_no_audio">JemRec non ha ricevuto l’audio della chiamata. Alcuni telefoni non permettono di registrare le chiamate.</string>
+    <string name="calls_not_recorded_no_audio">Joseph non ha ricevuto l’audio della chiamata. Alcuni telefoni non permettono di registrare le chiamate.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
     <string name="calls_missed_more">…e altre chiamate: %1$s</string>
@@ -47,7 +47,7 @@
     <string name="calls_hung_up_text">Ha riagganciato durante il messaggio di benvenuto. Non ha lasciato messaggi.</string>
     <string name="calls_action_call_back">Richiama</string>
 
-    <!-- The question at the start of a call, where JemRec asks before it records: a notification and a window. -->
+    <!-- The question at the start of a call, where Joseph asks before it records: a notification and a window. -->
     <string name="calls_ask_title">Registrare questa chiamata?</string>
     <string name="calls_ask_text_incoming">Chiamata ricevuta, in corso.</string>
     <string name="calls_ask_text_outgoing">Chiamata effettuata, in corso.</string>
@@ -58,9 +58,9 @@
     <!-- The notification that is up during a call: a title, and what it says of the call under it. -->
     <string name="calls_now_recording">Registrazione in corso</string>
     <string name="calls_now_recording_text">Questa chiamata viene registrata</string>
-    <string name="calls_now_in_progress_text">JemRec si sta occupando di questa chiamata</string>
+    <string name="calls_now_in_progress_text">Joseph si sta occupando di questa chiamata</string>
     <string name="calls_now_stopped">Registrazione interrotta</string>
-    <string name="calls_now_stopped_trying">JemRec sta riprovando: questa parte della chiamata non viene registrata</string>
+    <string name="calls_now_stopped_trying">Joseph sta riprovando: questa parte della chiamata non viene registrata</string>
     <string name="calls_now_stopped_for_good">Il resto della chiamata non verrà registrato</string>
     <string name="calls_now_not_recording">Questa chiamata non viene registrata</string>
     <string name="calls_now_not_recording_tap_record">Tocca «Registra» per registrarla da ora in poi</string>
@@ -74,22 +74,22 @@
     <string name="calls_action_hang_up">Riaggancia</string>
     <string name="calls_now_cable">Controllo del registratore</string>
     <string name="calls_now_cable_text">Un cavo USB è stato collegato o scollegato</string>
-    <string name="calls_now_checking">Controllo di JemRec</string>
+    <string name="calls_now_checking">Controllo di Joseph</string>
     <string name="calls_now_checking_text">Per assicurarsi che continui a funzionare</string>
 
-    <!-- The kinds of notification JemRec has, by name, and what each is for: on JemRec's page in Android's own settings. -->
+    <!-- The kinds of notification Joseph has, by name, and what each is for: on Joseph's page in Android's own settings. -->
     <string name="calls_channel_after">Dopo una chiamata</string>
     <string name="calls_channel_after_text">La registrazione della chiamata appena finita, con «Riproduci», «Condividi» ed «Elimina»</string>
     <string name="calls_channel_missed">Chiamate perse</string>
     <string name="calls_channel_missed_text">Chiamate in cui ha risposto la segreteria e chi chiamava ha riagganciato durante il messaggio di benvenuto</string>
     <string name="calls_channel_problems">Problemi di registrazione</string>
-    <string name="calls_channel_problems_text">Quando una chiamata non viene registrata o qualcosa impedisce a JemRec di registrare</string>
+    <string name="calls_channel_problems_text">Quando una chiamata non viene registrata o qualcosa impedisce a Joseph di registrare</string>
     <string name="calls_channel_messages">Messaggi in segreteria</string>
     <string name="calls_channel_messages_text">I messaggi lasciati in segreteria, con «Riproduci», «Condividi» ed «Elimina»</string>
     <string name="calls_channel_messages_old">Messaggi precedenti</string>
-    <string name="calls_channel_messages_old_text">Messaggi arrivati prima di JemRec 1.16, finché non ne chiudi la notifica</string>
+    <string name="calls_channel_messages_old_text">Messaggi arrivati prima di Joseph 1.16, finché non ne chiudi la notifica</string>
     <string name="calls_channel_ask">Registrare questa chiamata?</string>
-    <string name="calls_channel_ask_text">Con la registrazione automatica disattivata, JemRec lo chiede all’inizio di ogni chiamata</string>
+    <string name="calls_channel_ask_text">Con la registrazione automatica disattivata, Joseph lo chiede all’inizio di ogni chiamata</string>
     <string name="calls_channel_now">Registrazione delle chiamate</string>
 
     <!-- The folder the user chose for recordings can no longer be reached: a notification. -->

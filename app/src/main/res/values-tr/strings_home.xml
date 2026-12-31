@@ -9,7 +9,7 @@
     <string name="home_delete_one_title">Bu kayıt silinsin mi?</string>
     <string name="home_cancel">İptal</string>
     <string name="home_who_called_title">Kimin aradığını göster</string>
-    <string name="home_who_called_text">JemRec her kaydın yanında kişinin adını ve fotoğrafını, kişilerinizde yoksa numarasını gösterebilir. Bunun için iki izin gerekir: ad için arama geçmişinizi, fotoğraf için kişilerinizi okuma izni. Arama geçmişi sayesinde JemRec, kaydedilmeyen bir arama olursa size haber de verebilir.\n\nBaşka hiçbir şey değişmez. İzinlerden birini veya ikisini de vermeyebilirsiniz.</string>
+    <string name="home_who_called_text">Joseph her kaydın yanında kişinin adını ve fotoğrafını, kişilerinizde yoksa numarasını gösterebilir. Bunun için iki izin gerekir: ad için arama geçmişinizi, fotoğraf için kişilerinizi okuma izni. Arama geçmişi sayesinde Joseph, kaydedilmeyen bir arama olursa size haber de verebilir.\n\nBaşka hiçbir şey değişmez. İzinlerden birini veya ikisini de vermeyebilirsiniz.</string>
     <string name="home_who_called_allow">İzin ver</string>
     <string name="home_select_cancel">Seçimi iptal et</string>
     <string name="home_select_title">Kayıt seçin</string>
@@ -18,7 +18,7 @@
     <string name="home_keep_selected">Seçilenleri sakla</string>
     <string name="home_delete_selected">Seçilenleri sil</string>
     <string name="home_empty_title">Henüz kayıt yok</string>
-    <string name="home_empty_before">JemRec bu telefona daha önce de yüklenmişse o zaman kaydettiği aramalar hâlâ telefonda duruyor.</string>
+    <string name="home_empty_before">Joseph bu telefona daha önce de yüklenmişse o zaman kaydettiği aramalar hâlâ telefonda duruyor.</string>
     <string name="home_empty_allow">İzin ver</string>
     <string name="home_no_match_messages">Seçtiğiniz filtrelere uyan mesaj yok.</string>
     <string name="home_no_match_kept">Seçtiğiniz filtrelere uyan, saklanan kayıt yok.</string>
@@ -26,20 +26,20 @@
     <string name="home_no_match">Yazdığınız metne veya filtreye uyan kayıt yok.</string>
     <string name="home_select_tip">Kayıt seçmek için fotoğrafa dokunun veya satırı basılı tutun</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
     <string name="home_notify_off_title">Bildirimler kapalı</string>
-    <string name="home_notify_off_nothing">JemRec size hiçbir şey bildiremiyor. Bir sorun yüzünden dursa bile haberiniz olmaz.</string>
-    <string name="home_notify_off_ask">“Otomatik kayıt” kapalıyken JemRec, her aramayı kaydetmeden önce bildirimle sorar. Bildirimleri kapalı olduğu için soramıyor ve hiçbir arama kaydedilmiyor. Kaydı durduran bir sorun çıkarsa onu da bildiremez.</string>
-    <string name="home_notify_off_ask_button">JemRec, arama ekranındaki düğmesiyle sormaya devam ediyor ama size hiçbir şey bildiremiyor: ne bir aramanın kaydedildiğini ne de kaydı durduran bir sorunu.</string>
-    <string name="home_notify_off_auto">JemRec aramalarınızı kaydetmeye devam ediyor ama size hiçbir şey bildiremiyor: ne bir aramanın kaydedildiğini ne de kaydı durduran bir sorunu.</string>
-    <string name="home_notify_ask_off_title">JemRec kaydetmeden önce soramıyor</string>
+    <string name="home_notify_off_nothing">Joseph size hiçbir şey bildiremiyor. Bir sorun yüzünden dursa bile haberiniz olmaz.</string>
+    <string name="home_notify_off_ask">“Otomatik kayıt” kapalıyken Joseph, her aramayı kaydetmeden önce bildirimle sorar. Bildirimleri kapalı olduğu için soramıyor ve hiçbir arama kaydedilmiyor. Kaydı durduran bir sorun çıkarsa onu da bildiremez.</string>
+    <string name="home_notify_off_ask_button">Joseph, arama ekranındaki düğmesiyle sormaya devam ediyor ama size hiçbir şey bildiremiyor: ne bir aramanın kaydedildiğini ne de kaydı durduran bir sorunu.</string>
+    <string name="home_notify_off_auto">Joseph aramalarınızı kaydetmeye devam ediyor ama size hiçbir şey bildiremiyor: ne bir aramanın kaydedildiğini ne de kaydı durduran bir sorunu.</string>
+    <string name="home_notify_ask_off_title">Joseph kaydetmeden önce soramıyor</string>
     <string name="home_notify_ask_off_text">“Bu arama kaydedilsin mi?” sorusu bildirim olarak gelir. Bu bildirim Android ayarlarında kapalı olduğu için hiçbir arama kaydedilmiyor.</string>
     <string name="home_notify_ask_quiet_title">Kayıt sorusu ekranda görünmüyor</string>
     <string name="home_notify_ask_quiet_text">“Bu arama kaydedilsin mi?” sorusu, Android ayarlarında açılır bildirim olarak gösterilmeyecek şekilde ayarlı. Görüşme sırasında yalnızca bildirim panelinde bekler ve kolayca gözden kaçar. Soruyu yanıtlamazsanız arama kaydedilmez.</string>
     <string name="home_notify_ask_brief_title">Kayıt sorusu ekranda kalmıyor</string>
-    <string name="home_notify_ask_brief_text">JemRec’in tam ekran bildirimleri Android ayarlarında kapalı. Bu yüzden “Bu arama kaydedilsin mi?” sorusu görüşme sırasında siz yanıtlayana kadar değil, yalnızca bir dakika ekranda kalır. Sonra bildirim panelinde bekler ve kolayca gözden kaçar.</string>
+    <string name="home_notify_ask_brief_text">Joseph’in tam ekran bildirimleri Android ayarlarında kapalı. Bu yüzden “Bu arama kaydedilsin mi?” sorusu görüşme sırasında siz yanıtlayana kadar değil, yalnızca bir dakika ekranda kalır. Sonra bildirim panelinde bekler ve kolayca gözden kaçar.</string>
     <string name="home_notify_problems_title">Sorun uyarıları kapalı</string>
-    <string name="home_notify_problems_text">Bir arama kaydedilmezse veya bir sorun kaydı durdurursa JemRec bunu size bildiremez: “Kayıt sorunları” bildirimleri Android ayarlarında kapalı.</string>
+    <string name="home_notify_problems_text">Bir arama kaydedilmezse veya bir sorun kaydı durdurursa Joseph bunu size bildiremez: “Kayıt sorunları” bildirimleri Android ayarlarında kapalı.</string>
     <string name="home_notify_turn_on">Aç</string>
     <string name="home_folder_lost_title">Kayıt klasörünüze erişilemiyor</string>
     <string name="home_folder_lost_honor">Honor’un Telefon uygulaması yalnızca Sounds/CallRecord klasöründeki kayıtları oynatır.</string>
@@ -119,17 +119,17 @@
     <string name="header_tap_choose_calls">Kaydedilecek aramaları seç</string>
 
     <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
-    <string name="header_say_off_needs_wifi">JemRec ve hata ayıklama kapalı. Aramalar kaydedilmiyor. JemRec’i açmak için Wi-Fi gerekli.</string>
-    <string name="header_say_off_debugging">JemRec ve hata ayıklama kapalı. Aramalar kaydedilmiyor.</string>
-    <string name="header_say_off">JemRec kapalı. Aramalar kaydedilmiyor.</string>
-    <string name="header_say_starting">JemRec başlatılıyor.</string>
+    <string name="header_say_off_needs_wifi">Joseph ve hata ayıklama kapalı. Aramalar kaydedilmiyor. Joseph’i açmak için Wi-Fi gerekli.</string>
+    <string name="header_say_off_debugging">Joseph ve hata ayıklama kapalı. Aramalar kaydedilmiyor.</string>
+    <string name="header_say_off">Joseph kapalı. Aramalar kaydedilmiyor.</string>
+    <string name="header_say_starting">Joseph başlatılıyor.</string>
     <string name="header_say_auto">Kayda hazır. Aramalar otomatik olarak kaydedilir.</string>
-    <string name="header_say_asks">Kayda hazır. JemRec her aramayı kaydetmeden önce sorar.</string>
+    <string name="header_say_asks">Kayda hazır. Joseph her aramayı kaydetmeden önce sorar.</string>
     <string name="header_say_messages">Mesaj almaya hazır. Aramalar kaydedilmiyor.</string>
     <string name="header_say_choose_calls">Kayıt yapılamıyor. Telefon aramalarının da uygulamalardaki aramaların da kaydı kapalı.</string>
     <string name="header_say_allow_wifi">Kayıt yapılamıyor. Bu Wi-Fi ağında hata ayıklamaya izin verilmemiş.</string>
     <string name="header_say_start_again">Kayıt yapılamıyor. Kaydedici başlamadı; yeniden başlatın.</string>
-    <string name="header_say_notifications">Kayıt yapılamıyor. JemRec kaydetmeden önce bildirimle sorar ama bildirimleri kapalı.</string>
+    <string name="header_say_notifications">Kayıt yapılamıyor. Joseph kaydetmeden önce bildirimle sorar ama bildirimleri kapalı.</string>
     <string name="header_say_delete_on">Kayıtları %1$s sonra otomatik silme açık.</string>
     <string name="header_say_all_on">%1$s açık.</string>
     <string name="header_say_answering">telesekreter</string>
@@ -142,11 +142,11 @@
     <string name="title_answering_machine">Telesekreter</string>
     <string name="title_recently_deleted">Son silinenler</string>
     <string name="title_theme">Tema</string>
-    <string name="title_when_off">JemRec kapalıyken</string>
+    <string name="title_when_off">Joseph kapalıyken</string>
     <string name="title_settings_file">Dışa veya içe aktar</string>
 
     <!-- Snackbars on home and in the lists. -->
-    <string name="list_folder_unreachable">JemRec bu kaydın bulunduğu klasöre erişemedi</string>
+    <string name="list_folder_unreachable">Joseph bu kaydın bulunduğu klasöre erişemedi</string>
     <string name="list_recording_gone">bu kayıt artık yok</string>
     <string name="list_cannot_play">bu kayıt oynatılamadı</string>
     <string name="list_not_during_call">görüşme sırasında kayıt oynatılamaz</string>
@@ -240,12 +240,12 @@
     <string name="pill_recording">Kaydediliyor</string>
     <string name="pill_starting">Başlıyor</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">Arama kaydı açık</string>
     <string name="tile_off_debugging">Kapalı, hata ayıklama da</string>
-    <string name="tile_say_on">JemRec, arama kaydı açık</string>
-    <string name="tile_say_off_debugging">JemRec kapalı, hata ayıklama da kapalı</string>
-    <string name="tile_say_off">JemRec kapalı</string>
+    <string name="tile_say_on">Joseph, arama kaydı açık</string>
+    <string name="tile_say_off_debugging">Joseph kapalı, hata ayıklama da kapalı</string>
+    <string name="tile_say_off">Joseph kapalı</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">%1$s geri yüklenemedi: %2$s</string>

@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The question before JemRec is turned off, away from Wi-Fi: a dialog. -->
+    <!-- The question before Joseph is turned off, away from Wi-Fi: a dialog. -->
     <string name="plan_off_title">Вимкнути без Wi-Fi?</string>
-    <string name="plan_off_text">JemRec може знову ввімкнутися лише через Wi-Fi. Доки ви не підключитеся до мережі Wi-Fi, виклики не записуватимуться, а автовідповідач не працюватиме.</string>
+    <string name="plan_off_text">Joseph може знову ввімкнутися лише через Wi-Fi. Доки ви не підключитеся до мережі Wi-Fi, виклики не записуватимуться, а автовідповідач не працюватиме.</string>
 
     <!-- Short answers at the foot of the screen to something just tapped in Settings. Each is shown with a capital first letter. -->
     <string name="plan_tell_no_browser">На цьому телефоні немає браузера, щоб це відкрити</string>
-    <string name="plan_tell_overlay_choose">Виберіть JemRec і надайте дозвіл</string>
-    <string name="plan_tell_overlay_still_allowed">Android і далі дозволяє JemRec показуватися поверх інших додатків. Цей дозвіл можна забрати в налаштуваннях Android.</string>
+    <string name="plan_tell_overlay_choose">Виберіть Joseph і надайте дозвіл</string>
+    <string name="plan_tell_overlay_still_allowed">Android і далі дозволяє Joseph показуватися поверх інших додатків. Цей дозвіл можна забрати в налаштуваннях Android.</string>
     <string name="plan_tell_contact_not_added">не вдалося додати цей контакт</string>
-    <string name="plan_tell_folder_not_kept">Android не дав JemRec постійного доступу до цієї папки. Записи й далі зберігаються там, де й раніше.</string>
+    <string name="plan_tell_folder_not_kept">Android не дав Joseph постійного доступу до цієї папки. Записи й далі зберігаються там, де й раніше.</string>
     <string name="plan_tell_tile_there">плитка вже є на панелі швидких налаштувань</string>
 
     <!-- The Export or import settings screen: its two rows, before a file is chosen. -->
     <string name="file_export_text_people">Зберігає ваші налаштування у файл разом із номерами телефонів людей, вибраних у «Чиї виклики записувати»</string>
     <string name="file_export_text_no_people">Зберігає ваші налаштування у файл. Без номерів телефонів: окремих людей не вибрано</string>
     <string name="file_export_text_nobody">Зберігає ваші налаштування у файл. Без номерів телефонів: у «Чиї виклики записувати» нікого не вибрано</string>
-    <string name="file_export_text_contacts_not_read">Зберігає ваші налаштування у файл, але без вибраних вами людей: JemRec не може прочитати ваші контакти</string>
+    <string name="file_export_text_contacts_not_read">Зберігає ваші налаштування у файл, але без вибраних вами людей: Joseph не може прочитати ваші контакти</string>
     <string name="file_export_not_saved">Не вдалося зберегти файл. Спробуйте інше місце</string>
     <string name="file_import">Імпорт налаштувань</string>
     <string name="file_import_text">Спершу показує, що зміниться</string>
-    <string name="file_import_not_ours">Це не файл налаштувань JemRec</string>
-    <string name="file_import_newer">Цей файл створено в новішій версії JemRec. Спершу оновіть JemRec на цьому телефоні</string>
-    <string name="file_footer">Більшість налаштувань переноситься. Не переносяться записи, привітання, увімкнений автовідповідач і сполучення JemRec, а також те, про що Android питає вас на кожному телефоні. Після імпорту JemRec покаже, що лишилося зробити.</string>
-    <string name="file_tell_saved_without_people">Налаштування збережено, але без людей із «Чиї виклики записувати»: JemRec не зміг прочитати ваші контакти</string>
+    <string name="file_import_not_ours">Це не файл налаштувань Joseph</string>
+    <string name="file_import_newer">Цей файл створено в новішій версії Joseph. Спершу оновіть Joseph на цьому телефоні</string>
+    <string name="file_footer">Більшість налаштувань переноситься. Не переносяться записи, привітання, увімкнений автовідповідач і сполучення Joseph, а також те, про що Android питає вас на кожному телефоні. Після імпорту Joseph покаже, що лишилося зробити.</string>
+    <string name="file_tell_saved_without_people">Налаштування збережено, але без людей із «Чиї виклики записувати»: Joseph не зміг прочитати ваші контакти</string>
     <string name="file_tell_not_imported_yet">Налаштування ще не імпортовано: на цьому телефоні тим часом щось змінилося</string>
 
     <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
@@ -36,7 +36,7 @@
 
     <!-- The settings a file can change, by the names they have in Settings; each stands over "what it is now → what it would be". "Answering machine:" is the page the setting is on. -->
     <string name="file_tracking">Точне відстеження викликів</string>
-    <string name="file_when_off">Коли JemRec вимкнено</string>
+    <string name="file_when_off">Коли Joseph вимкнено</string>
 
     <!-- Their values, before and after an arrow. -->
     <string name="file_on">Увімкнено</string>
@@ -49,7 +49,7 @@
     <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
     <string name="file_not_here_messengers">Виклики в месенджерах: щоб записувати їх, потрібен Android 14 або новіший</string>
     <string name="file_not_here_earpiece">Де відтворювати записи: на цьому телефоні немає розмовного динаміка</string>
-    <string name="plan_held_contacts_not_read">«Чиї виклики записувати» лишається, як було: JemRec не зміг прочитати ваші контакти. Дозвольте доступ і імпортуйте файл знову</string>
+    <string name="plan_held_contacts_not_read">«Чиї виклики записувати» лишається, як було: Joseph не зміг прочитати ваші контакти. Дозвольте доступ і імпортуйте файл знову</string>
     <string name="plan_held_people_not_here">«Чиї виклики записувати» лишається, як було: нікого з людей із файлу немає у ваших контактах</string>
 
     <!-- A change to Whose calls to record: the setting's name, over "what it is now → what it would be". -->

@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The question before JemRec is turned off, away from Wi-Fi: a dialog. -->
-    <string name="plan_off_title">वाई-फ़ाई नहीं है. JemRec फिर भी बंद करें?</string>
-    <string name="plan_off_text">JemRec सिर्फ़ वाई-फ़ाई पर फिर चालू हो सकता है. वाई-फ़ाई से कनेक्ट होने तक कॉल रिकॉर्ड नहीं होंगी और आंसरिंग मशीन बंद रहेगी.</string>
+    <!-- The question before Joseph is turned off, away from Wi-Fi: a dialog. -->
+    <string name="plan_off_title">वाई-फ़ाई नहीं है. Joseph फिर भी बंद करें?</string>
+    <string name="plan_off_text">Joseph सिर्फ़ वाई-फ़ाई पर फिर चालू हो सकता है. वाई-फ़ाई से कनेक्ट होने तक कॉल रिकॉर्ड नहीं होंगी और आंसरिंग मशीन बंद रहेगी.</string>
 
     <!-- Short answers at the foot of the screen to something just tapped in Settings. Each is shown with a capital first letter. -->
     <string name="plan_tell_no_browser">इसे खोलने के लिए इस फ़ोन पर कोई ब्राउज़र नहीं है</string>
-    <string name="plan_tell_overlay_choose">JemRec चुनें और उसे अनुमति दें</string>
-    <string name="plan_tell_overlay_still_allowed">JemRec के पास अब भी दूसरे ऐप के ऊपर दिखाने की अनुमति है. यह अनुमति Android की सेटिंग में वापस ली जा सकती है.</string>
+    <string name="plan_tell_overlay_choose">Joseph चुनें और उसे अनुमति दें</string>
+    <string name="plan_tell_overlay_still_allowed">Joseph के पास अब भी दूसरे ऐप के ऊपर दिखाने की अनुमति है. यह अनुमति Android की सेटिंग में वापस ली जा सकती है.</string>
     <string name="plan_tell_contact_not_added">यह संपर्क नहीं जोड़ा जा सका</string>
-    <string name="plan_tell_folder_not_kept">Android ने JemRec को इस फ़ोल्डर की अनुमति नहीं दी. रिकॉर्डिंग अब भी पहले वाली जगह सेव हो रही हैं.</string>
+    <string name="plan_tell_folder_not_kept">Android ने Joseph को इस फ़ोल्डर की अनुमति नहीं दी. रिकॉर्डिंग अब भी पहले वाली जगह सेव हो रही हैं.</string>
     <string name="plan_tell_tile_there">टाइल पहले से आपके क्विक सेटिंग पैनल में है</string>
 
     <!-- The Export or import settings screen: its two rows, before a file is chosen. -->
     <string name="file_export_text_people">आपकी सेटिंग एक फ़ाइल में सेव होंगी, साथ में “किसकी कॉल रिकॉर्ड करनी है” में चुने गए लोगों के फ़ोन नंबर भी</string>
     <string name="file_export_text_no_people">आपकी सेटिंग एक फ़ाइल में सेव होंगी. फ़ोन नंबर सेव नहीं होंगे: “किसकी कॉल रिकॉर्ड करनी है” में चुनिंदा लोगों वाला विकल्प नहीं चुना गया</string>
     <string name="file_export_text_nobody">आपकी सेटिंग एक फ़ाइल में सेव होंगी. फ़ोन नंबर सेव नहीं होंगे: “किसकी कॉल रिकॉर्ड करनी है” में किसी को नहीं चुना गया</string>
-    <string name="file_export_text_contacts_not_read">आपकी सेटिंग एक फ़ाइल में सेव होंगी, लेकिन चुने गए लोग नहीं: JemRec आपके संपर्क नहीं पढ़ सकता</string>
+    <string name="file_export_text_contacts_not_read">आपकी सेटिंग एक फ़ाइल में सेव होंगी, लेकिन चुने गए लोग नहीं: Joseph आपके संपर्क नहीं पढ़ सकता</string>
     <string name="file_export_not_saved">फ़ाइल सेव नहीं हो पाई. उसे किसी और जगह सेव करके देखें</string>
     <string name="file_import">सेटिंग इंपोर्ट करें</string>
     <string name="file_import_text">कुछ भी बदलने से पहले दिखाया जाएगा कि क्या बदलेगा</string>
-    <string name="file_import_not_ours">यह JemRec की सेटिंग वाली फ़ाइल नहीं है</string>
-    <string name="file_import_newer">यह फ़ाइल JemRec के नए वर्शन से बनी है. पहले इस फ़ोन पर JemRec अपडेट करें</string>
-    <string name="file_footer">फ़ाइल से ज़्यादातर सेटिंग दूसरे फ़ोन पर आ जाती हैं. आपकी रिकॉर्डिंग और ग्रीटिंग इसमें नहीं होतीं. नए फ़ोन पर आंसरिंग मशीन खुद चालू करनी होगी, JemRec को फ़ोन से जोड़ना होगा और वे अनुमतियां देनी होंगी जो Android हर फ़ोन पर अलग से मांगता है. इंपोर्ट के बाद JemRec बताता है कि क्या-क्या करना बाकी है.</string>
-    <string name="file_tell_saved_without_people">सेटिंग सेव हो गईं, लेकिन “किसकी कॉल रिकॉर्ड करनी है” में चुने गए लोग नहीं: JemRec आपके संपर्क नहीं पढ़ सका</string>
+    <string name="file_import_not_ours">यह Joseph की सेटिंग वाली फ़ाइल नहीं है</string>
+    <string name="file_import_newer">यह फ़ाइल Joseph के नए वर्शन से बनी है. पहले इस फ़ोन पर Joseph अपडेट करें</string>
+    <string name="file_footer">फ़ाइल से ज़्यादातर सेटिंग दूसरे फ़ोन पर आ जाती हैं. आपकी रिकॉर्डिंग और ग्रीटिंग इसमें नहीं होतीं. नए फ़ोन पर आंसरिंग मशीन खुद चालू करनी होगी, Joseph को फ़ोन से जोड़ना होगा और वे अनुमतियां देनी होंगी जो Android हर फ़ोन पर अलग से मांगता है. इंपोर्ट के बाद Joseph बताता है कि क्या-क्या करना बाकी है.</string>
+    <string name="file_tell_saved_without_people">सेटिंग सेव हो गईं, लेकिन “किसकी कॉल रिकॉर्ड करनी है” में चुने गए लोग नहीं: Joseph आपके संपर्क नहीं पढ़ सका</string>
     <string name="file_tell_not_imported_yet">सेटिंग अभी इंपोर्ट नहीं हुईं: इस बीच इस फ़ोन पर कुछ बदल गया</string>
 
     <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
@@ -36,7 +36,7 @@
 
     <!-- The settings a file can change, by the names they have in Settings; each stands over "what it is now → what it would be". "Answering machine:" is the page the setting is on. -->
     <string name="file_tracking">कॉल की सटीक ट्रैकिंग</string>
-    <string name="file_when_off">JemRec बंद होने पर</string>
+    <string name="file_when_off">Joseph बंद होने पर</string>
 
     <!-- Their values, before and after an arrow. -->
     <string name="file_on">चालू</string>
@@ -49,7 +49,7 @@
     <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
     <string name="file_not_here_messengers">मैसेजिंग ऐप की कॉल: इन्हें रिकॉर्ड करने के लिए Android 14 या नया वर्शन चाहिए</string>
     <string name="file_not_here_earpiece">रिकॉर्डिंग किस पर सुनें: इस फ़ोन में ईयरपीस नहीं है</string>
-    <string name="plan_held_contacts_not_read">“किसकी कॉल रिकॉर्ड करनी है” सेटिंग नहीं बदली: JemRec आपके संपर्क नहीं पढ़ सका. संपर्कों की अनुमति दें और फ़ाइल फिर से इंपोर्ट करें</string>
+    <string name="plan_held_contacts_not_read">“किसकी कॉल रिकॉर्ड करनी है” सेटिंग नहीं बदली: Joseph आपके संपर्क नहीं पढ़ सका. संपर्कों की अनुमति दें और फ़ाइल फिर से इंपोर्ट करें</string>
     <string name="plan_held_people_not_here">“किसकी कॉल रिकॉर्ड करनी है” सेटिंग नहीं बदली: फ़ाइल में जिन लोगों के नंबर हैं, उनमें से कोई भी आपके संपर्कों में नहीं है</string>
 
     <!-- A change to Whose calls to record: the setting's name, over "what it is now → what it would be". -->

@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">Quando risponde</string>
     <string name="answer_delay_title">Risponde dopo</string>
-    <string name="answer_delay_text">Per quanto tempo squilla il telefono prima che risponda JemRec. La segreteria dell’operatore, se ce l’hai, deve aspettare di più.</string>
+    <string name="answer_delay_text">Per quanto tempo squilla il telefono prima che risponda Joseph. La segreteria dell’operatore, se ce l’hai, deve aspettare di più.</string>
     <string name="answer_dnd_text_strangers">Ai numeri che non hai nei contatti la segreteria risponde subito in ogni caso.</string>
     <string name="answer_dnd_two_rings">Dopo 2 squilli</string>
     <string name="answer_dnd_two_rings_choice">Dopo 2 squilli (circa %1$s secondi)</string>
@@ -42,11 +42,11 @@
     <string name="answer_longest_title">Durata massima del messaggio</string>
     <string name="answer_longest_value">%1$s, poi riaggancia</string>
     <string name="answer_longest_value_no_limit">Nessun limite: riaggancia dopo %1$s secondi di silenzio</string>
-    <string name="answer_longest_text_beep">Per quanto tempo si può parlare dopo il segnale acustico, prima che JemRec riagganci e salvi il messaggio.</string>
-    <string name="answer_longest_text_greeting">Per quanto tempo si può parlare dopo il messaggio di benvenuto, prima che JemRec riagganci e salvi il messaggio.</string>
+    <string name="answer_longest_text_beep">Per quanto tempo si può parlare dopo il segnale acustico, prima che Joseph riagganci e salvi il messaggio.</string>
+    <string name="answer_longest_text_greeting">Per quanto tempo si può parlare dopo il messaggio di benvenuto, prima che Joseph riagganci e salvi il messaggio.</string>
     <string name="answer_no_limit">Nessun limite</string>
     <string name="answer_no_limit_title">Nessun limite?</string>
-    <string name="answer_no_limit_text">Il messaggio dura finché chi chiama non riaggancia o non resta in silenzio per %1$s secondi. Nel frattempo il telefono è occupato: non puoi fare un’altra chiamata senza chiudere quella, e le altre chiamate restano in attesa. Se chi chiama è in un posto rumoroso, JemRec potrebbe non accorgersi del silenzio, e allora il messaggio dura finché non riaggancia.</string>
+    <string name="answer_no_limit_text">Il messaggio dura finché chi chiama non riaggancia o non resta in silenzio per %1$s secondi. Nel frattempo il telefono è occupato: non puoi fare un’altra chiamata senza chiudere quella, e le altre chiamate restano in attesa. Se chi chiama è in un posto rumoroso, Joseph potrebbe non accorgersi del silenzio, e allora il messaggio dura finché non riaggancia.</string>
     <string name="answer_no_limit_no">Annulla</string>
 
     <!-- The greeting: what callers hear. -->
@@ -108,10 +108,10 @@
     <string name="answer_type_unknown">un tipo di chiamata sconosciuto</string>
 
     <!-- The test call's dialog. With a beep after the greeting, and without one. The caller hears a short tone, the greeting, then the beep. -->
-    <string name="answer_test_text_beep">La cosa migliore è farti chiamare da qualcuno. Se entro tre minuti arriva una chiamata, da chiunque, la segreteria risponde con un suono breve, il messaggio di benvenuto e un segnale acustico. Poi JemRec ti chiede se chi ha chiamato ha sentito il messaggio di benvenuto. Chiedi a chi ti chiama di dire qualche parola dopo il segnale acustico finale, non dopo il suono breve che precede il messaggio di benvenuto: così si verifica anche che i messaggi vengano registrati.</string>
-    <string name="answer_test_text_no_beep">La cosa migliore è farti chiamare da qualcuno. Se entro tre minuti arriva una chiamata, da chiunque, la segreteria risponde con un suono breve e il messaggio di benvenuto. Poi JemRec ti chiede se chi ha chiamato ha sentito il messaggio di benvenuto. Chiedi a chi ti chiama di dire qualche parola quando il messaggio di benvenuto finisce, non dopo il suono breve che lo precede: così si verifica anche che i messaggi vengano registrati.</string>
+    <string name="answer_test_text_beep">La cosa migliore è farti chiamare da qualcuno. Se entro tre minuti arriva una chiamata, da chiunque, la segreteria risponde con un suono breve, il messaggio di benvenuto e un segnale acustico. Poi Joseph ti chiede se chi ha chiamato ha sentito il messaggio di benvenuto. Chiedi a chi ti chiama di dire qualche parola dopo il segnale acustico finale, non dopo il suono breve che precede il messaggio di benvenuto: così si verifica anche che i messaggi vengano registrati.</string>
+    <string name="answer_test_text_no_beep">La cosa migliore è farti chiamare da qualcuno. Se entro tre minuti arriva una chiamata, da chiunque, la segreteria risponde con un suono breve e il messaggio di benvenuto. Poi Joseph ti chiede se chi ha chiamato ha sentito il messaggio di benvenuto. Chiedi a chi ti chiama di dire qualche parola quando il messaggio di benvenuto finisce, non dopo il suono breve che lo precede: così si verifica anche che i messaggi vengano registrati.</string>
     <string name="answer_test_text_paused">Dopo una chiamata di emergenza, per un giorno non puoi fare la prova in cui ti fai chiamare: a chiamare potrebbero essere proprio i soccorsi. Potrai farla di nuovo: %1$s.</string>
-    <string name="answer_test_text_number">In alternativa, JemRec chiama un numero che risponde da solo, come il servizio clienti automatico del tuo operatore, e verifica quello che può.</string>
+    <string name="answer_test_text_number">In alternativa, Joseph chiama un numero che risponde da solo, come il servizio clienti automatico del tuo operatore, e verifica quello che può.</string>
     <string name="answer_test_number">Numero da chiamare</string>
     <string name="answer_test_number_code">Un codice che finisce con # non è un numero di telefono</string>
     <string name="answer_test_number_emergency">Non usare mai un numero di emergenza</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">Prova (%1$s): messaggio muto.</string>
     <string name="answer_messages_stopped_no_mono">Prova (%1$s): registrazione interrotta, e questo telefono non registra in mono.</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">Segreteria dell’operatore</string>
     <string name="answer_carrier_asking">Richiesta all’operatore… ci vuole qualche secondo</string>
     <string name="answer_carrier_not_asked">Tocca per chiedere all’operatore quando risponde la sua segreteria</string>
-    <string name="answer_carrier_off">Disattivata: non risponderà prima di JemRec</string>
+    <string name="answer_carrier_off">Disattivata: non risponderà prima di Joseph</string>
     <string name="answer_carrier_unknown">L’operatore non ha dato questa informazione</string>
-    <string name="answer_carrier_text">Se nessuno risponde a una chiamata, dopo un certo tempo risponde la segreteria del tuo operatore. JemRec deve rispondere prima.</string>
-    <string name="answer_carrier_text_wait">JemRec può chiedere all’operatore quanto dura l’attesa e impostare la più lunga consentita, 30 secondi: così la segreteria dell’operatore continua a rispondere alle chiamate a cui non risponde JemRec. È un’impostazione dell’operatore, quindi resta anche se disinstalli JemRec.</string>
+    <string name="answer_carrier_text">Se nessuno risponde a una chiamata, dopo un certo tempo risponde la segreteria del tuo operatore. Joseph deve rispondere prima.</string>
+    <string name="answer_carrier_text_wait">Joseph può chiedere all’operatore quanto dura l’attesa e impostare la più lunga consentita, 30 secondi: così la segreteria dell’operatore continua a rispondere alle chiamate a cui non risponde Joseph. È un’impostazione dell’operatore, quindi resta anche se disinstalli Joseph.</string>
     <string name="answer_carrier_wait">Imposta 30 secondi</string>
     <string name="answer_carrier_ask">Chiedi all’operatore</string>
     <string name="answer_carrier_close">Chiudi</string>
@@ -146,8 +146,8 @@
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">Il messaggio di chi chiama viene salvato come ogni altra registrazione, contrassegnato come messaggio, e ti arriva una notifica. Mentre l’altra persona parla puoi ancora rispondere: tocca «Rispondi tu» nella notifica, o riattiva il microfono nella schermata della chiamata.</string>
-    <string name="answer_about_which_calls">Risponde solo alle chiamate telefoniche, non a quelle di WhatsApp, Telegram, Viber o Google Meet. Non risponde mai mentre sei in un’altra chiamata (anche di un’app di messaggistica) o in una riunione, quando sei in roaming, e per un giorno dopo una tua chiamata a un numero di emergenza. Se JemRec non riesce a sapere chi chiama, lascia squillare il telefono.</string>
-    <string name="answer_about_experimental">JemRec registra il messaggio di benvenuto come registra le chiamate, con il suo registratore, quindi non gli serve mai l’autorizzazione a usare il microfono. È una funzione sperimentale: è stata provata su due telefoni, un Honor con chiamate 2G e un Galaxy S23 con chiamate Wi-Fi. Per sapere se funziona sul tuo, fai la chiamata di prova in questa schermata.</string>
+    <string name="answer_about_which_calls">Risponde solo alle chiamate telefoniche, non a quelle di WhatsApp, Telegram, Viber o Google Meet. Non risponde mai mentre sei in un’altra chiamata (anche di un’app di messaggistica) o in una riunione, quando sei in roaming, e per un giorno dopo una tua chiamata a un numero di emergenza. Se Joseph non riesce a sapere chi chiama, lascia squillare il telefono.</string>
+    <string name="answer_about_experimental">Joseph registra il messaggio di benvenuto come registra le chiamate, con il suo registratore, quindi non gli serve mai l’autorizzazione a usare il microfono. È una funzione sperimentale: è stata provata su due telefoni, un Honor con chiamate 2G e un Galaxy S23 con chiamate Wi-Fi. Per sapere se funziona sul tuo, fai la chiamata di prova in questa schermata.</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">In pausa dopo una chiamata di emergenza</string>
@@ -155,15 +155,15 @@
     <string name="answer_summary_needs_tracking">Disattivata: serve «Rilevamento preciso delle chiamate»</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">il registratore riceverà le impostazioni della segreteria al prossimo controllo di JemRec, di solito entro 15 minuti</string>
-    <string name="answer_told_greeting_later">il registratore riceverà il nuovo messaggio di benvenuto al prossimo controllo di JemRec, di solito entro 15 minuti</string>
+    <string name="answer_told_settings_later">il registratore riceverà le impostazioni della segreteria al prossimo controllo di Joseph, di solito entro 15 minuti</string>
+    <string name="answer_told_greeting_later">il registratore riceverà il nuovo messaggio di benvenuto al prossimo controllo di Joseph, di solito entro 15 minuti</string>
     <string name="answer_told_greeting_once_on">il registratore riceverà il nuovo messaggio di benvenuto quando attiverai la segreteria</string>
-    <string name="answer_told_greeting_drop_later">il registratore eliminerà il messaggio di benvenuto al prossimo controllo di JemRec, di solito entro 15 minuti</string>
+    <string name="answer_told_greeting_drop_later">il registratore eliminerà il messaggio di benvenuto al prossimo controllo di Joseph, di solito entro 15 minuti</string>
     <string name="answer_told_checks_need_recorder">per le verifiche della segreteria, il registratore deve essere in funzione</string>
     <string name="answer_told_no_test_paused">niente chiamate di prova per un giorno dopo una chiamata di emergenza, a meno che tu non tocchi «Riprendi subito»</string>
     <string name="answer_told_no_test_emergency">un numero di emergenza non viene mai chiamato per una prova</string>
     <string name="answer_told_test_arming">una chiamata di prova è già in preparazione</string>
-    <string name="answer_told_test_read_first">JemRec sta ancora leggendo il risultato dell’ultima prova: fai la prossima quando ha finito</string>
+    <string name="answer_told_test_read_first">Joseph sta ancora leggendo il risultato dell’ultima prova: fai la prossima quando ha finito</string>
     <string name="answer_told_test_bad_number">impossibile chiamare quel numero</string>
     <string name="answer_told_test_no_greeting">il registratore non ha ancora il tuo messaggio di benvenuto: riprova tra un attimo</string>
     <string name="answer_told_test_busy">l’ultima chiamata di prova è ancora in corso</string>

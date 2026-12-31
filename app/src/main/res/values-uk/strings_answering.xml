@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">Коли відповідає</string>
     <string name="answer_delay_title">Відповідати через</string>
-    <string name="answer_delay_text">Скільки телефон дзвонить, перш ніж JemRec відповість. Якщо у вас є голосова пошта оператора, вона має відповідати пізніше.</string>
+    <string name="answer_delay_text">Скільки телефон дзвонить, перш ніж Joseph відповість. Якщо у вас є голосова пошта оператора, вона має відповідати пізніше.</string>
     <string name="answer_dnd_text_strangers">Незнайомим автовідповідач усе одно відповідає одразу.</string>
     <string name="answer_dnd_two_rings">Після 2 гудків</string>
     <string name="answer_dnd_two_rings_choice">Після 2 гудків (приблизно %1$s секунд)</string>
@@ -42,8 +42,8 @@
     <string name="answer_longest_title">Скільки може тривати повідомлення</string>
     <string name="answer_longest_value">%1$s, потім завершує виклик</string>
     <string name="answer_longest_value_no_limit">Без обмеження – завершує виклик після %1$s секунд тиші</string>
-    <string name="answer_longest_text_beep">Скільки можна говорити після сигналу, перш ніж JemRec завершить виклик і збереже повідомлення.</string>
-    <string name="answer_longest_text_greeting">Скільки можна говорити після вашого привітання, перш ніж JemRec завершить виклик і збереже повідомлення.</string>
+    <string name="answer_longest_text_beep">Скільки можна говорити після сигналу, перш ніж Joseph завершить виклик і збереже повідомлення.</string>
+    <string name="answer_longest_text_greeting">Скільки можна говорити після вашого привітання, перш ніж Joseph завершить виклик і збереже повідомлення.</string>
     <string name="answer_no_limit">Без обмеження</string>
     <string name="answer_no_limit_title">Без обмеження?</string>
     <string name="answer_no_limit_text">Повідомлення триває, доки людина не покладе трубку або не помовчить %1$s секунд. Весь цей час ваш телефон зайнятий цим викликом: щоб подзвонити, його доведеться завершити, а інші виклики чекатимуть. Якщо там, звідки дзвонять, шумно, тиша може так і не настати, і тоді виклик триватиме, доки людина не покладе трубку.</string>
@@ -108,10 +108,10 @@
     <string name="answer_type_unknown">невідомий тип виклику</string>
 
     <!-- The test call's dialog. With a beep after the greeting, and without one. The caller hears a short tone, the greeting, then the beep. -->
-    <string name="answer_test_text_beep">Найкраще, щоб хтось подзвонив вам. На наступний виклик протягом трьох хвилин, хоч би хто дзвонив, JemRec відповість коротким тоном, вашим привітанням і сигналом, а потім запитає вас, чи людина почула привітання. Попросіть сказати кілька слів після сигналу в кінці, а не після тону перед привітанням: так перевіряється, чи запишеться повідомлення.</string>
-    <string name="answer_test_text_no_beep">Найкраще, щоб хтось подзвонив вам. На наступний виклик протягом трьох хвилин, хоч би хто дзвонив, JemRec відповість коротким тоном і вашим привітанням, а потім запитає вас, чи людина почула привітання. Попросіть сказати кілька слів, коли привітання закінчиться, а не після тону перед ним: так перевіряється, чи запишеться повідомлення.</string>
+    <string name="answer_test_text_beep">Найкраще, щоб хтось подзвонив вам. На наступний виклик протягом трьох хвилин, хоч би хто дзвонив, Joseph відповість коротким тоном, вашим привітанням і сигналом, а потім запитає вас, чи людина почула привітання. Попросіть сказати кілька слів після сигналу в кінці, а не після тону перед привітанням: так перевіряється, чи запишеться повідомлення.</string>
+    <string name="answer_test_text_no_beep">Найкраще, щоб хтось подзвонив вам. На наступний виклик протягом трьох хвилин, хоч би хто дзвонив, Joseph відповість коротким тоном і вашим привітанням, а потім запитає вас, чи людина почула привітання. Попросіть сказати кілька слів, коли привітання закінчиться, а не після тону перед ним: так перевіряється, чи запишеться повідомлення.</string>
     <string name="answer_test_text_paused">Перевірка викликом від іншої людини знову буде доступна %1$s, через добу після вашого екстреного виклику: доти це може передзвонювати екстрена служба.</string>
-    <string name="answer_test_text_number">Або JemRec сам подзвонить на номер, де відповідає автомат, наприклад на довідкову лінію вашого оператора, і виміряє все, що зможе.</string>
+    <string name="answer_test_text_number">Або Joseph сам подзвонить на номер, де відповідає автомат, наприклад на довідкову лінію вашого оператора, і виміряє все, що зможе.</string>
     <string name="answer_test_number">Номер для виклику</string>
     <string name="answer_test_number_code">Код, що закінчується на #, – це не виклик</string>
     <string name="answer_test_number_emergency">Екстрений номер – ніколи</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">Після привітання тиша (%1$s).</string>
     <string name="answer_messages_stopped_no_mono">Під час тесту запис зупинився (%1$s), а записувати виклик у моно цей телефон відмовився.</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">Голосова пошта оператора</string>
     <string name="answer_carrier_asking">Запит до оператора… це займе кілька секунд</string>
     <string name="answer_carrier_not_asked">Торкніться, щоб дізнатися в оператора, коли відповідає його голосова пошта</string>
-    <string name="answer_carrier_off">Вимкнена: раніше за JemRec ніхто не відповість</string>
+    <string name="answer_carrier_off">Вимкнена: раніше за Joseph ніхто не відповість</string>
     <string name="answer_carrier_unknown">Оператор не повідомив</string>
-    <string name="answer_carrier_text">Голосова пошта оператора приймає виклики, на які ніхто не відповів, через певний час. JemRec має відповісти раніше.</string>
-    <string name="answer_carrier_text_wait">JemRec може дізнатися цей час в оператора й установити найдовший, який той дозволяє, – 30 секунд. Тоді голосова пошта оператора й далі прийматиме виклики, на які JemRec не відповів. Це налаштування оператора, тому воно залишиться, навіть якщо видалити JemRec.</string>
+    <string name="answer_carrier_text">Голосова пошта оператора приймає виклики, на які ніхто не відповів, через певний час. Joseph має відповісти раніше.</string>
+    <string name="answer_carrier_text_wait">Joseph може дізнатися цей час в оператора й установити найдовший, який той дозволяє, – 30 секунд. Тоді голосова пошта оператора й далі прийматиме виклики, на які Joseph не відповів. Це налаштування оператора, тому воно залишиться, навіть якщо видалити Joseph.</string>
     <string name="answer_carrier_wait">Чекати 30 секунд</string>
     <string name="answer_carrier_ask">Запитати оператора</string>
     <string name="answer_carrier_close">Закрити</string>
@@ -146,8 +146,8 @@
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">Повідомлення зберігається як звичайний запис зі своєю позначкою, і вам приходить сповіщення. Поки людина говорить, ви ще можете прийняти виклик: торкніться «Поговорити» у сповіщенні або ввімкніть мікрофон на екрані виклику.</string>
-    <string name="answer_about_which_calls">Він відповідає лише на телефонні виклики, а не на виклики WhatsApp, Telegram, Viber чи Google Meet. Він не відповідає, коли ви вже розмовляєте – по телефону, у месенджері чи на онлайн-зустрічі, – коли ви в роумінгу та протягом доби після екстреного виклику. Якщо JemRec не може визначити, хто дзвонить, телефон просто дзвонить.</string>
-    <string name="answer_about_experimental">JemRec записує ваше привітання так само, як виклики, – через свій рекордер, тому йому ніколи не потрібен дозвіл на мікрофон. Функція експериментальна: перевірено на двох телефонах – Honor із викликами 2G і Galaxy S23 з викликами через Wi-Fi. Чи працює вона на вашому, покаже тестовий виклик тут.</string>
+    <string name="answer_about_which_calls">Він відповідає лише на телефонні виклики, а не на виклики WhatsApp, Telegram, Viber чи Google Meet. Він не відповідає, коли ви вже розмовляєте – по телефону, у месенджері чи на онлайн-зустрічі, – коли ви в роумінгу та протягом доби після екстреного виклику. Якщо Joseph не може визначити, хто дзвонить, телефон просто дзвонить.</string>
+    <string name="answer_about_experimental">Joseph записує ваше привітання так само, як виклики, – через свій рекордер, тому йому ніколи не потрібен дозвіл на мікрофон. Функція експериментальна: перевірено на двох телефонах – Honor із викликами 2G і Galaxy S23 з викликами через Wi-Fi. Чи працює вона на вашому, покаже тестовий виклик тут.</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">Призупинено після екстреного виклику</string>
@@ -155,10 +155,10 @@
     <string name="answer_summary_needs_tracking">Вимкнено – потрібне точне відстеження викликів</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">рекордер отримає налаштування автовідповідача під час наступної перевірки JemRec, зазвичай протягом 15 хвилин</string>
-    <string name="answer_told_greeting_later">рекордер отримає нове привітання під час наступної перевірки JemRec, зазвичай протягом 15 хвилин</string>
+    <string name="answer_told_settings_later">рекордер отримає налаштування автовідповідача під час наступної перевірки Joseph, зазвичай протягом 15 хвилин</string>
+    <string name="answer_told_greeting_later">рекордер отримає нове привітання під час наступної перевірки Joseph, зазвичай протягом 15 хвилин</string>
     <string name="answer_told_greeting_once_on">рекордер отримає нове привітання, коли автовідповідач буде ввімкнено</string>
-    <string name="answer_told_greeting_drop_later">рекордер прибере привітання під час наступної перевірки JemRec, зазвичай протягом 15 хвилин</string>
+    <string name="answer_told_greeting_drop_later">рекордер прибере привітання під час наступної перевірки Joseph, зазвичай протягом 15 хвилин</string>
     <string name="answer_told_checks_need_recorder">для перевірок автовідповідача потрібен запущений рекордер</string>
     <string name="answer_told_no_test_paused">протягом доби після екстреного виклику тест недоступний; щоб зробити його раніше, торкніться «Відповідати вже зараз»</string>
     <string name="answer_told_no_test_emergency">для тесту ніколи не можна дзвонити на екстрений номер</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The notification after a call JemRec recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is JemRec's own list of what was deleted, in Settings. -->
+    <!-- The notification after a call Joseph recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is Joseph's own list of what was deleted, in Settings. -->
     <string name="calls_who_incoming">Panggilan masuk</string>
     <string name="calls_who_outgoing">Panggilan keluar</string>
     <string name="calls_saved_text">Direkam, %1$s</string>
@@ -30,13 +30,13 @@
     <string name="calls_moved_one">Dipindahkan ke “Baru dihapus” dan dapat dipulihkan selama %1$s hari.</string>
     <string name="calls_note_in_trash_already">Sudah ada di “Baru dihapus”.</string>
     <string name="calls_note_not_deleted">Rekaman tidak dapat dihapus.</string>
-    <string name="calls_note_open_to_delete">Buka JemRec untuk menghapus rekaman ini.</string>
+    <string name="calls_note_open_to_delete">Buka Joseph untuk menghapus rekaman ini.</string>
 
     <!-- A call that left no recording: a notification's title, and why under it. -->
     <string name="calls_not_recorded_title">Panggilan tidak direkam</string>
     <string name="calls_not_recorded_part_title">Ada bagian panggilan yang tidak tersimpan</string>
     <string name="calls_not_recorded_greeting_failed">Mesin penjawab menjawab panggilan, tetapi tidak dapat memutar salam Anda, jadi telepon ditutup. Lakukan “Panggilan tes” di Setelan, “Mesin penjawab”.</string>
-    <string name="calls_not_recorded_no_audio">JemRec tidak menerima suara panggilan sama sekali. Beberapa ponsel tidak mengizinkan panggilan direkam.</string>
+    <string name="calls_not_recorded_no_audio">Joseph tidak menerima suara panggilan sama sekali. Beberapa ponsel tidak mengizinkan panggilan direkam.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
     <string name="calls_missed_more">…dan %1$s lainnya</string>
@@ -47,7 +47,7 @@
     <string name="calls_hung_up_text">Telepon ditutup saat salam diputar. Tidak ada pesan.</string>
     <string name="calls_action_call_back">Telepon balik</string>
 
-    <!-- The question at the start of a call, where JemRec asks before it records: a notification and a window. -->
+    <!-- The question at the start of a call, where Joseph asks before it records: a notification and a window. -->
     <string name="calls_ask_title">Rekam panggilan ini?</string>
     <string name="calls_ask_text_incoming">Panggilan masuk sedang berlangsung.</string>
     <string name="calls_ask_text_outgoing">Panggilan keluar sedang berlangsung.</string>
@@ -58,7 +58,7 @@
     <!-- The notification that is up during a call: a title, and what it says of the call under it. -->
     <string name="calls_now_recording">Merekam panggilan</string>
     <string name="calls_now_recording_text">Rekaman panggilan ini sedang disimpan</string>
-    <string name="calls_now_in_progress_text">JemRec sedang menangani panggilan ini</string>
+    <string name="calls_now_in_progress_text">Joseph sedang menangani panggilan ini</string>
     <string name="calls_now_stopped">Perekaman terhenti</string>
     <string name="calls_now_stopped_trying">Mencoba lagi - bagian ini tidak terekam</string>
     <string name="calls_now_stopped_for_good">Sisa panggilan ini tidak direkam</string>
@@ -74,20 +74,20 @@
     <string name="calls_action_hang_up">Tutup telepon</string>
     <string name="calls_now_cable">Memeriksa perekam</string>
     <string name="calls_now_cable_text">Kabel USB dicolokkan atau dicabut</string>
-    <string name="calls_now_checking">Memeriksa JemRec</string>
-    <string name="calls_now_checking_text">Memastikan JemRec tetap berjalan</string>
+    <string name="calls_now_checking">Memeriksa Joseph</string>
+    <string name="calls_now_checking_text">Memastikan Joseph tetap berjalan</string>
 
-    <!-- The kinds of notification JemRec has, by name, and what each is for: on JemRec's page in Android's own settings. -->
+    <!-- The kinds of notification Joseph has, by name, and what each is for: on Joseph's page in Android's own settings. -->
     <string name="calls_channel_after">Setelah panggilan</string>
     <string name="calls_channel_after_text">Rekaman panggilan yang baru selesai, dengan tombol “Putar”, “Bagikan”, dan “Hapus”</string>
     <string name="calls_channel_missed">Panggilan tak terjawab</string>
     <string name="calls_channel_missed_text">Panggilan yang dijawab mesin penjawab, tetapi ditutup penelepon saat salam diputar</string>
     <string name="calls_channel_problems">Masalah perekaman</string>
-    <string name="calls_channel_problems_text">Saat ada panggilan yang tidak direkam, atau perekaman JemRec terhenti</string>
+    <string name="calls_channel_problems_text">Saat ada panggilan yang tidak direkam, atau perekaman Joseph terhenti</string>
     <string name="calls_channel_messages">Pesan</string>
     <string name="calls_channel_messages_text">Pesan yang diterima mesin penjawab, dengan tombol “Putar”, “Bagikan”, dan “Hapus”</string>
     <string name="calls_channel_messages_old">Pesan lama</string>
-    <string name="calls_channel_messages_old_text">Pesan yang diterima sebelum JemRec 1.16, sampai notifikasinya ditutup</string>
+    <string name="calls_channel_messages_old_text">Pesan yang diterima sebelum Joseph 1.16, sampai notifikasinya ditutup</string>
     <string name="calls_channel_ask">Rekam panggilan ini?</string>
     <string name="calls_channel_ask_text">Ditanyakan di awal panggilan jika “Rekam otomatis” nonaktif</string>
     <string name="calls_channel_now">Perekaman panggilan</string>

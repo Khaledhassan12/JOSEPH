@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The notification after a call JemRec recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is JemRec's own list of what was deleted, in Settings. -->
+    <!-- The notification after a call Joseph recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is Joseph's own list of what was deleted, in Settings. -->
     <string name="calls_who_incoming">来电</string>
     <string name="calls_who_outgoing">去电</string>
     <string name="calls_saved_text">已录音，时长 %1$s</string>
@@ -30,7 +30,7 @@
     <string name="calls_moved_one">已移到“最近删除”，%1$s 天内可以恢复。</string>
     <string name="calls_note_in_trash_already">已在“最近删除”中。</string>
     <string name="calls_note_not_deleted">未能删除录音。</string>
-    <string name="calls_note_open_to_delete">请打开 JemRec 删除这条录音。</string>
+    <string name="calls_note_open_to_delete">请打开 Joseph 删除这条录音。</string>
 
     <!-- A call that left no recording: a notification's title, and why under it. -->
     <string name="calls_not_recorded_title">通话未录音</string>
@@ -47,7 +47,7 @@
     <string name="calls_hung_up_text">问候语还没播完，对方就挂断了，没有留言。</string>
     <string name="calls_action_call_back">回拨</string>
 
-    <!-- The question at the start of a call, where JemRec asks before it records: a notification and a window. -->
+    <!-- The question at the start of a call, where Joseph asks before it records: a notification and a window. -->
     <string name="calls_ask_title">要录制这次通话吗？</string>
     <string name="calls_ask_text_incoming">正在通话（来电）。</string>
     <string name="calls_ask_text_outgoing">正在通话（去电）。</string>
@@ -58,7 +58,7 @@
     <!-- The notification that is up during a call: a title, and what it says of the call under it. -->
     <string name="calls_now_recording">正在录音</string>
     <string name="calls_now_recording_text">正在保存通话录音</string>
-    <string name="calls_now_in_progress_text">JemRec 正在处理这次通话</string>
+    <string name="calls_now_in_progress_text">Joseph 正在处理这次通话</string>
     <string name="calls_now_stopped">录音已中断</string>
     <string name="calls_now_stopped_trying">正在重试，这段时间的通话没有录音</string>
     <string name="calls_now_stopped_for_good">这次通话接下来的内容不会录音</string>
@@ -74,20 +74,20 @@
     <string name="calls_action_hang_up">挂断</string>
     <string name="calls_now_cable">正在检查录音服务</string>
     <string name="calls_now_cable_text">USB 线刚刚插入或拔出</string>
-    <string name="calls_now_checking">正在检查 JemRec</string>
-    <string name="calls_now_checking_text">确认 JemRec 仍在运行</string>
+    <string name="calls_now_checking">正在检查 Joseph</string>
+    <string name="calls_now_checking_text">确认 Joseph 仍在运行</string>
 
-    <!-- The kinds of notification JemRec has, by name, and what each is for: on JemRec's page in Android's own settings. -->
+    <!-- The kinds of notification Joseph has, by name, and what each is for: on Joseph's page in Android's own settings. -->
     <string name="calls_channel_after">通话结束后</string>
     <string name="calls_channel_after_text">刚结束的通话的录音，可以播放、分享或删除</string>
     <string name="calls_channel_missed">未接来电</string>
     <string name="calls_channel_missed_text">答录机已接听，但问候语还没播完对方就挂断的来电</string>
     <string name="calls_channel_problems">录音问题</string>
-    <string name="calls_channel_problems_text">有通话没有录音，或 JemRec 出现问题无法录音时</string>
+    <string name="calls_channel_problems_text">有通话没有录音，或 Joseph 出现问题无法录音时</string>
     <string name="calls_channel_messages">留言</string>
     <string name="calls_channel_messages_text">答录机收到的留言，可以播放、分享或删除</string>
     <string name="calls_channel_messages_old">较早的留言</string>
-    <string name="calls_channel_messages_old_text">JemRec 1.16 之前的留言通知，清除后不会再出现</string>
+    <string name="calls_channel_messages_old_text">Joseph 1.16 之前的留言通知，清除后不会再出现</string>
     <string name="calls_channel_ask">要录制这次通话吗？</string>
     <string name="calls_channel_ask_text">关闭自动录音后，在通话开始时询问</string>
     <string name="calls_channel_now">通话录音</string>

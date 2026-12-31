@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">Quando atender</string>
     <string name="answer_delay_title">Atender após</string>
-    <string name="answer_delay_text">Quanto tempo o telefone toca antes de o JemRec atender. A caixa postal da sua operadora, se você tiver, precisa esperar mais.</string>
+    <string name="answer_delay_text">Quanto tempo o telefone toca antes de o Joseph atender. A caixa postal da sua operadora, se você tiver, precisa esperar mais.</string>
     <string name="answer_dnd_text_strangers">Nos dois casos, números fora dos seus contatos são atendidos na hora.</string>
     <string name="answer_dnd_two_rings">Após 2 toques</string>
     <string name="answer_dnd_two_rings_choice">Após 2 toques (cerca de %1$s segundos)</string>
@@ -42,11 +42,11 @@
     <string name="answer_longest_title">Duração máxima do recado</string>
     <string name="answer_longest_value">%1$s; depois, desliga</string>
     <string name="answer_longest_value_no_limit">Sem limite: desliga após %1$s segundos de silêncio</string>
-    <string name="answer_longest_text_beep">Por quanto tempo a pessoa pode falar depois do bipe. Quando esse tempo acaba, o JemRec desliga e salva o recado.</string>
-    <string name="answer_longest_text_greeting">Por quanto tempo a pessoa pode falar depois da saudação. Quando esse tempo acaba, o JemRec desliga e salva o recado.</string>
+    <string name="answer_longest_text_beep">Por quanto tempo a pessoa pode falar depois do bipe. Quando esse tempo acaba, o Joseph desliga e salva o recado.</string>
+    <string name="answer_longest_text_greeting">Por quanto tempo a pessoa pode falar depois da saudação. Quando esse tempo acaba, o Joseph desliga e salva o recado.</string>
     <string name="answer_no_limit">Sem limite</string>
     <string name="answer_no_limit_title">Sem limite?</string>
-    <string name="answer_no_limit_text">O recado só termina quando a pessoa desliga ou fica %1$s segundos em silêncio. Enquanto isso, seu telefone está nessa chamada: você não pode fazer outra sem encerrá-la, e as demais ficam em espera. Se a pessoa estiver em um lugar barulhento, o JemRec talvez não perceba o silêncio, e aí o recado dura até ela desligar.</string>
+    <string name="answer_no_limit_text">O recado só termina quando a pessoa desliga ou fica %1$s segundos em silêncio. Enquanto isso, seu telefone está nessa chamada: você não pode fazer outra sem encerrá-la, e as demais ficam em espera. Se a pessoa estiver em um lugar barulhento, o Joseph talvez não perceba o silêncio, e aí o recado dura até ela desligar.</string>
     <string name="answer_no_limit_no">Cancelar</string>
 
     <!-- The greeting: what callers hear. -->
@@ -108,10 +108,10 @@
     <string name="answer_type_unknown">um tipo de chamada desconhecido</string>
 
     <!-- The test call's dialog. With a beep after the greeting, and without one. The caller hears a short tone, the greeting, then the beep. -->
-    <string name="answer_test_text_beep">O melhor é alguém ligar para você. A próxima chamada que chegar em até três minutos, seja de quem for, será atendida com um som curto, sua saudação e um bipe. Depois, o JemRec pergunta se a pessoa ouviu a saudação. Peça que ela diga algumas palavras depois do bipe final, não do som que vem antes da saudação: assim você confirma que os recados são gravados.</string>
-    <string name="answer_test_text_no_beep">O melhor é alguém ligar para você. A próxima chamada que chegar em até três minutos, seja de quem for, será atendida com um som curto e sua saudação. Depois, o JemRec pergunta se a pessoa ouviu a saudação. Peça que ela diga algumas palavras quando a saudação terminar, não depois do som que vem antes: assim você confirma que os recados são gravados.</string>
+    <string name="answer_test_text_beep">O melhor é alguém ligar para você. A próxima chamada que chegar em até três minutos, seja de quem for, será atendida com um som curto, sua saudação e um bipe. Depois, o Joseph pergunta se a pessoa ouviu a saudação. Peça que ela diga algumas palavras depois do bipe final, não do som que vem antes da saudação: assim você confirma que os recados são gravados.</string>
+    <string name="answer_test_text_no_beep">O melhor é alguém ligar para você. A próxima chamada que chegar em até três minutos, seja de quem for, será atendida com um som curto e sua saudação. Depois, o Joseph pergunta se a pessoa ouviu a saudação. Peça que ela diga algumas palavras quando a saudação terminar, não depois do som que vem antes: assim você confirma que os recados são gravados.</string>
     <string name="answer_test_text_paused">O teste com alguém ligando para você volta a ficar disponível em %1$s, um dia depois da sua chamada de emergência: até lá, quem ligar pode ser o serviço de emergência.</string>
-    <string name="answer_test_text_number">A outra opção é o JemRec ligar para um número com atendimento automático, como a central da sua operadora, e verificar o que for possível.</string>
+    <string name="answer_test_text_number">A outra opção é o Joseph ligar para um número com atendimento automático, como a central da sua operadora, e verificar o que for possível.</string>
     <string name="answer_test_number">Número para ligar</string>
     <string name="answer_test_number_code">Códigos que terminam em # não são números de telefone</string>
     <string name="answer_test_number_emergency">Nunca use um número de emergência</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">Silêncio após a saudação (%1$s).</string>
     <string name="answer_messages_stopped_no_mono">A gravação parou no teste (%1$s), e este telefone não grava em mono.</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">Caixa postal da operadora</string>
     <string name="answer_carrier_asking">Consultando sua operadora… leva alguns segundos</string>
     <string name="answer_carrier_not_asked">Toque para perguntar à operadora quando a caixa postal atende</string>
-    <string name="answer_carrier_off">Desativada: não atenderá antes do JemRec</string>
+    <string name="answer_carrier_off">Desativada: não atenderá antes do Joseph</string>
     <string name="answer_carrier_unknown">Sua operadora não informou</string>
-    <string name="answer_carrier_text">Quando ninguém atende uma chamada, a caixa postal da operadora atende depois de um tempo definido por ela. O JemRec precisa atender antes.</string>
-    <string name="answer_carrier_text_wait">O JemRec pode perguntar à operadora qual é esse tempo e pedir que a caixa postal espere o máximo permitido, 30 segundos. Assim, ela continua atendendo as chamadas que o JemRec não atende. A configuração é da operadora, então continua valendo mesmo que você desinstale o JemRec.</string>
+    <string name="answer_carrier_text">Quando ninguém atende uma chamada, a caixa postal da operadora atende depois de um tempo definido por ela. O Joseph precisa atender antes.</string>
+    <string name="answer_carrier_text_wait">O Joseph pode perguntar à operadora qual é esse tempo e pedir que a caixa postal espere o máximo permitido, 30 segundos. Assim, ela continua atendendo as chamadas que o Joseph não atende. A configuração é da operadora, então continua valendo mesmo que você desinstale o Joseph.</string>
     <string name="answer_carrier_wait">Pedir 30 segundos</string>
     <string name="answer_carrier_ask">Perguntar à operadora</string>
     <string name="answer_carrier_close">Fechar</string>
@@ -146,8 +146,8 @@
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">O recado é salvo como qualquer gravação, marcado como recado, e você recebe uma notificação. Enquanto a pessoa fala, você ainda pode assumir a chamada: toque em “Falar” na notificação ou reative o microfone na tela da chamada.</string>
-    <string name="answer_about_which_calls">Ela só atende chamadas telefônicas, não as do WhatsApp, Telegram, Viber ou Google Meet. Nunca atende enquanto você está em outra chamada (mesmo em um app de mensagens) ou em uma reunião, nem em roaming, nem durante um dia depois de você ligar para um número de emergência. Se o JemRec não conseguir saber quem está ligando, ele deixa o telefone tocar.</string>
-    <string name="answer_about_experimental">O JemRec grava sua saudação do mesmo jeito que grava as chamadas, com o próprio gravador, então nunca precisa de permissão para usar o microfone. É um recurso experimental: foi testado em dois telefones, um Honor com chamadas 2G e um Galaxy S23 com chamadas por Wi-Fi. Para saber se funciona no seu, faça a chamada de teste desta tela.</string>
+    <string name="answer_about_which_calls">Ela só atende chamadas telefônicas, não as do WhatsApp, Telegram, Viber ou Google Meet. Nunca atende enquanto você está em outra chamada (mesmo em um app de mensagens) ou em uma reunião, nem em roaming, nem durante um dia depois de você ligar para um número de emergência. Se o Joseph não conseguir saber quem está ligando, ele deixa o telefone tocar.</string>
+    <string name="answer_about_experimental">O Joseph grava sua saudação do mesmo jeito que grava as chamadas, com o próprio gravador, então nunca precisa de permissão para usar o microfone. É um recurso experimental: foi testado em dois telefones, um Honor com chamadas 2G e um Galaxy S23 com chamadas por Wi-Fi. Para saber se funciona no seu, faça a chamada de teste desta tela.</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">Em pausa após uma chamada de emergência</string>
@@ -155,15 +155,15 @@
     <string name="answer_summary_needs_tracking">Desativada: precisa da “Detecção exata de chamadas”</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">o gravador receberá as configurações da secretária eletrônica na próxima verificação do JemRec, normalmente em até 15 minutos</string>
-    <string name="answer_told_greeting_later">o gravador receberá a nova saudação na próxima verificação do JemRec, normalmente em até 15 minutos</string>
+    <string name="answer_told_settings_later">o gravador receberá as configurações da secretária eletrônica na próxima verificação do Joseph, normalmente em até 15 minutos</string>
+    <string name="answer_told_greeting_later">o gravador receberá a nova saudação na próxima verificação do Joseph, normalmente em até 15 minutos</string>
     <string name="answer_told_greeting_once_on">o gravador receberá a nova saudação quando você ativar a secretária eletrônica</string>
-    <string name="answer_told_greeting_drop_later">o gravador apagará a saudação na próxima verificação do JemRec, normalmente em até 15 minutos</string>
+    <string name="answer_told_greeting_drop_later">o gravador apagará a saudação na próxima verificação do Joseph, normalmente em até 15 minutos</string>
     <string name="answer_told_checks_need_recorder">para fazer as verificações da secretária eletrônica, o gravador precisa estar funcionando</string>
     <string name="answer_told_no_test_paused">não é possível fazer testes durante um dia após uma chamada de emergência, a não ser que você toque em “Reativar agora”</string>
-    <string name="answer_told_no_test_emergency">o JemRec nunca liga para um número de emergência em um teste</string>
+    <string name="answer_told_no_test_emergency">o Joseph nunca liga para um número de emergência em um teste</string>
     <string name="answer_told_test_arming">uma chamada de teste já está sendo preparada</string>
-    <string name="answer_told_test_read_first">o JemRec ainda está lendo o resultado do último teste; comece outro quando terminar</string>
+    <string name="answer_told_test_read_first">o Joseph ainda está lendo o resultado do último teste; comece outro quando terminar</string>
     <string name="answer_told_test_bad_number">não é possível ligar para esse número</string>
     <string name="answer_told_test_no_greeting">o gravador ainda não tem sua saudação; tente de novo daqui a pouco</string>
     <string name="answer_told_test_busy">a última chamada de teste ainda está em andamento</string>
@@ -174,7 +174,7 @@
     <string name="answer_told_test_gone">o gravador não tem mais os dados desta chamada de teste</string>
     <string name="answer_told_test_no_call">nenhuma chamada de teste chegou</string>
     <string name="answer_told_test_not_muted">o microfone não ficou silenciado o tempo todo, então quem ligasse ouviria o som ambiente</string>
-    <string name="answer_told_test_other_way">a saudação não tocou na chamada; no próximo teste, o JemRec tentará de outro jeito</string>
+    <string name="answer_told_test_other_way">a saudação não tocou na chamada; no próximo teste, o Joseph tentará de outro jeito</string>
     <string name="answer_told_carrier_no_answer">o gravador não respondeu; pergunte de novo à operadora para ver se a mudança foi feita</string>
     <string name="answer_told_carrier_off">a caixa postal da operadora está desativada, então não havia nada a mudar</string>
     <string name="answer_told_carrier_unreadable">não foi possível consultar o desvio de chamadas do telefone, então nada mudou</string>

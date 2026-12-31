@@ -9,7 +9,7 @@
     <string name="home_delete_one_title">Diese Aufnahme löschen?</string>
     <string name="home_cancel">Abbrechen</string>
     <string name="home_who_called_title">Anzeigen, wer angerufen hat</string>
-    <string name="home_who_called_text">JemRec kann zu jeder Aufnahme Name und Foto des Kontakts anzeigen, oder die Nummer, wenn sie nicht in deinen Kontakten steht. Dafür braucht die App Zugriff auf deine Anrufliste (für den Namen) und auf deine Kontakte (für das Foto). Mit der Anrufliste kann JemRec dir auch sagen, wenn ein Anruf nicht aufgezeichnet wurde.\n\nSonst ändert sich nichts, und du kannst jede der beiden Berechtigungen ablehnen.</string>
+    <string name="home_who_called_text">Joseph kann zu jeder Aufnahme Name und Foto des Kontakts anzeigen, oder die Nummer, wenn sie nicht in deinen Kontakten steht. Dafür braucht die App Zugriff auf deine Anrufliste (für den Namen) und auf deine Kontakte (für das Foto). Mit der Anrufliste kann Joseph dir auch sagen, wenn ein Anruf nicht aufgezeichnet wurde.\n\nSonst ändert sich nichts, und du kannst jede der beiden Berechtigungen ablehnen.</string>
     <string name="home_who_called_allow">Zulassen</string>
     <string name="home_select_cancel">Auswahl abbrechen</string>
     <string name="home_select_title">Aufnahmen auswählen</string>
@@ -18,7 +18,7 @@
     <string name="home_keep_selected">Ausgewählte behalten</string>
     <string name="home_delete_selected">Ausgewählte löschen</string>
     <string name="home_empty_title">Noch keine Aufnahmen</string>
-    <string name="home_empty_before">War JemRec schon einmal auf diesem Handy installiert, sind die Aufnahmen von damals noch da.</string>
+    <string name="home_empty_before">War Joseph schon einmal auf diesem Handy installiert, sind die Aufnahmen von damals noch da.</string>
     <string name="home_empty_allow">Zulassen</string>
     <string name="home_no_match_messages">Keine Nachrichten gefunden.</string>
     <string name="home_no_match_kept">Keine Aufnahmen gefunden, die du behältst.</string>
@@ -26,20 +26,20 @@
     <string name="home_no_match">Keine Aufnahme passt zu Suche oder Filter.</string>
     <string name="home_select_tip">Um Aufnahmen auszuwählen, tippe auf ein Foto oder halte eine Aufnahme gedrückt</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
     <string name="home_notify_off_title">Benachrichtigungen sind aus</string>
-    <string name="home_notify_off_nothing">JemRec kann dir nichts melden, nicht einmal, wenn es gestoppt wird.</string>
-    <string name="home_notify_off_ask">JemRec fragt bei jedem Anruf mit einer Benachrichtigung, ob es ihn aufzeichnen soll. Solange die Benachrichtigungen von JemRec aus sind, wird deshalb kein Anruf aufgezeichnet. Du erfährst dann auch nicht, wenn etwas die Aufzeichnung verhindert.</string>
-    <string name="home_notify_off_ask_button">JemRec fragt weiter mit der Aufnahmetaste bei Anrufen, kann dir aber nichts melden: weder, dass ein Anruf aufgezeichnet wurde, noch, dass etwas die Aufzeichnung verhindert.</string>
-    <string name="home_notify_off_auto">JemRec zeichnet deine Anrufe weiter auf, kann dir aber nichts melden: weder, dass ein Anruf aufgezeichnet wurde, noch, dass etwas die Aufzeichnung verhindert.</string>
-    <string name="home_notify_ask_off_title">JemRec kann nicht fragen, ob es aufzeichnen soll</string>
+    <string name="home_notify_off_nothing">Joseph kann dir nichts melden, nicht einmal, wenn es gestoppt wird.</string>
+    <string name="home_notify_off_ask">Joseph fragt bei jedem Anruf mit einer Benachrichtigung, ob es ihn aufzeichnen soll. Solange die Benachrichtigungen von Joseph aus sind, wird deshalb kein Anruf aufgezeichnet. Du erfährst dann auch nicht, wenn etwas die Aufzeichnung verhindert.</string>
+    <string name="home_notify_off_ask_button">Joseph fragt weiter mit der Aufnahmetaste bei Anrufen, kann dir aber nichts melden: weder, dass ein Anruf aufgezeichnet wurde, noch, dass etwas die Aufzeichnung verhindert.</string>
+    <string name="home_notify_off_auto">Joseph zeichnet deine Anrufe weiter auf, kann dir aber nichts melden: weder, dass ein Anruf aufgezeichnet wurde, noch, dass etwas die Aufzeichnung verhindert.</string>
+    <string name="home_notify_ask_off_title">Joseph kann nicht fragen, ob es aufzeichnen soll</string>
     <string name="home_notify_ask_off_text">Die Frage „Diesen Anruf aufzeichnen?“ kommt als Benachrichtigung, und die ist in den Android-Einstellungen ausgeschaltet. Deshalb wird kein Anruf aufgezeichnet.</string>
     <string name="home_notify_ask_quiet_title">Die Frage bei Anrufen erscheint nicht als Pop-up</string>
     <string name="home_notify_ask_quiet_text">„Diesen Anruf aufzeichnen?“ darf laut den Android-Einstellungen nicht als Pop-up erscheinen. Während eines Anrufs steht die Frage deshalb nur in der Benachrichtigungsleiste, wo man sie leicht übersieht. Beantwortest du sie nicht, wird der Anruf nicht aufgezeichnet.</string>
     <string name="home_notify_ask_brief_title">Die Frage bei Anrufen verschwindet nach einer Minute</string>
-    <string name="home_notify_ask_brief_text">Die Vollbild-Benachrichtigungen von JemRec sind in den Android-Einstellungen ausgeschaltet. Während eines Anrufs bleibt „Diesen Anruf aufzeichnen?“ deshalb nur eine Minute auf dem Bildschirm und nicht, bis du antwortest. Danach steht die Frage in der Benachrichtigungsleiste, wo man sie leicht übersieht.</string>
+    <string name="home_notify_ask_brief_text">Die Vollbild-Benachrichtigungen von Joseph sind in den Android-Einstellungen ausgeschaltet. Während eines Anrufs bleibt „Diesen Anruf aufzeichnen?“ deshalb nur eine Minute auf dem Bildschirm und nicht, bis du antwortest. Danach steht die Frage in der Benachrichtigungsleiste, wo man sie leicht übersieht.</string>
     <string name="home_notify_problems_title">Hinweise auf Probleme sind aus</string>
-    <string name="home_notify_problems_text">Wenn ein Anruf nicht aufgezeichnet wird oder etwas JemRec am Aufzeichnen hindert, erfährst du es nicht: Die Benachrichtigungen „Aufnahmeprobleme“ sind in den Android-Einstellungen ausgeschaltet.</string>
+    <string name="home_notify_problems_text">Wenn ein Anruf nicht aufgezeichnet wird oder etwas Joseph am Aufzeichnen hindert, erfährst du es nicht: Die Benachrichtigungen „Aufnahmeprobleme“ sind in den Android-Einstellungen ausgeschaltet.</string>
     <string name="home_notify_turn_on">Einschalten</string>
     <string name="home_folder_lost_title">Dein Aufnahmeordner ist nicht erreichbar</string>
     <string name="home_folder_lost_honor">Die Telefon-App von Honor kann nur Aufnahmen aus Sounds/CallRecord abspielen.</string>
@@ -55,7 +55,7 @@
     <string name="header_memo_needs_wifi">Debugging aus · WLAN nötig</string>
     <string name="header_memo_allow_wifi">Dieses WLAN zulassen</string>
     <string name="header_memo_join_wifi">Mit beliebigem WLAN verbinden</string>
-    <string name="header_memo_pair">JemRec neu koppeln</string>
+    <string name="header_memo_pair">Joseph neu koppeln</string>
     <string name="header_memo_start_again">Aufnahmedienst neu starten</string>
     <string name="header_memo_notifications">Benachrichtigungen einschalten</string>
     <string name="header_memo_choose_calls">Wählen, was aufgezeichnet wird</string>
@@ -119,17 +119,17 @@
     <string name="header_tap_choose_calls">Auswählen, was aufgezeichnet wird</string>
 
     <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
-    <string name="header_say_off_needs_wifi">JemRec und Debugging sind aus. Anrufe werden nicht aufgezeichnet. Zum Einschalten ist WLAN nötig.</string>
-    <string name="header_say_off_debugging">JemRec und Debugging sind aus. Anrufe werden nicht aufgezeichnet.</string>
-    <string name="header_say_off">JemRec ist aus. Anrufe werden nicht aufgezeichnet.</string>
-    <string name="header_say_starting">JemRec startet.</string>
+    <string name="header_say_off_needs_wifi">Joseph und Debugging sind aus. Anrufe werden nicht aufgezeichnet. Zum Einschalten ist WLAN nötig.</string>
+    <string name="header_say_off_debugging">Joseph und Debugging sind aus. Anrufe werden nicht aufgezeichnet.</string>
+    <string name="header_say_off">Joseph ist aus. Anrufe werden nicht aufgezeichnet.</string>
+    <string name="header_say_starting">Joseph startet.</string>
     <string name="header_say_auto">Aufnahmebereit. Zeichnet automatisch auf.</string>
     <string name="header_say_asks">Aufnahmebereit. Fragt bei jedem Anruf.</string>
     <string name="header_say_messages">Bereit für Nachrichten auf dem Anrufbeantworter. Anrufe werden nicht aufgezeichnet.</string>
     <string name="header_say_choose_calls">Keine Aufnahme möglich. Das Aufzeichnen von Telefonanrufen und Messenger-Anrufen ist aus.</string>
     <string name="header_say_allow_wifi">Keine Aufnahme möglich. Debugging ist in diesem WLAN noch nicht zugelassen.</string>
     <string name="header_say_start_again">Keine Aufnahme möglich. Der Aufnahmedienst ist nicht gestartet; starte ihn neu.</string>
-    <string name="header_say_notifications">Keine Aufnahme möglich. JemRec fragt mit einer Benachrichtigung, und die ist aus.</string>
+    <string name="header_say_notifications">Keine Aufnahme möglich. Joseph fragt mit einer Benachrichtigung, und die ist aus.</string>
     <string name="header_say_delete_on">Aufnahmen, die älter als %1$s sind, werden automatisch gelöscht.</string>
     <string name="header_say_all_on">%1$s sind an.</string>
     <string name="header_say_answering">Anrufbeantworter</string>
@@ -142,11 +142,11 @@
     <string name="title_answering_machine">Anrufbeantworter</string>
     <string name="title_recently_deleted">Zuletzt gelöscht</string>
     <string name="title_theme">Design</string>
-    <string name="title_when_off">Wenn JemRec aus ist</string>
+    <string name="title_when_off">Wenn Joseph aus ist</string>
     <string name="title_settings_file">Export und Import</string>
 
     <!-- Snackbars on home and in the lists. -->
-    <string name="list_folder_unreachable">JemRec kann nicht auf den Ordner mit dieser Aufnahme zugreifen</string>
+    <string name="list_folder_unreachable">Joseph kann nicht auf den Ordner mit dieser Aufnahme zugreifen</string>
     <string name="list_recording_gone">diese Aufnahme gibt es nicht mehr</string>
     <string name="list_cannot_play">die Aufnahme konnte nicht abgespielt werden</string>
     <string name="list_not_during_call">während eines Anrufs werden keine Aufnahmen abgespielt</string>
@@ -231,7 +231,7 @@
     <string name="call_voicemail">Mailbox</string>
     <string name="call_elsewhere">Auf anderem Gerät angenommen</string>
     <string name="calls_tab_title">Hier siehst du alle Anrufe</string>
-    <string name="calls_tab_text">Dieser Tab zeigt die Anrufliste deines Handys und zu jedem Anruf die Aufnahme oder den Grund, warum er nicht aufgezeichnet wurde. Dafür braucht JemRec Zugriff auf deine Anrufliste und, für Namen und Fotos, auf deine Kontakte. Nichts davon verlässt das Handy.</string>
+    <string name="calls_tab_text">Dieser Tab zeigt die Anrufliste deines Handys und zu jedem Anruf die Aufnahme oder den Grund, warum er nicht aufgezeichnet wurde. Dafür braucht Joseph Zugriff auf deine Anrufliste und, für Namen und Fotos, auf deine Kontakte. Nichts davon verlässt das Handy.</string>
     <string name="calls_tab_empty">Noch keine Anrufe in der Anrufliste.</string>
     <string name="calls_no_match_unrecorded">Keine Anrufe ohne Aufzeichnung gefunden.</string>
     <string name="calls_no_match_kept">Keine Anrufe gefunden, deren Aufnahme du behältst.</string>
@@ -240,12 +240,12 @@
     <string name="pill_recording">Zeichnet auf</string>
     <string name="pill_starting">Startet</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">Zeichnet Anrufe auf</string>
     <string name="tile_off_debugging">Aus, Debugging auch</string>
-    <string name="tile_say_on">JemRec ist an und zeichnet Anrufe auf</string>
-    <string name="tile_say_off_debugging">JemRec ist aus, Debugging auch</string>
-    <string name="tile_say_off">JemRec ist aus</string>
+    <string name="tile_say_on">Joseph ist an und zeichnet Anrufe auf</string>
+    <string name="tile_say_off_debugging">Joseph ist aus, Debugging auch</string>
+    <string name="tile_say_off">Joseph ist aus</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">%1$s konnte nicht zurückgeholt werden: %2$s</string>

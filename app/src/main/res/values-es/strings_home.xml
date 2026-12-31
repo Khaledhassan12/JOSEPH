@@ -9,7 +9,7 @@
     <string name="home_delete_one_title">¿Eliminar esta grabación?</string>
     <string name="home_cancel">Cancelar</string>
     <string name="home_who_called_title">Mostrar quién llamó</string>
-    <string name="home_who_called_text">JemRec puede mostrar en cada grabación el nombre y la foto del contacto, o el número si no está en tus contactos. Para eso necesita permiso para leer el registro de llamadas, de donde saca el nombre, y los contactos, de donde saca la foto. Con el registro de llamadas también puede avisarte si una llamada se queda sin grabar.\n\nNo cambia nada más, y puedes decir que no a cualquiera de los dos permisos.</string>
+    <string name="home_who_called_text">Joseph puede mostrar en cada grabación el nombre y la foto del contacto, o el número si no está en tus contactos. Para eso necesita permiso para leer el registro de llamadas, de donde saca el nombre, y los contactos, de donde saca la foto. Con el registro de llamadas también puede avisarte si una llamada se queda sin grabar.\n\nNo cambia nada más, y puedes decir que no a cualquiera de los dos permisos.</string>
     <string name="home_who_called_allow">Permitir</string>
     <string name="home_select_cancel">Cancelar la selección</string>
     <string name="home_select_title">Seleccionar grabaciones</string>
@@ -18,7 +18,7 @@
     <string name="home_keep_selected">Conservar las seleccionadas</string>
     <string name="home_delete_selected">Eliminar las seleccionadas</string>
     <string name="home_empty_title">Aún no hay grabaciones</string>
-    <string name="home_empty_before">Si ya usaste JemRec en este teléfono, las grabaciones que hiciste siguen ahí.</string>
+    <string name="home_empty_before">Si ya usaste Joseph en este teléfono, las grabaciones que hiciste siguen ahí.</string>
     <string name="home_empty_allow">Permitir</string>
     <string name="home_no_match_messages">No hay mensajes que coincidan.</string>
     <string name="home_no_match_kept">No hay grabaciones conservadas que coincidan.</string>
@@ -26,20 +26,20 @@
     <string name="home_no_match">Ninguna grabación coincide con la búsqueda o los filtros.</string>
     <string name="home_select_tip">Para seleccionar grabaciones, toca una foto o mantén presionada una grabación</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
     <string name="home_notify_off_title">Las notificaciones están desactivadas</string>
-    <string name="home_notify_off_nothing">JemRec no puede avisarte de nada, ni siquiera si algo le impide funcionar.</string>
-    <string name="home_notify_off_ask">JemRec te pregunta con una notificación si quieres grabar cada llamada. Mientras sus notificaciones estén desactivadas, no se graba ninguna, y tampoco puede avisarte si algo le impide grabar.</string>
-    <string name="home_notify_off_ask_button">JemRec sigue preguntando con su botón flotante durante las llamadas, pero no puede avisarte de nada: ni de que grabó una llamada ni de que algo le impide grabar.</string>
-    <string name="home_notify_off_auto">JemRec sigue grabando tus llamadas, pero no puede avisarte de nada: ni de que grabó una llamada ni de que algo le impide grabar.</string>
-    <string name="home_notify_ask_off_title">JemRec no puede preguntarte si quieres grabar</string>
+    <string name="home_notify_off_nothing">Joseph no puede avisarte de nada, ni siquiera si algo le impide funcionar.</string>
+    <string name="home_notify_off_ask">Joseph te pregunta con una notificación si quieres grabar cada llamada. Mientras sus notificaciones estén desactivadas, no se graba ninguna, y tampoco puede avisarte si algo le impide grabar.</string>
+    <string name="home_notify_off_ask_button">Joseph sigue preguntando con su botón flotante durante las llamadas, pero no puede avisarte de nada: ni de que grabó una llamada ni de que algo le impide grabar.</string>
+    <string name="home_notify_off_auto">Joseph sigue grabando tus llamadas, pero no puede avisarte de nada: ni de que grabó una llamada ni de que algo le impide grabar.</string>
+    <string name="home_notify_ask_off_title">Joseph no puede preguntarte si quieres grabar</string>
     <string name="home_notify_ask_off_text">La pregunta «¿Grabar esta llamada?» llega como notificación, y esa notificación está desactivada en los ajustes de Android. Por eso no se graba ninguna llamada.</string>
     <string name="home_notify_ask_quiet_title">«¿Grabar esta llamada?» no aparecerá en pantalla</string>
     <string name="home_notify_ask_quiet_text">En los ajustes de Android, la notificación «¿Grabar esta llamada?» está configurada para no aparecer en pantalla. Durante una llamada se queda en el panel de notificaciones, donde es fácil que se te pase. Si no respondes a la pregunta, la llamada no se graba.</string>
     <string name="home_notify_ask_brief_title">«¿Grabar esta llamada?» no se quedará en pantalla</string>
-    <string name="home_notify_ask_brief_text">Las notificaciones de pantalla completa de JemRec están desactivadas en los ajustes de Android. Por eso, durante una llamada, «¿Grabar esta llamada?» solo se queda un minuto en pantalla, aunque no hayas respondido a la pregunta. Después pasa al panel de notificaciones, donde es fácil que se te pase.</string>
+    <string name="home_notify_ask_brief_text">Las notificaciones de pantalla completa de Joseph están desactivadas en los ajustes de Android. Por eso, durante una llamada, «¿Grabar esta llamada?» solo se queda un minuto en pantalla, aunque no hayas respondido a la pregunta. Después pasa al panel de notificaciones, donde es fácil que se te pase.</string>
     <string name="home_notify_problems_title">Los avisos de problemas están desactivados</string>
-    <string name="home_notify_problems_text">JemRec no puede avisarte si una llamada se queda sin grabar o si algo le impide grabar: sus notificaciones «Problemas de grabación» están desactivadas en los ajustes de Android.</string>
+    <string name="home_notify_problems_text">Joseph no puede avisarte si una llamada se queda sin grabar o si algo le impide grabar: sus notificaciones «Problemas de grabación» están desactivadas en los ajustes de Android.</string>
     <string name="home_notify_turn_on">Activar</string>
     <string name="home_folder_lost_title">No se puede acceder a tu carpeta de grabaciones</string>
     <string name="home_folder_lost_honor">La app Teléfono de Honor solo reproduce las grabaciones que están en Sounds/CallRecord.</string>
@@ -119,17 +119,17 @@
     <string name="header_tap_choose_calls">Elegir qué llamadas grabar</string>
 
     <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
-    <string name="header_say_off_needs_wifi">JemRec está desactivado, y la depuración también. Las llamadas no se graban; para activarlo hace falta Wi-Fi.</string>
-    <string name="header_say_off_debugging">JemRec está desactivado, y la depuración también. Las llamadas no se graban.</string>
-    <string name="header_say_off">JemRec está desactivado. Las llamadas no se graban.</string>
-    <string name="header_say_starting">JemRec se está iniciando.</string>
+    <string name="header_say_off_needs_wifi">Joseph está desactivado, y la depuración también. Las llamadas no se graban; para activarlo hace falta Wi-Fi.</string>
+    <string name="header_say_off_debugging">Joseph está desactivado, y la depuración también. Las llamadas no se graban.</string>
+    <string name="header_say_off">Joseph está desactivado. Las llamadas no se graban.</string>
+    <string name="header_say_starting">Joseph se está iniciando.</string>
     <string name="header_say_auto">Listo para grabar. Graba automáticamente.</string>
     <string name="header_say_asks">Listo para grabar. Pregunta en cada llamada.</string>
     <string name="header_say_messages">Listo para recibir mensajes. Las llamadas no se graban.</string>
     <string name="header_say_choose_calls">No se puede grabar. Está desactivada la grabación de llamadas telefónicas y también la de apps de mensajería.</string>
     <string name="header_say_allow_wifi">No se puede grabar. Android aún no permite la depuración en esta red Wi-Fi.</string>
     <string name="header_say_start_again">No se puede grabar. La grabadora no se inició; vuelve a iniciarla.</string>
-    <string name="header_say_notifications">No se puede grabar. JemRec pregunta con una notificación, y esa notificación está desactivada.</string>
+    <string name="header_say_notifications">No se puede grabar. Joseph pregunta con una notificación, y esa notificación está desactivada.</string>
     <string name="header_say_delete_on">La eliminación automática tras %1$s está activada.</string>
     <string name="header_say_all_on">Activado: %1$s.</string>
     <string name="header_say_answering">contestador automático</string>
@@ -142,11 +142,11 @@
     <string name="title_answering_machine">Contestador automático</string>
     <string name="title_recently_deleted">Eliminadas recientemente</string>
     <string name="title_theme">Tema</string>
-    <string name="title_when_off">Al desactivar JemRec</string>
+    <string name="title_when_off">Al desactivar Joseph</string>
     <string name="title_settings_file">Exportar o importar</string>
 
     <!-- Snackbars on home and in the lists. -->
-    <string name="list_folder_unreachable">JemRec no pudo acceder a la carpeta de esa grabación</string>
+    <string name="list_folder_unreachable">Joseph no pudo acceder a la carpeta de esa grabación</string>
     <string name="list_recording_gone">esa grabación ya no está disponible</string>
     <string name="list_cannot_play">no se pudo reproducir la grabación</string>
     <string name="list_not_during_call">no se pueden reproducir grabaciones durante una llamada</string>
@@ -240,12 +240,12 @@
     <string name="pill_recording">Grabando</string>
     <string name="pill_starting">Iniciando</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">Activado</string>
     <string name="tile_off_debugging">Desactivado, sin depuración</string>
-    <string name="tile_say_on">JemRec, activado: graba las llamadas</string>
-    <string name="tile_say_off_debugging">JemRec, desactivado, y la depuración también</string>
-    <string name="tile_say_off">JemRec, desactivado</string>
+    <string name="tile_say_on">Joseph, activado: graba las llamadas</string>
+    <string name="tile_say_off_debugging">Joseph, desactivado, y la depuración también</string>
+    <string name="tile_say_off">Joseph, desactivado</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">no se pudo restaurar %1$s: %2$s</string>

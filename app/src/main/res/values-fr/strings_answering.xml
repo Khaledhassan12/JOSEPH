@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">Quand répondre</string>
     <string name="answer_delay_title">Répondre après</string>
-    <string name="answer_delay_text">Combien de temps le téléphone sonne avant que JemRec réponde. La messagerie vocale de votre opérateur, si vous en avez une, doit se déclencher plus tard.</string>
+    <string name="answer_delay_text">Combien de temps le téléphone sonne avant que Joseph réponde. La messagerie vocale de votre opérateur, si vous en avez une, doit se déclencher plus tard.</string>
     <string name="answer_dnd_text_strangers">Dans tous les cas, le répondeur répond tout de suite aux numéros absents de vos contacts.</string>
     <string name="answer_dnd_two_rings">Après 2 sonneries</string>
     <string name="answer_dnd_two_rings_choice">Après 2 sonneries (environ %1$s secondes)</string>
@@ -34,7 +34,7 @@
     <string name="answer_strangers_title">Numéros absents de vos contacts</string>
     <string name="answer_strangers_left_out">Le répondeur ne leur répond pas\u00A0: «\u00A0Quels appels enregistrer\u00A0» les exclut</string>
     <string name="answer_strangers_needs">Accès au journal d’appels et aux contacts nécessaire. En attendant, même délai que pour les autres.</string>
-    <string name="answer_strangers_needs_nobody">JemRec doit avoir accès au journal d’appels et aux contacts. En attendant, le répondeur ne leur répond pas.</string>
+    <string name="answer_strangers_needs_nobody">Joseph doit avoir accès au journal d’appels et aux contacts. En attendant, le répondeur ne leur répond pas.</string>
     <string name="answer_strangers_allow">Autoriser</string>
     <string name="answer_sim_title">Répondre sur</string>
     <string name="answer_sim_both">Les deux SIM</string>
@@ -42,11 +42,11 @@
     <string name="answer_longest_title">Durée maximale du message</string>
     <string name="answer_longest_value">%1$s, puis le répondeur raccroche</string>
     <string name="answer_longest_value_no_limit">Sans limite\u00A0: le répondeur raccroche après %1$s secondes de silence</string>
-    <string name="answer_longest_text_beep">Combien de temps la personne qui appelle peut parler après le bip avant que JemRec raccroche et sauvegarde le message.</string>
-    <string name="answer_longest_text_greeting">Combien de temps la personne qui appelle peut parler après votre annonce avant que JemRec raccroche et sauvegarde le message.</string>
+    <string name="answer_longest_text_beep">Combien de temps la personne qui appelle peut parler après le bip avant que Joseph raccroche et sauvegarde le message.</string>
+    <string name="answer_longest_text_greeting">Combien de temps la personne qui appelle peut parler après votre annonce avant que Joseph raccroche et sauvegarde le message.</string>
     <string name="answer_no_limit">Sans limite</string>
     <string name="answer_no_limit_title">Message sans limite\u00A0?</string>
-    <string name="answer_no_limit_text">Le message dure jusqu’à ce que la personne qui appelle raccroche ou se taise pendant %1$s secondes. Pendant ce temps, votre ligne est occupée\u00A0: pour passer un autre appel, vous devez d’abord mettre fin à celui-ci, et les nouveaux appels sont mis en attente. S’il y a du bruit autour de cette personne, JemRec risque de ne jamais détecter de silence\u00A0: le message dure alors jusqu’à ce qu’elle raccroche.</string>
+    <string name="answer_no_limit_text">Le message dure jusqu’à ce que la personne qui appelle raccroche ou se taise pendant %1$s secondes. Pendant ce temps, votre ligne est occupée\u00A0: pour passer un autre appel, vous devez d’abord mettre fin à celui-ci, et les nouveaux appels sont mis en attente. S’il y a du bruit autour de cette personne, Joseph risque de ne jamais détecter de silence\u00A0: le message dure alors jusqu’à ce qu’elle raccroche.</string>
     <string name="answer_no_limit_no">Annuler</string>
 
     <!-- The greeting: what callers hear. -->
@@ -108,10 +108,10 @@
     <string name="answer_type_unknown">mode d’appel inconnu</string>
 
     <!-- The test call's dialog. With a beep after the greeting, and without one. The caller hears a short tone, the greeting, then the beep. -->
-    <string name="answer_test_text_beep">Le mieux est que quelqu’un vous appelle. Le répondeur prendra le prochain appel reçu dans les trois minutes, peu importe qui appelle\u00A0: un signal court, votre annonce, puis un bip. Ensuite, JemRec vous demandera si la personne a entendu l’annonce. Demandez-lui de dire quelques mots après le bip final, et non après le signal qui précède l’annonce\u00A0: vous saurez ainsi si un message serait bien enregistré.</string>
-    <string name="answer_test_text_no_beep">Le mieux est que quelqu’un vous appelle. Le répondeur prendra le prochain appel reçu dans les trois minutes, peu importe qui appelle\u00A0: un signal court, puis votre annonce. Ensuite, JemRec vous demandera si la personne a entendu l’annonce. Demandez-lui de dire quelques mots une fois l’annonce terminée, et non après le signal qui la précède\u00A0: vous saurez ainsi si un message serait bien enregistré.</string>
+    <string name="answer_test_text_beep">Le mieux est que quelqu’un vous appelle. Le répondeur prendra le prochain appel reçu dans les trois minutes, peu importe qui appelle\u00A0: un signal court, votre annonce, puis un bip. Ensuite, Joseph vous demandera si la personne a entendu l’annonce. Demandez-lui de dire quelques mots après le bip final, et non après le signal qui précède l’annonce\u00A0: vous saurez ainsi si un message serait bien enregistré.</string>
+    <string name="answer_test_text_no_beep">Le mieux est que quelqu’un vous appelle. Le répondeur prendra le prochain appel reçu dans les trois minutes, peu importe qui appelle\u00A0: un signal court, puis votre annonce. Ensuite, Joseph vous demandera si la personne a entendu l’annonce. Demandez-lui de dire quelques mots une fois l’annonce terminée, et non après le signal qui la précède\u00A0: vous saurez ainsi si un message serait bien enregistré.</string>
     <string name="answer_test_text_paused">Vous pourrez refaire le test en vous faisant appeler à partir du %1$s, 24 heures après votre appel d’urgence. D’ici là, si on vous appelle, ce sont peut-être les secours qui vous rappellent.</string>
-    <string name="answer_test_text_number">Autre possibilité\u00A0: JemRec appelle un numéro qui répond automatiquement, comme le serveur vocal de votre opérateur, et vérifie ce qu’il peut.</string>
+    <string name="answer_test_text_number">Autre possibilité\u00A0: Joseph appelle un numéro qui répond automatiquement, comme le serveur vocal de votre opérateur, et vérifie ce qu’il peut.</string>
     <string name="answer_test_number">Numéro à appeler</string>
     <string name="answer_test_number_code">Un code qui se termine par # n’est pas un numéro de téléphone</string>
     <string name="answer_test_number_emergency">Pas de numéro d’urgence</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">Test %1$s\u00A0: muet après l’annonce.</string>
     <string name="answer_messages_stopped_no_mono">Test %1$s\u00A0: enregistrement coupé, et ce téléphone n’enregistre pas ces appels en mono.</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">Messagerie vocale de l’opérateur</string>
     <string name="answer_carrier_asking">Demande envoyée à votre opérateur… cela prend quelques secondes</string>
     <string name="answer_carrier_not_asked">Appuyez pour demander à votre opérateur quand sa messagerie vocale répond</string>
-    <string name="answer_carrier_off">Désactivée\u00A0: elle ne répondra pas avant JemRec</string>
+    <string name="answer_carrier_off">Désactivée\u00A0: elle ne répondra pas avant Joseph</string>
     <string name="answer_carrier_unknown">Votre opérateur n’a pas indiqué de délai</string>
-    <string name="answer_carrier_text">La messagerie vocale de votre opérateur prend les appels restés sans réponse, après un délai qui lui est propre. JemRec doit répondre avant.</string>
-    <string name="answer_carrier_text_wait">JemRec peut demander ce délai à votre opérateur et le régler sur le maximum autorisé, 30 secondes. La messagerie vocale de l’opérateur continue alors de prendre les appels auxquels JemRec ne répond pas. C’est un réglage de votre opérateur\u00A0: il reste en place même si vous désinstallez JemRec.</string>
+    <string name="answer_carrier_text">La messagerie vocale de votre opérateur prend les appels restés sans réponse, après un délai qui lui est propre. Joseph doit répondre avant.</string>
+    <string name="answer_carrier_text_wait">Joseph peut demander ce délai à votre opérateur et le régler sur le maximum autorisé, 30 secondes. La messagerie vocale de l’opérateur continue alors de prendre les appels auxquels Joseph ne répond pas. C’est un réglage de votre opérateur\u00A0: il reste en place même si vous désinstallez Joseph.</string>
     <string name="answer_carrier_wait">Régler sur 30 secondes</string>
     <string name="answer_carrier_ask">Demander à l’opérateur</string>
     <string name="answer_carrier_close">Fermer</string>
@@ -146,8 +146,8 @@
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">Son message est sauvegardé avec vos autres enregistrements, avec la mention «\u00A0Message\u00A0», et une notification vous prévient. Pendant que la personne parle, vous pouvez encore prendre l’appel\u00A0: appuyez sur «\u00A0Prendre l’appel\u00A0» dans la notification, ou réactivez le micro sur l’écran d’appel.</string>
-    <string name="answer_about_which_calls">Il ne répond qu’aux appels téléphoniques, pas à ceux de WhatsApp, Telegram, Viber ou Google Meet. Il ne répond jamais pendant un autre appel (même dans une appli de messagerie) ou une visioconférence, ni en itinérance, ni pendant les 24 heures qui suivent un appel à un numéro d’urgence. Si JemRec ne peut pas savoir qui appelle, il laisse le téléphone sonner.</string>
-    <string name="answer_about_experimental">JemRec enregistre votre annonce comme il enregistre les appels, avec son enregistreur\u00A0: il n’a donc jamais besoin de l’autorisation d’utiliser le micro. Cette fonction est expérimentale\u00A0: elle a été testée sur deux téléphones, un Honor en 2G et un Galaxy S23 en appels Wi-Fi. Pour savoir si elle marche sur le vôtre, faites l’appel de test proposé ici.</string>
+    <string name="answer_about_which_calls">Il ne répond qu’aux appels téléphoniques, pas à ceux de WhatsApp, Telegram, Viber ou Google Meet. Il ne répond jamais pendant un autre appel (même dans une appli de messagerie) ou une visioconférence, ni en itinérance, ni pendant les 24 heures qui suivent un appel à un numéro d’urgence. Si Joseph ne peut pas savoir qui appelle, il laisse le téléphone sonner.</string>
+    <string name="answer_about_experimental">Joseph enregistre votre annonce comme il enregistre les appels, avec son enregistreur\u00A0: il n’a donc jamais besoin de l’autorisation d’utiliser le micro. Cette fonction est expérimentale\u00A0: elle a été testée sur deux téléphones, un Honor en 2G et un Galaxy S23 en appels Wi-Fi. Pour savoir si elle marche sur le vôtre, faites l’appel de test proposé ici.</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">En pause après un appel d’urgence</string>
@@ -155,15 +155,15 @@
     <string name="answer_summary_needs_tracking">Désactivé\u00A0: il faut activer «\u00A0Suivi précis des appels\u00A0»</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">l’enregistreur recevra les réglages du répondeur à la prochaine vérification de JemRec, en général d’ici 15 minutes</string>
-    <string name="answer_told_greeting_later">l’enregistreur recevra la nouvelle annonce à la prochaine vérification de JemRec, en général d’ici 15 minutes</string>
+    <string name="answer_told_settings_later">l’enregistreur recevra les réglages du répondeur à la prochaine vérification de Joseph, en général d’ici 15 minutes</string>
+    <string name="answer_told_greeting_later">l’enregistreur recevra la nouvelle annonce à la prochaine vérification de Joseph, en général d’ici 15 minutes</string>
     <string name="answer_told_greeting_once_on">l’enregistreur recevra la nouvelle annonce quand le répondeur sera activé</string>
-    <string name="answer_told_greeting_drop_later">l’enregistreur supprimera l’annonce à la prochaine vérification de JemRec, en général d’ici 15 minutes</string>
+    <string name="answer_told_greeting_drop_later">l’enregistreur supprimera l’annonce à la prochaine vérification de Joseph, en général d’ici 15 minutes</string>
     <string name="answer_told_checks_need_recorder">les vérifications du répondeur ne sont possibles que si l’enregistreur fonctionne</string>
     <string name="answer_told_no_test_paused">pas d’appel de test pendant 24 heures après un appel d’urgence, sauf si vous appuyez sur «\u00A0Reprendre maintenant\u00A0»</string>
-    <string name="answer_told_no_test_emergency">JemRec n’appelle jamais un numéro d’urgence pour un test</string>
+    <string name="answer_told_no_test_emergency">Joseph n’appelle jamais un numéro d’urgence pour un test</string>
     <string name="answer_told_test_arming">un appel de test est déjà en préparation</string>
-    <string name="answer_told_test_read_first">JemRec n’a pas encore récupéré le résultat du dernier appel de test\u00A0; lancez le suivant quand ce sera fait</string>
+    <string name="answer_told_test_read_first">Joseph n’a pas encore récupéré le résultat du dernier appel de test\u00A0; lancez le suivant quand ce sera fait</string>
     <string name="answer_told_test_bad_number">impossible d’appeler ce numéro</string>
     <string name="answer_told_test_no_greeting">l’enregistreur n’a pas encore votre annonce\u00A0; relancez le test dans un instant</string>
     <string name="answer_told_test_busy">le dernier appel de test est encore en cours</string>

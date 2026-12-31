@@ -9,7 +9,7 @@
     <string name="home_delete_one_title">Видалити цей запис?</string>
     <string name="home_cancel">Скасувати</string>
     <string name="home_who_called_title">Показувати, хто дзвонив</string>
-    <string name="home_who_called_text">JemRec може підписувати кожен запис ім’ям і фото контакту або номером, якщо людини немає у ваших контактах. Для цього потрібен дозвіл читати журнал викликів, де є ім’я, і контакти, де є фото. За журналом викликів JemRec також може сказати вам, якщо якийсь виклик не записався.\n\nБільше нічого не зміниться, і ви можете відмовити в будь-якому з дозволів.</string>
+    <string name="home_who_called_text">Joseph може підписувати кожен запис ім’ям і фото контакту або номером, якщо людини немає у ваших контактах. Для цього потрібен дозвіл читати журнал викликів, де є ім’я, і контакти, де є фото. За журналом викликів Joseph також може сказати вам, якщо якийсь виклик не записався.\n\nБільше нічого не зміниться, і ви можете відмовити в будь-якому з дозволів.</string>
     <string name="home_who_called_allow">Дозволити</string>
     <string name="home_select_cancel">Скасувати вибір</string>
     <string name="home_select_title">Виберіть записи</string>
@@ -18,7 +18,7 @@
     <string name="home_keep_selected">Захистити вибрані від автовидалення</string>
     <string name="home_delete_selected">Видалити вибрані</string>
     <string name="home_empty_title">Записів ще немає</string>
-    <string name="home_empty_before">Якщо JemRec уже був на цьому телефоні, давніші записи нікуди не зникли.</string>
+    <string name="home_empty_before">Якщо Joseph уже був на цьому телефоні, давніші записи нікуди не зникли.</string>
     <string name="home_empty_allow">Дозволити</string>
     <string name="home_no_match_messages">Повідомлень не знайдено.</string>
     <string name="home_no_match_kept">Захищених записів не знайдено.</string>
@@ -26,20 +26,20 @@
     <string name="home_no_match">Записів за цим запитом чи фільтром не знайдено.</string>
     <string name="home_select_tip">Щоб вибрати записи, торкніться фото або натисніть запис і утримуйте його</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
     <string name="home_notify_off_title">Сповіщення вимкнено</string>
-    <string name="home_notify_off_nothing">JemRec не може нічого вам повідомити, навіть коли щось його зупиняє.</string>
-    <string name="home_notify_off_ask">У режимі «Спершу питати» JemRec питає про кожен виклик у сповіщенні, тому, поки сповіщення JemRec вимкнено, жоден виклик не записується. Також він не може сказати вам, якщо щось зупинить запис.</string>
-    <string name="home_notify_off_ask_button">JemRec і далі питає кнопкою поверх виклику, але не може нічого вам повідомити: ні про записаний виклик, ні про те, що запис зупинився.</string>
-    <string name="home_notify_off_auto">JemRec і далі записує ваші виклики, але не може нічого вам повідомити: ні про записаний виклик, ні про те, що запис зупинився.</string>
-    <string name="home_notify_ask_off_title">JemRec не може запитати про виклик</string>
+    <string name="home_notify_off_nothing">Joseph не може нічого вам повідомити, навіть коли щось його зупиняє.</string>
+    <string name="home_notify_off_ask">У режимі «Спершу питати» Joseph питає про кожен виклик у сповіщенні, тому, поки сповіщення Joseph вимкнено, жоден виклик не записується. Також він не може сказати вам, якщо щось зупинить запис.</string>
+    <string name="home_notify_off_ask_button">Joseph і далі питає кнопкою поверх виклику, але не може нічого вам повідомити: ні про записаний виклик, ні про те, що запис зупинився.</string>
+    <string name="home_notify_off_auto">Joseph і далі записує ваші виклики, але не може нічого вам повідомити: ні про записаний виклик, ні про те, що запис зупинився.</string>
+    <string name="home_notify_ask_off_title">Joseph не може запитати про виклик</string>
     <string name="home_notify_ask_off_text">Запитання «Записувати цей виклик?» приходить як сповіщення, а це сповіщення вимкнено в налаштуваннях Android, тому жоден виклик не записується.</string>
     <string name="home_notify_ask_quiet_title">Запитання про запис не спливатиме</string>
     <string name="home_notify_ask_quiet_text">У налаштуваннях Android для «Записувати цей виклик?» вимкнено спливаючі сповіщення, тому під час виклику запитання чекає на панелі сповіщень, де його легко не помітити. Якщо на запитання не відповісти, виклик не запишеться.</string>
     <string name="home_notify_ask_brief_title">Запитання про запис швидко зникатиме</string>
-    <string name="home_notify_ask_brief_text">У налаштуваннях Android вимкнено повноекранні сповіщення JemRec, тому під час виклику «Записувати цей виклик?» залишається на екрані хвилину, а не доти, доки ви відповісте. Далі воно чекає на панелі сповіщень, де його легко не помітити.</string>
+    <string name="home_notify_ask_brief_text">У налаштуваннях Android вимкнено повноекранні сповіщення Joseph, тому під час виклику «Записувати цей виклик?» залишається на екрані хвилину, а не доти, доки ви відповісте. Далі воно чекає на панелі сповіщень, де його легко не помітити.</string>
     <string name="home_notify_problems_title">Сповіщення про проблеми вимкнено</string>
-    <string name="home_notify_problems_text">Якщо виклик не запишеться або щось зупинить запис, JemRec не зможе вам сказати: його сповіщення «Проблеми із записом» вимкнено в налаштуваннях Android.</string>
+    <string name="home_notify_problems_text">Якщо виклик не запишеться або щось зупинить запис, Joseph не зможе вам сказати: його сповіщення «Проблеми із записом» вимкнено в налаштуваннях Android.</string>
     <string name="home_notify_turn_on">Увімкнути</string>
     <string name="home_folder_lost_title">Папка для записів недоступна</string>
     <string name="home_folder_lost_honor">Додаток «Телефон» від Honor відтворює лише записи з папки Sounds/CallRecord.</string>
@@ -142,11 +142,11 @@
     <string name="title_answering_machine">Автовідповідач</string>
     <string name="title_recently_deleted">Нещодавно видалені</string>
     <string name="title_theme">Тема</string>
-    <string name="title_when_off">Коли JemRec вимкнено</string>
+    <string name="title_when_off">Коли Joseph вимкнено</string>
     <string name="title_settings_file">Експорт або імпорт</string>
 
     <!-- Snackbars on home and in the lists. -->
-    <string name="list_folder_unreachable">JemRec не має доступу до папки з цим записом</string>
+    <string name="list_folder_unreachable">Joseph не має доступу до папки з цим записом</string>
     <string name="list_recording_gone">цього запису вже немає</string>
     <string name="list_cannot_play">не вдалося відтворити цей запис</string>
     <string name="list_not_during_call">під час виклику записи не відтворюються</string>
@@ -240,12 +240,12 @@
     <string name="pill_recording">Записується</string>
     <string name="pill_starting">Запускається</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">Записує виклики</string>
     <string name="tile_off_debugging">Вимкнено, налагодження теж</string>
-    <string name="tile_say_on">JemRec, записує виклики</string>
-    <string name="tile_say_off_debugging">JemRec, вимкнено разом із налагодженням</string>
-    <string name="tile_say_off">JemRec, вимкнено</string>
+    <string name="tile_say_on">Joseph, записує виклики</string>
+    <string name="tile_say_off_debugging">Joseph, вимкнено разом із налагодженням</string>
+    <string name="tile_say_off">Joseph, вимкнено</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">не вдалося відновити %1$s: %2$s</string>

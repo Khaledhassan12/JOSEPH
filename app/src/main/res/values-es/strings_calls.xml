@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The notification after a call JemRec recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is JemRec's own list of what was deleted, in Settings. -->
+    <!-- The notification after a call Joseph recorded, and what its buttons do. "s" is seconds, short. "Recently deleted" is Joseph's own list of what was deleted, in Settings. -->
     <string name="calls_who_incoming">Llamada entrante</string>
     <string name="calls_who_outgoing">Llamada saliente</string>
     <string name="calls_saved_text">Grabada, %1$s</string>
@@ -30,7 +30,7 @@
     <string name="calls_moved_one">La grabación está en «Eliminadas recientemente». Puedes restaurarla durante %1$s días.</string>
     <string name="calls_note_in_trash_already">La grabación ya está en «Eliminadas recientemente».</string>
     <string name="calls_note_not_deleted">No se pudo eliminar la grabación.</string>
-    <string name="calls_note_open_to_delete">Abre JemRec para eliminar esta grabación.</string>
+    <string name="calls_note_open_to_delete">Abre Joseph para eliminar esta grabación.</string>
 
     <!-- A call that left no recording: a notification's title, and why under it. -->
     <string name="calls_not_recorded_title">Llamada sin grabar</string>
@@ -47,7 +47,7 @@
     <string name="calls_hung_up_text">Colgó durante el saludo. No dejó mensaje.</string>
     <string name="calls_action_call_back">Devolver llamada</string>
 
-    <!-- The question at the start of a call, where JemRec asks before it records: a notification and a window. -->
+    <!-- The question at the start of a call, where Joseph asks before it records: a notification and a window. -->
     <string name="calls_ask_title">¿Grabar esta llamada?</string>
     <string name="calls_ask_text_incoming">Llamada entrante en curso.</string>
     <string name="calls_ask_text_outgoing">Llamada saliente en curso.</string>
@@ -58,7 +58,7 @@
     <!-- The notification that is up during a call: a title, and what it says of the call under it. -->
     <string name="calls_now_recording">Grabando la llamada</string>
     <string name="calls_now_recording_text">Esta llamada se está guardando</string>
-    <string name="calls_now_in_progress_text">JemRec está pendiente de esta llamada</string>
+    <string name="calls_now_in_progress_text">Joseph está pendiente de esta llamada</string>
     <string name="calls_now_stopped">Grabación detenida</string>
     <string name="calls_now_stopped_trying">Reintentando: esta parte de la llamada no se graba</string>
     <string name="calls_now_stopped_for_good">El resto de la llamada no se grabará</string>
@@ -74,22 +74,22 @@
     <string name="calls_action_hang_up">Colgar</string>
     <string name="calls_now_cable">Comprobando la grabadora</string>
     <string name="calls_now_cable_text">Se conectó o desconectó un cable USB</string>
-    <string name="calls_now_checking">Comprobando JemRec</string>
+    <string name="calls_now_checking">Comprobando Joseph</string>
     <string name="calls_now_checking_text">Para asegurarse de que sigue funcionando</string>
 
-    <!-- The kinds of notification JemRec has, by name, and what each is for: on JemRec's page in Android's own settings. -->
+    <!-- The kinds of notification Joseph has, by name, and what each is for: on Joseph's page in Android's own settings. -->
     <string name="calls_channel_after">Después de una llamada</string>
     <string name="calls_channel_after_text">La grabación de la llamada que acaba de terminar, con «Reproducir», «Compartir» y «Eliminar»</string>
     <string name="calls_channel_missed">Llamadas perdidas</string>
     <string name="calls_channel_missed_text">Llamadas en las que la persona colgó mientras sonaba el saludo del contestador</string>
     <string name="calls_channel_problems">Problemas de grabación</string>
-    <string name="calls_channel_problems_text">Cuando una llamada se queda sin grabar o algo impide que JemRec grabe</string>
+    <string name="calls_channel_problems_text">Cuando una llamada se queda sin grabar o algo impide que Joseph grabe</string>
     <string name="calls_channel_messages">Mensajes</string>
     <string name="calls_channel_messages_text">Los mensajes que te dejan en el contestador, con «Reproducir», «Compartir» y «Eliminar»</string>
     <string name="calls_channel_messages_old">Mensajes anteriores</string>
-    <string name="calls_channel_messages_old_text">Mensajes de antes de JemRec 1.16, hasta que los descartes</string>
+    <string name="calls_channel_messages_old_text">Mensajes de antes de Joseph 1.16, hasta que los descartes</string>
     <string name="calls_channel_ask">¿Grabar esta llamada?</string>
-    <string name="calls_channel_ask_text">Con la grabación automática desactivada, JemRec pregunta al empezar cada llamada</string>
+    <string name="calls_channel_ask_text">Con la grabación automática desactivada, Joseph pregunta al empezar cada llamada</string>
     <string name="calls_channel_now">Grabación de llamadas</string>
 
     <!-- The folder the user chose for recordings can no longer be reached: a notification. -->

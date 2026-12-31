@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- The question before JemRec is turned off, away from Wi-Fi: a dialog. -->
-    <string name="plan_off_title">Desativar o JemRec agora, sem Wi-Fi?</string>
-    <string name="plan_off_text">Só é possível ativar o JemRec de novo com Wi-Fi. Até você se conectar a uma rede Wi-Fi, as chamadas não serão gravadas e a secretária eletrônica ficará desativada.</string>
+    <!-- The question before Joseph is turned off, away from Wi-Fi: a dialog. -->
+    <string name="plan_off_title">Desativar o Joseph agora, sem Wi-Fi?</string>
+    <string name="plan_off_text">Só é possível ativar o Joseph de novo com Wi-Fi. Até você se conectar a uma rede Wi-Fi, as chamadas não serão gravadas e a secretária eletrônica ficará desativada.</string>
 
     <!-- Short answers at the foot of the screen to something just tapped in Settings. Each is shown with a capital first letter. -->
     <string name="plan_tell_no_browser">Este telefone não tem nenhum navegador para abrir o link</string>
-    <string name="plan_tell_overlay_choose">Escolha o JemRec e dê a permissão</string>
-    <string name="plan_tell_overlay_still_allowed">O Android ainda permite que o JemRec se sobreponha a outros apps. Você pode retirar essa permissão nas configurações do Android.</string>
+    <string name="plan_tell_overlay_choose">Escolha o Joseph e dê a permissão</string>
+    <string name="plan_tell_overlay_still_allowed">O Android ainda permite que o Joseph se sobreponha a outros apps. Você pode retirar essa permissão nas configurações do Android.</string>
     <string name="plan_tell_contact_not_added">não foi possível adicionar esse contato</string>
-    <string name="plan_tell_folder_not_kept">O Android não permitiu que o JemRec usasse essa pasta. As gravações continuam sendo salvas na pasta de antes.</string>
+    <string name="plan_tell_folder_not_kept">O Android não permitiu que o Joseph usasse essa pasta. As gravações continuam sendo salvas na pasta de antes.</string>
     <string name="plan_tell_tile_there">o bloco já está no seu painel de Configurações rápidas</string>
 
     <!-- The Export or import settings screen: its two rows, before a file is chosen. -->
     <string name="file_export_text_people">Salva suas configurações em um arquivo, com os números das pessoas escolhidas em “Quem gravar”</string>
     <string name="file_export_text_no_people">Salva suas configurações em um arquivo. Sem números: “Quem gravar” não usa nenhuma lista</string>
     <string name="file_export_text_nobody">Salva suas configurações em um arquivo. Sem números de telefone: ninguém foi escolhido em “Quem gravar”</string>
-    <string name="file_export_text_contacts_not_read">Salva suas configurações em um arquivo, sem as pessoas escolhidas: o JemRec não pode ler seus contatos</string>
+    <string name="file_export_text_contacts_not_read">Salva suas configurações em um arquivo, sem as pessoas escolhidas: o Joseph não pode ler seus contatos</string>
     <string name="file_export_not_saved">Não foi possível salvar o arquivo. Tente salvar em outra pasta</string>
     <string name="file_import">Importar configurações</string>
     <string name="file_import_text">Você vê o que vai mudar antes de confirmar</string>
-    <string name="file_import_not_ours">Esse arquivo não tem configurações do JemRec</string>
-    <string name="file_import_newer">Esse arquivo é de uma versão mais nova do JemRec. Primeiro atualize o JemRec neste telefone</string>
-    <string name="file_footer">O arquivo inclui a maioria das configurações. Não inclui suas gravações, a saudação, o pareamento do JemRec nem as permissões que o Android pede em cada telefone, e a secretária eletrônica precisa ser ativada à parte. Depois de importar, o JemRec mostra o que falta fazer.</string>
-    <string name="file_tell_saved_without_people">Configurações salvas, mas sem as pessoas de “Quem gravar”: o JemRec não conseguiu ler seus contatos</string>
+    <string name="file_import_not_ours">Esse arquivo não tem configurações do Joseph</string>
+    <string name="file_import_newer">Esse arquivo é de uma versão mais nova do Joseph. Primeiro atualize o Joseph neste telefone</string>
+    <string name="file_footer">O arquivo inclui a maioria das configurações. Não inclui suas gravações, a saudação, o pareamento do Joseph nem as permissões que o Android pede em cada telefone, e a secretária eletrônica precisa ser ativada à parte. Depois de importar, o Joseph mostra o que falta fazer.</string>
+    <string name="file_tell_saved_without_people">Configurações salvas, mas sem as pessoas de “Quem gravar”: o Joseph não conseguiu ler seus contatos</string>
     <string name="file_tell_not_imported_yet">As configurações ainda não foram importadas: algo mudou neste telefone nesse meio-tempo</string>
 
     <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
@@ -36,7 +36,7 @@
 
     <!-- The settings a file can change, by the names they have in Settings; each stands over "what it is now → what it would be". "Answering machine:" is the page the setting is on. -->
     <string name="file_tracking">Detecção exata de chamadas</string>
-    <string name="file_when_off">Ao desativar o JemRec</string>
+    <string name="file_when_off">Ao desativar o Joseph</string>
 
     <!-- Their values, before and after an arrow. -->
     <string name="file_on">Sim</string>
@@ -49,7 +49,7 @@
     <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
     <string name="file_not_here_messengers">Chamadas de apps de mensagens: para gravá-las, é preciso ter o Android 14 ou mais recente</string>
     <string name="file_not_here_earpiece">Saída de áudio: este telefone não tem a opção “Fone do aparelho”</string>
-    <string name="plan_held_contacts_not_read">“Quem gravar” não muda: o JemRec não conseguiu ler seus contatos. Dê a permissão e importe o arquivo de novo</string>
+    <string name="plan_held_contacts_not_read">“Quem gravar” não muda: o Joseph não conseguiu ler seus contatos. Dê a permissão e importe o arquivo de novo</string>
     <string name="plan_held_people_not_here">“Quem gravar” não muda: nenhuma das pessoas do arquivo está nos seus contatos</string>
 
     <!-- A change to Whose calls to record: the setting's name, over "what it is now → what it would be". -->

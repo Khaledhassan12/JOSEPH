@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">Wann Anrufe angenommen werden</string>
     <string name="answer_delay_title">Annehmen nach</string>
-    <string name="answer_delay_text">So lange klingelt es, bevor JemRec rangeht. Falls du bei deinem Anbieter eine Mailbox hast, muss sie länger warten.</string>
+    <string name="answer_delay_text">So lange klingelt es, bevor Joseph rangeht. Falls du bei deinem Anbieter eine Mailbox hast, muss sie länger warten.</string>
     <string name="answer_dnd_text_strangers">Bei fremden Nummern geht der Anrufbeantworter immer sofort ran.</string>
     <string name="answer_dnd_two_rings">Nach zweimal Klingeln</string>
     <string name="answer_dnd_two_rings_choice">Nach zweimal Klingeln (etwa %1$s Sekunden)</string>
@@ -40,10 +40,10 @@
     <string name="answer_sim_both">Beide SIM-Karten</string>
     <string name="answer_sim_unnamed">SIM</string>
     <string name="answer_longest_title">Maximale Nachrichtenlänge</string>
-    <string name="answer_longest_value">%1$s, dann legt JemRec auf</string>
-    <string name="answer_longest_value_no_limit">Unbegrenzt – nach %1$s Sekunden Stille legt JemRec auf</string>
-    <string name="answer_longest_text_beep">So lange kann man nach dem Signalton sprechen, bevor JemRec auflegt und die Nachricht speichert.</string>
-    <string name="answer_longest_text_greeting">So lange kann man nach deiner Ansage sprechen, bevor JemRec auflegt und die Nachricht speichert.</string>
+    <string name="answer_longest_value">%1$s, dann legt Joseph auf</string>
+    <string name="answer_longest_value_no_limit">Unbegrenzt – nach %1$s Sekunden Stille legt Joseph auf</string>
+    <string name="answer_longest_text_beep">So lange kann man nach dem Signalton sprechen, bevor Joseph auflegt und die Nachricht speichert.</string>
+    <string name="answer_longest_text_greeting">So lange kann man nach deiner Ansage sprechen, bevor Joseph auflegt und die Nachricht speichert.</string>
     <string name="answer_no_limit">Unbegrenzt</string>
     <string name="answer_no_limit_title">Unbegrenzt lange Nachrichten?</string>
     <string name="answer_no_limit_text">Die Nachricht läuft, bis die andere Person auflegt oder %1$s Sekunden lang nichts sagt. So lange ist dein Handy besetzt: Du kannst erst telefonieren, wenn du diesen Anruf beendest, und andere Anrufe müssen warten. Ist es bei der anderen Person laut, wird vielleicht nie Stille erkannt, und der Anruf dauert, bis sie auflegt.</string>
@@ -73,7 +73,7 @@
     <string name="answer_take_in_call">Während eines Anrufs ist das Mikrofon belegt. Nimm die Ansage nach dem Anruf auf.</string>
     <string name="answer_take_call_stuck">Der Aufnahmedienst meldet einen Anruf, obwohl keiner läuft. Starte unter „Diagnose“ den „Selbsttest“.</string>
     <string name="answer_take_empty">Es wurde nichts aufgenommen. Versuch es noch einmal.</string>
-    <string name="answer_take_not_sent">JemRec hat die Ansage vom Aufnahmedienst nicht bekommen. Versuch es noch einmal.</string>
+    <string name="answer_take_not_sent">Joseph hat die Ansage vom Aufnahmedienst nicht bekommen. Versuch es noch einmal.</string>
     <string name="answer_take_silent">Es war nichts zu hören. Halte das Handy wie beim Telefonieren und sprich.</string>
     <string name="answer_take_too_short">Das war zu kurz für eine Ansage. Versuch es noch einmal.</string>
     <string name="answer_take_too_long">Das war zu lang für eine Ansage. Versuch es noch einmal.</string>
@@ -94,7 +94,7 @@
     <!-- A row, and the title of its dialog: a call made to try the machine. -->
     <string name="answer_test_title">Testanruf</string>
     <string name="answer_test_preparing">Aufnahmedienst wird vorbereitet…</string>
-    <string name="answer_test_calling">JemRec ruft an…</string>
+    <string name="answer_test_calling">Joseph ruft an…</string>
     <string name="answer_test_asking">Ergebnis wird abgefragt…</string>
     <string name="answer_test_waiting">Wartet bis %1$s auf einen Anruf</string>
     <string name="answer_test_playing">Test läuft – deine Ansage wird im Anruf abgespielt</string>
@@ -108,10 +108,10 @@
     <string name="answer_type_unknown">Typ unbekannt</string>
 
     <!-- The test call's dialog. With a beep after the greeting, and without one. The caller hears a short tone, the greeting, then the beep. -->
-    <string name="answer_test_text_beep">Am besten lässt du jemanden bei dir anrufen. Den nächsten Anruf in den kommenden drei Minuten nimmt JemRec an, egal, wer anruft. Zu hören sind ein kurzer Ton, deine Ansage und ein Signalton. Danach wirst du gefragt, ob die Ansage zu hören war. Bitte die Person, nach dem Signalton am Ende ein paar Worte zu sagen, nicht schon nach dem Ton vor der Ansage: So zeigt sich, ob eine Nachricht aufgezeichnet würde.</string>
-    <string name="answer_test_text_no_beep">Am besten lässt du jemanden bei dir anrufen. Den nächsten Anruf in den kommenden drei Minuten nimmt JemRec an, egal, wer anruft. Zu hören sind ein kurzer Ton und deine Ansage. Danach wirst du gefragt, ob die Ansage zu hören war. Bitte die Person, nach dem Ende der Ansage ein paar Worte zu sagen, nicht schon nach dem Ton davor: So zeigt sich, ob eine Nachricht aufgezeichnet würde.</string>
+    <string name="answer_test_text_beep">Am besten lässt du jemanden bei dir anrufen. Den nächsten Anruf in den kommenden drei Minuten nimmt Joseph an, egal, wer anruft. Zu hören sind ein kurzer Ton, deine Ansage und ein Signalton. Danach wirst du gefragt, ob die Ansage zu hören war. Bitte die Person, nach dem Signalton am Ende ein paar Worte zu sagen, nicht schon nach dem Ton vor der Ansage: So zeigt sich, ob eine Nachricht aufgezeichnet würde.</string>
+    <string name="answer_test_text_no_beep">Am besten lässt du jemanden bei dir anrufen. Den nächsten Anruf in den kommenden drei Minuten nimmt Joseph an, egal, wer anruft. Zu hören sind ein kurzer Ton und deine Ansage. Danach wirst du gefragt, ob die Ansage zu hören war. Bitte die Person, nach dem Ende der Ansage ein paar Worte zu sagen, nicht schon nach dem Ton davor: So zeigt sich, ob eine Nachricht aufgezeichnet würde.</string>
     <string name="answer_test_text_paused">Für den Test kannst du dich erst ab dem %1$s wieder anrufen lassen, einen Tag nach deinem Notruf. Bis dahin könnte ein Anruf von der Notrufzentrale kommen.</string>
-    <string name="answer_test_text_number">Oder JemRec ruft eine Nummer an, bei der eine automatische Ansage läuft, zum Beispiel eine Service-Nummer deines Anbieters, und prüft, was sich so prüfen lässt.</string>
+    <string name="answer_test_text_number">Oder Joseph ruft eine Nummer an, bei der eine automatische Ansage läuft, zum Beispiel eine Service-Nummer deines Anbieters, und prüft, was sich so prüfen lässt.</string>
     <string name="answer_test_number">Nummer für den Test</string>
     <string name="answer_test_number_code">Ein Code mit # am Ende ist keine Telefonnummer</string>
     <string name="answer_test_number_emergency">Gib hier nie eine Notrufnummer ein</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">%1$s: Nach der Ansage nur Stille.</string>
     <string name="answer_messages_stopped_no_mono">%1$s: Aufnahme brach im Test ab. In Mono ließ sich der Anruf nicht aufzeichnen.</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">Mailbox des Anbieters</string>
     <string name="answer_carrier_asking">Dein Anbieter wird gefragt… das dauert ein paar Sekunden</string>
     <string name="answer_carrier_not_asked">Tippe, um deinen Anbieter zu fragen, wann seine Mailbox anspringt</string>
-    <string name="answer_carrier_off">Aus: kommt JemRec nicht zuvor</string>
+    <string name="answer_carrier_off">Aus: kommt Joseph nicht zuvor</string>
     <string name="answer_carrier_unknown">Dein Anbieter hat keine Auskunft gegeben</string>
-    <string name="answer_carrier_text">Die Mailbox deines Anbieters nimmt Anrufe an, wenn eine bestimmte Zeit lang niemand rangeht. JemRec muss schneller sein.</string>
-    <string name="answer_carrier_text_wait">JemRec kann deinen Anbieter nach dieser Zeit fragen und sie auf 30 Sekunden verlängern, mehr ist nicht erlaubt. Anrufe, die JemRec nicht annimmt, gehen dann weiter an die Mailbox. Die Einstellung liegt bei deinem Anbieter und bleibt deshalb, auch wenn du JemRec entfernst.</string>
+    <string name="answer_carrier_text">Die Mailbox deines Anbieters nimmt Anrufe an, wenn eine bestimmte Zeit lang niemand rangeht. Joseph muss schneller sein.</string>
+    <string name="answer_carrier_text_wait">Joseph kann deinen Anbieter nach dieser Zeit fragen und sie auf 30 Sekunden verlängern, mehr ist nicht erlaubt. Anrufe, die Joseph nicht annimmt, gehen dann weiter an die Mailbox. Die Einstellung liegt bei deinem Anbieter und bleibt deshalb, auch wenn du Joseph entfernst.</string>
     <string name="answer_carrier_wait">Auf 30 Sekunden verlängern</string>
     <string name="answer_carrier_ask">Anbieter fragen</string>
     <string name="answer_carrier_close">Schließen</string>
@@ -146,8 +146,8 @@
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">Die Nachricht wird wie jede Aufnahme gespeichert und als Nachricht markiert, und du bekommst eine Benachrichtigung. Während die andere Person spricht, kannst du den Anruf noch übernehmen: Tippe in der Benachrichtigung auf „Selbst sprechen“ oder hebe auf dem Anrufbildschirm die Stummschaltung auf.</string>
-    <string name="answer_about_which_calls">Der Anrufbeantworter nimmt nur Telefonanrufe an, keine Anrufe über WhatsApp, Telegram, Viber oder Google Meet. Er geht nie ran, während du telefonierst, auch über einen Messenger, oder in einer Videokonferenz bist, außerdem nicht beim Roaming und nicht in den 24 Stunden nach einem Notruf. Kann JemRec nicht erkennen, wer anruft, lässt es das Handy klingeln.</string>
-    <string name="answer_about_experimental">JemRec nimmt deine Ansage über den Aufnahmedienst auf, genau wie Anrufe, und braucht deshalb nie die Berechtigung für das Mikrofon. Experimentell: getestet auf zwei Handys, einem Honor mit 2G-Anrufen und einem Galaxy S23 mit WLAN-Telefonie. Ob es auf deinem klappt, zeigt dir der Testanruf hier.</string>
+    <string name="answer_about_which_calls">Der Anrufbeantworter nimmt nur Telefonanrufe an, keine Anrufe über WhatsApp, Telegram, Viber oder Google Meet. Er geht nie ran, während du telefonierst, auch über einen Messenger, oder in einer Videokonferenz bist, außerdem nicht beim Roaming und nicht in den 24 Stunden nach einem Notruf. Kann Joseph nicht erkennen, wer anruft, lässt es das Handy klingeln.</string>
+    <string name="answer_about_experimental">Joseph nimmt deine Ansage über den Aufnahmedienst auf, genau wie Anrufe, und braucht deshalb nie die Berechtigung für das Mikrofon. Experimentell: getestet auf zwei Handys, einem Honor mit 2G-Anrufen und einem Galaxy S23 mit WLAN-Telefonie. Ob es auf deinem klappt, zeigt dir der Testanruf hier.</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">Nach einem Notruf pausiert</string>
@@ -155,10 +155,10 @@
     <string name="answer_summary_needs_tracking">Aus – braucht „Genauer Anrufstatus“</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">der Aufnahmedienst übernimmt die Einstellungen des Anrufbeantworters, sobald JemRec sich das nächste Mal bei ihm meldet, meist innerhalb von 15 Minuten</string>
-    <string name="answer_told_greeting_later">der Aufnahmedienst bekommt die neue Ansage, sobald JemRec sich das nächste Mal bei ihm meldet, meist innerhalb von 15 Minuten</string>
+    <string name="answer_told_settings_later">der Aufnahmedienst übernimmt die Einstellungen des Anrufbeantworters, sobald Joseph sich das nächste Mal bei ihm meldet, meist innerhalb von 15 Minuten</string>
+    <string name="answer_told_greeting_later">der Aufnahmedienst bekommt die neue Ansage, sobald Joseph sich das nächste Mal bei ihm meldet, meist innerhalb von 15 Minuten</string>
     <string name="answer_told_greeting_once_on">der Aufnahmedienst bekommt die neue Ansage, sobald der Anrufbeantworter an ist</string>
-    <string name="answer_told_greeting_drop_later">der Aufnahmedienst löscht die Ansage, sobald JemRec sich das nächste Mal bei ihm meldet, meist innerhalb von 15 Minuten</string>
+    <string name="answer_told_greeting_drop_later">der Aufnahmedienst löscht die Ansage, sobald Joseph sich das nächste Mal bei ihm meldet, meist innerhalb von 15 Minuten</string>
     <string name="answer_told_checks_need_recorder">für die Prüfung des Anrufbeantworters muss der Aufnahmedienst laufen</string>
     <string name="answer_told_no_test_paused">nach einem Notruf ist einen Tag lang kein Testanruf möglich, außer du tippst auf „Jetzt fortsetzen“</string>
     <string name="answer_told_no_test_emergency">eine Notrufnummer wird nie für einen Test angerufen</string>

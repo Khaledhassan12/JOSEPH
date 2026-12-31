@@ -9,7 +9,7 @@
     <string name="home_delete_one_title">Eliminare questa registrazione?</string>
     <string name="home_cancel">Annulla</string>
     <string name="home_who_called_title">Mostra chi ha chiamato</string>
-    <string name="home_who_called_text">JemRec può mostrare per ogni registrazione il nome e la foto del contatto, o il numero se non è tra i tuoi contatti. Per farlo deve poter leggere il registro chiamate, da cui prende il nome, e i contatti, da cui prende la foto. Con il registro chiamate può anche avvisarti se una chiamata non è stata registrata.\n\nNon cambia nient’altro, e puoi rifiutare una delle due autorizzazioni, o entrambe.</string>
+    <string name="home_who_called_text">Joseph può mostrare per ogni registrazione il nome e la foto del contatto, o il numero se non è tra i tuoi contatti. Per farlo deve poter leggere il registro chiamate, da cui prende il nome, e i contatti, da cui prende la foto. Con il registro chiamate può anche avvisarti se una chiamata non è stata registrata.\n\nNon cambia nient’altro, e puoi rifiutare una delle due autorizzazioni, o entrambe.</string>
     <string name="home_who_called_allow">Consenti</string>
     <string name="home_select_cancel">Annulla la selezione</string>
     <string name="home_select_title">Seleziona le registrazioni</string>
@@ -18,7 +18,7 @@
     <string name="home_keep_selected">Conserva le selezionate</string>
     <string name="home_delete_selected">Elimina le selezionate</string>
     <string name="home_empty_title">Ancora nessuna registrazione</string>
-    <string name="home_empty_before">Se hai già usato JemRec su questo telefono, le registrazioni di allora ci sono ancora.</string>
+    <string name="home_empty_before">Se hai già usato Joseph su questo telefono, le registrazioni di allora ci sono ancora.</string>
     <string name="home_empty_allow">Consenti</string>
     <string name="home_no_match_messages">Nessun risultato tra i messaggi in segreteria.</string>
     <string name="home_no_match_kept">Nessun risultato tra le registrazioni conservate.</string>
@@ -26,22 +26,22 @@
     <string name="home_no_match">Nessuna registrazione corrisponde alla ricerca o ai filtri.</string>
     <string name="home_select_tip">Per selezionare le registrazioni, tocca una foto o tieni premuta una registrazione</string>
 
-    <!-- Home's card when JemRec's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of JemRec's notifications, Ask first a mode in Settings: named as they are named there. -->
+    <!-- Home's card when Joseph's notifications are off. "Record this call?" is the notification's own title, "Recording problems" a category of Joseph's notifications, Ask first a mode in Settings: named as they are named there. -->
     <string name="home_notify_off_title">Le notifiche sono disattivate</string>
-    <string name="home_notify_off_nothing">JemRec non può avvisarti di nulla, nemmeno se qualcosa gli impedisce di funzionare.</string>
-    <string name="home_notify_off_ask">A ogni chiamata JemRec ti chiede con una notifica se registrarla. Finché le sue notifiche sono disattivate, non viene registrata nessuna chiamata, e JemRec non può nemmeno avvisarti se qualcosa gli impedisce di registrare.</string>
-    <string name="home_notify_off_ask_button">JemRec continua a chiederti, con il pulsante sullo schermo, se registrare le chiamate, ma non può avvisarti di nulla: né quando ha registrato una chiamata, né se qualcosa gli impedisce di registrare.</string>
-    <string name="home_notify_off_auto">JemRec continua a registrare le tue chiamate, ma non può avvisarti di nulla: né quando ne ha registrata una, né se qualcosa gli impedisce di farlo.</string>
-    <string name="home_notify_ask_off_title">JemRec non può chiederti se registrare</string>
+    <string name="home_notify_off_nothing">Joseph non può avvisarti di nulla, nemmeno se qualcosa gli impedisce di funzionare.</string>
+    <string name="home_notify_off_ask">A ogni chiamata Joseph ti chiede con una notifica se registrarla. Finché le sue notifiche sono disattivate, non viene registrata nessuna chiamata, e Joseph non può nemmeno avvisarti se qualcosa gli impedisce di registrare.</string>
+    <string name="home_notify_off_ask_button">Joseph continua a chiederti, con il pulsante sullo schermo, se registrare le chiamate, ma non può avvisarti di nulla: né quando ha registrato una chiamata, né se qualcosa gli impedisce di registrare.</string>
+    <string name="home_notify_off_auto">Joseph continua a registrare le tue chiamate, ma non può avvisarti di nulla: né quando ne ha registrata una, né se qualcosa gli impedisce di farlo.</string>
+    <string name="home_notify_ask_off_title">Joseph non può chiederti se registrare</string>
     <string name="home_notify_ask_off_text">La domanda «Registrare questa chiamata?» arriva come notifica, ma quella notifica è disattivata nelle impostazioni di Android. Per questo non viene registrata nessuna chiamata.</string>
     <string name="home_notify_ask_quiet_title">«Registrare questa chiamata?» non comparirà sullo schermo</string>
     <string name="home_notify_ask_quiet_text">Nelle impostazioni di Android, la notifica «Registrare questa chiamata?» è impostata per non comparire sullo schermo. Durante una chiamata resta tra le notifiche, dove è facile non vederla. Se non rispondi alla domanda, la chiamata non viene registrata.</string>
     <string name="home_notify_ask_brief_title">«Registrare questa chiamata?» non resterà sullo schermo</string>
-    <string name="home_notify_ask_brief_text">Le notifiche a schermo intero di JemRec sono disattivate nelle impostazioni di Android. Per questo, durante una chiamata, «Registrare questa chiamata?» resta sullo schermo solo un minuto, anche se non hai ancora risposto alla domanda. Poi la trovi solo tra le notifiche, dove è facile non vederla.</string>
+    <string name="home_notify_ask_brief_text">Le notifiche a schermo intero di Joseph sono disattivate nelle impostazioni di Android. Per questo, durante una chiamata, «Registrare questa chiamata?» resta sullo schermo solo un minuto, anche se non hai ancora risposto alla domanda. Poi la trovi solo tra le notifiche, dove è facile non vederla.</string>
     <string name="home_notify_problems_title">Gli avvisi sui problemi sono disattivati</string>
-    <string name="home_notify_problems_text">JemRec non può avvisarti se una chiamata non è stata registrata o se qualcosa gli impedisce di registrare: le sue notifiche «Problemi di registrazione» sono disattivate nelle impostazioni di Android.</string>
+    <string name="home_notify_problems_text">Joseph non può avvisarti se una chiamata non è stata registrata o se qualcosa gli impedisce di registrare: le sue notifiche «Problemi di registrazione» sono disattivate nelle impostazioni di Android.</string>
     <string name="home_notify_turn_on">Attiva</string>
-    <string name="home_folder_lost_title">JemRec non può accedere alla tua cartella delle registrazioni</string>
+    <string name="home_folder_lost_title">Joseph non può accedere alla tua cartella delle registrazioni</string>
     <string name="home_folder_lost_honor">L’app Telefono di Honor riproduce solo le registrazioni che si trovano in Sounds/CallRecord.</string>
     <string name="home_folder_lost_standard">Usa la cartella predefinita</string>
 
@@ -119,17 +119,17 @@
     <string name="header_tap_choose_calls">Scegliere quali chiamate registrare</string>
 
     <!-- The whole header as a screen reader reads it: one of these, then what is on. -->
-    <string name="header_say_off_needs_wifi">JemRec e il debug sono disattivati. Le chiamate non vengono registrate; per riattivare JemRec serve il Wi-Fi.</string>
-    <string name="header_say_off_debugging">JemRec e il debug sono disattivati. Le chiamate non vengono registrate.</string>
-    <string name="header_say_off">JemRec è disattivato. Le chiamate non vengono registrate.</string>
-    <string name="header_say_starting">JemRec si sta avviando.</string>
+    <string name="header_say_off_needs_wifi">Joseph e il debug sono disattivati. Le chiamate non vengono registrate; per riattivare Joseph serve il Wi-Fi.</string>
+    <string name="header_say_off_debugging">Joseph e il debug sono disattivati. Le chiamate non vengono registrate.</string>
+    <string name="header_say_off">Joseph è disattivato. Le chiamate non vengono registrate.</string>
+    <string name="header_say_starting">Joseph si sta avviando.</string>
     <string name="header_say_auto">Pronto a registrare. Registra automaticamente.</string>
     <string name="header_say_asks">Pronto a registrare. Chiede ogni volta se registrare.</string>
     <string name="header_say_messages">Pronto a ricevere messaggi in segreteria. Le chiamate non vengono registrate.</string>
-    <string name="header_say_choose_calls">JemRec non può registrare. La registrazione è disattivata sia per le chiamate telefoniche sia per quelle delle app di messaggistica.</string>
-    <string name="header_say_allow_wifi">JemRec non può registrare. Android non ha ancora consentito il debug su questa rete Wi-Fi.</string>
-    <string name="header_say_start_again">JemRec non può registrare. Il registratore non si è avviato: avvialo di nuovo.</string>
-    <string name="header_say_notifications">JemRec non può registrare. Prima di registrare ti chiede conferma con una notifica, ma quella notifica è disattivata.</string>
+    <string name="header_say_choose_calls">Joseph non può registrare. La registrazione è disattivata sia per le chiamate telefoniche sia per quelle delle app di messaggistica.</string>
+    <string name="header_say_allow_wifi">Joseph non può registrare. Android non ha ancora consentito il debug su questa rete Wi-Fi.</string>
+    <string name="header_say_start_again">Joseph non può registrare. Il registratore non si è avviato: avvialo di nuovo.</string>
+    <string name="header_say_notifications">Joseph non può registrare. Prima di registrare ti chiede conferma con una notifica, ma quella notifica è disattivata.</string>
     <string name="header_say_delete_on">L’eliminazione automatica dopo %1$s è attiva.</string>
     <string name="header_say_all_on">Sono attive: %1$s.</string>
     <string name="header_say_answering">la segreteria telefonica</string>
@@ -142,11 +142,11 @@
     <string name="title_answering_machine">Segreteria telefonica</string>
     <string name="title_recently_deleted">Eliminate di recente</string>
     <string name="title_theme">Tema</string>
-    <string name="title_when_off">Quando disattivi JemRec</string>
+    <string name="title_when_off">Quando disattivi Joseph</string>
     <string name="title_settings_file">Esporta o importa</string>
 
     <!-- Snackbars on home and in the lists. -->
-    <string name="list_folder_unreachable">JemRec non è riuscito ad accedere alla cartella della registrazione</string>
+    <string name="list_folder_unreachable">Joseph non è riuscito ad accedere alla cartella della registrazione</string>
     <string name="list_recording_gone">la registrazione non c’è più</string>
     <string name="list_cannot_play">impossibile riprodurre la registrazione</string>
     <string name="list_not_during_call">durante una chiamata non si possono riprodurre registrazioni</string>
@@ -240,12 +240,12 @@
     <string name="pill_recording">Registrazione in corso</string>
     <string name="pill_starting">Avvio…</string>
 
-    <!-- The Quick Settings tile: a second line under "JemRec", and what is read out. -->
+    <!-- The Quick Settings tile: a second line under "Joseph", and what is read out. -->
     <string name="tile_on">Attivo</string>
     <string name="tile_off_debugging">Disattivato, anche il debug</string>
-    <string name="tile_say_on">JemRec, attivo: registra le chiamate</string>
-    <string name="tile_say_off_debugging">JemRec e il debug, disattivati</string>
-    <string name="tile_say_off">JemRec, disattivato</string>
+    <string name="tile_say_on">Joseph, attivo: registra le chiamate</string>
+    <string name="tile_say_off_debugging">Joseph e il debug, disattivati</string>
+    <string name="tile_say_off">Joseph, disattivato</string>
 
     <!-- Recently deleted. -->
     <string name="trash_could_not_restore">impossibile ripristinare %1$s: %2$s</string>

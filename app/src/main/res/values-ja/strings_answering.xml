@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">応答の設定</string>
     <string name="answer_delay_title">応答までの時間</string>
-    <string name="answer_delay_text">呼び出し音が鳴り始めてから JemRec が応答するまでの時間です。携帯電話会社の留守番電話を使っている場合は、そちらの応答がこれより後になるように設定する必要があります。</string>
+    <string name="answer_delay_text">呼び出し音が鳴り始めてから Joseph が応答するまでの時間です。携帯電話会社の留守番電話を使っている場合は、そちらの応答がこれより後になるように設定する必要があります。</string>
     <string name="answer_dnd_text_strangers">連絡先にない番号には、どちらを選んでもすぐに応答します。</string>
     <string name="answer_dnd_two_rings">呼び出し音が 2 回鳴った後</string>
     <string name="answer_dnd_two_rings_choice">呼び出し音が 2 回鳴った後（約 %1$s 秒）</string>
@@ -42,8 +42,8 @@
     <string name="answer_longest_title">伝言の最長時間</string>
     <string name="answer_longest_value">%1$s（過ぎると電話を切ります）</string>
     <string name="answer_longest_value_no_limit">上限なし（無音が %1$s 秒続くと電話を切ります）</string>
-    <string name="answer_longest_text_beep">発信音の後に相手が話せる時間です。この時間を過ぎると、JemRec が電話を切って伝言を保存します。</string>
-    <string name="answer_longest_text_greeting">応答メッセージの後に相手が話せる時間です。この時間を過ぎると、JemRec が電話を切って伝言を保存します。</string>
+    <string name="answer_longest_text_beep">発信音の後に相手が話せる時間です。この時間を過ぎると、Joseph が電話を切って伝言を保存します。</string>
+    <string name="answer_longest_text_greeting">応答メッセージの後に相手が話せる時間です。この時間を過ぎると、Joseph が電話を切って伝言を保存します。</string>
     <string name="answer_no_limit">上限なし</string>
     <string name="answer_no_limit_title">上限なしにしますか？</string>
     <string name="answer_no_limit_text">伝言の録音は、相手が電話を切るか、無音が %1$s 秒続くまで終わりません。その間スマートフォンは通話中になるため、その通話を切らない限り電話をかけられず、ほかの人から電話がかかってきても待たせることになります。相手の周りが騒がしいと無音にならず、相手が電話を切るまで続くことがあります。</string>
@@ -111,7 +111,7 @@
     <string name="answer_test_text_beep">誰かに電話をかけてもらう方法がおすすめです。これから 3 分以内にかかってくる最初の電話には、誰からの電話でも自動で応答し、短い音、応答メッセージ、発信音の順に流します。その後、応答メッセージが相手に聞こえたかどうかをお尋ねします。相手には、最初の短い音ではなく、最後の発信音を聞いてから少し話してもらってください。これで、伝言を録音できるかどうかも確認できます。</string>
     <string name="answer_test_text_no_beep">誰かに電話をかけてもらう方法がおすすめです。これから 3 分以内にかかってくる最初の電話には、誰からの電話でも自動で応答し、短い音、応答メッセージの順に流します。その後、応答メッセージが相手に聞こえたかどうかをお尋ねします。相手には、最初の短い音の後ではなく、応答メッセージが終わってから少し話してもらってください。これで、伝言を録音できるかどうかも確認できます。</string>
     <string name="answer_test_text_paused">電話をかけてもらうテストは、緊急通報から 1 日たった %1$s 以降にできます。それまでにかかってくる電話は、緊急通報先からの折り返しかもしれないためです。</string>
-    <string name="answer_test_text_number">または、携帯電話会社の案内ダイヤルなど、自動音声が流れる番号に JemRec が電話をかけ、調べられる範囲で確認します。</string>
+    <string name="answer_test_text_number">または、携帯電話会社の案内ダイヤルなど、自動音声が流れる番号に Joseph が電話をかけ、調べられる範囲で確認します。</string>
     <string name="answer_test_number">電話をかける番号</string>
     <string name="answer_test_number_code"># で終わる番号は、テスト通話に使えません</string>
     <string name="answer_test_number_emergency">緊急通報の番号は使えません</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">テスト（%1$s）の伝言部分が無音。</string>
     <string name="answer_messages_stopped_no_mono">テスト（%1$s）で録音が途中で停止し、モノラルでも録音できませんでした。</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">携帯電話会社の留守番電話</string>
     <string name="answer_carrier_asking">携帯電話会社に確認中…（数秒かかります）</string>
     <string name="answer_carrier_not_asked">タップすると、何秒で応答するかを携帯電話会社に確認します</string>
-    <string name="answer_carrier_off">オフです。JemRec より先に応答することはありません</string>
+    <string name="answer_carrier_off">オフです。Joseph より先に応答することはありません</string>
     <string name="answer_carrier_unknown">携帯電話会社から回答を得られませんでした</string>
-    <string name="answer_carrier_text">携帯電話会社の留守番電話は、一定の時間が過ぎても誰も出ない電話に応答します。JemRec は、それより先に応答する必要があります。</string>
-    <string name="answer_carrier_text_wait">応答までの時間は、JemRec から携帯電話会社に確認し、最長の 30 秒に変更できます。JemRec が応答しない電話には、これまでどおり携帯電話会社の留守番電話が応答します。これは携帯電話会社側の設定なので、JemRec をアンインストールしても変更後のままです。</string>
+    <string name="answer_carrier_text">携帯電話会社の留守番電話は、一定の時間が過ぎても誰も出ない電話に応答します。Joseph は、それより先に応答する必要があります。</string>
+    <string name="answer_carrier_text_wait">応答までの時間は、Joseph から携帯電話会社に確認し、最長の 30 秒に変更できます。Joseph が応答しない電話には、これまでどおり携帯電話会社の留守番電話が応答します。これは携帯電話会社側の設定なので、Joseph をアンインストールしても変更後のままです。</string>
     <string name="answer_carrier_wait">30 秒に変更</string>
     <string name="answer_carrier_ask">携帯電話会社に確認</string>
     <string name="answer_carrier_close">閉じる</string>
@@ -147,7 +147,7 @@
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">伝言は、ほかの録音と同じように保存して伝言の印を付け、通知でお知らせします。相手が話している間でも、通知の「電話に出る」をタップするか、通話画面でミュートを解除すれば、電話に出られます。</string>
     <string name="answer_about_which_calls">留守番電話が応答するのは通常の電話だけです。WhatsApp、Telegram、Viber、Google Meet の通話には応答しません。別の通話中、メッセージアプリでの通話中やビデオ会議中、ローミング中、緊急通報をしてから 1 日間も応答しません。誰からの電話かわからない場合は、応答せずに呼び出し音を鳴らし続けます。</string>
-    <string name="answer_about_experimental">応答メッセージは、通話と同じように JemRec の録音機能で録音するため、マイクを使う権限は必要ありません。留守番電話は試験的な機能で、テストしたのは 2 機種です（Honor の 2G 通話と、Galaxy S23 の Wi-Fi 通話）。お使いのスマートフォンで動作するかどうかは、この画面のテスト通話で確認してください。</string>
+    <string name="answer_about_experimental">応答メッセージは、通話と同じように Joseph の録音機能で録音するため、マイクを使う権限は必要ありません。留守番電話は試験的な機能で、テストしたのは 2 機種です（Honor の 2G 通話と、Galaxy S23 の Wi-Fi 通話）。お使いのスマートフォンで動作するかどうかは、この画面のテスト通話で確認してください。</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">緊急通報をしたため停止中</string>
@@ -155,10 +155,10 @@
     <string name="answer_summary_needs_tracking">オフ。「通話状態を正確に検出」が必要です</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">留守番電話の設定は、次に JemRec が録音機能を確認するとき（通常は 15 分以内）に反映されます</string>
-    <string name="answer_told_greeting_later">新しい応答メッセージは、次に JemRec が録音機能を確認するとき（通常は 15 分以内）に反映されます</string>
+    <string name="answer_told_settings_later">留守番電話の設定は、次に Joseph が録音機能を確認するとき（通常は 15 分以内）に反映されます</string>
+    <string name="answer_told_greeting_later">新しい応答メッセージは、次に Joseph が録音機能を確認するとき（通常は 15 分以内）に反映されます</string>
     <string name="answer_told_greeting_once_on">新しい応答メッセージは、留守番電話をオンにすると反映されます</string>
-    <string name="answer_told_greeting_drop_later">応答メッセージは、次に JemRec が録音機能を確認するとき（通常は 15 分以内）に使われなくなります</string>
+    <string name="answer_told_greeting_drop_later">応答メッセージは、次に Joseph が録音機能を確認するとき（通常は 15 分以内）に使われなくなります</string>
     <string name="answer_told_checks_need_recorder">留守番電話の動作チェックをするには、録音機能が動作している必要があります</string>
     <string name="answer_told_no_test_paused">緊急通報をしてから 1 日間は、応答を再開しない限りテスト通話はできません</string>
     <string name="answer_told_no_test_emergency">緊急通報の番号には、テスト通話をかけられません</string>

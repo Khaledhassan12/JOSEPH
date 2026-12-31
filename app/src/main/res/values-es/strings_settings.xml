@@ -5,9 +5,9 @@
     <string name="settings_switch_on">SÍ</string>
     <string name="settings_tip_dismiss">Cerrar el consejo</string>
 
-    <!-- Card at the top of Settings while JemRec may not read the call log and the contacts -->
+    <!-- Card at the top of Settings while Joseph may not read the call log and the contacts -->
     <string name="settings_who_title">Mostrar quién llamó</string>
-    <string name="settings_who_text">Cada grabación mostrará el nombre y la foto del contacto, o el número, y JemRec te avisará si una llamada se queda sin grabar. Necesita el registro de llamadas y los contactos. También vale para las grabaciones que ya tienes.</string>
+    <string name="settings_who_text">Cada grabación mostrará el nombre y la foto del contacto, o el número, y Joseph te avisará si una llamada se queda sin grabar. Necesita el registro de llamadas y los contactos. También vale para las grabaciones que ya tienes.</string>
 
     <!-- Settings, the Recording group -->
     <string name="settings_button_title">Botón flotante para grabar</string>
@@ -83,25 +83,25 @@
     <string name="settings_tile_title">Botón de ajustes rápidos</string>
     <string name="settings_tile_added">Ya está en el panel de ajustes rápidos</string>
     <string name="settings_tile_add">Activa y desactiva la grabación desde el panel. Toca para añadirlo.</string>
-    <string name="settings_tile_by_hand">Edita el panel de ajustes rápidos y arrastra JemRec a donde quieras tenerlo</string>
+    <string name="settings_tile_by_hand">Edita el panel de ajustes rápidos y arrastra Joseph a donde quieras tenerlo</string>
 
     <!-- Settings, the Debugging group -->
-    <string name="settings_off_title">Al desactivar JemRec</string>
+    <string name="settings_off_title">Al desactivar Joseph</string>
     <string name="settings_no_wifi_title">Iniciar sin Wi-Fi</string>
     <string name="settings_no_wifi_off">Arranca sin Wi-Fi. Abre un puerto de depuración a cualquier red</string>
-    <string name="settings_no_wifi_waits">Abrirá un puerto de depuración cuando JemRec se inicie con Wi-Fi</string>
+    <string name="settings_no_wifi_waits">Abrirá un puerto de depuración cuando Joseph se inicie con Wi-Fi</string>
     <string name="settings_port_open">Puerto %1$s abierto a toda red. Al reiniciar usa Wi-Fi una vez</string>
     <string name="settings_port_not_opened">El puerto %1$s no se abrió. Se reintentará tras reiniciar</string>
     <string name="settings_hide_title">Ocultar la notificación de depuración</string>
     <string name="settings_grant_refused">No se activó: Android no lo permitió</string>
-    <string name="settings_paired_title">Mantener JemRec vinculado</string>
+    <string name="settings_paired_title">Mantener Joseph vinculado</string>
     <string name="settings_paired_refused">No se pudo cambiar: Android no lo permitió</string>
     <string name="settings_paired_turns_on">Se activará cuando la grabadora vuelva a funcionar</string>
     <string name="settings_paired_turns_off">Se desactivará cuando la grabadora vuelva a funcionar</string>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">Tus ajustes</string>
-    <string name="settings_file_summary">Para un teléfono nuevo o tras reinstalar JemRec</string>
+    <string name="settings_file_summary">Para un teléfono nuevo o tras reinstalar Joseph</string>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">Solución de problemas</string>
@@ -109,15 +109,15 @@
     <string name="settings_mono_on">Las dos voces en un canal. Desactívalo si se graban sin sonido</string>
     <string name="settings_mono_off">Actívalo si las llamadas telefónicas se graban solo con tu voz</string>
 
-    <!-- Settings, Start fresh: sets JemRec up again from the beginning -->
+    <!-- Settings, Start fresh: sets Joseph up again from the beginning -->
     <string name="settings_fresh_title">Empezar de cero</string>
-    <string name="settings_fresh_summary">Configura JemRec otra vez desde el primer paso. Tus grabaciones no se eliminan.</string>
+    <string name="settings_fresh_summary">Configura Joseph otra vez desde el primer paso. Tus grabaciones no se eliminan.</string>
     <string name="settings_fresh_ask_title">¿Empezar de cero?</string>
     <string name="settings_fresh_confirm">Empezar de cero</string>
 
     <!-- Settings, the About group -->
     <string name="settings_group_about">Acerca de</string>
-    <string name="settings_version_title">Versión de JemRec</string>
+    <string name="settings_version_title">Versión de Joseph</string>
 
     <!-- Whose calls to record: the line under the row in Settings -->
     <string name="settings_rules_row_phone_off">No se usa para grabar mientras las «Llamadas telefónicas» estén desactivadas</string>
@@ -134,7 +134,7 @@
     <string name="settings_rules_nothing">Tal como está, no se grabará ninguna llamada.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->
-    <string name="settings_rules_needs_access">No se excluye ninguna llamada. Para excluir algunas (por ejemplo, grabar solo a tus contactos, o a todos menos a unos pocos), JemRec necesita leer el registro de llamadas y los contactos: así sabe con quién es cada llamada.</string>
+    <string name="settings_rules_needs_access">No se excluye ninguna llamada. Para excluir algunas (por ejemplo, grabar solo a tus contactos, o a todos menos a unos pocos), Joseph necesita leer el registro de llamadas y los contactos: así sabe con quién es cada llamada.</string>
     <string name="settings_rules_machine_waits">Hasta que pueda leerlos, el contestador no responde a nadie.</string>
 
     <!-- Whose calls to record: its choices -->
@@ -159,7 +159,7 @@
     <string name="settings_rules_foot_both_off">Con las «Llamadas telefónicas» y la «Grabación automática» activadas, esto también decide qué llamadas se graban.</string>
     <string name="settings_rules_foot_phone_off">Con las «Llamadas telefónicas» activadas, esto también decide qué llamadas se graban.</string>
     <string name="settings_rules_foot_asks">Con la «Grabación automática» activada, esto también decide qué llamadas se graban.</string>
-    <string name="settings_rules_foot_tracked">JemRec comprueba con quién es la llamada mientras suena. Si aquí está excluida, no queda ninguna grabación. Si no consigue saberlo, la llamada se graba.</string>
+    <string name="settings_rules_foot_tracked">Joseph comprueba con quién es la llamada mientras suena. Si aquí está excluida, no queda ninguna grabación. Si no consigue saberlo, la llamada se graba.</string>
     <string name="settings_rules_foot_untracked">Con quién fue una llamada solo se sabe cuando termina, por el registro de llamadas. Por eso, una llamada excluida aquí se graba de todos modos y se elimina al terminar, antes de guardarse. Si no aparece en el registro, o si entró otra llamada mientras tanto, la grabación se queda.</string>
 
     <!-- Messenger calls -->
@@ -170,7 +170,7 @@
     <string name="settings_messengers_names_heading">Quién llama</string>
     <string name="settings_messengers_names_summary">Según la notificación de llamada de cada app</string>
     <string name="settings_messengers_foot_both_sides">Se graban las dos voces, igual que en las llamadas telefónicas. Al principio todas las apps están desactivadas: activa las que quieras grabar. Una app puede impedir que se graben sus llamadas, y Android lo respeta. Estas grabaciones están en «Grabaciones», con el icono de la app. «A quién grabar» no las afecta: solo cuenta el interruptor de cada app.</string>
-    <string name="settings_messengers_foot_names">No son llamadas telefónicas, así que JemRec no las busca en el registro de llamadas: solo la notificación de llamada de la app dice con quién fue. Para leerla hace falta el acceso a las notificaciones, que Android da para todas a la vez. JemRec guarda solo el nombre de la persona, y solo de las notificaciones de llamada de estas apps.</string>
+    <string name="settings_messengers_foot_names">No son llamadas telefónicas, así que Joseph no las busca en el registro de llamadas: solo la notificación de llamada de la app dice con quién fue. Para leerla hace falta el acceso a las notificaciones, que Android da para todas a la vez. Joseph guarda solo el nombre de la persona, y solo de las notificaciones de llamada de estas apps.</string>
 
     <!-- Diagnostics -->
     <string name="settings_recorder_running">Grabadora en marcha</string>
@@ -181,18 +181,18 @@
     <string name="settings_diagnostics_start">Iniciar grabadora</string>
     <string name="settings_diagnostics_report_title">Copiar un informe</string>
 
-    <!-- When JemRec is off -->
+    <!-- When Joseph is off -->
     <string name="settings_off_keep">Dejar la depuración activada</string>
     <string name="settings_off_all">Desactivar toda la depuración</string>
     <string name="settings_off_label_back">Reactivar:</string>
     <string name="settings_off_switches_nothing">nada</string>
     <string name="settings_off_back_instantly">al instante y donde sea</string>
     <string name="settings_off_remind_title">Recordármelo</string>
-    <string name="settings_off_remind_summary">Una notificación tras una hora si JemRec sigue desactivado</string>
-    <string name="settings_off_foot_port">El puerto de depuración %1$s sigue abierto hasta que se reinicie el teléfono, también con JemRec desactivado, salvo que elijas «Desactivar toda la depuración».</string>
-    <string name="settings_off_foot_no_wifi">Con «Iniciar sin Wi-Fi» activado, el puerto de depuración %1$s sigue abierto mientras JemRec está desactivado, salvo que elijas «Desactivar toda la depuración».</string>
-    <string name="settings_off_foot_away">Si eliges «Desactivar toda la depuración» y quieres poder activar JemRec donde no haya Wi-Fi, activa «Iniciar sin Wi-Fi» en «Ajustes», en el grupo «Depuración».</string>
-    <string name="settings_off_foot_next_time">JemRec está desactivado ahora, así que lo que elijas se aplicará la próxima vez que lo desactives.</string>
+    <string name="settings_off_remind_summary">Una notificación tras una hora si Joseph sigue desactivado</string>
+    <string name="settings_off_foot_port">El puerto de depuración %1$s sigue abierto hasta que se reinicie el teléfono, también con Joseph desactivado, salvo que elijas «Desactivar toda la depuración».</string>
+    <string name="settings_off_foot_no_wifi">Con «Iniciar sin Wi-Fi» activado, el puerto de depuración %1$s sigue abierto mientras Joseph está desactivado, salvo que elijas «Desactivar toda la depuración».</string>
+    <string name="settings_off_foot_away">Si eliges «Desactivar toda la depuración» y quieres poder activar Joseph donde no haya Wi-Fi, activa «Iniciar sin Wi-Fi» en «Ajustes», en el grupo «Depuración».</string>
+    <string name="settings_off_foot_next_time">Joseph está desactivado ahora, así que lo que elijas se aplicará la próxima vez que lo desactives.</string>
 
     <!-- Theme -->
     <string name="settings_theme_intro">Los tres funcionan igual; solo cambia el aspecto.</string>

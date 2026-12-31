@@ -25,7 +25,7 @@
     <!-- The settings under "When it answers". -->
     <string name="answer_when_heading">Cuándo contesta</string>
     <string name="answer_delay_title">Contestar después de</string>
-    <string name="answer_delay_text">Cuánto tiempo suena el teléfono antes de que JemRec conteste. El buzón de voz de tu operador, si lo tienes, debe esperar más.</string>
+    <string name="answer_delay_text">Cuánto tiempo suena el teléfono antes de que Joseph conteste. El buzón de voz de tu operador, si lo tienes, debe esperar más.</string>
     <string name="answer_dnd_text_strangers">A los números que no están en tus contactos se les responde de inmediato en cualquier caso.</string>
     <string name="answer_dnd_two_rings">Tras sonar 2 veces</string>
     <string name="answer_dnd_two_rings_choice">Tras sonar 2 veces (unos %1$s segundos)</string>
@@ -42,11 +42,11 @@
     <string name="answer_longest_title">Duración máxima del mensaje</string>
     <string name="answer_longest_value">%1$s; después, cuelga</string>
     <string name="answer_longest_value_no_limit">Sin límite: cuelga tras %1$s segundos de silencio</string>
-    <string name="answer_longest_text_beep">Cuánto tiempo tiene quien llama para hablar después del tono antes de que JemRec cuelgue y guarde el mensaje.</string>
-    <string name="answer_longest_text_greeting">Cuánto tiempo tiene quien llama para hablar después de tu saludo antes de que JemRec cuelgue y guarde el mensaje.</string>
+    <string name="answer_longest_text_beep">Cuánto tiempo tiene quien llama para hablar después del tono antes de que Joseph cuelgue y guarde el mensaje.</string>
+    <string name="answer_longest_text_greeting">Cuánto tiempo tiene quien llama para hablar después de tu saludo antes de que Joseph cuelgue y guarde el mensaje.</string>
     <string name="answer_no_limit">Sin límite</string>
     <string name="answer_no_limit_title">¿Sin límite?</string>
-    <string name="answer_no_limit_text">El mensaje dura hasta que quien llama cuelga o pasa %1$s segundos en silencio. Mientras tanto, tu teléfono está en esa llamada: no puedes hacer otra sin terminarla, y las demás llamadas quedan en espera. Si llama desde un lugar con ruido, es posible que JemRec no detecte el silencio, y entonces el mensaje dura hasta que la persona cuelgue.</string>
+    <string name="answer_no_limit_text">El mensaje dura hasta que quien llama cuelga o pasa %1$s segundos en silencio. Mientras tanto, tu teléfono está en esa llamada: no puedes hacer otra sin terminarla, y las demás llamadas quedan en espera. Si llama desde un lugar con ruido, es posible que Joseph no detecte el silencio, y entonces el mensaje dura hasta que la persona cuelgue.</string>
     <string name="answer_no_limit_no">Cancelar</string>
 
     <!-- The greeting: what callers hear. -->
@@ -108,10 +108,10 @@
     <string name="answer_type_unknown">un tipo de llamada desconocido</string>
 
     <!-- The test call's dialog. With a beep after the greeting, and without one. The caller hears a short tone, the greeting, then the beep. -->
-    <string name="answer_test_text_beep">Lo mejor es que alguien te llame. La próxima llamada que entre en los tres minutos siguientes, sea de quien sea, se contesta con un sonido corto, tu saludo y un tono. Después, JemRec te pregunta si la persona oyó el saludo. Pídele que diga unas palabras tras el tono del final, no tras el sonido que va antes del saludo: así se comprueba que un mensaje se grabaría.</string>
-    <string name="answer_test_text_no_beep">Lo mejor es que alguien te llame. La próxima llamada que entre en los tres minutos siguientes, sea de quien sea, se contesta con un sonido corto y tu saludo. Después, JemRec te pregunta si la persona oyó el saludo. Pídele que diga unas palabras cuando termine el saludo, no tras el sonido que va antes: así se comprueba que un mensaje se grabaría.</string>
+    <string name="answer_test_text_beep">Lo mejor es que alguien te llame. La próxima llamada que entre en los tres minutos siguientes, sea de quien sea, se contesta con un sonido corto, tu saludo y un tono. Después, Joseph te pregunta si la persona oyó el saludo. Pídele que diga unas palabras tras el tono del final, no tras el sonido que va antes del saludo: así se comprueba que un mensaje se grabaría.</string>
+    <string name="answer_test_text_no_beep">Lo mejor es que alguien te llame. La próxima llamada que entre en los tres minutos siguientes, sea de quien sea, se contesta con un sonido corto y tu saludo. Después, Joseph te pregunta si la persona oyó el saludo. Pídele que diga unas palabras cuando termine el saludo, no tras el sonido que va antes: así se comprueba que un mensaje se grabaría.</string>
     <string name="answer_test_text_paused">La prueba con alguien que te llame volverá a estar disponible el %1$s, un día después de tu llamada de emergencia: hasta entonces, quien llame podría ser el servicio de emergencias.</string>
-    <string name="answer_test_text_number">La otra opción es que JemRec llame a un número con respuesta automática, como la línea de información de tu operador, y compruebe todo lo que pueda.</string>
+    <string name="answer_test_text_number">La otra opción es que Joseph llame a un número con respuesta automática, como la línea de información de tu operador, y compruebe todo lo que pueda.</string>
     <string name="answer_test_number">Número al que llamar</string>
     <string name="answer_test_number_code">Los códigos que terminan en # no son números de teléfono</string>
     <string name="answer_test_number_emergency">Nunca un número de emergencias</string>
@@ -129,14 +129,14 @@
     <string name="answer_messages_silent">Silencio tras el saludo (%1$s).</string>
     <string name="answer_messages_stopped_no_mono">La grabación se detuvo en la prueba (%1$s), y este teléfono no graba en mono.</string>
 
-    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before JemRec. -->
+    <!-- A row, and the title of its dialog: the mobile operator's own voicemail, which may answer before Joseph. -->
     <string name="answer_carrier_title">Buzón de voz del operador</string>
     <string name="answer_carrier_asking">Consultando a tu operador… tarda unos segundos</string>
     <string name="answer_carrier_not_asked">Toca para preguntar a tu operador cuándo contesta su buzón de voz</string>
-    <string name="answer_carrier_off">Desactivado: no contestará antes que JemRec</string>
+    <string name="answer_carrier_off">Desactivado: no contestará antes que Joseph</string>
     <string name="answer_carrier_unknown">Tu operador no lo indicó</string>
-    <string name="answer_carrier_text">Si nadie responde a una llamada, el buzón de voz de tu operador la contesta cuando pasa su propio tiempo de espera. JemRec tiene que contestar antes.</string>
-    <string name="answer_carrier_text_wait">JemRec puede preguntar a tu operador cuánto espera, y hacer que espere el máximo que permite, 30 segundos. Así, el buzón de voz del operador sigue contestando las llamadas que JemRec no contesta. Es un ajuste de tu operador, así que se mantiene aunque desinstales JemRec.</string>
+    <string name="answer_carrier_text">Si nadie responde a una llamada, el buzón de voz de tu operador la contesta cuando pasa su propio tiempo de espera. Joseph tiene que contestar antes.</string>
+    <string name="answer_carrier_text_wait">Joseph puede preguntar a tu operador cuánto espera, y hacer que espere el máximo que permite, 30 segundos. Así, el buzón de voz del operador sigue contestando las llamadas que Joseph no contesta. Es un ajuste de tu operador, así que se mantiene aunque desinstales Joseph.</string>
     <string name="answer_carrier_wait">Que espere 30 segundos</string>
     <string name="answer_carrier_ask">Preguntar al operador</string>
     <string name="answer_carrier_close">Cerrar</string>
@@ -146,8 +146,8 @@
 
     <!-- The explanation at the foot of the screen. The first begins one of two ways: with a beep after the greeting, and without one. -->
     <string name="answer_about_message">Su mensaje se guarda como cualquier grabación, marcado como mensaje, y te llega una notificación. Mientras habla, aún puedes contestar tú: toca «Hablar» en la notificación o reactiva el micrófono en la pantalla de la llamada.</string>
-    <string name="answer_about_which_calls">Solo contesta llamadas telefónicas, no las de WhatsApp, Telegram, Viber o Google Meet. Nunca contesta mientras estás en otra llamada (también si es de una app de mensajería) o en una reunión, ni en itinerancia (roaming), ni durante un día después de que llames a un número de emergencias. Si JemRec no puede saber quién llama, deja que el teléfono suene.</string>
-    <string name="answer_about_experimental">JemRec graba tu saludo igual que graba las llamadas, con su grabadora, así que nunca necesita permiso para usar el micrófono. Es una función experimental: se probó en dos teléfonos, un Honor con llamadas 2G y un Galaxy S23 con llamadas por Wi-Fi. Para saber si funciona en el tuyo, haz la llamada de prueba de esta pantalla.</string>
+    <string name="answer_about_which_calls">Solo contesta llamadas telefónicas, no las de WhatsApp, Telegram, Viber o Google Meet. Nunca contesta mientras estás en otra llamada (también si es de una app de mensajería) o en una reunión, ni en itinerancia (roaming), ni durante un día después de que llames a un número de emergencias. Si Joseph no puede saber quién llama, deja que el teléfono suene.</string>
+    <string name="answer_about_experimental">Joseph graba tu saludo igual que graba las llamadas, con su grabadora, así que nunca necesita permiso para usar el micrófono. Es una función experimental: se probó en dos teléfonos, un Honor con llamadas 2G y un Galaxy S23 con llamadas por Wi-Fi. Para saber si funciona en el tuyo, haz la llamada de prueba de esta pantalla.</string>
 
     <!-- The answering machine's row in Settings: how it is set, in a few words. -->
     <string name="answer_summary_paused">En pausa tras una llamada de emergencia</string>
@@ -155,15 +155,15 @@
     <string name="answer_summary_needs_tracking">Desactivado: necesita «Detección exacta de llamadas»</string>
 
     <!-- Short messages at the bottom of the screen, most of them after a tap there. The first letter is made a capital when shown: begin with a small one. -->
-    <string name="answer_told_settings_later">la grabadora recibirá los ajustes del contestador en la próxima comprobación de JemRec, normalmente en menos de 15 minutos</string>
-    <string name="answer_told_greeting_later">la grabadora recibirá el saludo nuevo en la próxima comprobación de JemRec, normalmente en menos de 15 minutos</string>
+    <string name="answer_told_settings_later">la grabadora recibirá los ajustes del contestador en la próxima comprobación de Joseph, normalmente en menos de 15 minutos</string>
+    <string name="answer_told_greeting_later">la grabadora recibirá el saludo nuevo en la próxima comprobación de Joseph, normalmente en menos de 15 minutos</string>
     <string name="answer_told_greeting_once_on">la grabadora recibirá el saludo nuevo cuando actives el contestador</string>
-    <string name="answer_told_greeting_drop_later">la grabadora eliminará el saludo en la próxima comprobación de JemRec, normalmente en menos de 15 minutos</string>
+    <string name="answer_told_greeting_drop_later">la grabadora eliminará el saludo en la próxima comprobación de Joseph, normalmente en menos de 15 minutos</string>
     <string name="answer_told_checks_need_recorder">para hacer las comprobaciones del contestador, la grabadora tiene que estar en marcha</string>
     <string name="answer_told_no_test_paused">no se pueden hacer pruebas durante un día después de una llamada de emergencia, salvo que toques «Reanudar ya»</string>
     <string name="answer_told_no_test_emergency">nunca se llama a un número de emergencias para hacer una prueba</string>
     <string name="answer_told_test_arming">ya se está preparando una llamada de prueba</string>
-    <string name="answer_told_test_read_first">JemRec aún está leyendo el resultado de la última prueba; empieza otra cuando termine</string>
+    <string name="answer_told_test_read_first">Joseph aún está leyendo el resultado de la última prueba; empieza otra cuando termine</string>
     <string name="answer_told_test_bad_number">no se puede llamar a ese número</string>
     <string name="answer_told_test_no_greeting">la grabadora aún no tiene tu saludo; inténtalo dentro de un momento</string>
     <string name="answer_told_test_busy">la última llamada de prueba sigue en curso</string>
