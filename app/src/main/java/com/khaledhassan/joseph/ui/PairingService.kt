@@ -19,6 +19,7 @@ import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.setup.PairingNotification
 import com.khaledhassan.joseph.setup.Setup
 import com.khaledhassan.joseph.system.GlobalSettings
+import com.khaledhassan.joseph.text.Menu
 import io.github.muntashirakon.adb.android.AdbMdns
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -262,6 +263,11 @@ class PairingService : Service() {
                 wirelessOff -> say(
                     Strings.get(R.string.pairingservice_paired_wireless_debugging_switched_itself)
                 )
+                // Hidden, the switch may be on: the names in this line are the
+                // phone's own, by token (Menu.fill), so it says what its
+                // Settings does in its language.
+                wireless == GlobalSettings.Reading.UNKNOWN ->
+                    say(Menu.fill(Strings.get(R.string.setup_pairing_connecting_unknown)))
                 else -> say(
                     if (usb == GlobalSettings.Reading.UNKNOWN) {
                         Strings.get(R.string.pairingservice_paired_connecting_if_this_takes)

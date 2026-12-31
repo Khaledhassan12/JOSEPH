@@ -305,11 +305,10 @@ class PairingServiceTest {
             assertEquals(3, tries)
             val card = app.getSystemService(NotificationManager::class.java).activeNotifications
                 .single { it.id == PairingNotification.NOTIFICATION_ID }.notification
-            // Joseph's plain connecting line, not JemRec's new one for a hidden
-            // switch: his words stay his, and what this covers is the try being
-            // made at all, not the wording.
+            // The hidden-switch line, with the two menus named by token
+            // (Menu.fill): in English the app's own words for them.
             assertEquals(
-                "Paired. Connecting…",
+                "Paired. Connecting… If this takes long, check that Wireless debugging and USB debugging are on.",
                 card.extras.getCharSequence(Notification.EXTRA_TEXT).toString(),
             )
         } finally {
