@@ -1789,9 +1789,9 @@ Stellar's after a start it has confirmed (their code, read 2026-11-21).
 
 **The recorder switches it off, not the app** (`COMMAND_WIRELESS_OFF`,
 `WirelessOff`). It is the shell, so it reads both switches' true values:
-Android 17 hides USB debugging from apps on Pixels, and Android 17 QPR3 may
-hide Wireless debugging too (Shizuku-Next #224: a test app read 0 where the
-shell read 1). It writes the switch off only while USB debugging reads on -
+Android 17 hides USB debugging from apps on Pixels, and Android 17 QPR2
+hides Wireless debugging too ([Reading the debugging
+switches](#reading-the-debugging-switches)). It writes the switch off only while USB debugging reads on -
 off with USB debugging off would stop `adbd`, and itself - and answers what it
 found: off, off already, USB debugging off (nothing written), or refused (an
 OPPO, OnePlus or realme phone with *Disable system optimization* off refuses
@@ -7788,6 +7788,17 @@ readers take an UNKNOWN as on Android 17:
   the next look, and with none answering is taken as done (see [Off, and
   debugging with it](#off-and-debugging-with-it)).
 
+Where Developer options are hidden and an Off is to take them, the recorder is
+asked first: `COMMAND_DEVELOPER_OPTIONS`, the protocol's `d`, answers
+`DEVOPTIONS on`, `off` or `unread` from what the shell reads of
+`development_settings_enabled`, which no phone redacts for the shell. A
+recorder before 1.29.4 hangs up on it. Off already, they are not recorded for
+On, so On puts back only what was on; until 1.29.4 a 0 the app could not trust
+was taken for on, and On switched on what the user had left off (discussion
+#74, a Galaxy M34). No answer - no recorder, an older one, one that could not
+read them - counts as on for a first Off, and as off where an earlier Off's
+record is there without them.
+
 Where adbd's port property does not answer (getprop's 2 s), Start without
 Wi-Fi's port probe goes by adbd's own state, not by USB debugging alone
 (1.18.4): it is skipped only where adbd reads stopped and USB debugging does
@@ -7796,13 +7807,19 @@ off, and the probe was skipped with adbd up. A port a computer's `adb usb`
 had closed then passed for open, and *Turn all debugging off* away from
 Wi-Fi went ahead without its question.
 
-Wireless debugging was left readable by Android 17 so far (QPR3 may change
-that: see [Wireless debugging, only to
-start](#wireless-debugging-only-to-start)), and its being on counts Developer
+Wireless debugging was left readable until Android 17 QPR2, which hides it
+too ([Wireless debugging, only to
+start](#wireless-debugging-only-to-start)). Where it is hidden, a 0 is not
+taken for off: Joseph looks for Wireless debugging's server itself
+(`ServerLook`, `AdbTransport.wirelessServer`), and looks a second time when a
+port that could have been adbd answered nothing
+(`LoopbackProbe.Result.unsure`). Its being on counts Developer
 options on by itself. Settings shows it only inside Developer options. A tool
 can keep it on with them off, but a wrong ON costs only the pairing card's
-*Not there?* line. Since 1.18.3 the pairing notification tries a connect
-whenever it reads on, whatever USB debugging reads, as opening Joseph does.
+*Not there?* line. Since 1.29.2 the pairing notification tries a connect
+unless the switch reads off, whatever USB debugging reads, as opening Joseph
+does, and where the phone hides the switch its line names both menus rather
+than saying the switch turned itself off.
 Where USB debugging really is off, the try fails and the wait goes round. Or
 it lands, and the end of setup turns USB debugging on itself.
 
