@@ -284,7 +284,8 @@ internal class RecorderAndSetup(
         // s at each - no list, no home even, until the last (1.19.2's review).
         val keepPaired = KeepPaired.waiting(app) to KeepPaired.refused(app)
         val told = launch { CaptureDaemon.pushMode(app) }
-        val step = Setup.currentStep(app)
+        val look = Setup.currentStep(app)
+        val step = look.step
         val background = if (step == SetupStep.NEEDS_BACKGROUND_CHOICE) {
             withContext(Dispatchers.IO) { AutoStart.screen(app) }
         } else {
@@ -293,7 +294,7 @@ internal class RecorderAndSetup(
         state.update {
             it.copy(
                 step = step,
-                connectOutcome = AdbTransport.lastConnect,
+                connectOutcome = look.connect,
                 pairingLost = it.pairingLost && step != SetupStep.READY,
                 backgroundLabel = background?.label,
                 backgroundInstruction = background?.instruction,
@@ -503,7 +504,8 @@ internal class RecorderAndSetup(
                 // nothing left to do: with a Try again it is not a dead end.
                 state.update { s -> s.copy(finishFailed = it.message ?: Strings.get(R.string.recorderandsetup_something_went_wrong)) }
             }
-        state.update { it.copy(step = Setup.currentStep(app)) }
+        val look = Setup.currentStep(app)
+        state.update { it.copy(step = look.step, connectOutcome = look.connect) }
     }
 
     /** The last step of setup, again, after it failed. */

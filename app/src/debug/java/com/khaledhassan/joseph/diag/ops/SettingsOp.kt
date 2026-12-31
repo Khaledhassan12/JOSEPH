@@ -36,7 +36,7 @@ internal object SettingsOp : DiagOp {
             " secureSettings=${com.khaledhassan.joseph.setup.Setup.hasSecureSettings(appContext)}"
         val concluded = "app concludes: usb=${com.khaledhassan.joseph.setup.Setup.usbDebugging(appContext)}" +
             " wireless=${com.khaledhassan.joseph.setup.Setup.wirelessDebuggingOn(appContext)}" +
-            " devOptions=${com.khaledhassan.joseph.setup.Setup.developerOptions(appContext)}" +
+            " devOptions=${com.khaledhassan.joseph.setup.Setup.developerOptions(appContext, com.khaledhassan.joseph.adb.AdbTransport.lastConnect)}" +
             " word=${com.khaledhassan.joseph.system.GlobalSettings.userSaysOn(appContext)}" +
             " actAsHidden=${com.khaledhassan.joseph.system.GlobalSettings.actAsHidden}"
         report(appContext, "settings", listOfNotNull(about, wrote, reads, concluded).joinToString("\n"))

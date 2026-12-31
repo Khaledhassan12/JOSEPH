@@ -117,7 +117,7 @@ data class UiState(
     val selfTestShown: Long = 0L,
     /** Setup's last step failed, and why: shown with a Try again. */
     val finishFailed: String? = null,
-    /** How setup's last connect went (AdbTransport.lastConnect), for the
+    /** How the connect [step] was decided by went (Setup.Look), for the
      *  Finish connecting card to say which: nothing answers on the phone, or
      *  Wireless debugging turns JemRec away (#140). NONE until one says. */
     val connectOutcome: AdbTransport.ConnectOutcome = AdbTransport.ConnectOutcome.NONE,
@@ -144,8 +144,8 @@ data class UiState(
     val usbDebugging: GlobalSettings.Reading = GlobalSettings.Reading.ON,
     /**
      * This phone hides whether Developer options are on (see GlobalSettings),
-     * so their card offers "They are on already" rather than waiting for a
-     * setting it will never see change.
+     * so the cards that ask for them say where they are switched on ("Not
+     * there?").
      */
     val developerOptionsHidden: Boolean = false,
     /**
