@@ -35,7 +35,7 @@ internal object SettingsOp : DiagOp {
             " target=${appContext.applicationInfo.targetSdkVersion}" +
             " secureSettings=${com.khaledhassan.joseph.setup.Setup.hasSecureSettings(appContext)}"
         val concluded = "app concludes: usb=${com.khaledhassan.joseph.setup.Setup.usbDebugging(appContext)}" +
-            " wireless=${com.khaledhassan.joseph.setup.Setup.wirelessDebuggingOn(appContext)}" +
+            " wireless=${com.khaledhassan.joseph.setup.Setup.wirelessDebuggingOn(com.khaledhassan.joseph.setup.Setup.wirelessDebugging(appContext), com.khaledhassan.joseph.adb.AdbTransport.lastConnect)}" +
             " devOptions=${com.khaledhassan.joseph.setup.Setup.developerOptions(appContext, com.khaledhassan.joseph.adb.AdbTransport.lastConnect)}" +
             " word=${com.khaledhassan.joseph.system.GlobalSettings.userSaysOn(appContext)}" +
             " actAsHidden=${com.khaledhassan.joseph.system.GlobalSettings.actAsHidden}"
