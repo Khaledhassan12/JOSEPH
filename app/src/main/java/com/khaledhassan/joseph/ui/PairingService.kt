@@ -242,19 +242,24 @@ class PairingService : Service() {
             // the user's word, GlobalSettings.mayHide): only mentioned.
             val usb = Setup.usbDebugging(app)
             val usbOff = usb == GlobalSettings.Reading.OFF
-            val wd = Setup.wirelessDebuggingOn(app)
+            // UNKNOWN on Android 17 QPR2, which hides this one too: tried, and
+            // not said to be off. Until 1.29.2 a switch on since before
+            // Joseph's process began read off here, and the card waited its
+            // whole time for it with no try (#244's plan, read from the code).
+            val wireless = Setup.wirelessDebugging(app)
+            val wirelessOff = wireless == GlobalSettings.Reading.OFF
             when {
-                usbOff && !wd -> say(
+                usbOff && wirelessOff -> say(
                     Strings.get(R.string.pairingservice_paired_in_developer_options_turn)
                 )
                 // Tried meanwhile (below), so not "the moment it is on".
                 usbOff -> say(
                     Strings.get(R.string.pairingservice_paired_usb_debugging_switched_itself)
                 )
-                !wd && usb == GlobalSettings.Reading.UNKNOWN -> say(
+                wirelessOff && usb == GlobalSettings.Reading.UNKNOWN -> say(
                     Strings.get(R.string.pairingservice_paired_wireless_debugging_is_off)
                 )
-                !wd -> say(
+                wirelessOff -> say(
                     Strings.get(R.string.pairingservice_paired_wireless_debugging_switched_itself)
                 )
                 else -> say(
@@ -265,7 +270,7 @@ class PairingService : Service() {
                     }
                 )
             }
-            // A try whenever Wireless debugging reads on, whatever USB
+            // A try unless Wireless debugging reads off, whatever USB
             // debugging reads - as Setup.step does when JemRec is opened.
             // USB debugging read off is still said, as on the Honor Wireless
             // debugging holds only with it on (Setup.usbDebugging), but no
@@ -278,7 +283,7 @@ class PairingService : Service() {
             // really is off, a try fails and the loop goes round as before,
             // or lands while Wireless debugging is up - and finish() then
             // turns USB debugging on itself (the shield).
-            if (wd) {
+            if (!wirelessOff) {
                 if (!timeForATry(now(), deadline)) return false
                 if (tryBefore(deadline, now(), connect)) {
                     return true

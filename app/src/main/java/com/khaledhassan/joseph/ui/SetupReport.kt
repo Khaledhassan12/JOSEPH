@@ -55,7 +55,7 @@ internal object SetupReport {
         step = state.step,
         paired = Setup.hasPaired(context),
         usb = state.usbDebugging,
-        wireless = state.wirelessDebuggingOn,
+        wireless = state.wirelessDebugging,
         onWifi = state.onWifi,
         finishFailed = state.finishFailed,
         attempts = AdbTransport.attempts(),
@@ -69,6 +69,12 @@ internal object SetupReport {
         ),
     )
 
+    private fun said(switch: GlobalSettings.Reading): String = when (switch) {
+        GlobalSettings.Reading.ON -> "on"
+        GlobalSettings.Reading.OFF -> "off"
+        GlobalSettings.Reading.UNKNOWN -> "cannot tell"
+    }
+
     /** Pure: the report from what was read. */
     internal fun text(
         appVersion: String,
@@ -77,7 +83,7 @@ internal object SetupReport {
         step: SetupStep,
         paired: Boolean,
         usb: GlobalSettings.Reading,
-        wireless: Boolean,
+        wireless: GlobalSettings.Reading,
         onWifi: Boolean,
         finishFailed: String?,
         attempts: List<AdbTransport.Attempt>,
@@ -88,11 +94,7 @@ internal object SetupReport {
         appendLine(ThisPhone.line(phone, android))
         appendLine("Step: ${step.name}" + if (paired) ", paired" else ", not paired")
         appendLine(
-            "Switches: USB debugging " + when (usb) {
-                GlobalSettings.Reading.ON -> "on"
-                GlobalSettings.Reading.OFF -> "off"
-                GlobalSettings.Reading.UNKNOWN -> "cannot tell"
-            } + ", Wireless debugging " + (if (wireless) "on" else "off") +
+            "Switches: USB debugging " + said(usb) + ", Wireless debugging " + said(wireless) +
                 "; Wi-Fi " + (if (onWifi) "on" else "off"),
         )
         appendLine(read.line())

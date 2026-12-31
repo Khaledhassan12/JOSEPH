@@ -86,10 +86,10 @@ internal enum class OffLeftUndone {
  * answers; its reply).
  *
  * UNKNOWN with no recorder drops the note. On a phone that tells the truth
- * and is read UNKNOWN (the Honor, the 37.2 emulator), that 0 is the off
- * landed - and kept, the note took the user's own USB debugging, switched on
- * later, for the off left undone, and switched it off again (reproduced on
- * the 37.2 emulator, 2026-12-16). On one that hides it, nothing could ever
+ * and is read UNKNOWN (the Honor; the 37.2 emulator's first image), that 0
+ * is the off landed - and kept, the note took the user's own USB debugging,
+ * switched on later, for the off left undone, and switched it off again
+ * (reproduced on that image, 2026-12-16). On one that hides it, nothing could ever
  * act on the note while it hides: every read is 0. What that costs is an
  * off left undone by a recorder that died waiting out a call, on a phone
  * that hides: it stays undone. CallVault, for the same blindness: "after a
@@ -271,24 +271,53 @@ object DebugSwitchesOff {
         // Only what is on now goes in the record, so On puts back no more
         // than was taken: Wireless debugging is already off away from Wi-Fi,
         // and switching it on for nothing has Android ask about the network.
-        // A switch the phone may hide from apps (UNKNOWN,
-        // GlobalSettings.mayHide) counts as on. USB debugging always goes
-        // in: it is what says the recorder is gone.
+        // Developer options the phone may hide from apps (UNKNOWN,
+        // GlobalSettings.mayHide) count as on until the recorder has said
+        // (hiddenDeveloperOptionsWereOff). USB debugging always goes in: it
+        // is what says the recorder is gone.
         // A Wireless debugging JemRec switched on goes off and is not
         // recorded (toRecord): JemRec switches it on, and off, itself.
-        val switching = mode(context).switchesOff().filter {
-            it == DebugSwitch.USB_DEBUGGING || GlobalSettings.read(context, it.setting) != GlobalSettings.Reading.OFF
+        // One the phone hides (Android 17 QPR2) is not taken for on: off
+        // between starts as it mostly is, On would switch it on for good, not
+        // JemRec's. The recorder is asked for it below (hiddenWirelessOff).
+        val choice = mode(context).switchesOff()
+        val wireless = GlobalSettings.read(context, GlobalSettings.ADB_WIFI_ENABLED)
+        val developer = GlobalSettings.read(context, GlobalSettings.DEVELOPMENT_SETTINGS_ENABLED)
+        val before = switchedOff(context)
+        val hidden = DebugSwitch.WIRELESS_DEBUGGING in choice && wireless == GlobalSettings.Reading.UNKNOWN
+        val switching = choice.filter {
+            when (it) {
+                DebugSwitch.USB_DEBUGGING -> true
+                DebugSwitch.WIRELESS_DEBUGGING -> wireless == GlobalSettings.Reading.ON
+                DebugSwitch.DEVELOPER_OPTIONS -> developer != GlobalSettings.Reading.OFF
+            }
         }.toSet()
-        if (switching.isEmpty()) return
+        if (switching.isEmpty() && !hidden) return
         val off = switching.toRecord(jemRecsWireless = NetworkRevive.jemRecs(context))
-        record(context, switchedOff(context) + off)
+        record(context, before + off)
         // Pending until the recorder's answer says how this off goes: gone
         // before it - the process killed while the recorder was asked - the
         // off is left to the next look (finishOffLeftUndone), which found
         // nothing pending and left debugging on for good.
         if (off.takesTheRecorder()) notePending(context, true)
-        if (DebugSwitch.DEVELOPER_OPTIONS in off) RecorderLifecycle.write(context, GlobalSettings.DEVELOPMENT_SETTINGS_ENABLED, false)
+        if (DebugSwitch.DEVELOPER_OPTIONS in off) {
+            // Not asked where an earlier Off's record has them: they are off
+            // by JemRec then, and its record of them stands.
+            val wereOff = developer == GlobalSettings.Reading.UNKNOWN && DebugSwitch.DEVELOPER_OPTIONS !in before &&
+                hiddenDeveloperOptionsWereOff(context, unanswered = before.isNotEmpty())
+            if (wereOff) record(context, switchedOff(context) - DebugSwitch.DEVELOPER_OPTIONS)
+            else RecorderLifecycle.write(context, GlobalSettings.DEVELOPMENT_SETTINGS_ENABLED, false)
+        }
+        // Once the rest is recorded, and pending where the recorder goes: it
+        // can take seconds to answer, and a process gone meanwhile leaves that
+        // off to be finished. Not this switch's own: only the answer says it
+        // was on, so it may go off with nothing recorded, and stay off.
+        if (hidden) hiddenWirelessOff(context)
         if (off.takesTheRecorder()) {
+            // An On that came while the recorder was asked, which can take
+            // seconds: the recorder stays up, and the On waiting behind this
+            // off puts back what is recorded (switchBackOn).
+            if (RecorderSwitch.isOn(context)) return
             val reply = CaptureDaemon.debuggingOff(context, go = true)
             Log.i(TAG, "debugging off: the recorder says ${reply ?: "nothing"}")
             ReviveLog.note(context, "debugging off: the recorder says ${reply ?: "nothing"}")
@@ -297,6 +326,61 @@ object DebugSwitchesOff {
             if (reply?.kind == OffReply.Kind.AFTER_CALL) dropNoteWhenTheOffLanded(context)
             if (reply == null) writeDebuggingOff(context)
         } else if (DebugSwitch.WIRELESS_DEBUGGING in switching) {
+            RecorderLifecycle.write(context, GlobalSettings.ADB_WIFI_ENABLED, false)
+        }
+    }
+
+    /**
+     * Whether Developer options this app cannot read were off already, by
+     * the recorder's word. Until 1.29.4 they were taken for on, and On
+     * switched on what the user had left off - on every Android 17 phone,
+     * one that hides nothing too, as a 0 there may be a hidden 1 (discussion
+     * #74, a Galaxy M34). Asked after they are recorded as on and any off of
+     * all debugging is noted pending: the process killed meanwhile leaves
+     * Developer options as they were until the next Off, and On writes them on
+     * again; debugging's off is finished by the next look. With no answer - no
+     * recorder, an older one, one that could not read them - [unanswered]:
+     * not off for a first Off, as Developer options back for nothing cost
+     * less than gone for good; off where an earlier Off's record is there
+     * without them, as that Off found them off, and may have sent the
+     * recorder away that would say so again.
+     */
+    private suspend fun hiddenDeveloperOptionsWereOff(context: Context, unanswered: Boolean): Boolean {
+        val on = DaemonClient.developerOptionsOn(context)
+        val said = when (on) {
+            true -> "on"
+            false -> "off already, and not JemRec's to put back"
+            null -> if (unanswered) "nothing; off by the last off's record" else "nothing; taken for on"
+        }
+        ReviveLog.note(context, "debugging off: Developer options cannot be read; the recorder says $said")
+        return if (on == null) unanswered else !on
+    }
+
+    /**
+     * Wireless debugging off where the phone hides its switch from apps
+     * (Android 17 QPR2), and recorded for On where it was on. The
+     * recorder reads it as the shell, true there, and switches it off while
+     * USB debugging is on (DaemonClient.wirelessOff). Where it does not - no
+     * recorder, USB debugging off, its write refused or not read back - the
+     * app writes the off, which changes nothing if it was off; was it on is
+     * then known only of a refusal, which the recorder answers of a switch
+     * still on. What is not known is not recorded: the user's then stays off
+     * after On, rather than one that was off coming on for good. Recorded
+     * after the off, not before it as elsewhere: only the answer says it.
+     *
+     * In a call too, as the app's own write for Hide Developer options is;
+     * for all debugging off, elsewhere the recorder's after the call, it is
+     * earlier than that. USB debugging stays on until then, and the recorder
+     * with it.
+     */
+    private suspend fun hiddenWirelessOff(context: Context) {
+        val reply = DaemonClient.wirelessOff(context)
+        ReviveLog.note(context, "debugging off: Wireless debugging cannot be read; the recorder says ${reply ?: "nothing"}")
+        if (reply == DaemonClient.WirelessOff.SWITCHED_OFF || reply == DaemonClient.WirelessOff.REFUSED) {
+            val wasOn = setOf(DebugSwitch.WIRELESS_DEBUGGING).toRecord(jemRecsWireless = NetworkRevive.jemRecs(context))
+            record(context, switchedOff(context) + wasOn)
+        }
+        if (reply != DaemonClient.WirelessOff.SWITCHED_OFF && reply != DaemonClient.WirelessOff.ALREADY_OFF) {
             RecorderLifecycle.write(context, GlobalSettings.ADB_WIFI_ENABLED, false)
         }
     }
@@ -494,13 +578,18 @@ object DebugSwitchesOff {
      * alone. With JemRec on, a record is an On cut short, which the revive
      * has just put back (CaptureDaemon.revive).
      */
-    fun afterRecorderStarted(context: Context) {
+    suspend fun afterRecorderStarted(context: Context) {
         if (RecorderSwitch.isOn(context)) return
         val off = switchedOff(context)
         if (off.isEmpty() || off.takesTheRecorder()) return
-        if (!GlobalSettings.isOn(context, GlobalSettings.ADB_WIFI_ENABLED)) return
         if (NetworkRevive.jemRecs(context)) return
-        record(context, off + DebugSwitch.WIRELESS_DEBUGGING)
-        RecorderLifecycle.write(context, GlobalSettings.ADB_WIFI_ENABLED, false)
+        when (GlobalSettings.read(context, GlobalSettings.ADB_WIFI_ENABLED)) {
+            GlobalSettings.Reading.OFF -> Unit
+            GlobalSettings.Reading.ON -> {
+                record(context, off + DebugSwitch.WIRELESS_DEBUGGING)
+                RecorderLifecycle.write(context, GlobalSettings.ADB_WIFI_ENABLED, false)
+            }
+            GlobalSettings.Reading.UNKNOWN -> hiddenWirelessOff(context)
+        }
     }
 }
