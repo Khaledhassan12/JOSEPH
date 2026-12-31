@@ -73,13 +73,7 @@
     <string name="settings_short_title">Hapus otomatis panggilan singkat</string>
     <string name="settings_auto_delete_intro">Rekaman yang Anda tandai untuk disimpan permanen tidak pernah dihapus. Rekaman yang dihapus otomatis ada di “Baru dihapus” dulu selama %1$s hari.</string>
     <string name="settings_old_never">Tidak pernah</string>
-    <plurals name="settings_old_days">
-        <item quantity="other">Lebih dari %1$s hari</item>
-    </plurals>
     <string name="settings_trash_empty">Kosong</string>
-    <plurals name="settings_trash_count">
-        <item quantity="other">%1$s rekaman, dapat dipulihkan selama %2$s hari</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">Notifikasi dan pintasan</string>
@@ -104,16 +98,10 @@
     <string name="settings_paired_refused">Tidak dapat diubah: ditolak oleh Android</string>
     <string name="settings_paired_turns_on">Akan aktif saat perekam berjalan lagi</string>
     <string name="settings_paired_turns_off">Akan nonaktif saat perekam berjalan lagi</string>
-    <plurals name="settings_paired_off">
-        <item quantity="other">Penyambungan berakhir setelah %1$s hari, lalu perlu disambungkan ulang</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">Setelan Anda</string>
     <string name="settings_file_summary">Untuk ponsel baru, atau setelah JemRec diinstal ulang</string>
-    <plurals name="settings_file_left">
-        <item quantity="other">Masih ada %1$s hal yang perlu Anda lakukan di sini</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">Pemecahan masalah</string>
@@ -136,31 +124,13 @@
     <string name="settings_rules_row_asks">Tidak dipakai untuk merekam selama “Rekam otomatis” nonaktif</string>
     <string name="settings_rules_row_every">Semua orang</string>
     <string name="settings_rules_row_contacts">Kontak Anda, nomor lain tidak</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="other">Semua orang kecuali %1$s kontak</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="other">Kontak Anda kecuali %1$s kontak, nomor lain tidak</item>
-    </plurals>
     <string name="settings_rules_row_strangers">Hanya nomor di luar kontak</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="other">%1$s kontak, dan nomor di luar kontak</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">Panggilan telepon tidak direkam. Untuk saat ini, setelan ini hanya menentukan siapa yang dijawab mesin penjawab, jika mesin penjawab aktif.</string>
     <string name="settings_rules_every">Semua panggilan direkam.</string>
     <string name="settings_rules_contacts">Panggilan dengan kontak Anda direkam. Nomor lain tidak.</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="other">Semua panggilan direkam, kecuali dengan %1$s kontak.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="other">Panggilan dengan kontak Anda direkam, kecuali %1$s kontak. Nomor lain tidak.</item>
-    </plurals>
     <string name="settings_rules_strangers">Hanya panggilan dengan nomor di luar kontak yang direkam.</string>
-    <plurals name="settings_rules_some">
-        <item quantity="other">Hanya panggilan dengan %1$s kontak yang direkam.</item>
-    </plurals>
     <string name="settings_rules_nothing">Dengan pilihan ini, tidak ada panggilan yang akan direkam.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

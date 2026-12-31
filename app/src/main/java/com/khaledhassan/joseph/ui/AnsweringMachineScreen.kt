@@ -214,7 +214,7 @@ fun AnsweringMachineScreen(
                         blocked != null && !a.enabled -> blocked
                         paused != null -> Strings.get(R.string.answer_on_paused, pauseEnd(paused))
                         a.enabled && strangersAtOnce(a, state) ->
-                            Strings.get(R.string.answer_on_strangers#0, a.delay)
+                            Strings.get(R.string.answeringmachine_answers_callers_you_dont_know_at_once, a.delay)
                         a.enabled -> Strings.get(R.string.answeringmachine_answers_the_phone_calls_you, a.delay)
                         else -> Strings.get(R.string.header_memo_off)
                     },

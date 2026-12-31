@@ -73,15 +73,7 @@
     <string name="settings_short_title">Kurze Aufnahmen automatisch löschen</string>
     <string name="settings_auto_delete_intro">Aufnahmen, die du mit „Behalten“ markierst, werden nie automatisch gelöscht. Was automatisch gelöscht wird, bleibt vorher noch %1$s Tage in „Zuletzt gelöscht“.</string>
     <string name="settings_old_never">Nie</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">Älter als %1$s Tag</item>
-        <item quantity="other">Älter als %1$s Tage</item>
-    </plurals>
     <string name="settings_trash_empty">Leer</string>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s Aufnahme, lässt sich %2$s Tage lang zurückholen</item>
-        <item quantity="other">%1$s Aufnahmen, lassen sich %2$s Tage lang zurückholen</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">Benachrichtigungen und Kachel</string>
@@ -106,18 +98,10 @@
     <string name="settings_paired_refused">Nicht geändert: Android hat es abgelehnt</string>
     <string name="settings_paired_turns_on">Geht an, sobald der Aufnahmedienst wieder läuft</string>
     <string name="settings_paired_turns_off">Geht aus, sobald der Aufnahmedienst wieder läuft</string>
-    <plurals name="settings_paired_off">
-        <item quantity="one">Android löscht die Kopplung nach %1$s Tag. Dann neu koppeln</item>
-        <item quantity="other">Android löscht die Kopplung nach %1$s Tagen. Dann neu koppeln</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">Deine Einstellungen</string>
     <string name="settings_file_summary">Für ein neues Handy oder nach einer Neuinstallation</string>
-    <plurals name="settings_file_left">
-        <item quantity="one">Hier noch %1$s Punkt zu erledigen</item>
-        <item quantity="other">Hier noch %1$s Punkte zu erledigen</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">Fehlerbehebung</string>
@@ -140,37 +124,13 @@
     <string name="settings_rules_row_asks">Ändert bei Aufnahmen nichts, solange „Automatisch aufzeichnen“ aus ist</string>
     <string name="settings_rules_row_every">Alle</string>
     <string name="settings_rules_row_contacts">Deine Kontakte, keine anderen Nummern</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">Alle außer %1$s Kontakt</item>
-        <item quantity="other">Alle außer %1$s Kontakten</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">Alle deine Kontakte außer %1$s, keine anderen Nummern</item>
-        <item quantity="other">Alle deine Kontakte außer %1$s, keine anderen Nummern</item>
-    </plurals>
     <string name="settings_rules_row_strangers">Nur Nummern außerhalb deiner Kontakte</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s Kontakt und Nummern außerhalb deiner Kontakte</item>
-        <item quantity="other">%1$s Kontakte und Nummern außerhalb deiner Kontakte</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">Telefonanrufe werden nicht aufgezeichnet. Deine Auswahl hier gilt deshalb zurzeit nur für den Anrufbeantworter.</string>
     <string name="settings_rules_every">Alle Anrufe werden aufgezeichnet.</string>
     <string name="settings_rules_contacts">Gespräche mit deinen Kontakten werden aufgezeichnet, mit anderen Nummern nicht.</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">Alle Gespräche werden aufgezeichnet, außer denen mit %1$s Kontakt.</item>
-        <item quantity="other">Alle Gespräche werden aufgezeichnet, außer denen mit %1$s Kontakten.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">Gespräche mit deinen Kontakten werden aufgezeichnet, außer mit %1$s davon. Gespräche mit anderen Nummern nicht.</item>
-        <item quantity="other">Gespräche mit deinen Kontakten werden aufgezeichnet, außer mit %1$s davon. Gespräche mit anderen Nummern nicht.</item>
-    </plurals>
     <string name="settings_rules_strangers">Nur Gespräche mit Nummern, die nicht in deinen Kontakten stehen, werden aufgezeichnet.</string>
-    <plurals name="settings_rules_some">
-        <item quantity="one">Nur Gespräche mit %1$s Kontakt werden aufgezeichnet.</item>
-        <item quantity="other">Nur Gespräche mit %1$s Kontakten werden aufgezeichnet.</item>
-    </plurals>
     <string name="settings_rules_nothing">So wird kein Anruf aufgezeichnet.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

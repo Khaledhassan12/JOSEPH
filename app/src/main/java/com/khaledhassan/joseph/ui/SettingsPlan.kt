@@ -100,7 +100,7 @@ internal class SettingsPlan(
                 notUsed += if (unusable == 1) {
                     Strings.get(R.string.settingsplan_one_setting_not_usable)
                 } else {
-                    Strings.get(R.string.plan_not_used#0, unusable)
+                    Strings.get(R.string.settingsplan_settings_not_usable, unusable)
                 }
             }
             return SettingsPlan(
@@ -162,8 +162,8 @@ private fun rules(context: Context, wanted: SettingsFile.Rules, notRecording: St
     if (wanted.people.isNullOrEmpty()) {
         val whom = when (wanted.leftOut) {
             0 -> Strings.get(R.string.settingsplan_file_has_nobody)
-            1 -> Strings.get(R.string.plan_held_left_out#0)
-            else -> Strings.get(R.string.plan_held_left_out#1, wanted.leftOut)
+            1 -> Strings.get(R.string.settingsplan_contacts_unread_one)
+            else -> Strings.get(R.string.settingsplan_contacts_unread_many, wanted.leftOut)
         }
         return RulesPlan(held = rulesHeld(whom))
     }
@@ -327,7 +327,7 @@ internal fun leftToDo(left: LeftByHand, state: UiState, answer: AnswerUi): List<
             if (left.missing.size == 1) {
                 Strings.get(R.string.settingsplan_add_one_person)
             } else {
-                Strings.get(R.string.plan_left_missing#0, left.missing.size)
+                Strings.get(R.string.settingsplan_add_people, left.missing.size)
             },
             Strings.get(R.string.plan_left_missing_text, numbers(left.missing)),
         )

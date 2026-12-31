@@ -5,10 +5,6 @@
     <string name="calls_who_incoming">Gelen arama</string>
     <string name="calls_who_outgoing">Giden arama</string>
     <string name="calls_saved_text">Kaydedildi, %1$s</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="one">%1$s parça hâlinde kaydedildi, %2$s; parçalar arasında yaklaşık %3$s sn kaydedilmedi</item>
-        <item quantity="other">%1$s parça hâlinde kaydedildi, %2$s; parçalar arasında yaklaşık %3$s sn kaydedilmedi</item>
-    </plurals>
     <string name="calls_action_play">Oynat</string>
     <string name="calls_action_share">Paylaş</string>
     <string name="calls_action_undo">Geri al</string>
@@ -43,10 +39,6 @@
     <string name="calls_not_recorded_no_audio">Aramanın sesi alınamadı. Bazı telefonlar aramaların kaydedilmesine izin vermez.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="one">%1$s arama kaydedilmedi</item>
-        <item quantity="other">%1$s arama kaydedilmedi</item>
-    </plurals>
     <string name="calls_missed_more">…ve %1$s arama daha</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

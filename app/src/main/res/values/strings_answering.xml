@@ -152,8 +152,4 @@
     <string name="answer_told_carrier_not_taken">this phone or carrier does not take this change</string>
     <string name="answer_told_carrier_no_reason">the change did not go through, and no reason was given</string>
     <string name="answer_told_carrier_recorder">the recorder could not make the change on this phone</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">Answers callers you don\'t know at once, others after %1$s second</item>
-        <item quantity="other">Answers callers you don\'t know at once, others after %1$s seconds</item>
-    </plurals>
 </resources>

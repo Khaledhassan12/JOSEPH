@@ -5,11 +5,6 @@
     <string name="calls_who_incoming">Appel entrant</string>
     <string name="calls_who_outgoing">Appel sortant</string>
     <string name="calls_saved_text">Enregistré, %1$s</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="one">Enregistré en %1$s partie, %2$s\u00A0; il manque environ %3$s\u00A0s</item>
-        <item quantity="many">Enregistré en %1$s de parties, %2$s\u00A0; il manque environ %3$s\u00A0s entre les parties</item>
-        <item quantity="other">Enregistré en %1$s parties, %2$s\u00A0; il manque environ %3$s\u00A0s entre les parties</item>
-    </plurals>
     <string name="calls_action_play">Écouter</string>
     <string name="calls_action_share">Partager</string>
     <string name="calls_action_undo">Annuler</string>
@@ -44,11 +39,6 @@
     <string name="calls_not_recorded_no_audio">Le son de l’appel n’a pas été capté. Certains téléphones ne permettent pas d’enregistrer les appels.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="one">%1$s appel n’a pas été enregistré</item>
-        <item quantity="many">%1$s d’appels n’ont pas été enregistrés</item>
-        <item quantity="other">%1$s appels n’ont pas été enregistrés</item>
-    </plurals>
     <string name="calls_missed_more">…et %1$s de plus</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

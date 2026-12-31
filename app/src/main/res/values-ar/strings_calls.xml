@@ -82,12 +82,4 @@
     <string name="calls_play_phone_call">مكالمة هاتف</string>
     <string name="calls_play_locked_title">تسجيل مكالمة</string>
     <string name="calls_app_note_zoom">ممكن ما يتسجّلش لو خيار «الصوت الأصلي للموسيقيين» (Original sound) شغّال</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="one">اتسجلت%1$s، %2$s؛ وحوالي %3$s ث بينهم ما اتسجلتش</item>
-        <item quantity="other">اتسجّلت في %1$s أجزاء، %2$s؛ حوالي %3$s ثانية بينهم متسجلوش</item>
-    </plurals>
-    <plurals name="calls_missed_title">
-        <item quantity="one">مكالمة ما اتسجلتش</item>
-        <item quantity="other">المكالمات اللي ما اتسجلتش: %1$s</item>
-    </plurals>
 </resources>

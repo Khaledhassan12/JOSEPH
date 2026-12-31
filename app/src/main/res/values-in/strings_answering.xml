@@ -8,9 +8,6 @@
     <string name="answer_title">Mesin penjawab</string>
     <string name="answer_off">Nonaktif</string>
     <string name="answer_on_paused">Dijeda setelah panggilan darurat, sampai %1$s</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="other">Penelepon di luar kontak langsung dijawab, lainnya setelah %1$s detik</item>
-    </plurals>
     <string name="answer_blocked_run_checks">Jalankan “Pemeriksaan” di bawah dulu</string>
     <string name="answer_blocked_checks_failed">Ponsel ini tidak lolos “Pemeriksaan” di bawah</string>
     <string name="answer_blocked_call_tracking">Perlu “Deteksi panggilan akurat” di Setelan</string>

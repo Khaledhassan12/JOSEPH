@@ -5,9 +5,6 @@
     <string name="calls_who_incoming">Panggilan masuk</string>
     <string name="calls_who_outgoing">Panggilan keluar</string>
     <string name="calls_saved_text">Direkam, %1$s</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="other">Direkam dalam %1$s bagian, %2$s; ada jeda sekitar %3$s dtk yang tidak direkam</item>
-    </plurals>
     <string name="calls_action_play">Putar</string>
     <string name="calls_action_share">Bagikan</string>
     <string name="calls_action_undo">Urungkan</string>
@@ -42,9 +39,6 @@
     <string name="calls_not_recorded_no_audio">JemRec tidak menerima suara panggilan sama sekali. Beberapa ponsel tidak mengizinkan panggilan direkam.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="other">%1$s panggilan tidak direkam</item>
-    </plurals>
     <string name="calls_missed_more">…dan %1$s lainnya</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

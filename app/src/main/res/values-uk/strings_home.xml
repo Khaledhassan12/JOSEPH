@@ -13,12 +13,6 @@
     <string name="home_who_called_allow">Дозволити</string>
     <string name="home_select_cancel">Скасувати вибір</string>
     <string name="home_select_title">Виберіть записи</string>
-    <plurals name="home_selected">
-        <item quantity="one">Вибрано: %1$s</item>
-        <item quantity="few">Вибрано: %1$s</item>
-        <item quantity="many">Вибрано: %1$s</item>
-        <item quantity="other">Вибрано: %1$s</item>
-    </plurals>
     <string name="home_select_all">Вибрати все</string>
     <string name="home_keep_stop_selected">Зняти захист від автовидалення з вибраних</string>
     <string name="home_keep_selected">Захистити вибрані від автовидалення</string>
@@ -266,26 +260,8 @@
     <string name="trash_delete_all">Видалити всі назавжди</string>
     <string name="trash_restore">Відновити</string>
     <string name="trash_ask_one">Видалити запис назавжди?</string>
-    <plurals name="trash_ask_many">
-        <item quantity="one">Видалити всі %1$s запис назавжди?</item>
-        <item quantity="few">Видалити всі %1$s записи назавжди?</item>
-        <item quantity="many">Видалити всі %1$s записів назавжди?</item>
-        <item quantity="other">Видалити всі %1$s запису назавжди?</item>
-    </plurals>
     <string name="trash_ask_one_text">Запис із «Нещодавно видалених» буде видалено зараз, і відновити його буде неможливо.</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">Усі %1$s запис із «Нещодавно видалених» буде видалено зараз, і відновити їх буде неможливо.</item>
-        <item quantity="few">Усі %1$s записи з «Нещодавно видалених» буде видалено зараз, і відновити їх буде неможливо.</item>
-        <item quantity="many">Усі %1$s записів із «Нещодавно видалених» буде видалено зараз, і відновити їх буде неможливо.</item>
-        <item quantity="other">Усі %1$s запису з «Нещодавно видалених» буде видалено зараз, і відновити їх буде неможливо.</item>
-    </plurals>
     <string name="trash_ask_yes">Видалити назавжди</string>
     <string name="trash_goes_today">зникне\u00A0сьогодні</string>
     <string name="trash_goes_tomorrow">зникне\u00A0завтра</string>
-    <plurals name="trash_goes_in">
-        <item quantity="one">зникне\u00A0через\u00A0%1$s\u00A0день</item>
-        <item quantity="few">зникне\u00A0через\u00A0%1$s\u00A0дні</item>
-        <item quantity="many">зникне\u00A0через\u00A0%1$s\u00A0днів</item>
-        <item quantity="other">зникне\u00A0через\u00A0%1$s\u00A0дня</item>
-    </plurals>
 </resources>

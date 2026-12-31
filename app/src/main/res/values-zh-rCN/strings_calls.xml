@@ -5,9 +5,6 @@
     <string name="calls_who_incoming">来电</string>
     <string name="calls_who_outgoing">去电</string>
     <string name="calls_saved_text">已录音，时长 %1$s</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="other">已录音，分为 %1$s 段，共 %2$s；中间约 %3$s 秒未录音</item>
-    </plurals>
     <string name="calls_action_play">播放</string>
     <string name="calls_action_share">分享</string>
     <string name="calls_action_undo">撤消</string>
@@ -42,9 +39,6 @@
     <string name="calls_not_recorded_no_audio">没有获取到通话声音。有些手机不允许录制通话。</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="other">%1$s 次通话未录音</item>
-    </plurals>
     <string name="calls_missed_more">…还有 %1$s 次通话</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

@@ -28,11 +28,6 @@
 
     <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
     <string name="setup_keep_paired_title">Manter o JemRec pareado</string>
-    <plurals name="setup_keep_paired_text">
-        <item quantity="one">O Android esquece o pareamento do JemRec depois de %1$s dia. As chamadas continuam sendo gravadas, mas, na próxima vez que o gravador precisar iniciar (por exemplo, depois que o telefone reiniciar), você terá que parear de novo.</item>
-        <item quantity="many">O Android esquece o pareamento do JemRec depois de %1$s de dias. As chamadas continuam sendo gravadas, mas, na próxima vez que o gravador precisar iniciar (por exemplo, depois que o telefone reiniciar), você terá que parear de novo.</item>
-        <item quantity="other">O Android esquece o pareamento do JemRec depois de %1$s dias. As chamadas continuam sendo gravadas, mas, na próxima vez que o gravador precisar iniciar (por exemplo, depois que o telefone reiniciar), você terá que parear de novo.</item>
-    </plurals>
     <string name="setup_keep_paired_no">Deixar como está</string>
     <string name="setup_keep_paired_yes">Manter pareado</string>
 

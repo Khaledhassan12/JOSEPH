@@ -28,9 +28,6 @@
 
     <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
     <string name="setup_keep_paired_title">保持 JemRec 配对</string>
-    <plurals name="setup_keep_paired_text">
-        <item quantity="other">配对 %1$s 天后，Android 会取消 JemRec 的配对。通话仍会录音，但下次需要重新启动录音服务时（例如手机重启后），就要重新配对。</item>
-    </plurals>
     <string name="setup_keep_paired_no">暂不更改</string>
     <string name="setup_keep_paired_yes">保持配对</string>
 

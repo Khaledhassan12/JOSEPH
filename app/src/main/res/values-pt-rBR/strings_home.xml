@@ -13,11 +13,6 @@
     <string name="home_who_called_allow">Permitir</string>
     <string name="home_select_cancel">Cancelar a seleção</string>
     <string name="home_select_title">Selecionar gravações</string>
-    <plurals name="home_selected">
-        <item quantity="one">%1$s selecionada</item>
-        <item quantity="many">%1$s selecionadas</item>
-        <item quantity="other">%1$s selecionadas</item>
-    </plurals>
     <string name="home_select_all">Selecionar tudo</string>
     <string name="home_keep_stop_selected">Remover a proteção das selecionadas</string>
     <string name="home_keep_selected">Proteger as selecionadas</string>
@@ -265,23 +260,8 @@
     <string name="trash_delete_all">Excluir tudo</string>
     <string name="trash_restore">Restaurar</string>
     <string name="trash_ask_one">Excluir a gravação para sempre?</string>
-    <plurals name="trash_ask_many">
-        <item quantity="one">Excluir %1$s gravação para sempre?</item>
-        <item quantity="many">Excluir %1$s de gravações para sempre?</item>
-        <item quantity="other">Excluir as %1$s gravações para sempre?</item>
-    </plurals>
     <string name="trash_ask_one_text">A gravação que está em “Excluídas recentemente” será excluída agora mesmo, e não será possível restaurá-la.</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">%1$s gravação de “Excluídas recentemente” será excluída agora mesmo, e não será possível restaurá-la.</item>
-        <item quantity="many">%1$s de gravações de “Excluídas recentemente” serão excluídas agora mesmo, e não será possível restaurá-las.</item>
-        <item quantity="other">As %1$s gravações de “Excluídas recentemente” serão excluídas agora mesmo, e não será possível restaurá-las.</item>
-    </plurals>
     <string name="trash_ask_yes">Excluir para sempre</string>
     <string name="trash_goes_today">expira\u00A0hoje</string>
     <string name="trash_goes_tomorrow">expira\u00A0amanhã</string>
-    <plurals name="trash_goes_in">
-        <item quantity="one">expira\u00A0em\u00A0%1$s\u00A0dia</item>
-        <item quantity="many">expira\u00A0em\u00A0%1$s\u00A0de\u00A0dias</item>
-        <item quantity="other">expira\u00A0em\u00A0%1$s\u00A0dias</item>
-    </plurals>
 </resources>

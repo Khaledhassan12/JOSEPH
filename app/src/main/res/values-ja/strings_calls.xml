@@ -5,9 +5,6 @@
     <string name="calls_who_incoming">着信</string>
     <string name="calls_who_outgoing">発信</string>
     <string name="calls_saved_text">録音しました（%1$s）</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="other">%1$s 件に分けて録音しました（%2$s）。途中の約 %3$s 秒は録音されていません</item>
-    </plurals>
     <string name="calls_action_play">再生</string>
     <string name="calls_action_share">共有</string>
     <string name="calls_action_undo">元に戻す</string>
@@ -42,9 +39,6 @@
     <string name="calls_not_recorded_no_audio">通話の音声を取得できませんでした。機種によっては、通話を録音できません。</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="other">%1$s 件の通話が録音されませんでした</item>
-    </plurals>
     <string name="calls_missed_more">…ほか %1$s 件</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

@@ -13,11 +13,6 @@
     <string name="home_who_called_allow">Autoriser</string>
     <string name="home_select_cancel">Annuler la sélection</string>
     <string name="home_select_title">Sélectionner des enregistrements</string>
-    <plurals name="home_selected">
-        <item quantity="one">%1$s sélectionné</item>
-        <item quantity="many">%1$s sélectionnés</item>
-        <item quantity="other">%1$s sélectionnés</item>
-    </plurals>
     <string name="home_select_all">Tout sélectionner</string>
     <string name="home_keep_stop_selected">Ne plus conserver les enregistrements sélectionnés</string>
     <string name="home_keep_selected">Conserver les enregistrements sélectionnés</string>
@@ -265,23 +260,8 @@
     <string name="trash_delete_all">Tout supprimer</string>
     <string name="trash_restore">Restaurer</string>
     <string name="trash_ask_one">Supprimer définitivement cet enregistrement\u00A0?</string>
-    <plurals name="trash_ask_many">
-        <item quantity="one">Supprimer définitivement %1$s enregistrement\u00A0?</item>
-        <item quantity="many">Supprimer définitivement %1$s d’enregistrements\u00A0?</item>
-        <item quantity="other">Supprimer définitivement les %1$s enregistrements\u00A0?</item>
-    </plurals>
     <string name="trash_ask_one_text">L’enregistrement qui se trouve dans «\u00A0Supprimés récemment\u00A0» sera supprimé tout de suite, et vous ne pourrez plus le restaurer.</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">%1$s enregistrement de «\u00A0Supprimés récemment\u00A0» sera supprimé tout de suite, et vous ne pourrez plus le restaurer.</item>
-        <item quantity="many">%1$s d’enregistrements de «\u00A0Supprimés récemment\u00A0» seront supprimés tout de suite, et vous ne pourrez plus les restaurer.</item>
-        <item quantity="other">Les %1$s enregistrements de «\u00A0Supprimés récemment\u00A0» seront supprimés tout de suite, et vous ne pourrez plus les restaurer.</item>
-    </plurals>
     <string name="trash_ask_yes">Supprimer définitivement</string>
     <string name="trash_goes_today">expire\u00A0aujourd’hui</string>
     <string name="trash_goes_tomorrow">expire\u00A0demain</string>
-    <plurals name="trash_goes_in">
-        <item quantity="one">encore\u00A0%1$s\u00A0j</item>
-        <item quantity="many">encore\u00A0%1$s\u00A0j</item>
-        <item quantity="other">encore\u00A0%1$s\u00A0j</item>
-    </plurals>
 </resources>

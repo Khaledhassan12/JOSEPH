@@ -28,9 +28,6 @@
 
     <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
     <string name="setup_keep_paired_title">Pertahankan penyambungan JemRec</string>
-    <plurals name="setup_keep_paired_text">
-        <item quantity="other">Android menghapus data penyambungan JemRec %1$s hari setelah dibuat. Panggilan tetap direkam, tetapi saat perekam harus dijalankan lagi, misalnya setelah ponsel di-restart, Anda harus menyambungkan JemRec lagi.</item>
-    </plurals>
     <string name="setup_keep_paired_no">Tidak perlu</string>
     <string name="setup_keep_paired_yes">Pertahankan</string>
 

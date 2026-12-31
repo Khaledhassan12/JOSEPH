@@ -5,11 +5,6 @@
     <string name="calls_who_incoming">Chamada recebida</string>
     <string name="calls_who_outgoing">Chamada realizada</string>
     <string name="calls_saved_text">Gravada, %1$s</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="one">Gravada em %1$s parte, %2$s; cerca de %3$s s sem gravação</item>
-        <item quantity="many">Gravada em %1$s de partes, %2$s; entre elas, cerca de %3$s s sem gravação</item>
-        <item quantity="other">Gravada em %1$s partes, %2$s; entre elas, cerca de %3$s s sem gravação</item>
-    </plurals>
     <string name="calls_action_play">Reproduzir</string>
     <string name="calls_action_share">Compartilhar</string>
     <string name="calls_action_undo">Desfazer</string>
@@ -44,11 +39,6 @@
     <string name="calls_not_recorded_no_audio">O som da chamada não chegou ao JemRec. Alguns telefones não permitem gravar chamadas.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="one">%1$s chamada não foi gravada</item>
-        <item quantity="many">%1$s de chamadas não foram gravadas</item>
-        <item quantity="other">%1$s chamadas não foram gravadas</item>
-    </plurals>
     <string name="calls_missed_more">…e mais %1$s</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

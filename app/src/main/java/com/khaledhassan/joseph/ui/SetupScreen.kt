@@ -283,7 +283,7 @@ private fun KeepPairedCard(state: UiState, vm: MainViewModel) {
             // What happens without it, in the user's terms: not "the key
             // expires" but a pairing to do again, and when.
             Text(
-                Strings.get(R.string.setup_keep_paired_text#0, pairingDays(state.pairingDays)),
+                Strings.get(R.string.setup_android_forgets_joseph_s_pairing, pairingDays(state.pairingDays)),
                 style = MaterialTheme.typography.bodyMedium,
             )
             // Its name where a phone's Developer options show it - the

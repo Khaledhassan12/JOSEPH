@@ -8,11 +8,6 @@
     <string name="answer_title">Contestador automático</string>
     <string name="answer_off">Desactivado</string>
     <string name="answer_on_paused">En pausa tras una llamada de emergencia, hasta el %1$s</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">Responde a desconocidos de inmediato; al resto, tras %1$s segundo</item>
-        <item quantity="many">Responde a desconocidos de inmediato; al resto, tras %1$s de segundos</item>
-        <item quantity="other">Responde a desconocidos de inmediato; al resto, tras %1$s segundos</item>
-    </plurals>
     <string name="answer_blocked_run_checks">Primero haz las comprobaciones de abajo</string>
     <string name="answer_blocked_checks_failed">Este teléfono no superó las comprobaciones de abajo</string>
     <string name="answer_blocked_call_tracking">Necesita «Detección exacta de llamadas», en «Ajustes»</string>

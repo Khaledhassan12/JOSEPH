@@ -13,10 +13,6 @@
     <string name="home_who_called_allow">अनुमति दें</string>
     <string name="home_select_cancel">चुनना रद्द करें</string>
     <string name="home_select_title">रिकॉर्डिंग चुनें</string>
-    <plurals name="home_selected">
-        <item quantity="one">%1$s चुनी गई</item>
-        <item quantity="other">%1$s चुनी गईं</item>
-    </plurals>
     <string name="home_select_all">सभी चुनें</string>
     <string name="home_keep_stop_selected">चुनी गई रिकॉर्डिंग से “संभालकर रखी गई” का निशान हटाएं</string>
     <string name="home_keep_selected">चुनी गई रिकॉर्डिंग संभालकर रखें</string>
@@ -264,20 +260,8 @@
     <string name="trash_delete_all">सभी हमेशा के लिए मिटाएं</string>
     <string name="trash_restore">वापस लाएं</string>
     <string name="trash_ask_one">इसे हमेशा के लिए मिटाएं?</string>
-    <plurals name="trash_ask_many">
-        <item quantity="one">%1$s रिकॉर्डिंग हमेशा के लिए मिटाएं?</item>
-        <item quantity="other">सभी %1$s रिकॉर्डिंग हमेशा के लिए मिटाएं?</item>
-    </plurals>
     <string name="trash_ask_one_text">“ट्रैश” की यह रिकॉर्डिंग अभी मिट जाएगी और वापस नहीं लाई जा सकेगी.</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">“ट्रैश” की %1$s रिकॉर्डिंग अभी मिट जाएगी और वापस नहीं लाई जा सकेगी.</item>
-        <item quantity="other">“ट्रैश” की सभी %1$s रिकॉर्डिंग अभी मिट जाएंगी और वापस नहीं लाई जा सकेंगी.</item>
-    </plurals>
     <string name="trash_ask_yes">हमेशा के लिए मिटाएं</string>
     <string name="trash_goes_today">आज\u00A0हटेगी</string>
     <string name="trash_goes_tomorrow">कल\u00A0हटेगी</string>
-    <plurals name="trash_goes_in">
-        <item quantity="one">%1$s\u00A0दिन\u00A0में\u00A0हटेगी</item>
-        <item quantity="other">%1$s\u00A0दिन\u00A0में\u00A0हटेगी</item>
-    </plurals>
 </resources>

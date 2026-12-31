@@ -8,11 +8,6 @@
     <string name="answer_title">Répondeur</string>
     <string name="answer_off">Désactivé</string>
     <string name="answer_on_paused">En pause après un appel d’urgence, jusqu’au %1$s</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">Répond tout de suite aux inconnus, aux autres après %1$s seconde</item>
-        <item quantity="many">Répond tout de suite aux inconnus, aux autres après %1$s de secondes</item>
-        <item quantity="other">Répond tout de suite aux inconnus, aux autres après %1$s secondes</item>
-    </plurals>
     <string name="answer_blocked_run_checks">Lancez d’abord les vérifications ci-dessous</string>
     <string name="answer_blocked_checks_failed">Les vérifications ci-dessous ont échoué sur ce téléphone</string>
     <string name="answer_blocked_call_tracking">Il faut activer «\u00A0Suivi précis des appels\u00A0» dans «\u00A0Paramètres\u00A0»</string>

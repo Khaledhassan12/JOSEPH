@@ -166,44 +166,4 @@
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_system_summary">system default</string>
     <string name="settings_theme_follow">Notifications and the tile always follow the phone.</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">Older than %1$s day</item>
-        <item quantity="other">Older than %1$s days</item>
-    </plurals>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s recording, restorable for %2$s days</item>
-        <item quantity="other">%1$s recordings, restorable for %2$s days</item>
-    </plurals>
-    <plurals name="settings_paired_off">
-        <item quantity="one">Android forgets Joseph\'s pairing %1$s day after it is made: pair again</item>
-        <item quantity="other">Android forgets Joseph\'s pairing %1$s days after it is made: pair again</item>
-    </plurals>
-    <plurals name="settings_file_left">
-        <item quantity="one">%1$s thing left to do here</item>
-        <item quantity="other">%1$s things left to do here</item>
-    </plurals>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">Everyone but %1$s contact</item>
-        <item quantity="other">Everyone but %1$s contacts</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">Your contacts but %1$s contact, not other numbers</item>
-        <item quantity="other">Your contacts but %1$s contacts, not other numbers</item>
-    </plurals>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s contact, and numbers not in your contacts</item>
-        <item quantity="other">%1$s contacts, and numbers not in your contacts</item>
-    </plurals>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">Every call is recorded, except calls with %1$s contact.</item>
-        <item quantity="other">Every call is recorded, except calls with %1$s contacts.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">Calls with your contacts are recorded, except %1$s contact. Other numbers are not.</item>
-        <item quantity="other">Calls with your contacts are recorded, except %1$s contacts. Other numbers are not.</item>
-    </plurals>
-    <plurals name="settings_rules_some">
-        <item quantity="one">Only calls with %1$s contact are recorded.</item>
-        <item quantity="other">Only calls with %1$s contacts are recorded.</item>
-    </plurals>
 </resources>

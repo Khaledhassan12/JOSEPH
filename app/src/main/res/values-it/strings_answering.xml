@@ -8,11 +8,6 @@
     <string name="answer_title">Segreteria telefonica</string>
     <string name="answer_off">Disattivata</string>
     <string name="answer_on_paused">In pausa dopo una chiamata di emergenza. Riprende: %1$s</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">Risponde subito agli sconosciuti, agli altri dopo %1$s secondo</item>
-        <item quantity="many">Risponde subito agli sconosciuti, agli altri dopo %1$s di secondi</item>
-        <item quantity="other">Risponde subito agli sconosciuti, agli altri dopo %1$s secondi</item>
-    </plurals>
     <string name="answer_blocked_run_checks">Esegui prima le verifiche qui sotto</string>
     <string name="answer_blocked_checks_failed">Questo telefono non ha superato le verifiche qui sotto</string>
     <string name="answer_blocked_call_tracking">Serve «Rilevamento preciso delle chiamate», in «Impostazioni»</string>

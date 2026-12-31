@@ -606,7 +606,7 @@ internal object AfterCall {
                 val gap = Math.round(call.between)
                 val text = when {
                     call.parts.isEmpty() -> Strings.get(R.string.calls_saved_text, length)
-                    gap > 0 -> Strings.get(R.string.calls_saved_text_gap#0, inParts, length, gap)
+                    gap > 0 -> Strings.get(R.string.aftercall_recorded_about_s_between_them, inParts, length, gap)
                     else -> Strings.get(R.string.aftercall_recorded_2, inParts, length)
                 }
                 builder.setContentTitle(who).setContentText(text)

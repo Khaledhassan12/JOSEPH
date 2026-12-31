@@ -58,24 +58,4 @@
     <string name="plan_left_record_button_text">For messenger calls. Android has to allow it on each phone</string>
     <string name="plan_left_start_without_wifi">Turn on Start without Wi-Fi</string>
     <string name="plan_left_start_without_wifi_text">It opens a debugging port to any network, so a file never turns it on</string>
-    <plurals name="file_asking">
-        <item quantity="one">The file would change %1$s setting on this phone.</item>
-        <item quantity="other">The file would change %1$s settings on this phone.</item>
-    </plurals>
-    <plurals name="file_allow_text">
-        <item quantity="one">To find the person in the file for Whose calls to record. Without it, that stays as it is here</item>
-        <item quantity="other">To find the %1$s people in the file for Whose calls to record. Without it, that stays as it is here</item>
-    </plurals>
-    <plurals name="plan_not_used">
-        <item quantity="one">%1$s setting in the file is not one this version of Joseph can use</item>
-        <item quantity="other">%1$s settings in the file are not ones this version of Joseph can use</item>
-    </plurals>
-    <plurals name="plan_held_left_out">
-        <item quantity="one">Whose calls to record stays as it was here: Joseph could not read the contacts when it made the file, so the person chosen then is not in it</item>
-        <item quantity="other">Whose calls to record stays as it was here: Joseph could not read the contacts when it made the file, so the %1$s people chosen then are not in it</item>
-    </plurals>
-    <plurals name="plan_left_missing">
-        <item quantity="one">Add %1$s person missing from your contacts</item>
-        <item quantity="other">Add %1$s people missing from your contacts</item>
-    </plurals>
 </resources>

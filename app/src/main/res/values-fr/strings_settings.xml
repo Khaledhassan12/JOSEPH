@@ -73,17 +73,7 @@
     <string name="settings_short_title">Suppression automatique des appels courts</string>
     <string name="settings_auto_delete_intro">Les enregistrements que vous avez choisi de conserver ne sont jamais supprimés. Ceux qui sont supprimés passent d’abord %1$s jours dans «\u00A0Supprimés récemment\u00A0».</string>
     <string name="settings_old_never">Jamais</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">Plus de %1$s jour</item>
-        <item quantity="many">Plus de %1$s de jours</item>
-        <item quantity="other">Plus de %1$s jours</item>
-    </plurals>
     <string name="settings_trash_empty">Aucun enregistrement</string>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s enregistrement, restaurable pendant %2$s jours</item>
-        <item quantity="many">%1$s d’enregistrements, restaurables pendant %2$s jours</item>
-        <item quantity="other">%1$s enregistrements, restaurables pendant %2$s jours</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">Notifications et raccourcis</string>
@@ -108,20 +98,10 @@
     <string name="settings_paired_refused">Non modifié\u00A0: refusé par Android</string>
     <string name="settings_paired_turns_on">S’activera quand l’enregistreur fonctionnera à nouveau</string>
     <string name="settings_paired_turns_off">Se désactivera quand l’enregistreur fonctionnera à nouveau</string>
-    <plurals name="settings_paired_off">
-        <item quantity="one">Association oubliée après %1$s jour\u00A0: il faudra la refaire</item>
-        <item quantity="many">Association oubliée après %1$s de jours\u00A0: il faudra la refaire</item>
-        <item quantity="other">Association oubliée après %1$s jours\u00A0: il faudra la refaire</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">Vos paramètres</string>
     <string name="settings_file_summary">Pour un nouveau téléphone, ou après avoir réinstallé JemRec</string>
-    <plurals name="settings_file_left">
-        <item quantity="one">Il reste %1$s chose à faire ici</item>
-        <item quantity="many">Il reste %1$s de choses à faire ici</item>
-        <item quantity="other">Il reste %1$s choses à faire ici</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">Dépannage</string>
@@ -144,43 +124,13 @@
     <string name="settings_rules_row_asks">Sans effet sur l’enregistrement tant que «\u00A0Enregistrement automatique\u00A0» est désactivé</string>
     <string name="settings_rules_row_every">Tous les appels</string>
     <string name="settings_rules_row_contacts">Vos contacts, pas les autres numéros</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">Tous les appels, sauf avec %1$s contact</item>
-        <item quantity="many">Tous les appels, sauf avec %1$s de contacts</item>
-        <item quantity="other">Tous les appels, sauf avec %1$s contacts</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">Vos contacts sauf %1$s, pas les autres numéros</item>
-        <item quantity="many">Vos contacts sauf %1$s, pas les autres numéros</item>
-        <item quantity="other">Vos contacts sauf %1$s, pas les autres numéros</item>
-    </plurals>
     <string name="settings_rules_row_strangers">Seulement les numéros absents de vos contacts</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s contact et les numéros absents de vos contacts</item>
-        <item quantity="many">%1$s de contacts et les numéros absents de vos contacts</item>
-        <item quantity="other">%1$s contacts et les numéros absents de vos contacts</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">Les appels téléphoniques ne sont pas enregistrés\u00A0: pour l’instant, ces choix déterminent seulement à qui le répondeur répond, s’il est activé.</string>
     <string name="settings_rules_every">Tous les appels sont enregistrés.</string>
     <string name="settings_rules_contacts">Les appels avec vos contacts sont enregistrés. Ceux avec d’autres numéros ne le sont pas.</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">Tous les appels sont enregistrés, sauf ceux avec %1$s contact.</item>
-        <item quantity="many">Tous les appels sont enregistrés, sauf ceux avec %1$s de contacts.</item>
-        <item quantity="other">Tous les appels sont enregistrés, sauf ceux avec %1$s contacts.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">Les appels avec vos contacts sont enregistrés, sauf ceux avec %1$s contact. Les appels avec d’autres numéros ne le sont pas.</item>
-        <item quantity="many">Les appels avec vos contacts sont enregistrés, sauf ceux avec %1$s de contacts. Les appels avec d’autres numéros ne le sont pas.</item>
-        <item quantity="other">Les appels avec vos contacts sont enregistrés, sauf ceux avec %1$s contacts. Les appels avec d’autres numéros ne le sont pas.</item>
-    </plurals>
     <string name="settings_rules_strangers">Seuls les appels avec des numéros absents de vos contacts sont enregistrés.</string>
-    <plurals name="settings_rules_some">
-        <item quantity="one">Seuls les appels avec %1$s contact sont enregistrés.</item>
-        <item quantity="many">Seuls les appels avec %1$s de contacts sont enregistrés.</item>
-        <item quantity="other">Seuls les appels avec %1$s contacts sont enregistrés.</item>
-    </plurals>
     <string name="settings_rules_nothing">Avec ces choix, aucun appel ne sera enregistré.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

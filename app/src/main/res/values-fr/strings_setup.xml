@@ -28,11 +28,6 @@
 
     <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
     <string name="setup_keep_paired_title">Garder JemRec associé</string>
-    <plurals name="setup_keep_paired_text">
-        <item quantity="one">Android oublie l’association de JemRec au bout de %1$s jour. Les appels sont toujours enregistrés, mais dès que l’enregistreur devra redémarrer (par exemple après un redémarrage du téléphone), il faudra associer JemRec à nouveau.</item>
-        <item quantity="many">Android oublie l’association de JemRec au bout de %1$s de jours. Les appels sont toujours enregistrés, mais dès que l’enregistreur devra redémarrer (par exemple après un redémarrage du téléphone), il faudra associer JemRec à nouveau.</item>
-        <item quantity="other">Android oublie l’association de JemRec au bout de %1$s jours. Les appels sont toujours enregistrés, mais dès que l’enregistreur devra redémarrer (par exemple après un redémarrage du téléphone), il faudra associer JemRec à nouveau.</item>
-    </plurals>
     <string name="setup_keep_paired_no">Ne rien changer</string>
     <string name="setup_keep_paired_yes">Garder l’association</string>
 

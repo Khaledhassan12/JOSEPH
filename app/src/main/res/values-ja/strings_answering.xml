@@ -8,9 +8,6 @@
     <string name="answer_title">留守番電話</string>
     <string name="answer_off">オフ</string>
     <string name="answer_on_paused">緊急通報のため停止中。%1$s に再開</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="other">連絡先にない番号にはすぐに、それ以外には %1$s 秒後に応答します</item>
-    </plurals>
     <string name="answer_blocked_run_checks">先に下の「動作チェック」を実行してください</string>
     <string name="answer_blocked_checks_failed">下の「動作チェック」で問題が見つかりました</string>
     <string name="answer_blocked_call_tracking">「設定」の「通話状態を正確に検出」が必要です</string>

@@ -5,10 +5,6 @@
     <string name="calls_who_incoming">इनकमिंग कॉल</string>
     <string name="calls_who_outgoing">आउटगोइंग कॉल</string>
     <string name="calls_saved_text">रिकॉर्ड हुई, %1$s</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="one">%1$s भाग में रिकॉर्ड हुई, %2$s; बीच के करीब %3$s सेकंड रिकॉर्ड नहीं हुए</item>
-        <item quantity="other">%1$s भागों में रिकॉर्ड हुई, %2$s; बीच के करीब %3$s सेकंड रिकॉर्ड नहीं हुए</item>
-    </plurals>
     <string name="calls_action_play">चलाएं</string>
     <string name="calls_action_share">शेयर करें</string>
     <string name="calls_action_undo">पहले जैसा करें</string>
@@ -43,10 +39,6 @@
     <string name="calls_not_recorded_no_audio">कॉल की आवाज़ नहीं मिली. कुछ फ़ोन पर कॉल रिकॉर्ड नहीं की जा सकतीं.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="one">%1$s कॉल रिकॉर्ड नहीं हुई</item>
-        <item quantity="other">%1$s कॉल रिकॉर्ड नहीं हुईं</item>
-    </plurals>
     <string name="calls_missed_more">…और %1$s कॉल</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

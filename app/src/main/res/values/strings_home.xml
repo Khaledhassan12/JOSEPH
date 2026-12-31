@@ -224,20 +224,4 @@
     <string name="trash_ask_yes">delete for good</string>
     <string name="trash_goes_today">goes\u00A0today</string>
     <string name="trash_goes_tomorrow">goes\u00A0tomorrow</string>
-    <plurals name="home_selected">
-        <item quantity="one">%1$s selected</item>
-        <item quantity="other">%1$s selected</item>
-    </plurals>
-    <plurals name="trash_ask_many">
-        <item quantity="one">Delete all %1$s for good?</item>
-        <item quantity="other">Delete all %1$s for good?</item>
-    </plurals>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">All %1$s recording in Recently deleted is deleted now, and cannot be restored.</item>
-        <item quantity="other">All %1$s recordings in Recently deleted are deleted now, and cannot be restored.</item>
-    </plurals>
-    <plurals name="trash_goes_in">
-        <item quantity="one">goes\u00A0in\u00A0%1$s\u00A0day</item>
-        <item quantity="other">goes\u00A0in\u00A0%1$s\u00A0days</item>
-    </plurals>
 </resources>

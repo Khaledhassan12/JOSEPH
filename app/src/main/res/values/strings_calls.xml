@@ -82,12 +82,4 @@
     <string name="calls_play_phone_call">Phone call</string>
     <string name="calls_play_locked_title">Call recording</string>
     <string name="calls_app_note_zoom">May not be recorded with Original sound for musicians on</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="one">Recorded in %1$s part, %2$s; about %3$s s between them not recorded</item>
-        <item quantity="other">Recorded in %1$s parts, %2$s; about %3$s s between them not recorded</item>
-    </plurals>
-    <plurals name="calls_missed_title">
-        <item quantity="one">A call was not recorded</item>
-        <item quantity="other">%1$s calls were not recorded</item>
-    </plurals>
 </resources>

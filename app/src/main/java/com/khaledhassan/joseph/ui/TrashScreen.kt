@@ -130,13 +130,13 @@ private fun EmptyTrashDialog(count: Int, vm: MainViewModel) {
     val haptics = LocalHapticFeedback.current
     AlertDialog(
         onDismissRequest = vm::cancelEmptyTrash,
-        title = { Text(if (count == 1) Strings.get(R.string.trash_ask_one) else Strings.get(R.string.trash_ask_many#0, count)) },
+        title = { Text(if (count == 1) Strings.get(R.string.trash_ask_one) else Strings.get(R.string.trash_delete_all_for_good_2, count)) },
         text = {
             Text(
                 if (count == 1) {
                     Strings.get(R.string.trash_ask_one_text)
                 } else {
-                    Strings.get(R.string.trash_ask_many_text#0, count)
+                    Strings.get(R.string.trash_all_recordings_in_recently_deleted, count)
                 }
             )
         },
@@ -162,6 +162,6 @@ private fun goesIn(recording: Recording): String? {
     return when {
         days <= 0L -> Strings.get(R.string.trash_goes_today)
         days == 1L -> Strings.get(R.string.trash_goes_tomorrow)
-        else -> Strings.get(R.string.trash_goes_in#0, days)
+        else -> Strings.get(R.string.trash_goes_u00a0in_u00a0_u00a0days, days)
     }
 }

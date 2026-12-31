@@ -13,11 +13,6 @@
     <string name="home_who_called_allow">Consenti</string>
     <string name="home_select_cancel">Annulla la selezione</string>
     <string name="home_select_title">Seleziona le registrazioni</string>
-    <plurals name="home_selected">
-        <item quantity="one">%1$s selezionata</item>
-        <item quantity="many">%1$s selezionate</item>
-        <item quantity="other">%1$s selezionate</item>
-    </plurals>
     <string name="home_select_all">Seleziona tutto</string>
     <string name="home_keep_stop_selected">Non conservare più le selezionate</string>
     <string name="home_keep_selected">Conserva le selezionate</string>
@@ -265,23 +260,8 @@
     <string name="trash_delete_all">Elimina tutto definitivamente</string>
     <string name="trash_restore">Ripristina</string>
     <string name="trash_ask_one">Eliminare definitivamente la registrazione?</string>
-    <plurals name="trash_ask_many">
-        <item quantity="one">Eliminare definitivamente %1$s registrazione?</item>
-        <item quantity="many">Eliminare definitivamente %1$s di registrazioni?</item>
-        <item quantity="other">Eliminare definitivamente le %1$s registrazioni?</item>
-    </plurals>
     <string name="trash_ask_one_text">La registrazione in «Eliminate di recente» verrà eliminata subito e non potrai più ripristinarla.</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">%1$s registrazione in «Eliminate di recente» verrà eliminata subito e non potrai più ripristinarla.</item>
-        <item quantity="many">%1$s di registrazioni in «Eliminate di recente» verranno eliminate subito e non potrai più ripristinarle.</item>
-        <item quantity="other">Le %1$s registrazioni in «Eliminate di recente» verranno eliminate subito e non potrai più ripristinarle.</item>
-    </plurals>
     <string name="trash_ask_yes">Elimina definitivamente</string>
     <string name="trash_goes_today">scade\u00A0oggi</string>
     <string name="trash_goes_tomorrow">scade\u00A0domani</string>
-    <plurals name="trash_goes_in">
-        <item quantity="one">scade\u00A0fra\u00A0%1$s\u00A0giorno</item>
-        <item quantity="many">scade\u00A0fra\u00A0%1$s\u00A0di\u00A0giorni</item>
-        <item quantity="other">scade\u00A0fra\u00A0%1$s\u00A0giorni</item>
-    </plurals>
 </resources>

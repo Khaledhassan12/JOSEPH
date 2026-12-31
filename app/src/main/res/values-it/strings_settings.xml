@@ -73,17 +73,7 @@
     <string name="settings_short_title">Elimina automaticamente le chiamate brevi</string>
     <string name="settings_auto_delete_intro">Le registrazioni che scegli di conservare non vengono mai eliminate. Quelle eliminate restano ancora per %1$s giorni in «Eliminate di recente».</string>
     <string name="settings_old_never">Mai</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">Più vecchie di %1$s giorno</item>
-        <item quantity="many">Più vecchie di %1$s di giorni</item>
-        <item quantity="other">Più vecchie di %1$s giorni</item>
-    </plurals>
     <string name="settings_trash_empty">Nessuna registrazione</string>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s registrazione, ripristinabile per %2$s giorni</item>
-        <item quantity="many">%1$s di registrazioni, ripristinabili per %2$s giorni</item>
-        <item quantity="other">%1$s registrazioni, ripristinabili per %2$s giorni</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">Notifiche e scorciatoie</string>
@@ -108,20 +98,10 @@
     <string name="settings_paired_refused">Modifica non riuscita: Android non l’ha consentita</string>
     <string name="settings_paired_turns_on">Si attiverà quando il registratore torna in funzione</string>
     <string name="settings_paired_turns_off">Si disattiverà quando il registratore torna in funzione</string>
-    <plurals name="settings_paired_off">
-        <item quantity="one">L’accoppiamento scade dopo %1$s giorno: poi va rifatto</item>
-        <item quantity="many">L’accoppiamento scade dopo %1$s di giorni: poi va rifatto</item>
-        <item quantity="other">L’accoppiamento scade dopo %1$s giorni: poi va rifatto</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">Le tue impostazioni</string>
     <string name="settings_file_summary">Per un nuovo telefono o dopo aver reinstallato JemRec</string>
-    <plurals name="settings_file_left">
-        <item quantity="one">Qui resta %1$s cosa da fare</item>
-        <item quantity="many">Qui restano %1$s di cose da fare</item>
-        <item quantity="other">Qui restano %1$s cose da fare</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">Risoluzione dei problemi</string>
@@ -144,43 +124,13 @@
     <string name="settings_rules_row_asks">Vale per le registrazioni solo se attivi «Registra in automatico»</string>
     <string name="settings_rules_row_every">Tutte le chiamate</string>
     <string name="settings_rules_row_contacts">Solo i tuoi contatti</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">Tutti tranne %1$s contatto</item>
-        <item quantity="many">Tutti tranne %1$s di contatti</item>
-        <item quantity="other">Tutti tranne %1$s contatti</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">Solo i tuoi contatti, tranne %1$s</item>
-        <item quantity="many">Solo i tuoi contatti, tranne %1$s</item>
-        <item quantity="other">Solo i tuoi contatti, tranne %1$s</item>
-    </plurals>
     <string name="settings_rules_row_strangers">Solo i numeri che non hai nei contatti</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s contatto e i numeri che non hai nei contatti</item>
-        <item quantity="many">%1$s di contatti e i numeri che non hai nei contatti</item>
-        <item quantity="other">%1$s contatti e i numeri che non hai nei contatti</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">Le chiamate telefoniche non vengono registrate, quindi per ora questa scelta decide solo a chi risponde la segreteria telefonica, se è attiva.</string>
     <string name="settings_rules_every">Vengono registrate tutte le chiamate.</string>
     <string name="settings_rules_contacts">Vengono registrate le chiamate con i tuoi contatti. Quelle con altri numeri, no.</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">Vengono registrate tutte le chiamate, tranne quelle con %1$s contatto.</item>
-        <item quantity="many">Vengono registrate tutte le chiamate, tranne quelle con %1$s di contatti.</item>
-        <item quantity="other">Vengono registrate tutte le chiamate, tranne quelle con %1$s contatti.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">Vengono registrate le chiamate con i tuoi contatti, tranne %1$s contatto. Quelle con altri numeri, no.</item>
-        <item quantity="many">Vengono registrate le chiamate con i tuoi contatti, tranne %1$s di contatti. Quelle con altri numeri, no.</item>
-        <item quantity="other">Vengono registrate le chiamate con i tuoi contatti, tranne %1$s contatti. Quelle con altri numeri, no.</item>
-    </plurals>
     <string name="settings_rules_strangers">Vengono registrate solo le chiamate con i numeri che non hai nei contatti.</string>
-    <plurals name="settings_rules_some">
-        <item quantity="one">Vengono registrate solo le chiamate con %1$s contatto.</item>
-        <item quantity="many">Vengono registrate solo le chiamate con %1$s di contatti.</item>
-        <item quantity="other">Vengono registrate solo le chiamate con %1$s contatti.</item>
-    </plurals>
     <string name="settings_rules_nothing">Con queste scelte non verrà registrata nessuna chiamata.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

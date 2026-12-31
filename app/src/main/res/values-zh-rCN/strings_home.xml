@@ -13,9 +13,6 @@
     <string name="home_who_called_allow">允许</string>
     <string name="home_select_cancel">取消选择</string>
     <string name="home_select_title">选择录音</string>
-    <plurals name="home_selected">
-        <item quantity="other">已选择 %1$s 条</item>
-    </plurals>
     <string name="home_select_all">全选</string>
     <string name="home_keep_stop_selected">取消保留所选录音</string>
     <string name="home_keep_selected">保留所选录音</string>
@@ -263,17 +260,8 @@
     <string name="trash_delete_all">全部永久删除</string>
     <string name="trash_restore">恢复</string>
     <string name="trash_ask_one">要永久删除这条录音吗？</string>
-    <plurals name="trash_ask_many">
-        <item quantity="other">要永久删除 %1$s 条录音吗？</item>
-    </plurals>
     <string name="trash_ask_one_text">“最近删除”中的这条录音会立即删除，无法恢复。</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="other">“最近删除”会清空，%1$s 条录音无法恢复。</item>
-    </plurals>
     <string name="trash_ask_yes">永久删除</string>
     <string name="trash_goes_today">今天永久删除</string>
     <string name="trash_goes_tomorrow">明天永久删除</string>
-    <plurals name="trash_goes_in">
-        <item quantity="other">剩\u00A0%1$s\u00A0天</item>
-    </plurals>
 </resources>

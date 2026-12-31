@@ -73,17 +73,7 @@
     <string name="settings_short_title">Exclusão automática de chamadas curtas</string>
     <string name="settings_auto_delete_intro">As gravações que você protege nunca são excluídas. As que a exclusão automática remove ainda ficam %1$s dias em “Excluídas recentemente”.</string>
     <string name="settings_old_never">Nunca</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">Com mais de %1$s dia</item>
-        <item quantity="many">Com mais de %1$s de dias</item>
-        <item quantity="other">Com mais de %1$s dias</item>
-    </plurals>
     <string name="settings_trash_empty">Nenhuma gravação</string>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s gravação; %2$s dias para restaurar</item>
-        <item quantity="many">%1$s de gravações; %2$s dias para restaurar</item>
-        <item quantity="other">%1$s gravações; %2$s dias para restaurar</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">Notificações e atalhos</string>
@@ -108,20 +98,10 @@
     <string name="settings_paired_refused">Não foi possível mudar: o Android não permitiu</string>
     <string name="settings_paired_turns_on">Será ativado quando o gravador voltar a funcionar</string>
     <string name="settings_paired_turns_off">Será desativado quando o gravador voltar a funcionar</string>
-    <plurals name="settings_paired_off">
-        <item quantity="one">O pareamento vale por %1$s dia; depois, pareie de novo</item>
-        <item quantity="many">O pareamento vale por %1$s de dias; depois, pareie de novo</item>
-        <item quantity="other">O pareamento vale por %1$s dias; depois, pareie de novo</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">Suas configurações</string>
     <string name="settings_file_summary">Para um telefone novo ou depois de reinstalar o JemRec</string>
-    <plurals name="settings_file_left">
-        <item quantity="one">%1$s pendência aqui</item>
-        <item quantity="many">%1$s de pendências aqui</item>
-        <item quantity="other">%1$s pendências aqui</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">Solução de problemas</string>
@@ -144,43 +124,13 @@
     <string name="settings_rules_row_asks">Sem efeito na gravação enquanto a “Gravação automática” estiver desativada</string>
     <string name="settings_rules_row_every">Todas as chamadas</string>
     <string name="settings_rules_row_contacts">Só seus contatos</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">Todos, menos %1$s contato</item>
-        <item quantity="many">Todos, menos %1$s de contatos</item>
-        <item quantity="other">Todos, menos %1$s contatos</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">Só seus contatos, menos %1$s</item>
-        <item quantity="many">Só seus contatos, menos %1$s</item>
-        <item quantity="other">Só seus contatos, menos %1$s</item>
-    </plurals>
     <string name="settings_rules_row_strangers">Só números fora dos seus contatos</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s contato e os números fora dos seus contatos</item>
-        <item quantity="many">%1$s de contatos e os números fora dos seus contatos</item>
-        <item quantity="other">%1$s contatos e os números fora dos seus contatos</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">As chamadas telefônicas não são gravadas, então, por enquanto, isto só define quem a secretária eletrônica atende, se ela estiver ativada.</string>
     <string name="settings_rules_every">Todas as chamadas são gravadas.</string>
     <string name="settings_rules_contacts">As chamadas com seus contatos são gravadas. As de outros números, não.</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">Todas as chamadas são gravadas, menos as de %1$s contato.</item>
-        <item quantity="many">Todas as chamadas são gravadas, menos as de %1$s de contatos.</item>
-        <item quantity="other">Todas as chamadas são gravadas, menos as de %1$s contatos.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">As chamadas com seus contatos são gravadas, menos as de %1$s contato. As de outros números, não.</item>
-        <item quantity="many">As chamadas com seus contatos são gravadas, menos as de %1$s de contatos. As de outros números, não.</item>
-        <item quantity="other">As chamadas com seus contatos são gravadas, menos as de %1$s contatos. As de outros números, não.</item>
-    </plurals>
     <string name="settings_rules_strangers">Só são gravadas as chamadas com números fora dos seus contatos.</string>
-    <plurals name="settings_rules_some">
-        <item quantity="one">Só são gravadas as chamadas com %1$s contato.</item>
-        <item quantity="many">Só são gravadas as chamadas com %1$s de contatos.</item>
-        <item quantity="other">Só são gravadas as chamadas com %1$s contatos.</item>
-    </plurals>
     <string name="settings_rules_nothing">Com essas escolhas, nenhuma chamada será gravada.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

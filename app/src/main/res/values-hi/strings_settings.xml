@@ -73,15 +73,7 @@
     <string name="settings_short_title">छोटी कॉल की रिकॉर्डिंग अपने-आप मिटाएं</string>
     <string name="settings_auto_delete_intro">संभालकर रखी गई रिकॉर्डिंग कभी नहीं हटतीं. जो हटती हैं, वे पहले %1$s दिन “ट्रैश” में रहती हैं.</string>
     <string name="settings_old_never">कभी नहीं</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">%1$s दिन से पुरानी</item>
-        <item quantity="other">%1$s दिन से पुरानी</item>
-    </plurals>
     <string name="settings_trash_empty">खाली है</string>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s रिकॉर्डिंग, %2$s दिन तक वापस लाई जा सकती है</item>
-        <item quantity="other">%1$s रिकॉर्डिंग, %2$s दिन तक वापस लाई जा सकती हैं</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">सूचनाएं और शॉर्टकट</string>
@@ -106,18 +98,10 @@
     <string name="settings_paired_refused">यह सेटिंग नहीं बदली: Android ने अनुमति नहीं दी</string>
     <string name="settings_paired_turns_on">रिकॉर्डर फिर से चलने पर यह चालू हो जाएगा</string>
     <string name="settings_paired_turns_off">रिकॉर्डर फिर से चलने पर यह बंद हो जाएगा</string>
-    <plurals name="settings_paired_off">
-        <item quantity="one">फ़ोन से जोड़ने के %1$s दिन बाद Android JemRec को भूल जाता है: फिर से जोड़ना पड़ता है</item>
-        <item quantity="other">फ़ोन से जोड़ने के %1$s दिन बाद Android JemRec को भूल जाता है: फिर से जोड़ना पड़ता है</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">आपकी सेटिंग</string>
     <string name="settings_file_summary">नए फ़ोन के लिए, या ऐप दोबारा इंस्टॉल करने पर</string>
-    <plurals name="settings_file_left">
-        <item quantity="one">यहां %1$s काम बाकी है</item>
-        <item quantity="other">यहां %1$s काम बाकी हैं</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">समस्या हल करना</string>
@@ -140,37 +124,13 @@
     <string name="settings_rules_row_asks">रिकॉर्डिंग पर लागू नहीं: “कॉल अपने-आप रिकॉर्ड करें” बंद है</string>
     <string name="settings_rules_row_every">हर कॉल</string>
     <string name="settings_rules_row_contacts">आपके संपर्क, बाकी नंबर नहीं</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">%1$s संपर्क को छोड़कर सभी</item>
-        <item quantity="other">%1$s संपर्कों को छोड़कर सभी</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">%1$s को छोड़कर आपके सभी संपर्क, बाकी नंबर नहीं</item>
-        <item quantity="other">%1$s को छोड़कर आपके सभी संपर्क, बाकी नंबर नहीं</item>
-    </plurals>
     <string name="settings_rules_row_strangers">सिर्फ़ वे नंबर जो संपर्कों में नहीं हैं</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s संपर्क, और वे नंबर जो संपर्कों में नहीं हैं</item>
-        <item quantity="other">%1$s संपर्क, और वे नंबर जो संपर्कों में नहीं हैं</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">फ़ोन कॉल रिकॉर्ड नहीं होतीं. इसलिए अभी यहां जो चुना जाएगा, उससे सिर्फ़ यह तय होगा कि चालू होने पर आंसरिंग मशीन किसकी कॉल का जवाब देगी.</string>
     <string name="settings_rules_every">हर कॉल रिकॉर्ड होती है.</string>
     <string name="settings_rules_contacts">आपके संपर्कों की कॉल रिकॉर्ड होती हैं. बाकी नंबरों की नहीं.</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">%1$s संपर्क की कॉल छोड़कर बाकी हर कॉल रिकॉर्ड होती है.</item>
-        <item quantity="other">%1$s संपर्कों की कॉल छोड़कर बाकी हर कॉल रिकॉर्ड होती है.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">%1$s को छोड़कर आपके सभी संपर्कों की कॉल रिकॉर्ड होती हैं. बाकी नंबरों की नहीं.</item>
-        <item quantity="other">%1$s को छोड़कर आपके सभी संपर्कों की कॉल रिकॉर्ड होती हैं. बाकी नंबरों की नहीं.</item>
-    </plurals>
     <string name="settings_rules_strangers">सिर्फ़ उन नंबरों की कॉल रिकॉर्ड होती हैं जो आपके संपर्कों में नहीं हैं.</string>
-    <plurals name="settings_rules_some">
-        <item quantity="one">सिर्फ़ %1$s संपर्क की कॉल रिकॉर्ड होती हैं.</item>
-        <item quantity="other">सिर्फ़ %1$s संपर्कों की कॉल रिकॉर्ड होती हैं.</item>
-    </plurals>
     <string name="settings_rules_nothing">यहां जो चुना गया है, उसके हिसाब से कोई कॉल रिकॉर्ड नहीं होगी.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

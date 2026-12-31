@@ -226,20 +226,4 @@
     <string name="trash_ask_yes">الحذف نهائي</string>
     <string name="trash_goes_today">يتحذف\u00A0النهارده</string>
     <string name="trash_goes_tomorrow">يتحذف\u00A0بكره</string>
-    <plurals name="home_selected">
-        <item quantity="one">%1$s محدد</item>
-        <item quantity="other">%1$s محدد</item>
-    </plurals>
-    <plurals name="trash_ask_many">
-        <item quantity="one">تحذف الكل (%1$s) نهائيًا؟</item>
-        <item quantity="other">تمسح كل الـ%1$s خالص؟</item>
-    </plurals>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">كل التسجيلات (%1$s) في «المحذوفات مؤخرًا» هتتحذف دلوقتي، ومش هتقدر ترجّعها.</item>
-        <item quantity="other">كل الـ%1$s تسجيل اللي في المحذوفة بيتمسحوا دلوقتي، ومش هينفع ترجّعهم.</item>
-    </plurals>
-    <plurals name="trash_goes_in">
-        <item quantity="one">يتحذف\u00A0بعد\u00A0%1$s\u00A0يوم</item>
-        <item quantity="other">بيفضل %1$s يوم</item>
-    </plurals>
 </resources>

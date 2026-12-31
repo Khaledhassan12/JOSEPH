@@ -73,13 +73,7 @@
     <string name="settings_short_title">自动删除短录音</string>
     <string name="settings_auto_delete_intro">您标记为保留的录音不会自动删除。其他录音删除后，会先在“最近删除”中存放 %1$s 天。</string>
     <string name="settings_old_never">从不</string>
-    <plurals name="settings_old_days">
-        <item quantity="other">超过 %1$s 天</item>
-    </plurals>
     <string name="settings_trash_empty">没有录音</string>
-    <plurals name="settings_trash_count">
-        <item quantity="other">%1$s 条录音，%2$s 天内可以恢复</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">通知和快捷方式</string>
@@ -104,16 +98,10 @@
     <string name="settings_paired_refused">无法更改：Android 拒绝了请求</string>
     <string name="settings_paired_turns_on">录音服务恢复运行后开启</string>
     <string name="settings_paired_turns_off">录音服务恢复运行后关闭</string>
-    <plurals name="settings_paired_off">
-        <item quantity="other">配对 %1$s 天后，Android 会取消 JemRec 的配对，需要重新配对</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">设置备份</string>
     <string name="settings_file_summary">换新手机或重新安装后使用</string>
-    <plurals name="settings_file_left">
-        <item quantity="other">还有 %1$s 项需要在这里完成</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">问题排查</string>
@@ -136,31 +124,13 @@
     <string name="settings_rules_row_asks">“自动录音”已关闭，此项暂时不影响录音</string>
     <string name="settings_rules_row_every">所有通话</string>
     <string name="settings_rules_row_contacts">所有联系人，不含其他号码</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="other">除 %1$s 位联系人外的所有人</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="other">除 %1$s 位外的所有联系人，不含其他号码</item>
-    </plurals>
     <string name="settings_rules_row_strangers">仅限通讯录以外的号码</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="other">%1$s 位联系人，以及通讯录以外的号码</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">现在不录制普通电话，所以这里的选择只决定答录机开启时接听谁的来电。</string>
     <string name="settings_rules_every">录制所有通话。</string>
     <string name="settings_rules_contacts">只录制联系人的通话，不录制其他号码。</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="other">录制所有通话，%1$s 位联系人除外。</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="other">只录制联系人的通话，其中 %1$s 位除外。不录制其他号码。</item>
-    </plurals>
     <string name="settings_rules_strangers">只录制通讯录以外的号码的通话。</string>
-    <plurals name="settings_rules_some">
-        <item quantity="other">只录制 %1$s 位联系人的通话。</item>
-    </plurals>
     <string name="settings_rules_nothing">按现在的设置，任何通话都不会录音。</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

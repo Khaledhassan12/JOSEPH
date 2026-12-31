@@ -8,12 +8,6 @@
     <string name="answer_title">Автовідповідач</string>
     <string name="answer_off">Вимкнено</string>
     <string name="answer_on_paused">Пауза після екстреного виклику. Відновиться %1$s</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">Незнайомим відповідає одразу, решті – через %1$s секунду</item>
-        <item quantity="few">Незнайомим відповідає одразу, решті – через %1$s секунди</item>
-        <item quantity="many">Незнайомим відповідає одразу, решті – через %1$s секунд</item>
-        <item quantity="other">Незнайомим відповідає одразу, решті – через %1$s секунди</item>
-    </plurals>
     <string name="answer_blocked_run_checks">Спершу виконайте перевірки нижче</string>
     <string name="answer_blocked_checks_failed">Цей телефон не пройшов перевірок нижче</string>
     <string name="answer_blocked_call_tracking">Потрібне «Точне відстеження викликів» у налаштуваннях</string>

@@ -5,12 +5,6 @@
     <string name="calls_who_incoming">Вхідний виклик</string>
     <string name="calls_who_outgoing">Вихідний виклик</string>
     <string name="calls_saved_text">Записано, %1$s</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="one">Записано %1$s частину, %2$s; приблизно %3$s с між ними не записано</item>
-        <item quantity="few">Записано %1$s частини, %2$s; приблизно %3$s с між ними не записано</item>
-        <item quantity="many">Записано %1$s частин, %2$s; приблизно %3$s с між ними не записано</item>
-        <item quantity="other">Записано %1$s частини, %2$s; приблизно %3$s с між ними не записано</item>
-    </plurals>
     <string name="calls_action_play">Відтворити</string>
     <string name="calls_action_share">Поділитися</string>
     <string name="calls_action_undo">Відмінити</string>
@@ -45,12 +39,6 @@
     <string name="calls_not_recorded_no_audio">Звук виклику не надійшов. Деякі телефони не дозволяють записувати виклики.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="one">Не записано %1$s виклик</item>
-        <item quantity="few">Не записано %1$s виклики</item>
-        <item quantity="many">Не записано %1$s викликів</item>
-        <item quantity="other">Не записано %1$s виклику</item>
-    </plurals>
     <string name="calls_missed_more">…і ще %1$s</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

@@ -83,8 +83,4 @@
     <string name="phone_menu_startup_manager">مدير بدء التشغيل</string>
     <string name="phone_menu_background_startup">التشغيل في الخلفية</string>
     <string name="phone_menu_battery">البطارية</string>
-    <plurals name="setup_keep_paired_text">
-        <item quantity="one">أندرويد بينسى اقتران Joseph بعد %1$s من ما بيتعمل. المكالمات لسه بتتسجّل، بس المرة الجاية اللي المسجّل يحتاج يشتغل فيها تاني، بعد إعادة تشغيل الموبايل مثلًا، هتحتاج تقرن تاني.</item>
-        <item quantity="other">أندرويد بينسى إقران Joseph بعد %1$s يوم من عمله. المكالمات لسه بتتسجّل، بس أول مرة المسجّل يحتاج يبدأ تاني - بعد إعادة تشغيل الموبايل مثلًا - هتحتاج تقرن تاني.</item>
-    </plurals>
 </resources>

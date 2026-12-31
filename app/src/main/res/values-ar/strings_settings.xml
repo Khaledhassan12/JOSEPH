@@ -166,44 +166,4 @@
     <string name="settings_theme_system">النظام</string>
     <string name="settings_theme_system_summary">افتراضي النظام</string>
     <string name="settings_theme_follow">الإشعارات والأيقونة بيمشوا دايمًا على مظهر التليفون.</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">أقدم من %1$s</item>
-        <item quantity="other">أقدم من %1$s يوم</item>
-    </plurals>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s تسجيل، تنفع تترجّع خلال %2$s يوم</item>
-        <item quantity="other">%1$s تسجيل، ينفع ترجّعهم خلال %2$s يوم</item>
-    </plurals>
-    <plurals name="settings_paired_off">
-        <item quantity="one">أندرويد بينسى اقتران Joseph بعد %1$s من ما بيتعمل. وساعتها Joseph لازم يقرن تاني</item>
-        <item quantity="other">أندرويد بينسى إقران Joseph بعد %1$s يوم من عمله: اقرن تاني</item>
-    </plurals>
-    <plurals name="settings_file_left">
-        <item quantity="one">%1$s حاجات لسه محتاجة تتعمل هنا</item>
-        <item quantity="other">فاضل %1$s حاجة تتعمل هنا</item>
-    </plurals>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">كل الناس ما عدا %1$s</item>
-        <item quantity="other">الكل ما عدا %1$s جهة اتصال</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">جهات اتصالك ما عدا %1$s، مش الأرقام التانية</item>
-        <item quantity="other">جهات اتصالك ما عدا %1$s جهة اتصال، والأرقام التانية مش</item>
-    </plurals>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s، والأرقام اللي مش في جهات اتصالك</item>
-        <item quantity="other">%1$s جهة اتصال، والأرقام اللي مش في جهات اتصالك</item>
-    </plurals>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">كل مكالمة بتتحفظ، ما عدا المكالمات مع %1$s.</item>
-        <item quantity="other">كل مكالمة بتتحفظ، ما عدا المكالمات مع %1$s جهة اتصال.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">مكالمات جهات اتصالك بتتحفظ، ما عدا %1$s. الأرقام التانية لأ.</item>
-        <item quantity="other">المكالمات مع جهات اتصالك بتتحفظ، ما عدا %1$s جهة اتصال. والأرقام التانية مش بتتحفظ.</item>
-    </plurals>
-    <plurals name="settings_rules_some">
-        <item quantity="one">المكالمات مع %1$s بس هي اللي بتتحفظ.</item>
-        <item quantity="other">المكالمات مع %1$s جهة اتصال بس بتتحفظ.</item>
-    </plurals>
 </resources>

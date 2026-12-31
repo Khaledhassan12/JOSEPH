@@ -73,13 +73,7 @@
     <string name="settings_short_title">短い録音を自動削除</string>
     <string name="settings_auto_delete_intro">保護した録音は対象外です。削除された録音は「最近削除した項目」に %1$s 日間残ります。</string>
     <string name="settings_old_never">削除しない</string>
-    <plurals name="settings_old_days">
-        <item quantity="other">%1$s 日より古い録音</item>
-    </plurals>
     <string name="settings_trash_empty">項目なし</string>
-    <plurals name="settings_trash_count">
-        <item quantity="other">%1$s 件の録音（%2$s 日以内なら復元可能）</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">通知とショートカット</string>
@@ -104,16 +98,10 @@
     <string name="settings_paired_refused">変更できませんでした。Android で許可されませんでした</string>
     <string name="settings_paired_turns_on">録音機能が再び起動すると、オンになります</string>
     <string name="settings_paired_turns_off">録音機能が再び起動すると、オフになります</string>
-    <plurals name="settings_paired_off">
-        <item quantity="other">JemRec のペア設定は %1$s 日で無効になり、やり直しが必要になります</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">設定の引き継ぎ</string>
     <string name="settings_file_summary">機種変更や再インストール時に使用</string>
-    <plurals name="settings_file_left">
-        <item quantity="other">このスマートフォンで必要な操作が、あと %1$s 件あります</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">トラブルシューティング</string>
@@ -136,31 +124,13 @@
     <string name="settings_rules_row_asks">「自動録音」がオフの間、この設定は録音に影響しません</string>
     <string name="settings_rules_row_every">すべての通話</string>
     <string name="settings_rules_row_contacts">連絡先にある相手だけ</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="other">選択した %1$s 人を除くすべての相手</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="other">連絡先にある相手だけ（選択した %1$s 人を除く）</item>
-    </plurals>
     <string name="settings_rules_row_strangers">連絡先にない番号だけ</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="other">選択した %1$s 人と、連絡先にない番号</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">今は通常の電話を録音しない設定です。そのため、ここで選んだ内容は、留守番電話がオンのときに、誰からの電話に応答するかを決めるためだけに使われます。</string>
     <string name="settings_rules_every">すべての通話を録音します。</string>
     <string name="settings_rules_contacts">連絡先にある相手との通話を録音します。それ以外の番号との通話は録音しません。</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="other">選択した %1$s 人との通話を除き、すべての通話を録音します。</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="other">選択した %1$s 人を除き、連絡先にある相手との通話を録音します。それ以外の番号との通話は録音しません。</item>
-    </plurals>
     <string name="settings_rules_strangers">連絡先にない番号との通話だけを録音します。</string>
-    <plurals name="settings_rules_some">
-        <item quantity="other">選択した %1$s 人との通話だけを録音します。</item>
-    </plurals>
     <string name="settings_rules_nothing">この設定では通話は録音されません。</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

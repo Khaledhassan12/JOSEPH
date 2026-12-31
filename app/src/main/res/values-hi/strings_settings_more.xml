@@ -28,17 +28,9 @@
     <string name="file_tell_not_imported_yet">सेटिंग अभी इंपोर्ट नहीं हुईं: इस बीच इस फ़ोन पर कुछ बदल गया</string>
 
     <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
-    <plurals name="file_asking">
-        <item quantity="one">इस फ़ाइल से इस फ़ोन पर %1$s सेटिंग बदलेगी.</item>
-        <item quantity="other">इस फ़ाइल से इस फ़ोन पर %1$s सेटिंग बदलेंगी.</item>
-    </plurals>
     <string name="file_asking_nothing">इस फ़ाइल से यहां कोई और सेटिंग नहीं बदलेगी.</string>
     <string name="file_asking_again">इस बीच इस फ़ोन पर कुछ बदल गया. अब इस फ़ाइल से ये बदलाव होंगे.</string>
     <string name="plan_allow_title">कॉल लॉग और संपर्कों की अनुमति दें</string>
-    <plurals name="file_allow_text">
-        <item quantity="one">फ़ाइल में “किसकी कॉल रिकॉर्ड करनी है” के लिए %1$s व्यक्ति है. उसे संपर्कों में ढूंढने की अनुमति दें, नहीं तो यह सेटिंग नहीं बदलेगी</item>
-        <item quantity="other">फ़ाइल में “किसकी कॉल रिकॉर्ड करनी है” के लिए %1$s लोग हैं. उन्हें संपर्कों में ढूंढने की अनुमति दें, नहीं तो यह सेटिंग नहीं बदलेगी</item>
-    </plurals>
     <string name="file_import_yes">इंपोर्ट करें</string>
     <string name="file_done">हो गया</string>
 
@@ -57,14 +49,6 @@
     <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
     <string name="file_not_here_messengers">मैसेजिंग ऐप की कॉल: इन्हें रिकॉर्ड करने के लिए Android 14 या नया वर्शन चाहिए</string>
     <string name="file_not_here_earpiece">रिकॉर्डिंग किस पर सुनें: इस फ़ोन में ईयरपीस नहीं है</string>
-    <plurals name="plan_not_used">
-        <item quantity="one">फ़ाइल की %1$s सेटिंग JemRec के इस वर्शन में काम नहीं करती</item>
-        <item quantity="other">फ़ाइल की %1$s सेटिंग JemRec के इस वर्शन में काम नहीं करतीं</item>
-    </plurals>
-    <plurals name="plan_held_left_out">
-        <item quantity="one">“किसकी कॉल रिकॉर्ड करनी है” सेटिंग नहीं बदली: फ़ाइल बनाते समय JemRec संपर्क नहीं पढ़ सका, इसलिए तब चुना गया %1$s व्यक्ति उसमें नहीं है</item>
-        <item quantity="other">“किसकी कॉल रिकॉर्ड करनी है” सेटिंग नहीं बदली: फ़ाइल बनाते समय JemRec संपर्क नहीं पढ़ सका, इसलिए तब चुने गए %1$s लोग उसमें नहीं हैं</item>
-    </plurals>
     <string name="plan_held_contacts_not_read">“किसकी कॉल रिकॉर्ड करनी है” सेटिंग नहीं बदली: JemRec आपके संपर्क नहीं पढ़ सका. संपर्कों की अनुमति दें और फ़ाइल फिर से इंपोर्ट करें</string>
     <string name="plan_held_people_not_here">“किसकी कॉल रिकॉर्ड करनी है” सेटिंग नहीं बदली: फ़ाइल में जिन लोगों के नंबर हैं, उनमें से कोई भी आपके संपर्कों में नहीं है</string>
 
@@ -87,10 +71,6 @@
     <string name="plan_left_honor_folder_text">Honor का फ़ोन ऐप सिर्फ़ इसी फ़ोल्डर की रिकॉर्डिंग चलाता है</string>
     <string name="plan_left_folder_text">फ़ोल्डर चुनने तक रिकॉर्डिंग फ़ोन के डिफ़ॉल्ट Recordings फ़ोल्डर में सेव होंगी</string>
     <string name="plan_left_people_text">लोग चुनने तक यह सेटिंग वैसी ही रहेगी, जैसी इस फ़ोन पर थी</string>
-    <plurals name="plan_left_missing">
-        <item quantity="one">%1$s व्यक्ति आपके संपर्कों में नहीं है, उसे जोड़ें</item>
-        <item quantity="other">%1$s लोग आपके संपर्कों में नहीं हैं, उन्हें जोड़ें</item>
-    </plurals>
     <string name="plan_left_missing_text">%1$s. जोड़ने के बाद “किसकी कॉल रिकॉर्ड करनी है” में चुनें</string>
     <string name="plan_left_machine_no_greeting">पहले ग्रीटिंग रिकॉर्ड करें या ऑडियो फ़ाइल इस्तेमाल करें</string>
     <string name="plan_left_machine_greeting">आपकी ग्रीटिंग पहले से यहां है</string>

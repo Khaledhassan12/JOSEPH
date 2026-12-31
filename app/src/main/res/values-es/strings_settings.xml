@@ -73,17 +73,7 @@
     <string name="settings_short_title">Autoeliminar llamadas cortas</string>
     <string name="settings_auto_delete_intro">Las grabaciones que marcas para conservar no se eliminan nunca. Las que se eliminan pasan primero %1$s días en «Eliminadas recientemente».</string>
     <string name="settings_old_never">Nunca</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">De más de %1$s día</item>
-        <item quantity="many">De más de %1$s de días</item>
-        <item quantity="other">De más de %1$s días</item>
-    </plurals>
     <string name="settings_trash_empty">Sin grabaciones</string>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s grabación; se puede restaurar durante %2$s días</item>
-        <item quantity="many">%1$s de grabaciones; se pueden restaurar durante %2$s días</item>
-        <item quantity="other">%1$s grabaciones; se pueden restaurar durante %2$s días</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">Notificaciones y accesos directos</string>
@@ -108,20 +98,10 @@
     <string name="settings_paired_refused">No se pudo cambiar: Android no lo permitió</string>
     <string name="settings_paired_turns_on">Se activará cuando la grabadora vuelva a funcionar</string>
     <string name="settings_paired_turns_off">Se desactivará cuando la grabadora vuelva a funcionar</string>
-    <plurals name="settings_paired_off">
-        <item quantity="one">Android olvida la vinculación tras %1$s día y hay que rehacerla</item>
-        <item quantity="many">Android olvida la vinculación tras %1$s de días y hay que rehacerla</item>
-        <item quantity="other">Android olvida la vinculación tras %1$s días y hay que rehacerla</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">Tus ajustes</string>
     <string name="settings_file_summary">Para un teléfono nuevo o tras reinstalar JemRec</string>
-    <plurals name="settings_file_left">
-        <item quantity="one">Queda %1$s cosa por hacer aquí</item>
-        <item quantity="many">Quedan %1$s de cosas por hacer aquí</item>
-        <item quantity="other">Quedan %1$s cosas por hacer aquí</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">Solución de problemas</string>
@@ -144,43 +124,13 @@
     <string name="settings_rules_row_asks">No se usa para grabar mientras la «Grabación automática» esté desactivada</string>
     <string name="settings_rules_row_every">A todos</string>
     <string name="settings_rules_row_contacts">Solo tus contactos</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">Todos menos %1$s contacto</item>
-        <item quantity="many">Todos menos %1$s de contactos</item>
-        <item quantity="other">Todos menos %1$s contactos</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">Solo tus contactos, menos %1$s</item>
-        <item quantity="many">Solo tus contactos, menos %1$s</item>
-        <item quantity="other">Solo tus contactos, menos %1$s</item>
-    </plurals>
     <string name="settings_rules_row_strangers">Solo números que no están en tus contactos</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s contacto y los números que no están en tus contactos</item>
-        <item quantity="many">%1$s de contactos y los números que no están en tus contactos</item>
-        <item quantity="other">%1$s contactos y los números que no están en tus contactos</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">Las llamadas telefónicas no se graban, así que por ahora esto solo decide a quién responde el contestador automático, si está activado.</string>
     <string name="settings_rules_every">Se graban todas las llamadas.</string>
     <string name="settings_rules_contacts">Se graban las llamadas con tus contactos. Las de otros números, no.</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">Se graban todas las llamadas, menos las de %1$s contacto.</item>
-        <item quantity="many">Se graban todas las llamadas, menos las de %1$s de contactos.</item>
-        <item quantity="other">Se graban todas las llamadas, menos las de %1$s contactos.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">Se graban las llamadas con tus contactos, menos con %1$s. Las de otros números, no.</item>
-        <item quantity="many">Se graban las llamadas con tus contactos, menos con %1$s. Las de otros números, no.</item>
-        <item quantity="other">Se graban las llamadas con tus contactos, menos con %1$s. Las de otros números, no.</item>
-    </plurals>
     <string name="settings_rules_strangers">Solo se graban las llamadas con números que no están en tus contactos.</string>
-    <plurals name="settings_rules_some">
-        <item quantity="one">Solo se graban las llamadas con %1$s contacto.</item>
-        <item quantity="many">Solo se graban las llamadas con %1$s de contactos.</item>
-        <item quantity="other">Solo se graban las llamadas con %1$s contactos.</item>
-    </plurals>
     <string name="settings_rules_nothing">Tal como está, no se grabará ninguna llamada.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

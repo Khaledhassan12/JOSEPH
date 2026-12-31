@@ -13,10 +13,6 @@
     <string name="home_who_called_allow">İzin ver</string>
     <string name="home_select_cancel">Seçimi iptal et</string>
     <string name="home_select_title">Kayıt seçin</string>
-    <plurals name="home_selected">
-        <item quantity="one">%1$s kayıt seçildi</item>
-        <item quantity="other">%1$s kayıt seçildi</item>
-    </plurals>
     <string name="home_select_all">Tümünü seç</string>
     <string name="home_keep_stop_selected">Seçilenleri saklamayı bırak</string>
     <string name="home_keep_selected">Seçilenleri sakla</string>
@@ -264,20 +260,8 @@
     <string name="trash_delete_all">Tümünü sil</string>
     <string name="trash_restore">Geri yükle</string>
     <string name="trash_ask_one">Kayıt kalıcı olarak silinsin mi?</string>
-    <plurals name="trash_ask_many">
-        <item quantity="one">%1$s kaydın tümü kalıcı olarak silinsin mi?</item>
-        <item quantity="other">%1$s kaydın tümü kalıcı olarak silinsin mi?</item>
-    </plurals>
     <string name="trash_ask_one_text">“Son silinenler” bölümündeki kayıt şimdi silinir ve bir daha geri yüklenemez.</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">“Son silinenler” bölümündeki %1$s kaydın tümü şimdi silinir ve bir daha geri yüklenemez.</item>
-        <item quantity="other">“Son silinenler” bölümündeki %1$s kaydın tümü şimdi silinir ve bir daha geri yüklenemez.</item>
-    </plurals>
     <string name="trash_ask_yes">Kalıcı olarak sil</string>
     <string name="trash_goes_today">bugün\u00A0silinir</string>
     <string name="trash_goes_tomorrow">yarın\u00A0silinir</string>
-    <plurals name="trash_goes_in">
-        <item quantity="one">%1$s\u00A0gün\u00A0kaldı</item>
-        <item quantity="other">%1$s\u00A0gün\u00A0kaldı</item>
-    </plurals>
 </resources>

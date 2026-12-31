@@ -13,10 +13,6 @@
     <string name="home_who_called_allow">Zulassen</string>
     <string name="home_select_cancel">Auswahl abbrechen</string>
     <string name="home_select_title">Aufnahmen auswählen</string>
-    <plurals name="home_selected">
-        <item quantity="one">%1$s ausgewählt</item>
-        <item quantity="other">%1$s ausgewählt</item>
-    </plurals>
     <string name="home_select_all">Alle auswählen</string>
     <string name="home_keep_stop_selected">Markierung „Behalten“ bei den ausgewählten entfernen</string>
     <string name="home_keep_selected">Ausgewählte behalten</string>
@@ -264,20 +260,8 @@
     <string name="trash_delete_all">Alle löschen</string>
     <string name="trash_restore">Zurückholen</string>
     <string name="trash_ask_one">Endgültig löschen?</string>
-    <plurals name="trash_ask_many">
-        <item quantity="one">%1$s Aufnahme endgültig löschen?</item>
-        <item quantity="other">%1$s Aufnahmen endgültig löschen?</item>
-    </plurals>
     <string name="trash_ask_one_text">Die Aufnahme in „Zuletzt gelöscht“ wird jetzt gelöscht und lässt sich nicht mehr zurückholen.</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">%1$s Aufnahme in „Zuletzt gelöscht“ wird jetzt gelöscht und lässt sich nicht mehr zurückholen.</item>
-        <item quantity="other">Die %1$s Aufnahmen in „Zuletzt gelöscht“ werden jetzt gelöscht und lassen sich nicht mehr zurückholen.</item>
-    </plurals>
     <string name="trash_ask_yes">Endgültig löschen</string>
     <string name="trash_goes_today">nur\u00A0noch\u00A0heute</string>
     <string name="trash_goes_tomorrow">noch\u00A0bis\u00A0morgen</string>
-    <plurals name="trash_goes_in">
-        <item quantity="one">noch\u00A0%1$s\u00A0Tag</item>
-        <item quantity="other">noch\u00A0%1$s\u00A0Tage</item>
-    </plurals>
 </resources>

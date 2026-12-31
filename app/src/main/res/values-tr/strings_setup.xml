@@ -28,10 +28,6 @@
 
     <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
     <string name="setup_keep_paired_title">JemRec’in eşlemesini koru</string>
-    <plurals name="setup_keep_paired_text">
-        <item quantity="one">Android, eşleme yapıldıktan %1$s gün sonra JemRec’i unutur. Aramalar yine kaydedilir, ama kaydedicinin yeniden başlaması gerektiğinde, örneğin telefon yeniden başlayınca, JemRec’i tekrar eşlemeniz gerekir.</item>
-        <item quantity="other">Android, eşleme yapıldıktan %1$s gün sonra JemRec’i unutur. Aramalar yine kaydedilir, ama kaydedicinin yeniden başlaması gerektiğinde, örneğin telefon yeniden başlayınca, JemRec’i tekrar eşlemeniz gerekir.</item>
-    </plurals>
     <string name="setup_keep_paired_no">Böyle kalsın</string>
     <string name="setup_keep_paired_yes">Eşlemeyi koru</string>
 

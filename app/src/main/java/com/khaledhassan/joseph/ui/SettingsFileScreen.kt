@@ -107,7 +107,7 @@ internal fun askingWords(file: SettingsFileUi): String = when {
     file.lookedAgain -> Strings.get(R.string.file_asking_again)
     file.changes.isEmpty() -> Strings.get(R.string.file_asking_nothing)
     file.changes.size == 1 -> Strings.get(R.string.settingsfile_would_change_one)
-    else -> Strings.get(R.string.file_asking#0, file.changes.size)
+    else -> Strings.get(R.string.settingsfile_would_change_many, file.changes.size)
 }
 
 @Composable
@@ -119,7 +119,7 @@ private fun Asking(file: SettingsFileUi, vm: MainViewModel, askForCallLog: () ->
             row {
                 SettingsRow(
                     title = stringResource(R.string.plan_allow_title),
-                    summary = stringResource(R.string.file_allow_text#1, peopleInFile(file.left.people)),
+                    summary = stringResource(R.string.settingsfile_to_find_the_person, peopleInFile(file.left.people)),
                     icon = Icons.Filled.Person,
                     onClick = askForCallLog,
                     enabled = !file.working,

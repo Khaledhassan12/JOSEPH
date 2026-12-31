@@ -388,7 +388,7 @@ fun HomeScreen(
                         }
                         Text(
                             if (state.selected.isEmpty()) Strings.get(R.string.home_select_title)
-                            else Strings.get(R.string.home_selected#0, state.selected.size),
+                            else Strings.get(R.string.home_n_selected, state.selected.size),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             // One line in the bar's fixed height, as an app

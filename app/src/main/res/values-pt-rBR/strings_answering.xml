@@ -8,11 +8,6 @@
     <string name="answer_title">Secretária eletrônica</string>
     <string name="answer_off">Desativada</string>
     <string name="answer_on_paused">Em pausa após chamada de emergência, até %1$s</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">Atende desconhecidos na hora; os demais, após %1$s segundo</item>
-        <item quantity="many">Atende desconhecidos na hora; os demais, após %1$s de segundos</item>
-        <item quantity="other">Atende desconhecidos na hora; os demais, após %1$s segundos</item>
-    </plurals>
     <string name="answer_blocked_run_checks">Primeiro faça as verificações abaixo</string>
     <string name="answer_blocked_checks_failed">Este telefone não passou nas verificações abaixo</string>
     <string name="answer_blocked_call_tracking">Precisa da “Detecção exata de chamadas”, em “Configurações”</string>

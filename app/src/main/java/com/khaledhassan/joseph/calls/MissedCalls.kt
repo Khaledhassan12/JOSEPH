@@ -154,7 +154,7 @@ internal object MissedCalls {
             .sortedByDescending { it.at }
         if (listed.isEmpty()) return
 
-        val title = if (listed.size == 1) Strings.get(R.string.calls_missed_title#0) else Strings.get(R.string.calls_missed_title#1, listed.size)
+        val title = if (listed.size == 1) Strings.get(R.string.missedcalls_a_call_was_not_recorded) else Strings.get(R.string.missedcalls_calls_were_not_recorded, listed.size)
         val lines = listed.map { "${it.label}, ${at(it.at)}, ${AfterCall.length(it.seconds.toDouble())}" }
         val body = lines.take(5).joinToString("\n") +
             (if (lines.size > 5) Strings.get(R.string.missedcalls_n_and_more, lines.size - 5) else "") +

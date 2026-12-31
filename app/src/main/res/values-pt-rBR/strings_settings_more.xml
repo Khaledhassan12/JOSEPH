@@ -28,19 +28,9 @@
     <string name="file_tell_not_imported_yet">As configurações ainda não foram importadas: algo mudou neste telefone nesse meio-tempo</string>
 
     <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
-    <plurals name="file_asking">
-        <item quantity="one">Ao importar o arquivo, %1$s configuração deste telefone vai mudar.</item>
-        <item quantity="many">Ao importar o arquivo, %1$s de configurações deste telefone vão mudar.</item>
-        <item quantity="other">Ao importar o arquivo, %1$s configurações deste telefone vão mudar.</item>
-    </plurals>
     <string name="file_asking_nothing">O arquivo não muda nenhuma outra configuração deste telefone.</string>
     <string name="file_asking_again">Algo mudou neste telefone nesse meio-tempo. Veja o que vai mudar agora se você importar o arquivo.</string>
     <string name="plan_allow_title">Permita o acesso ao registro de chamadas e aos contatos</string>
-    <plurals name="file_allow_text">
-        <item quantity="one">Para achar nos contatos %1$s pessoa do arquivo. Sem isso, “Quem gravar” não muda</item>
-        <item quantity="many">Para achar nos contatos %1$s de pessoas do arquivo. Sem isso, “Quem gravar” não muda</item>
-        <item quantity="other">Para achar nos contatos as %1$s pessoas do arquivo. Sem isso, “Quem gravar” não muda</item>
-    </plurals>
     <string name="file_import_yes">Importar</string>
     <string name="file_done">Concluir</string>
 
@@ -59,16 +49,6 @@
     <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
     <string name="file_not_here_messengers">Chamadas de apps de mensagens: para gravá-las, é preciso ter o Android 14 ou mais recente</string>
     <string name="file_not_here_earpiece">Saída de áudio: este telefone não tem a opção “Fone do aparelho”</string>
-    <plurals name="plan_not_used">
-        <item quantity="one">Esta versão do JemRec não pode usar %1$s configuração do arquivo</item>
-        <item quantity="many">Esta versão do JemRec não pode usar %1$s de configurações do arquivo</item>
-        <item quantity="other">Esta versão do JemRec não pode usar %1$s configurações do arquivo</item>
-    </plurals>
-    <plurals name="plan_held_left_out">
-        <item quantity="one">“Quem gravar” não muda: ao criar o arquivo, o JemRec não conseguiu ler os contatos, então ficou de fora %1$s pessoa que tinha sido escolhida</item>
-        <item quantity="many">“Quem gravar” não muda: ao criar o arquivo, o JemRec não conseguiu ler os contatos, então ficaram de fora %1$s de pessoas que tinham sido escolhidas</item>
-        <item quantity="other">“Quem gravar” não muda: ao criar o arquivo, o JemRec não conseguiu ler os contatos, então ficaram de fora as %1$s pessoas que tinham sido escolhidas</item>
-    </plurals>
     <string name="plan_held_contacts_not_read">“Quem gravar” não muda: o JemRec não conseguiu ler seus contatos. Dê a permissão e importe o arquivo de novo</string>
     <string name="plan_held_people_not_here">“Quem gravar” não muda: nenhuma das pessoas do arquivo está nos seus contatos</string>
 
@@ -91,11 +71,6 @@
     <string name="plan_left_honor_folder_text">O app Telefone da Honor só reproduz gravações desta pasta</string>
     <string name="plan_left_folder_text">Até você escolher, as gravações são salvas na pasta padrão, Recordings</string>
     <string name="plan_left_people_text">Até você escolher, essa configuração fica como estava neste telefone</string>
-    <plurals name="plan_left_missing">
-        <item quantity="one">Adicione aos seus contatos %1$s pessoa que falta</item>
-        <item quantity="many">Adicione aos seus contatos %1$s de pessoas que faltam</item>
-        <item quantity="other">Adicione aos seus contatos as %1$s pessoas que faltam</item>
-    </plurals>
     <string name="plan_left_missing_text">%1$s. Depois, adicione também em “Quem gravar”</string>
     <string name="plan_left_machine_no_greeting">Primeiro grave uma saudação ou use um arquivo de áudio</string>
     <string name="plan_left_machine_greeting">Sua saudação já está neste telefone</string>

@@ -28,11 +28,6 @@
 
     <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
     <string name="setup_keep_paired_title">Mantieni JemRec accoppiato</string>
-    <plurals name="setup_keep_paired_text">
-        <item quantity="one">Android dimentica l’accoppiamento di JemRec dopo %1$s giorno. Le chiamate continuano a essere registrate, ma la prossima volta che il registratore deve riavviarsi (per esempio dopo un riavvio del telefono) dovrai accoppiare di nuovo JemRec.</item>
-        <item quantity="many">Android dimentica l’accoppiamento di JemRec dopo %1$s di giorni. Le chiamate continuano a essere registrate, ma la prossima volta che il registratore deve riavviarsi (per esempio dopo un riavvio del telefono) dovrai accoppiare di nuovo JemRec.</item>
-        <item quantity="other">Android dimentica l’accoppiamento di JemRec dopo %1$s giorni. Le chiamate continuano a essere registrate, ma la prossima volta che il registratore deve riavviarsi (per esempio dopo un riavvio del telefono) dovrai accoppiare di nuovo JemRec.</item>
-    </plurals>
     <string name="setup_keep_paired_no">Lascia così</string>
     <string name="setup_keep_paired_yes">Mantieni accoppiato</string>
 

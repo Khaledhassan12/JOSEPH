@@ -8,9 +8,6 @@
     <string name="answer_title">答录机</string>
     <string name="answer_off">已关闭</string>
     <string name="answer_on_paused">拨打紧急电话后已暂停，%1$s 恢复</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="other">陌生来电立即接听，其他来电响铃 %1$s 秒后接听</item>
-    </plurals>
     <string name="answer_blocked_run_checks">请先运行“兼容性检查”</string>
     <string name="answer_blocked_checks_failed">这部手机未通过下方的“兼容性检查”</string>
     <string name="answer_blocked_call_tracking">需要在设置中开启“精确识别通话状态”</string>

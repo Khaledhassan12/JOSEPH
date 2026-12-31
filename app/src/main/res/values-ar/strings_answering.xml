@@ -152,8 +152,4 @@
     <string name="answer_told_carrier_not_taken">الموبايل أو شركة الاتصالات مابيقبلوش التغيير ده</string>
     <string name="answer_told_carrier_no_reason">التغيير ماتمّش، ومفيش سبب اتذكر</string>
     <string name="answer_told_carrier_recorder">المسجّل ماقدرش يعمل التغيير على الموبايل ده</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">بيرد على المتصلين اللي مش من عندك على طول، والباقي بعد %1$s ثانية</item>
-        <item quantity="other">بيرد على المتصلين اللي ماتعرفهمش على طول، والباقي بعد %1$s ثانية</item>
-    </plurals>
 </resources>

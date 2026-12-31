@@ -28,15 +28,9 @@
     <string name="file_tell_not_imported_yet">Setelan belum diimpor: ada yang baru saja berubah di ponsel ini</string>
 
     <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
-    <plurals name="file_asking">
-        <item quantity="other">File ini akan mengubah %1$s setelan di ponsel ini.</item>
-    </plurals>
     <string name="file_asking_nothing">File ini tidak akan mengubah setelan lain di ponsel ini.</string>
     <string name="file_asking_again">Ada yang baru saja berubah di ponsel ini. Berikut daftar terbaru setelan yang akan diubah oleh file ini.</string>
     <string name="plan_allow_title">Izinkan akses ke log panggilan dan kontak</string>
-    <plurals name="file_allow_text">
-        <item quantity="other">Untuk menemukan %1$s orang dari file ini di kontak Anda. Tanpa izin, “Siapa yang direkam” tidak berubah</item>
-    </plurals>
     <string name="file_import_yes">Impor</string>
     <string name="file_done">Selesai</string>
 
@@ -55,12 +49,6 @@
     <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
     <string name="file_not_here_messengers">“Panggilan aplikasi chat”: untuk merekamnya perlu Android 14 atau yang lebih baru</string>
     <string name="file_not_here_earpiece">“Putar rekaman lewat”: ponsel ini tidak punya earpiece</string>
-    <plurals name="plan_not_used">
-        <item quantity="other">%1$s setelan di file tidak dapat dipakai oleh JemRec versi ini</item>
-    </plurals>
-    <plurals name="plan_held_left_out">
-        <item quantity="other">“Siapa yang direkam” tidak berubah: saat membuat file ini, JemRec tidak dapat membaca kontak, jadi %1$s orang yang dipilih waktu itu tidak ada di file</item>
-    </plurals>
     <string name="plan_held_contacts_not_read">“Siapa yang direkam” tidak berubah: JemRec tidak dapat membaca kontak Anda. Izinkan aksesnya, lalu impor lagi file ini</string>
     <string name="plan_held_people_not_here">“Siapa yang direkam” tidak berubah: semua orang yang ada di file tidak ada di kontak Anda</string>
 
@@ -83,9 +71,6 @@
     <string name="plan_left_honor_folder_text">Aplikasi Telepon Honor hanya memutar rekaman dari folder ini</string>
     <string name="plan_left_folder_text">Selama folder belum dipilih, rekaman disimpan ke folder default (Recordings)</string>
     <string name="plan_left_people_text">Selama belum ada yang dipilih, setelan itu di ponsel ini tidak berubah</string>
-    <plurals name="plan_left_missing">
-        <item quantity="other">Tambahkan %1$s orang yang belum ada di kontak Anda</item>
-    </plurals>
     <string name="plan_left_missing_text">%1$s. Setelah itu, pilih orangnya di “Siapa yang direkam”</string>
     <string name="plan_left_machine_no_greeting">Rekam salam dulu, atau gunakan file audio</string>
     <string name="plan_left_machine_greeting">Salam Anda sudah ada di ponsel ini</string>

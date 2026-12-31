@@ -512,7 +512,7 @@ fun SettingsScreen(
                     summary = when (val count = state.trashed.size) {
                         0 -> stringResource(R.string.settings_trash_empty)
                         1 -> Strings.get(R.string.settings_1_recording_restorable_for_days, Trash.DAYS)
-                        else -> Strings.get(R.string.settings_trash_count#0, count, Trash.DAYS)
+                        else -> Strings.get(R.string.settings_recordings_restorable_for_days, count, Trash.DAYS)
                     },
                     icon = Icons.Filled.Delete,
                     onClick = vm::showTrash,
@@ -661,7 +661,7 @@ fun SettingsScreen(
                     summary = when (val left = if (state.settingsFile.imported != null) leftToDo(state.settingsFile.left, state, answer).size else 0) {
                         0 -> stringResource(R.string.settings_file_summary)
                         1 -> stringResource(R.string.settings_one_thing_left_to_do)
-                        else -> stringResource(R.string.settings_file_left#0, left)
+                        else -> stringResource(R.string.settings_things_left_to_do, left)
                     },
                     icon = SettingsIcons.Transfer,
                     onClick = { vm.showScreen(Screen.SETTINGS_FILE) },
@@ -854,7 +854,7 @@ private fun ageChoice(days: Int): String = if (days == 0) Strings.get(R.string.s
 
 /** The two auto-delete rows' summaries. */
 internal fun oldSummary(days: Int): String =
-    if (days == 0) Strings.get(R.string.settings_old_never) else Strings.get(R.string.settings_old_days#0, ageChoice(days))
+    if (days == 0) Strings.get(R.string.settings_old_never) else Strings.get(R.string.settings_older_than, ageChoice(days))
 
 internal fun shortSummary(seconds: Int): String =
     if (seconds == 0) Strings.get(R.string.header_memo_off) else Strings.get(R.string.settings_shorter_than_seconds, seconds)
@@ -908,7 +908,7 @@ internal fun keepPairedSummary(state: UiState): String = when {
     // Turned off, Android deletes a pairing older than its days at once:
     // its own check runs as the setting changes (AdbDebuggingManager).
     state.pairingKept -> Strings.get(R.string.settings_no_pairing_is_forgotten_nor)
-    else -> Strings.get(R.string.settings_paired_off#0, pairingDays(state.pairingDays))
+    else -> Strings.get(R.string.settings_android_forgets_joseph_s_pairing, pairingDays(state.pairingDays))
 }
 
 /** Settings' names for [RecordingQuality]: plain words, the rate in the detail. */
@@ -1049,10 +1049,10 @@ internal fun rulesSummary(state: UiState): RulesSummary {
         RulesCase.ASKS -> RulesSummary(Strings.get(R.string.settings_rules_row_asks))
         RulesCase.EVERY -> RulesSummary(Strings.get(R.string.settings_rules_row_every))
         RulesCase.CONTACTS -> RulesSummary(Strings.get(R.string.settings_rules_row_contacts))
-        RulesCase.ALL_BUT -> RulesSummary(Strings.get(R.string.settings_rules_row_all_but#0, people))
-        RulesCase.CONTACTS_BUT -> RulesSummary(Strings.get(R.string.settings_rules_row_contacts_but#0, people))
+        RulesCase.ALL_BUT -> RulesSummary(Strings.get(R.string.settings_everyone_but, people))
+        RulesCase.CONTACTS_BUT -> RulesSummary(Strings.get(R.string.settings_your_contacts_but_not_other, people))
         RulesCase.STRANGERS -> RulesSummary(Strings.get(R.string.settings_rules_row_strangers))
-        RulesCase.SOME_AND_STRANGERS -> RulesSummary(Strings.get(R.string.settings_rules_row_some_and_strangers#0, people))
+        RulesCase.SOME_AND_STRANGERS -> RulesSummary(Strings.get(R.string.settings_and_numbers_not_in_your, people))
         RulesCase.SOME -> RulesSummary(Strings.get(R.string.settings_only, people))
         RulesCase.NOTHING -> RulesSummary(Strings.get(R.string.settings_nothing_recorded), nothing = true)
     }
@@ -1084,13 +1084,13 @@ internal fun rulesSentence(state: UiState): RulesSummary {
         RulesCase.ASKS -> RulesSummary(Strings.get(R.string.settings_asks_each_call_machine_only))
         RulesCase.EVERY -> RulesSummary(Strings.get(R.string.settings_rules_every))
         RulesCase.CONTACTS -> RulesSummary(Strings.get(R.string.settings_rules_contacts))
-        RulesCase.ALL_BUT -> RulesSummary(Strings.get(R.string.settings_rules_all_but#0, people))
+        RulesCase.ALL_BUT -> RulesSummary(Strings.get(R.string.settings_every_call_is_kept_except, people))
         RulesCase.CONTACTS_BUT ->
-            RulesSummary(Strings.get(R.string.settings_rules_contacts_but#0, people))
+            RulesSummary(Strings.get(R.string.settings_calls_with_your_contacts_are_2, people))
         RulesCase.STRANGERS -> RulesSummary(Strings.get(R.string.settings_rules_strangers))
         RulesCase.SOME_AND_STRANGERS ->
             RulesSummary(Strings.get(R.string.settings_calls_with_and_with_numbers, people))
-        RulesCase.SOME -> RulesSummary(Strings.get(R.string.settings_rules_some#0, people))
+        RulesCase.SOME -> RulesSummary(Strings.get(R.string.settings_only_calls_with_are_kept, people))
         RulesCase.NOTHING -> RulesSummary(Strings.get(R.string.settings_rules_nothing), nothing = true)
     }
 }

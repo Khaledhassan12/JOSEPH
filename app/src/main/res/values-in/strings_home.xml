@@ -13,9 +13,6 @@
     <string name="home_who_called_allow">Izinkan</string>
     <string name="home_select_cancel">Batalkan pilihan</string>
     <string name="home_select_title">Pilih rekaman</string>
-    <plurals name="home_selected">
-        <item quantity="other">%1$s dipilih</item>
-    </plurals>
     <string name="home_select_all">Pilih semua</string>
     <string name="home_keep_stop_selected">Batalkan simpan permanen</string>
     <string name="home_keep_selected">Simpan permanen yang dipilih</string>
@@ -263,17 +260,8 @@
     <string name="trash_delete_all">Hapus semua</string>
     <string name="trash_restore">Pulihkan</string>
     <string name="trash_ask_one">Hapus permanen rekaman ini?</string>
-    <plurals name="trash_ask_many">
-        <item quantity="other">Hapus permanen %1$s rekaman?</item>
-    </plurals>
     <string name="trash_ask_one_text">Rekaman ini akan langsung dihapus dari “Baru dihapus” dan tidak dapat dipulihkan.</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="other">Semua rekaman di “Baru dihapus” (%1$s) akan langsung dihapus dan tidak dapat dipulihkan.</item>
-    </plurals>
     <string name="trash_ask_yes">Hapus permanen</string>
     <string name="trash_goes_today">hari\u00A0terakhir</string>
     <string name="trash_goes_tomorrow">sisa\u00A01\u00A0hari</string>
-    <plurals name="trash_goes_in">
-        <item quantity="other">sisa\u00A0%1$s\u00A0hari</item>
-    </plurals>
 </resources>

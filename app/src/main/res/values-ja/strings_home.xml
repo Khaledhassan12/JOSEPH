@@ -13,9 +13,6 @@
     <string name="home_who_called_allow">許可</string>
     <string name="home_select_cancel">選択をキャンセル</string>
     <string name="home_select_title">録音を選択</string>
-    <plurals name="home_selected">
-        <item quantity="other">%1$s 件を選択中</item>
-    </plurals>
     <string name="home_select_all">すべて選択</string>
     <string name="home_keep_stop_selected">選択した録音の保護を解除</string>
     <string name="home_keep_selected">選択した録音を保護</string>
@@ -263,17 +260,8 @@
     <string name="trash_delete_all">すべて完全に削除</string>
     <string name="trash_restore">復元</string>
     <string name="trash_ask_one">この録音を完全に削除しますか？</string>
-    <plurals name="trash_ask_many">
-        <item quantity="other">%1$s 件を完全に削除しますか？</item>
-    </plurals>
     <string name="trash_ask_one_text">「最近削除した項目」にあるこの録音が今すぐ削除され、復元できなくなります。</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="other">「最近削除した項目」にある %1$s 件の録音がすべて今すぐ削除され、復元できなくなります。</item>
-    </plurals>
     <string name="trash_ask_yes">完全に削除</string>
     <string name="trash_goes_today">今日まで</string>
     <string name="trash_goes_tomorrow">明日まで</string>
-    <plurals name="trash_goes_in">
-        <item quantity="other">あ\u2060と\u00A0%1$s\u00A0日</item>
-    </plurals>
 </resources>

@@ -39,6 +39,7 @@
     <string name="aftercall_phone_calls_in_mono_may">; there, Phone calls in mono (Settings, Troubleshooting) may bring it back</string>
     <string name="aftercall_oldest_unsaved_recordings_removed">Oldest unsaved recordings removed</string>
     <string name="aftercall_recorded_2">Recorded%1$s, %2$s</string>
+    <string name="aftercall_recorded_about_s_between_them">Recorded%1$s, %2$s; about %3$s s between them not recorded</string>
     <string name="aftercall_recorded_it_stopped_about_s">%1$s, %2$s recorded%3$s. It stopped about %4$s s before the call ended: the recorder was ended, or the call\'s sound could not be taken.%5$s</string>
     <string name="aftercall_recordings_not_saved_yet">Recordings not saved yet: %1$s. Joseph keeps them safe on the recorder and does not delete them. Usually the storage on the phone is full, or the save folder is gone. Free some space, or choose the folder again in Settings, and they save by themselves.</string>
     <string name="aftercall_recordings_waiting_to_be_saved">Recordings waiting to be saved</string>
@@ -65,6 +66,7 @@
     <string name="answeringmachine_a_messenger_or_meeting_call">a messenger or meeting call is up</string>
     <string name="answeringmachine_after_seconds">After %1$s seconds%2$s</string>
     <string name="answeringmachine_callers_you_dont_know_at_once">, callers you don\'t know at once</string>
+    <string name="answeringmachine_answers_callers_you_dont_know_at_once">Answers callers you don\'t know at once, others after %1$s seconds</string>
     <string name="answeringmachine_an_emergency_service_may_be">an emergency service may be calling back</string>
     <string name="answeringmachine_another_call_is_up">another call is up</string>
     <string name="answeringmachine_answers_the_phone_calls_you">Answers the phone calls you don\'t take, after %1$s seconds</string>
@@ -169,6 +171,7 @@
     <string name="home_all_of_them_go_to">All %1$s of them go to Recently deleted, in Settings, where they can be restored for %2$s days.</string>
     <string name="home_delete_recordings">Delete %1$s recordings?</string>
     <string name="home_joseph_can_no_longer_reach">Joseph can no longer reach %1$s - %2$s. New recordings go to the standard Recordings folder until you choose it again, and the ones in it do not show here.%3$s</string>
+    <string name="home_n_selected">%1$s selected</string>
     <string name="home_no_recordings_yet">No recordings yet</string>
 
     <!-- listchips -->
@@ -185,6 +188,8 @@
     <string name="memoheader_ready_to_record">Ready to record</string>
 
     <!-- missedcalls -->
+    <string name="missedcalls_a_call_was_not_recorded">A call was not recorded</string>
+    <string name="missedcalls_calls_were_not_recorded">%1$s calls were not recorded</string>
     <string name="missedcalls_n_and_more">\n…and %1$s more</string>
     <string name="missedcalls_n_nrun_the_self_test">\n\nRun the self-test to see why.</string>
 
@@ -257,7 +262,9 @@
     <string name="settings_add_a_contact">Add a contact</string>
     <string name="settings_add_the_contacts_whose_calls_2">Add the contacts whose calls to keep.</string>
     <string name="settings_allow_joseph_in_so_it">Allow Joseph in %1$s, so it can start again by itself after a reboot, and this phone does not stop it in the background</string>
+    <string name="settings_and_numbers_not_in_your">%1$s, and numbers not in your contacts</string>
     <string name="settings_android_12_does_not_let">"Android 12 does not let an app hand back the permissions you allowed: take them back in Android\'s settings, App info, Permissions, if you want them gone. "</string>
+    <string name="settings_android_forgets_joseph_s_pairing">Android forgets Joseph\'s pairing %1$s after it is made. Then Joseph has to pair again</string>
     <string name="settings_answering_machine">Answering machine</string>
     <string name="settings_as_every_recording_was_before">%1$s, as every recording was before Joseph 1.2.</string>
     <string name="settings_asks_github_for_a_newer_version">Looks for a newer version</string>
@@ -265,6 +272,7 @@
     <string name="settings_background_priority">Background priority</string>
     <string name="settings_calls_with_and_with_numbers">Calls with %1$s, and with numbers not in your contacts, are kept.</string>
     <string name="settings_calls_with_these_contacts_are_2">Calls with these contacts are kept</string>
+    <string name="settings_calls_with_your_contacts_are_2">Calls with your contacts are kept, except %1$s. Other numbers are not.</string>
     <string name="settings_check_updates">Check Updates</string>
     <string name="settings_check_updates_automatically">Check for updates automatically</string>
     <string name="settings_checking_for_updates">Checking for a new version…</string>
@@ -281,13 +289,18 @@
     <string name="settingsfile_settings_saved">Settings saved</string>
     <string name="settingsfile_export_settings">Export settings</string>
     <string name="settingsfile_would_change_one">The file would change 1 setting on this phone.</string>
+    <string name="settingsfile_would_change_many">The file would change %1$s settings on this phone.</string>
+    <string name="settingsfile_to_find_the_person">To find %1$s for Whose calls to record. Without it, that stays as it is here</string>
     <string name="settingsfile_the_person_in_the_file">the person in the file</string>
     <string name="settingsfile_the_people_in_the_file">the %1$s people in the file</string>
     <string name="settingsfile_one_setting_changed">1 setting changed.</string>
     <string name="settingsfile_settings_changed">%1$s settings changed.</string>
     <string name="settingsplan_one_setting_not_usable">1 setting in the file is not one this version of Joseph can use</string>
+    <string name="settingsplan_settings_not_usable">%1$s settings in the file are not ones this version of Joseph can use</string>
     <string name="settingsplan_rules_held">Whose calls to keep stays as it was here: %1$s</string>
     <string name="settingsplan_file_has_nobody">the file has nobody Joseph can look for</string>
+    <string name="settingsplan_contacts_unread_one">Joseph could not read the contacts when it made the file, so the person chosen then is not in it</string>
+    <string name="settingsplan_contacts_unread_many">Joseph could not read the contacts when it made the file, so the %1$s people chosen then are not in it</string>
     <string name="settingsplan_contacts_did_not_answer">your contacts did not answer. Import the file again</string>
     <string name="settingsplan_person_not_in_contacts">the person in the file is not in your contacts</string>
     <string name="settingsplan_and_one_more_number">" and 1 more number"</string>
@@ -296,6 +309,7 @@
     <string name="settingsplan_choose_folder">Choose your recordings folder</string>
     <string name="settingsplan_choose_people">Choose the people in Whose calls to keep</string>
     <string name="settingsplan_add_one_person">Add 1 person missing from your contacts</string>
+    <string name="settingsplan_add_people">Add %1$s people missing from your contacts</string>
     <string name="settingsplan_turn_on_machine">Turn on the answering machine</string>
     <string name="settingsplan_android_must_allow">Android has to allow it on each phone</string>
     <string name="settingsplan_mono_if_needed">Phone calls in mono, if you need it</string>
@@ -303,8 +317,11 @@
     <string name="settingsfile_shorter_ones">Shorter ones %1$s</string>
     <string name="settingsfile_no_honor_app">File names: this phone has no Honor\'s Phone app</string>
     <string name="settings_one_thing_left_to_do">1 thing left to do here</string>
+    <string name="settings_things_left_to_do">%1$s things left to do here</string>
+    <string name="settings_every_call_is_kept_except">Every call is kept, except calls with %1$s.</string>
     <string name="settings_every_call_is_kept_to_leave">Every call is kept. To leave some out - keep only your contacts\' calls, say, or everyone\'s but a few people\'s - Joseph needs to read your call log and contacts, to tell who a call was with.</string>
     <string name="settings_every_call_without_asking">Every call, without asking</string>
+    <string name="settings_everyone_but">Everyone but %1$s</string>
     <string name="settings_forget_its_pairing_and_stop">forget its pairing and stop the recorder. Setup starts again from the first step.\n\n%1$sWhat setup granted over debugging - changing settings, and notification access - stays until you uninstall Joseph, which does not use it until you set it up again.\n\nThe app will close. Open it again to set it up.\n\nYour recordings are NOT deleted.</string>
     <string name="settings_in_ask_first_mode_a">" In ask-first mode, a call you tap Record on is always kept."</string>
     <string name="settings_joseph">Joseph</string>
@@ -313,13 +330,16 @@
     <string name="settings_needs_your_call_log_named">Needs your call log. Named by date and time until then.</string>
     <string name="settings_needs_your_call_log_to_know">Needs your call log, to know who each call was with. Until then, recordings are named by date and time.</string>
     <string name="settings_no_pairing_is_forgotten_nor">No pairing is forgotten - nor a computer you allowed for USB debugging. Turned off, one older than Android\'s limit goes at once</string>
+    <string name="settings_older_than">Older than %1$s</string>
     <string name="settings_only">Only %1$s</string>
+    <string name="settings_only_calls_with_are_kept">Only calls with %1$s are kept.</string>
     <string name="settings_only_while_record_every_call_is">Only while Record every call is off</string>
     <string name="settings_play_recordings">Play recordings</string>
     <string name="settings_priya_raman_447700900123_20261020165705_ogg">Priya Raman@+447700900123_20261020165705.ogg</string>
     <string name="settings_record_every_call">Record every call</string>
     <string name="settings_checking_the_recorder">Checking the recorder</string>
     <string name="settings_recordings_are_not_going_to">Recordings are not going to %1$s yet. Choose it, then tap Use this folder and Allow.</string>
+    <string name="settings_recordings_restorable_for_days">%1$s recordings, restorable for %2$s days</string>
     <string name="settings_shorter_than_seconds">Shorter than %1$s seconds</string>
     <string name="settings_start_recorder">Start recorder</string>
     <string name="settings_stay_running">Stay running between calls</string>
@@ -334,6 +354,7 @@
     <string name="settings_update_ready">Version %1$s is ready</string>
     <string name="settings_up_to_date">You have the newest version</string>
     <string name="settings_who_a_call_was_with">Who a call was with is only known once it ends, from the call log. So every call is recorded, and one left out here is deleted as it ends, before it is saved. If the call log does not say who it was, the recording is kept.%1$s</string>
+    <string name="settings_your_contacts_but_not_other">Your contacts but %1$s, not other numbers</string>
 
     <!-- settingsactions -->
     <string name="settingsactions_auto_delete_moved_recording_s">auto-delete moved %1$s recording(s) to Recently deleted</string>
@@ -351,6 +372,7 @@
     <!-- setup -->
     <string name="setup_allow_permissions">Allow permissions</string>
     <string name="setup_android_deletes_it_after_it">" Android deletes it %1$s after it is made, unless Keep Joseph paired is on in Settings."</string>
+    <string name="setup_android_forgets_joseph_s_pairing">Android forgets Joseph\'s pairing %1$s after it is made. Calls are still recorded, but the next time the recorder has to start again - after the phone restarts, say - you would have to pair again.</string>
     <string name="setup_be_on_wi_fi_first_wireless">Be on Wi-Fi first: Wireless debugging only stays on with Wi-Fi.</string>
     <string name="setup_both_switches_are_on_but">Both switches are on, but Joseph could not reach this phone just now. Tap Try again.</string>
     <string name="setup_check_that_usb_debugging_is">Check that USB debugging is on too - Wireless debugging is. No cable needed.</string>
@@ -414,7 +436,10 @@
     <!-- tipcard -->
 
     <!-- trash -->
+    <string name="trash_all_recordings_in_recently_deleted">All %1$s recordings in Recently deleted are deleted now, and cannot be restored.</string>
+    <string name="trash_delete_all_for_good_2">Delete all %1$s for good?</string>
     <string name="trash_delete_for_good">Delete for good</string>
+    <string name="trash_goes_u00a0in_u00a0_u00a0days">goes\u00A0in\u00A0%1$s\u00A0days</string>
 
     <!-- trashactions -->
     <string name="trashactions_deleted_for_good">deleted for good</string>

@@ -83,8 +83,4 @@
     <string name="phone_menu_startup_manager">Startup manager</string>
     <string name="phone_menu_background_startup">Background start-up</string>
     <string name="phone_menu_battery">Battery</string>
-    <plurals name="setup_keep_paired_text">
-        <item quantity="one">Android forgets Joseph\'s pairing %1$s day after it is made. Calls are still recorded, but the next time the recorder has to start again - after the phone restarts, say - you would have to pair again.</item>
-        <item quantity="other">Android forgets Joseph\'s pairing %1$s days after it is made. Calls are still recorded, but the next time the recorder has to start again - after the phone restarts, say - you would have to pair again.</item>
-    </plurals>
 </resources>

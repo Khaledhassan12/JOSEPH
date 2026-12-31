@@ -5,10 +5,6 @@
     <string name="calls_who_incoming">Eingehender Anruf</string>
     <string name="calls_who_outgoing">Ausgehender Anruf</string>
     <string name="calls_saved_text">Aufgezeichnet, %1$s</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="one">In %1$s Teil aufgezeichnet, %2$s; dazwischen fehlen etwa %3$s s</item>
-        <item quantity="other">In %1$s Teilen aufgezeichnet, %2$s; dazwischen fehlen etwa %3$s s</item>
-    </plurals>
     <string name="calls_action_play">Abspielen</string>
     <string name="calls_action_share">Teilen</string>
     <string name="calls_action_undo">Rückgängig</string>
@@ -43,10 +39,6 @@
     <string name="calls_not_recorded_no_audio">Vom Anruf kam kein Ton an. Auf manchen Handys lassen sich Anrufe nicht aufzeichnen.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="one">%1$s Anruf wurde nicht aufgezeichnet</item>
-        <item quantity="other">%1$s Anrufe wurden nicht aufgezeichnet</item>
-    </plurals>
     <string name="calls_missed_more">…und %1$s weitere</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

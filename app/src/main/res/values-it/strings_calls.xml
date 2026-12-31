@@ -5,11 +5,6 @@
     <string name="calls_who_incoming">Chiamata in arrivo</string>
     <string name="calls_who_outgoing">Chiamata in uscita</string>
     <string name="calls_saved_text">Registrata, %1$s</string>
-    <plurals name="calls_saved_text_gap">
-        <item quantity="one">Registrata in %1$s parte, %2$s; mancano circa %3$s s</item>
-        <item quantity="many">Registrata in %1$s di parti, %2$s; tra le parti mancano in tutto circa %3$s s</item>
-        <item quantity="other">Registrata in %1$s parti, %2$s; tra le parti mancano in tutto circa %3$s s</item>
-    </plurals>
     <string name="calls_action_play">Riproduci</string>
     <string name="calls_action_share">Condividi</string>
     <string name="calls_action_undo">Annulla</string>
@@ -44,11 +39,6 @@
     <string name="calls_not_recorded_no_audio">JemRec non ha ricevuto l’audio della chiamata. Alcuni telefoni non permettono di registrare le chiamate.</string>
 
     <!-- Calls found in the phone's call log with no recording: a notification's title. %1$s: how many. -->
-    <plurals name="calls_missed_title">
-        <item quantity="one">%1$s chiamata non è stata registrata</item>
-        <item quantity="many">%1$s di chiamate non sono state registrate</item>
-        <item quantity="other">%1$s chiamate non sono state registrate</item>
-    </plurals>
     <string name="calls_missed_more">…e altre chiamate: %1$s</string>
 
     <!-- A caller who hung up while the answering machine's greeting played: a notification. -->

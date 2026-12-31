@@ -73,19 +73,7 @@
     <string name="settings_short_title">Автовидалення коротких викликів</string>
     <string name="settings_auto_delete_intro">Записи, які ви захистили від автовидалення, не видаляються. Решта після видалення ще %1$s днів зберігається в «Нещодавно видалених».</string>
     <string name="settings_old_never">Ніколи</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">Давніші за %1$s день</item>
-        <item quantity="few">Давніші за %1$s дні</item>
-        <item quantity="many">Давніші за %1$s днів</item>
-        <item quantity="other">Давніші за %1$s дня</item>
-    </plurals>
     <string name="settings_trash_empty">Порожньо</string>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s запис, можна відновити протягом %2$s днів</item>
-        <item quantity="few">%1$s записи, можна відновити протягом %2$s днів</item>
-        <item quantity="many">%1$s записів, можна відновити протягом %2$s днів</item>
-        <item quantity="other">%1$s запису, можна відновити протягом %2$s днів</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">Сповіщення та швидкий доступ</string>
@@ -110,22 +98,10 @@
     <string name="settings_paired_refused">Не вдалося змінити: Android відмовив</string>
     <string name="settings_paired_turns_on">Увімкнеться, коли рекордер знову працюватиме</string>
     <string name="settings_paired_turns_off">Вимкнеться, коли рекордер знову працюватиме</string>
-    <plurals name="settings_paired_off">
-        <item quantity="one">За %1$s день Android забуває сполучення, і потрібне нове</item>
-        <item quantity="few">За %1$s дні Android забуває сполучення, і потрібне нове</item>
-        <item quantity="many">За %1$s днів Android забуває сполучення, і потрібне нове</item>
-        <item quantity="other">За %1$s дня Android забуває сполучення, і потрібне нове</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">Ваші налаштування</string>
     <string name="settings_file_summary">Для нового телефона або після перевстановлення</string>
-    <plurals name="settings_file_left">
-        <item quantity="one">Тут лишилося зробити: %1$s</item>
-        <item quantity="few">Тут лишилося зробити: %1$s</item>
-        <item quantity="many">Тут лишилося зробити: %1$s</item>
-        <item quantity="other">Тут лишилося зробити: %1$s</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">Усунення проблем</string>
@@ -148,49 +124,13 @@
     <string name="settings_rules_row_asks">Для запису не діє, поки «Автоматичний запис» вимкнено</string>
     <string name="settings_rules_row_every">Усі виклики</string>
     <string name="settings_rules_row_contacts">Лише ваші контакти</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">Усі, крім %1$s контакту</item>
-        <item quantity="few">Усі, крім %1$s контактів</item>
-        <item quantity="many">Усі, крім %1$s контактів</item>
-        <item quantity="other">Усі, крім %1$s контакту</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">Лише ваші контакти, крім %1$s</item>
-        <item quantity="few">Лише ваші контакти, крім %1$s</item>
-        <item quantity="many">Лише ваші контакти, крім %1$s</item>
-        <item quantity="other">Лише ваші контакти, крім %1$s</item>
-    </plurals>
     <string name="settings_rules_row_strangers">Лише номери не з ваших контактів</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s контакт і номери не з ваших контактів</item>
-        <item quantity="few">%1$s контакти й номери не з ваших контактів</item>
-        <item quantity="many">%1$s контактів і номери не з ваших контактів</item>
-        <item quantity="other">%1$s контакту й номери не з ваших контактів</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">Телефонні виклики не записуються, тому поки що це визначає лише, кому відповідає автовідповідач, якщо його ввімкнено.</string>
     <string name="settings_rules_every">Записується кожен виклик.</string>
     <string name="settings_rules_contacts">Записуються виклики з вашими контактами. Інші номери – ні.</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">Записується кожен виклик, крім викликів з %1$s контактом.</item>
-        <item quantity="few">Записується кожен виклик, крім викликів з %1$s контактами.</item>
-        <item quantity="many">Записується кожен виклик, крім викликів з %1$s контактами.</item>
-        <item quantity="other">Записується кожен виклик, крім викликів з %1$s контакту.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">Записуються виклики з вашими контактами, крім %1$s контакту. Інші номери – ні.</item>
-        <item quantity="few">Записуються виклики з вашими контактами, крім %1$s контактів. Інші номери – ні.</item>
-        <item quantity="many">Записуються виклики з вашими контактами, крім %1$s контактів. Інші номери – ні.</item>
-        <item quantity="other">Записуються виклики з вашими контактами, крім %1$s контакту. Інші номери – ні.</item>
-    </plurals>
     <string name="settings_rules_strangers">Записуються лише виклики з номерами не з ваших контактів.</string>
-    <plurals name="settings_rules_some">
-        <item quantity="one">Записуються лише виклики з %1$s контактом.</item>
-        <item quantity="few">Записуються лише виклики з %1$s контактами.</item>
-        <item quantity="many">Записуються лише виклики з %1$s контактами.</item>
-        <item quantity="other">Записуються лише виклики з %1$s контакту.</item>
-    </plurals>
     <string name="settings_rules_nothing">За таких налаштувань жоден виклик не запишеться.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->

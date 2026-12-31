@@ -28,19 +28,9 @@
     <string name="file_tell_not_imported_yet">Les paramètres ne sont pas encore importés\u00A0: quelque chose a changé entre-temps sur ce téléphone</string>
 
     <!-- The same screen with a file chosen: what it would change here, over the list of changes. -->
-    <plurals name="file_asking">
-        <item quantity="one">L’importation modifiera %1$s réglage sur ce téléphone.</item>
-        <item quantity="many">L’importation modifiera %1$s de réglages sur ce téléphone.</item>
-        <item quantity="other">L’importation modifiera %1$s réglages sur ce téléphone.</item>
-    </plurals>
     <string name="file_asking_nothing">Le reste du fichier ne modifiera aucun réglage sur ce téléphone.</string>
     <string name="file_asking_again">Quelque chose a changé entre-temps sur ce téléphone. Voici ce que l’importation modifiera maintenant.</string>
     <string name="plan_allow_title">Autoriser l’accès au journal d’appels et aux contacts</string>
-    <plurals name="file_allow_text">
-        <item quantity="one">Pour retrouver %1$s personne du fichier. Sans cela, «\u00A0Quels appels enregistrer\u00A0» ne changera pas</item>
-        <item quantity="many">Pour retrouver %1$s de personnes du fichier. Sans cela, «\u00A0Quels appels enregistrer\u00A0» ne changera pas</item>
-        <item quantity="other">Pour retrouver %1$s personnes du fichier. Sans cela, «\u00A0Quels appels enregistrer\u00A0» ne changera pas</item>
-    </plurals>
     <string name="file_import_yes">Importer</string>
     <string name="file_done">OK</string>
 
@@ -59,16 +49,6 @@
     <!-- What the file has that is of no use on this phone: a card each. Before the colon, the setting's name. -->
     <string name="file_not_here_messengers">Appels des applis de messagerie\u00A0: seulement à partir d’Android 14</string>
     <string name="file_not_here_earpiece">Sortie audio\u00A0: ce téléphone n’a pas d’écouteur</string>
-    <plurals name="plan_not_used">
-        <item quantity="one">Cette version de JemRec ne peut pas utiliser %1$s réglage du fichier</item>
-        <item quantity="many">Cette version de JemRec ne peut pas utiliser %1$s de réglages du fichier</item>
-        <item quantity="other">Cette version de JemRec ne peut pas utiliser %1$s réglages du fichier</item>
-    </plurals>
-    <plurals name="plan_held_left_out">
-        <item quantity="one">«\u00A0Quels appels enregistrer\u00A0» ne change pas\u00A0: il manque %1$s personne dans le fichier, car JemRec n’avait pas pu lire les contacts au moment de le créer</item>
-        <item quantity="many">«\u00A0Quels appels enregistrer\u00A0» ne change pas\u00A0: il manque %1$s de personnes dans le fichier, car JemRec n’avait pas pu lire les contacts au moment de le créer</item>
-        <item quantity="other">«\u00A0Quels appels enregistrer\u00A0» ne change pas\u00A0: il manque %1$s personnes dans le fichier, car JemRec n’avait pas pu lire les contacts au moment de le créer</item>
-    </plurals>
     <string name="plan_held_contacts_not_read">«\u00A0Quels appels enregistrer\u00A0» ne change pas\u00A0: JemRec n’a pas pu lire vos contacts. Autorisez l’accès aux contacts, puis importez à nouveau le fichier</string>
     <string name="plan_held_people_not_here">«\u00A0Quels appels enregistrer\u00A0» ne change pas\u00A0: aucune des personnes du fichier n’est dans vos contacts</string>
 
@@ -91,11 +71,6 @@
     <string name="plan_left_honor_folder_text">L’appli Téléphone d’Honor ne lit que les enregistrements de ce dossier</string>
     <string name="plan_left_folder_text">En attendant, les enregistrements vont dans le dossier par défaut, Recordings</string>
     <string name="plan_left_people_text">En attendant, ce réglage reste tel qu’il était sur ce téléphone</string>
-    <plurals name="plan_left_missing">
-        <item quantity="one">Ajouter %1$s personne manquante à vos contacts</item>
-        <item quantity="many">Ajouter %1$s de personnes manquantes à vos contacts</item>
-        <item quantity="other">Ajouter %1$s personnes manquantes à vos contacts</item>
-    </plurals>
     <string name="plan_left_missing_text">%1$s. À choisir ensuite dans «\u00A0Quels appels enregistrer\u00A0»</string>
     <string name="plan_left_machine_no_greeting">Enregistrez d’abord une annonce, ou utilisez un fichier audio</string>
     <string name="plan_left_machine_greeting">Votre annonce est déjà sur ce téléphone</string>

@@ -58,24 +58,4 @@
     <string name="plan_left_record_button_text">لمكالمات الماسنجر. وأندرويد لازم يسمح بيه على كل موبايل</string>
     <string name="plan_left_start_without_wifi">شغّل «يشتغل من غير واي فاي»</string>
     <string name="plan_left_start_without_wifi_text">بيفتح بورت تصحيح على أي شبكة، فملف مش بيشغّله</string>
-    <plurals name="file_asking">
-        <item quantity="one">الملف هيتغيّر بيه %1$s إعدادات على الموبايل ده.</item>
-        <item quantity="other">الملف هيغيّر %1$s إعداد على الموبايل ده.</item>
-    </plurals>
-    <plurals name="file_allow_text">
-        <item quantity="one">عشان يلاقي الشخص اللي في الملف لـ«مكالمات مين تتحفظ». من غير كده تفضل زي ما هي هنا</item>
-        <item quantity="other">علشان يلاقي %1$s في «مكالمات مين تتحفظ». من غير كده، الحاجة دي بتفضل زي ما هي هنا</item>
-    </plurals>
-    <plurals name="plan_not_used">
-        <item quantity="one">%1$s إعدادات في الملف مش من اللي النسخة دي من Joseph تعرفها</item>
-        <item quantity="other">%1$s إعداد في الملف مش من اللي الإصدار ده من Joseph يعرف يستخدمها</item>
-    </plurals>
-    <plurals name="plan_held_left_out">
-        <item quantity="one">Joseph ماعرفش يقرا جهات الاتصال وقت ما عمل الملف، فالشخص اللي كان متختار ساعتها مش موجود فيه</item>
-        <item quantity="other">Joseph ماعرفش يقرا جهات الاتصال وقت ما عمل الملف، فـ %1$s شخص اللي كانوا متختارين ساعتها مش موجودين فيه</item>
-    </plurals>
-    <plurals name="plan_left_missing">
-        <item quantity="one">ضيف %1$s شخص ناقصين من جهات الاتصال</item>
-        <item quantity="other">ضيف %1$s شخص مش موجودين في جهات اتصالك</item>
-    </plurals>
 </resources>

@@ -37,6 +37,7 @@
     <string name="aftercall_phone_calls_in_mono_may">؛ وفي الحالة دي، مكالمات التليفون بصوت واحد (الإعدادات، حل المشاكل) ممكن ترجّع الصوت</string>
     <string name="aftercall_oldest_unsaved_recordings_removed">اتمسحت أقدم تسجيلات ما اتحفظتش</string>
     <string name="aftercall_recorded_2">اتسجلت%1$s، %2$s</string>
+    <string name="aftercall_recorded_about_s_between_them">اتسجلت%1$s، %2$s؛ وحوالي %3$s ث بينهم ما اتسجلتش</string>
     <string name="aftercall_recorded_it_stopped_about_s">%1$s، %2$s اتسجلت%3$s. التسجيل وقف قبل نهاية المكالمة بحوالي %4$s ث: يا إما المسجّل اتقفل، يا إما مقدرناش ناخد صوت المكالمة.%5$s</string>
     <string name="aftercall_recordings_not_saved_yet">تسجيلات لسه ما اتحفظتش: %1$s. جوزيف شايلها في أمان على المسجّل وما بيمسحهاش. غالبًا مساحة الموبايل مليانة أو مجلد الحفظ اتمسح. فضّي مساحة أو اختار المجلد تاني من الإعدادات وهتتحفظ لوحدها.</string>
     <string name="aftercall_recordings_waiting_to_be_saved">تسجيلات مستنية تتحفظ</string>
@@ -63,6 +64,7 @@
     <string name="answeringmachine_a_messenger_or_meeting_call">في مكالمة تطبيق مراسلة أو اجتماع شغّالة</string>
     <string name="answeringmachine_after_seconds">بعد %1$s ثانية%2$s</string>
     <string name="answeringmachine_callers_you_dont_know_at_once">، والمتصلين اللي مش من عندك على طول</string>
+    <string name="answeringmachine_answers_callers_you_dont_know_at_once">بيرد على المتصلين اللي مش من عندك على طول، والباقي بعد %1$s ثانية</string>
     <string name="answeringmachine_an_emergency_service_may_be">ممكن جهة طوارئ ترجّع الاتصال</string>
     <string name="answeringmachine_another_call_is_up">في مكالمة تانية شغّالة</string>
     <string name="answeringmachine_answers_the_phone_calls_you">بيردّ على المكالمات اللي مابتردّش عليها، بعد %1$s ثانية</string>
@@ -167,6 +169,7 @@
     <string name="home_all_of_them_go_to">كلهم (%1$s) هيروحوا لـ «المحذوفات مؤخرًا» في الإعدادات، وتقدر ترجّعهم خلال %2$s يوم.</string>
     <string name="home_delete_recordings">تحذف التسجيلات (%1$s)؟</string>
     <string name="home_joseph_can_no_longer_reach">Joseph مابقاش يقدر يوصل لـ %1$s، %2$s. التسجيلات الجديدة هتروح لمجلد Recordings العادي لحد ما تختاره تاني، واللي جواه مش هيظهر هنا.%3$s</string>
+    <string name="home_n_selected">%1$s محدد</string>
     <string name="home_no_recordings_yet">مفيش تسجيلات لحد دلوقتي</string>
 
     <!-- listchips -->
@@ -183,6 +186,8 @@
     <string name="memoheader_ready_to_record">جاهز للتسجيل</string>
 
     <!-- missedcalls -->
+    <string name="missedcalls_a_call_was_not_recorded">مكالمة ما اتسجلتش</string>
+    <string name="missedcalls_calls_were_not_recorded">المكالمات اللي ما اتسجلتش: %1$s</string>
     <string name="missedcalls_n_and_more">\n…و%1$s كمان</string>
     <string name="missedcalls_n_nrun_the_self_test">\n\nشغّل الفحص الذاتي علشان تعرف السبب.</string>
 
@@ -255,7 +260,9 @@
     <string name="settings_add_a_contact">إضافة جهة اتصال</string>
     <string name="settings_add_the_contacts_whose_calls_2">ضيف جهات الاتصال اللي مكالماتها تتحفظ.</string>
     <string name="settings_allow_joseph_in_so_it">اسمح لـ Joseph في %1$s، علشان يقدر يشتغل تاني لوحده بعد إعادة التشغيل، والموبايل ماينهيهوش في الخلفية</string>
+    <string name="settings_and_numbers_not_in_your">%1$s، والأرقام اللي مش في جهات اتصالك</string>
     <string name="settings_android_12_does_not_let">"أندرويد 12 مابيخليش التطبيق يرجّع الأذونات اللي سمحت بيها: خدها بنفسك من إعدادات أندرويد، معلومات التطبيق، الأذونات، لو عايزها تتشال. "</string>
+    <string name="settings_android_forgets_joseph_s_pairing">أندرويد بينسى اقتران Joseph بعد %1$s من ما بيتعمل. وساعتها Joseph لازم يقرن تاني</string>
     <string name="settings_answering_machine">الرد الآلي</string>
     <string name="settings_as_every_recording_was_before">%1$s، زي كل التسجيلات قبل Joseph 1.2.</string>
     <string name="settings_asks_github_for_a_newer_version">بيدوّر على نسخة أحدث</string>
@@ -263,6 +270,7 @@
     <string name="settings_background_priority">الأولوية في الخلفية</string>
     <string name="settings_calls_with_and_with_numbers">المكالمات مع %1$s، ومع الأرقام اللي مش في جهات اتصالك، بتتحفظ.</string>
     <string name="settings_calls_with_these_contacts_are_2">مكالمات جهات الاتصال دي بتتحفظ</string>
+    <string name="settings_calls_with_your_contacts_are_2">مكالمات جهات اتصالك بتتحفظ، ما عدا %1$s. الأرقام التانية لأ.</string>
     <string name="settings_check_updates">تحقّق من التحديثات</string>
     <string name="settings_check_updates_automatically">تحقّق من التحديثات تلقائيًا</string>
     <string name="settings_checking_for_updates">بيتحقق من وجود نسخة جديدة…</string>
@@ -279,13 +287,18 @@
     <string name="settingsfile_settings_saved">الإعدادات اتحفظت</string>
     <string name="settingsfile_export_settings">تصدير الإعدادات</string>
     <string name="settingsfile_would_change_one">الملف هيتغيّر بيه إعداد واحد على الموبايل ده.</string>
+    <string name="settingsfile_would_change_many">الملف هيتغيّر بيه %1$s إعدادات على الموبايل ده.</string>
+    <string name="settingsfile_to_find_the_person">علشان يلاقي %1$s في «مكالمات مين تتحفظ». من غير كده، الحاجة دي بتفضل زي ما هي هنا</string>
     <string name="settingsfile_the_person_in_the_file">الشخص اللي في الملف</string>
     <string name="settingsfile_the_people_in_the_file">%1$s شخص اللي في الملف</string>
     <string name="settingsfile_one_setting_changed">إعداد واحد اتغير.</string>
     <string name="settingsfile_settings_changed">%1$s إعدادات اتغيرت.</string>
     <string name="settingsplan_one_setting_not_usable">إعداد واحد في الملف مش من الإعدادات اللي النسخة دي من Joseph تعرفها</string>
+    <string name="settingsplan_settings_not_usable">%1$s إعدادات في الملف مش من اللي النسخة دي من Joseph تعرفها</string>
     <string name="settingsplan_rules_held">«مكالمات مين تتحفظ» هتفضل زي ما هي هنا: %1$s</string>
     <string name="settingsplan_file_has_nobody">الملف مفيش فيه حد Joseph يقدر يدوّر عليه</string>
+    <string name="settingsplan_contacts_unread_one">Joseph ماعرفش يقرا جهات الاتصال وقت ما عمل الملف، فالشخص اللي كان متختار ساعتها مش موجود فيه</string>
+    <string name="settingsplan_contacts_unread_many">Joseph ماعرفش يقرا جهات الاتصال وقت ما عمل الملف، فـ %1$s شخص اللي كانوا متختارين ساعتها مش موجودين فيه</string>
     <string name="settingsplan_contacts_did_not_answer">جهات الاتصال مارضيتش تجاوب. استورد الملف تاني</string>
     <string name="settingsplan_person_not_in_contacts">الشخص اللي في الملف مش في جهات الاتصال بتاعتك</string>
     <string name="settingsplan_and_one_more_number">" ورقم واحد كمان"</string>
@@ -294,6 +307,7 @@
     <string name="settingsplan_choose_folder">اختار فولدر التسجيلات بتاعك</string>
     <string name="settingsplan_choose_people">اختار الناس في «مكالمات مين تتحفظ»</string>
     <string name="settingsplan_add_one_person">ضيف شخص واحد ناقص من جهات الاتصال</string>
+    <string name="settingsplan_add_people">ضيف %1$s شخص ناقصين من جهات الاتصال</string>
     <string name="settingsplan_turn_on_machine">شغّل الرد الآلي</string>
     <string name="settingsplan_android_must_allow">أندرويد لازم يسمح بيه على كل موبايل</string>
     <string name="settingsplan_mono_if_needed">مكالمات التليفون مونو، لو محتاجها</string>
@@ -301,8 +315,11 @@
     <string name="settingsfile_shorter_ones">الأقصر %1$s</string>
     <string name="settingsfile_no_honor_app">أسماء الملفات: الموبايل ده مفيش فيه تطبيق Phone بتاع Honor</string>
     <string name="settings_one_thing_left_to_do">حاجة واحدة لسه محتاجة تتعمل هنا</string>
+    <string name="settings_things_left_to_do">%1$s حاجات لسه محتاجة تتعمل هنا</string>
+    <string name="settings_every_call_is_kept_except">كل مكالمة بتتحفظ، ما عدا المكالمات مع %1$s.</string>
     <string name="settings_every_call_is_kept_to_leave">كل المكالمات بتتحفظ. علشان تستبعد بعضها، زي إنك تحفظ مكالمات جهات الاتصال بس، أو الكل ما عدا كام واحد، Joseph محتاج يقرأ سجل المكالمات وجهات الاتصال علشان يعرف المكالمة كانت مع مين.</string>
     <string name="settings_every_call_without_asking">كل مكالمة، من غير ما يسألك</string>
+    <string name="settings_everyone_but">كل الناس ما عدا %1$s</string>
     <string name="settings_forget_its_pairing_and_stop">ينسى الاقتران ويوقّف المسجّل. الإعداد هيبدأ تاني من أول خطوة.\n\n%1$sاللي الإعداد اداه عبر التصحيح، يعني تغيير الإعدادات والوصول للإشعارات، هيفضل لحد ما تحذف Joseph، وهو مش هيستخدمه لحد ما تعمل الإعداد تاني.\n\nالتطبيق هيتقفل. افتحه تاني علشان تعمل الإعداد.\n\nتسجيلاتك مش هتتحذف.</string>
     <string name="settings_in_ask_first_mode_a">" في وضع «اسأل الأول»، المكالمة اللي بتضغط عليها تسجيل بتتحفظ دايمًا."</string>
     <string name="settings_joseph">Joseph</string>
@@ -311,13 +328,16 @@
     <string name="settings_needs_your_call_log_named">محتاج سجل المكالمات. لحد وقتها الاسم بالتاريخ والوقت.</string>
     <string name="settings_needs_your_call_log_to_know">محتاج سجل المكالمات علشان يعرف كل مكالمة كانت مع مين. لحد ما تسمح، التسجيلات بتتسمّى بالتاريخ والوقت.</string>
     <string name="settings_no_pairing_is_forgotten_nor">مفيش اقتران بيتنسى، ولا كمبيوتر سمحت له بتصحيح USB. لما تقفله، اللي أقدم من حد أندرويد بيتشال فورًا</string>
+    <string name="settings_older_than">أقدم من %1$s</string>
     <string name="settings_only">%1$s بس</string>
+    <string name="settings_only_calls_with_are_kept">المكالمات مع %1$s بس هي اللي بتتحفظ.</string>
     <string name="settings_only_while_record_every_call_is">بس وقت ما «سجّل كل مكالمة» تكون مقفولة</string>
     <string name="settings_play_recordings">تشغيل التسجيلات</string>
     <string name="settings_priya_raman_447700900123_20261020165705_ogg">Priya Raman@+447700900123_20261020165705.ogg</string>
     <string name="settings_record_every_call">سجّل كل مكالمة</string>
     <string name="settings_checking_the_recorder">بنتأكد من المسجّل</string>
     <string name="settings_recordings_are_not_going_to">التسجيلات مش رايحة لـ %1$s لسه. اختاره، وبعدين اضغط «استخدام المجلد ده» و«سماح».</string>
+    <string name="settings_recordings_restorable_for_days">%1$s تسجيل، تنفع تترجّع خلال %2$s يوم</string>
     <string name="settings_shorter_than_seconds">أقصر من %1$s ثانية</string>
     <string name="settings_start_recorder">تشغيل المسجّل</string>
     <string name="settings_stay_running">يفضل شغّال بين المكالمات</string>
@@ -332,6 +352,7 @@
     <string name="settings_update_ready">النسخة %1$s جاهزة</string>
     <string name="settings_up_to_date">عندك أحدث نسخة</string>
     <string name="settings_who_a_call_was_with">مين كان على المكالمة مش بيتعرف إلا لما تخلص، من سجل المكالمات. فكل مكالمة بتتسجّل، واللي مستبعدة هنا بتتحذف أول ما تخلص، قبل ما تتحفظ. ولو سجل المكالمات مقالش مين كان، التسجيل بيتحفظ.%1$s</string>
+    <string name="settings_your_contacts_but_not_other">جهات اتصالك ما عدا %1$s، مش الأرقام التانية</string>
 
     <!-- settingsactions -->
     <string name="settingsactions_auto_delete_moved_recording_s">الحذف التلقائي نقل %1$s تسجيل لـ «المحذوفات مؤخرًا»</string>
@@ -349,6 +370,7 @@
     <!-- setup -->
     <string name="setup_allow_permissions">اسمح بالأذونات</string>
     <string name="setup_android_deletes_it_after_it">" أندرويد بيمسحه بعد %1$s من ما بيتعمل، إلا لو «إبقاء Joseph مقرون» شغّال في الإعدادات."</string>
+    <string name="setup_android_forgets_joseph_s_pairing">أندرويد بينسى اقتران Joseph بعد %1$s من ما بيتعمل. المكالمات لسه بتتسجّل، بس المرة الجاية اللي المسجّل يحتاج يشتغل فيها تاني، بعد إعادة تشغيل الموبايل مثلًا، هتحتاج تقرن تاني.</string>
     <string name="setup_be_on_wi_fi_first_wireless">اتأكد إنك على Wi-Fi الأول: التصحيح اللاسلكي مبيفضلش شغّال إلا مع Wi-Fi.</string>
     <string name="setup_both_switches_are_on_but">المفتاحين شغّالين، بس Joseph ماقدرش يوصل للموبايل دلوقتي. اضغط «حاول تاني».</string>
     <string name="setup_check_that_usb_debugging_is">اتأكد إن تصحيح USB شغّال كمان، والتصحيح اللاسلكي شغّال. مش محتاج كابل.</string>
@@ -412,7 +434,10 @@
     <!-- tipcard -->
 
     <!-- trash -->
+    <string name="trash_all_recordings_in_recently_deleted">كل التسجيلات (%1$s) في «المحذوفات مؤخرًا» هتتحذف دلوقتي، ومش هتقدر ترجّعها.</string>
+    <string name="trash_delete_all_for_good_2">تحذف الكل (%1$s) نهائيًا؟</string>
     <string name="trash_delete_for_good">حذف نهائيًا</string>
+    <string name="trash_goes_u00a0in_u00a0_u00a0days">يتحذف\u00A0بعد\u00A0%1$s\u00A0يوم</string>
 
     <!-- trashactions -->
     <string name="trashactions_deleted_for_good">اتحذف نهائيًا</string>

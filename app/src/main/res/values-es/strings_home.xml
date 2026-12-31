@@ -13,11 +13,6 @@
     <string name="home_who_called_allow">Permitir</string>
     <string name="home_select_cancel">Cancelar la selección</string>
     <string name="home_select_title">Seleccionar grabaciones</string>
-    <plurals name="home_selected">
-        <item quantity="one">%1$s seleccionada</item>
-        <item quantity="many">%1$s seleccionadas</item>
-        <item quantity="other">%1$s seleccionadas</item>
-    </plurals>
     <string name="home_select_all">Seleccionar todo</string>
     <string name="home_keep_stop_selected">Dejar de conservar las seleccionadas</string>
     <string name="home_keep_selected">Conservar las seleccionadas</string>
@@ -265,23 +260,8 @@
     <string name="trash_delete_all">Eliminar todo</string>
     <string name="trash_restore">Restaurar</string>
     <string name="trash_ask_one">¿Eliminar la grabación para siempre?</string>
-    <plurals name="trash_ask_many">
-        <item quantity="one">¿Eliminar para siempre %1$s grabación?</item>
-        <item quantity="many">¿Eliminar para siempre %1$s de grabaciones?</item>
-        <item quantity="other">¿Eliminar para siempre las %1$s grabaciones?</item>
-    </plurals>
     <string name="trash_ask_one_text">La grabación que está en «Eliminadas recientemente» se eliminará ahora mismo y no podrás restaurarla.</string>
-    <plurals name="trash_ask_many_text">
-        <item quantity="one">Se eliminará ahora mismo %1$s grabación de «Eliminadas recientemente» y no podrás restaurarla.</item>
-        <item quantity="many">Se eliminarán ahora mismo %1$s de grabaciones de «Eliminadas recientemente» y no podrás restaurarlas.</item>
-        <item quantity="other">Se eliminarán ahora mismo las %1$s grabaciones de «Eliminadas recientemente» y no podrás restaurarlas.</item>
-    </plurals>
     <string name="trash_ask_yes">Eliminar para siempre</string>
     <string name="trash_goes_today">se\u00A0elimina\u00A0hoy</string>
     <string name="trash_goes_tomorrow">se\u00A0elimina\u00A0mañana</string>
-    <plurals name="trash_goes_in">
-        <item quantity="one">queda\u00A0%1$s\u00A0día</item>
-        <item quantity="many">quedan\u00A0%1$s\u00A0de\u00A0días</item>
-        <item quantity="other">quedan\u00A0%1$s\u00A0días</item>
-    </plurals>
 </resources>

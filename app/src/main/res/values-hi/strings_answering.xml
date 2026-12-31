@@ -8,10 +8,6 @@
     <string name="answer_title">आंसरिंग मशीन</string>
     <string name="answer_off">बंद</string>
     <string name="answer_on_paused">इमरजेंसी कॉल की वजह से %1$s तक रुकी</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">अनजान नंबर की कॉल का तुरंत जवाब देती है, बाकी का %1$s सेकंड बाद</item>
-        <item quantity="other">अनजान नंबर की कॉल का तुरंत जवाब देती है, बाकी का %1$s सेकंड बाद</item>
-    </plurals>
     <string name="answer_blocked_run_checks">पहले नीचे “फ़ोन की जांच” करें</string>
     <string name="answer_blocked_checks_failed">यह फ़ोन नीचे वाली जांच में पास नहीं हुआ</string>
     <string name="answer_blocked_call_tracking">सेटिंग में “कॉल की सटीक ट्रैकिंग” चालू होनी चाहिए</string>

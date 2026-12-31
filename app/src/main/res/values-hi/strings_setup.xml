@@ -28,10 +28,6 @@
 
     <!-- The card's title, and the name of the same setting in JemRec's Settings: keep both the same. -->
     <string name="setup_keep_paired_title">JemRec को जोड़े रखें</string>
-    <plurals name="setup_keep_paired_text">
-        <item quantity="one">फ़ोन से जोड़ने के %1$s दिन बाद Android JemRec को भूल जाता है. कॉल तब भी रिकॉर्ड होती रहती हैं, लेकिन अगली बार जब रिकॉर्डर को फिर से शुरू होना हो - जैसे फ़ोन रीस्टार्ट होने पर - तब JemRec को फिर से जोड़ना पड़ेगा.</item>
-        <item quantity="other">फ़ोन से जोड़ने के %1$s दिन बाद Android JemRec को भूल जाता है. कॉल तब भी रिकॉर्ड होती रहती हैं, लेकिन अगली बार जब रिकॉर्डर को फिर से शुरू होना हो - जैसे फ़ोन रीस्टार्ट होने पर - तब JemRec को फिर से जोड़ना पड़ेगा.</item>
-    </plurals>
     <string name="setup_keep_paired_no">ऐसे ही रहने दें</string>
     <string name="setup_keep_paired_yes">जोड़े रखें</string>
 

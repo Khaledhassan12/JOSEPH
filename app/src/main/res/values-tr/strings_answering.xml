@@ -8,10 +8,6 @@
     <string name="answer_title">Telesekreter</string>
     <string name="answer_off">Kapalı</string>
     <string name="answer_on_paused">Acil durum aramasından sonra duraklatıldı, bitiş: %1$s</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">Tanımadığınız kişileri hemen, diğerlerini %1$s saniye sonra yanıtlar</item>
-        <item quantity="other">Tanımadığınız kişileri hemen, diğerlerini %1$s saniye sonra yanıtlar</item>
-    </plurals>
     <string name="answer_blocked_run_checks">Önce aşağıdaki kontrolleri yapın</string>
     <string name="answer_blocked_checks_failed">Bu telefon aşağıdaki kontrolleri geçemedi</string>
     <string name="answer_blocked_call_tracking">Ayarlarda “Arama durumu takibi” açık olmalı</string>

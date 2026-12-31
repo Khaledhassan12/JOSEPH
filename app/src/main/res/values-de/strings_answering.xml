@@ -8,10 +8,6 @@
     <string name="answer_title">Anrufbeantworter</string>
     <string name="answer_off">Aus</string>
     <string name="answer_on_paused">Nach einem Notruf pausiert, bis zum %1$s</string>
-    <plurals name="answer_on_strangers">
-        <item quantity="one">Nimmt fremde Nummern sofort an, andere nach %1$s Sekunde</item>
-        <item quantity="other">Nimmt fremde Nummern sofort an, andere nach %1$s Sekunden</item>
-    </plurals>
     <string name="answer_blocked_run_checks">Starte zuerst unten die Prüfung</string>
     <string name="answer_blocked_checks_failed">Dieses Handy hat die Prüfung unten nicht bestanden</string>
     <string name="answer_blocked_call_tracking">Braucht „Genauer Anrufstatus“ in den Einstellungen</string>

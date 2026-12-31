@@ -73,15 +73,7 @@
     <string name="settings_short_title">Kısa kayıtları otomatik silme</string>
     <string name="settings_auto_delete_intro">Saklamak için işaretlediğiniz kayıtlar silinmez. Otomatik silinen kayıtlar önce %1$s gün “Son silinenler” bölümünde bekler.</string>
     <string name="settings_old_never">Hiçbir zaman</string>
-    <plurals name="settings_old_days">
-        <item quantity="one">%1$s günden eski olanlar</item>
-        <item quantity="other">%1$s günden eski olanlar</item>
-    </plurals>
     <string name="settings_trash_empty">Boş</string>
-    <plurals name="settings_trash_count">
-        <item quantity="one">%1$s kayıt; silindikten sonra %2$s gün içinde geri yüklenebilir</item>
-        <item quantity="other">%1$s kayıt; silindikten sonra %2$s gün içinde geri yüklenebilir</item>
-    </plurals>
 
     <!-- Settings, the Notifications and shortcuts group -->
     <string name="settings_group_notifications">Bildirimler ve kısayollar</string>
@@ -106,18 +98,10 @@
     <string name="settings_paired_refused">Değiştirilemedi: Android izin vermedi</string>
     <string name="settings_paired_turns_on">Kaydedici yeniden çalışınca açılır</string>
     <string name="settings_paired_turns_off">Kaydedici yeniden çalışınca kapanır</string>
-    <plurals name="settings_paired_off">
-        <item quantity="one">Android eşlemeyi %1$s gün sonra unutur: yeniden eşlemeniz gerekir</item>
-        <item quantity="other">Android eşlemeyi %1$s gün sonra unutur: yeniden eşlemeniz gerekir</item>
-    </plurals>
 
     <!-- Settings, the Your settings group -->
     <string name="settings_group_file">Ayarlarınız</string>
     <string name="settings_file_summary">Yeni telefona geçerken veya uygulamayı yeniden yükleyince</string>
-    <plurals name="settings_file_left">
-        <item quantity="one">Burada yapılacak %1$s iş kaldı</item>
-        <item quantity="other">Burada yapılacak %1$s iş kaldı</item>
-    </plurals>
 
     <!-- Settings, the Troubleshooting group -->
     <string name="settings_group_troubleshooting">Sorun giderme</string>
@@ -140,37 +124,13 @@
     <string name="settings_rules_row_asks">“Otomatik kayıt” kapalıyken kayıt için kullanılmaz</string>
     <string name="settings_rules_row_every">Tüm aramalar</string>
     <string name="settings_rules_row_contacts">Kişileriniz; diğer numaralar kaydedilmez</string>
-    <plurals name="settings_rules_row_all_but">
-        <item quantity="one">%1$s kişi dışında herkes</item>
-        <item quantity="other">%1$s kişi dışında herkes</item>
-    </plurals>
-    <plurals name="settings_rules_row_contacts_but">
-        <item quantity="one">Kişileriniz, %1$s kişi hariç; diğer numaralar kaydedilmez</item>
-        <item quantity="other">Kişileriniz, %1$s kişi hariç; diğer numaralar kaydedilmez</item>
-    </plurals>
     <string name="settings_rules_row_strangers">Yalnızca kişilerinizde olmayan numaralar</string>
-    <plurals name="settings_rules_row_some_and_strangers">
-        <item quantity="one">%1$s kişi ve kişilerinizde olmayan numaralar</item>
-        <item quantity="other">%1$s kişi ve kişilerinizde olmayan numaralar</item>
-    </plurals>
 
     <!-- Whose calls to record: the sentence at the top of its screen -->
     <string name="settings_rules_phone_off">Telefon aramaları kaydedilmiyor. Telesekreter açıksa buradaki seçim şimdilik yalnızca onun kimleri yanıtlayacağını belirler.</string>
     <string name="settings_rules_every">Tüm aramalar kaydedilir.</string>
     <string name="settings_rules_contacts">Kişilerinizle yapılan aramalar kaydedilir. Diğer numaralar kaydedilmez.</string>
-    <plurals name="settings_rules_all_but">
-        <item quantity="one">%1$s kişiyle yapılanlar dışında tüm aramalar kaydedilir.</item>
-        <item quantity="other">%1$s kişiyle yapılanlar dışında tüm aramalar kaydedilir.</item>
-    </plurals>
-    <plurals name="settings_rules_contacts_but">
-        <item quantity="one">%1$s kişi dışında, kişilerinizle yapılan aramalar kaydedilir. Diğer numaralar kaydedilmez.</item>
-        <item quantity="other">%1$s kişi dışında, kişilerinizle yapılan aramalar kaydedilir. Diğer numaralar kaydedilmez.</item>
-    </plurals>
     <string name="settings_rules_strangers">Yalnızca kişilerinizde olmayan numaralarla yapılan aramalar kaydedilir.</string>
-    <plurals name="settings_rules_some">
-        <item quantity="one">Yalnızca %1$s kişiyle yapılan aramalar kaydedilir.</item>
-        <item quantity="other">Yalnızca %1$s kişiyle yapılan aramalar kaydedilir.</item>
-    </plurals>
     <string name="settings_rules_nothing">Bu seçimle hiçbir arama kaydedilmez.</string>
 
     <!-- Whose calls to record: without the call log and the contacts -->
