@@ -788,4 +788,6 @@
     <string name="list_more">و%1$s غيرهم</string>
     <string name="text_then">%1$s %2$s</string>
     <string name="clause_then">%1$s، %2$s</string>
+    <string name="widget_stats_label">إحصائيات التسجيل</string>
+    <string name="widget_status_label">حالة Joseph</string>
 </resources>
