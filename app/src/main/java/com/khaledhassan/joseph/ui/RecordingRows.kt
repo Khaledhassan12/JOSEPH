@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -122,6 +123,10 @@ interface RowEvents {
     /** The star on a row tapped: this number a favourite, or not any more. */
     fun toggleFavourite(recording: Recording)
     fun share(recording: Recording)
+
+    /** The player's ⓘ: what is known of the recording, and the way from it
+     *  to every call with the person (Details). */
+    fun details(recording: Recording)
     fun startSelecting(recording: Recording)
     fun toggleSelected(recording: Recording)
 
@@ -134,6 +139,7 @@ interface RowEvents {
         override fun toggleKept(recording: Recording) = Unit
         override fun toggleFavourite(recording: Recording) = Unit
         override fun share(recording: Recording) = Unit
+        override fun details(recording: Recording) = Unit
         override fun startSelecting(recording: Recording) = Unit
         override fun toggleSelected(recording: Recording) = Unit
     }
@@ -607,9 +613,22 @@ private fun SmallIconButton(onClick: () -> Unit, size: Dp, content: @Composable 
  *  itself, filled when kept. Delete is not here: it lives in selection, a
  *  deliberate step. */
 @Composable
-internal fun RowActions(recording: Recording, events: RowEvents, tint: Color, kept: Color, size: Dp = 36.dp) {
+internal fun RowActions(
+    recording: Recording,
+    events: RowEvents,
+    tint: Color,
+    kept: Color,
+    size: Dp = 36.dp,
+    details: Boolean = false,
+) {
     val haptics = LocalHapticFeedback.current
     Row {
+        // The player's alone: a row has no room for a third button at 360dp.
+        if (details) {
+            SmallIconButton({ haptics.tap(); events.details(recording) }, size) {
+                Icon(Icons.Outlined.Info, contentDescription = Strings.get(R.string.row_details), tint = tint, modifier = Modifier.size(20.dp))
+            }
+        }
         SmallIconButton({ haptics.tap(); events.toggleKept(recording) }, size) {
             Icon(
                 if (recording.kept) KeepIcons.Kept else KeepIcons.NotKept,
@@ -859,7 +878,7 @@ private fun TransportBar(
         key()
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, content = time)
         Row {
-            RowActions(recording, events, tint, kept, size = 40.dp)
+            RowActions(recording, events, tint, kept, size = 40.dp, details = true)
             SmallIconButton({ haptics.tap(); events.stopPlaying() }, 40.dp) {
                 Icon(Icons.Filled.KeyboardArrowUp, contentDescription = Strings.get(R.string.row_collapse), tint = tint)
             }

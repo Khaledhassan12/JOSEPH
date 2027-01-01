@@ -178,6 +178,7 @@
     <string name="row_on_earpiece">Lecture dans l’écouteur\u00A0: appuyez pour passer au haut-parleur</string>
     <string name="row_on_speaker">Lecture sur le haut-parleur\u00A0: appuyez pour passer à l’écouteur</string>
     <string name="row_collapse">Réduire le lecteur</string>
+    <string name="row_details">Détails</string>
     <string name="row_pause">Mettre en pause</string>
     <string name="row_position">Position dans l’enregistrement</string>
     <string name="row_unknown_caller">Appel non identifié</string>
@@ -267,14 +268,8 @@
     <string name="details_all_calls">Tous les appels avec %1$s</string>
     <string name="details_file">Fichier</string>
     <string name="details_folder">Dossier</string>
-    <string name="details_kbps">environ %1$s\u00A0kbit/\u2060s en moyenne</string>
-    <string name="details_khz">%1$s\u00A0kHz</string>
     <string name="details_length">Durée</string>
-    <string name="details_mono">mono</string>
     <string name="details_own_storage">Espace de stockage propre à Joseph</string>
     <string name="details_size">Taille</string>
-    <string name="details_sound">Audio</string>
-    <string name="details_stereo">stéréo</string>
-    <string name="details_unread">Impossible d’ouvrir le fichier</string>
     <string name="row_part">Partie %1$s/%2$s</string>
 </resources>

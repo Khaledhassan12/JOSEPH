@@ -154,6 +154,7 @@
     <string name="row_on_earpiece">بيشتغل من سماعة الأذن، اضغط لمكبّر الصوت</string>
     <string name="row_on_speaker">بيشتغل من مكبّر الصوت، اضغط لسماعة الأذن</string>
     <string name="row_collapse">طيّ المشغّل</string>
+    <string name="row_details">التفاصيل</string>
     <string name="row_pause">إيقاف مؤقت</string>
     <string name="row_position">المكان في التسجيل</string>
     <string name="row_unknown_caller">متصل مجهول</string>
@@ -229,14 +230,8 @@
     <string name="details_all_calls">كل المكالمات مع %1$s</string>
     <string name="details_file">الملف</string>
     <string name="details_folder">المجلد</string>
-    <string name="details_kbps">حوالي %1$s كيلوبت في الثانية في المتوسط</string>
-    <string name="details_khz">%1$s كيلوهرتز</string>
     <string name="details_length">المدة</string>
-    <string name="details_mono">مونو</string>
     <string name="details_own_storage">مساحة Joseph</string>
     <string name="details_size">الحجم</string>
-    <string name="details_sound">الصوت</string>
-    <string name="details_stereo">ستيريو</string>
-    <string name="details_unread">مش قادر يقراه</string>
     <string name="row_part">الجزء %1$s من %2$s</string>
 </resources>

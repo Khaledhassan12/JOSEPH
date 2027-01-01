@@ -192,6 +192,7 @@ class MainViewModel @JvmOverloads constructor(
 
     /** The lists: chips and search, paging, keep marks, selection. */
     private val list = RecordingsList(app, viewModelScope, _state, log, actions, reading, playback, trash)
+    private val details = Details(app, _state)
 
     /** What Settings changes, and the permission answers. */
     private val settings = SettingsActions(app, _state, log, actions, reading, answer, trash)
@@ -576,6 +577,24 @@ class MainViewModel @JvmOverloads constructor(
     fun showAllRecordings() = list.showAllRecordings()
 
     fun showAllCalls() = list.showAllCalls()
+
+    /** The player's ⓘ: the sheet up with what the list knows (Details). */
+    fun openDetails(recording: Recording) = details.open(recording)
+
+    override fun details(recording: Recording) = openDetails(recording)
+
+    fun dismissDetails() = details.dismiss()
+
+    /** Details' "All calls with ...": the sheet closes, and the list under it
+     *  is theirs (RecordingsList). */
+    fun showCallsWith(person: Person, recording: Recording) {
+        details.dismiss()
+        list.showCallsWith(person, recording)
+    }
+
+    /** Back from one person's calls to every call, as Show all. */
+    fun showEveryone() =
+        if (_state.value.homeTab == HomeTab.CALLS) list.showAllCalls() else list.showAllRecordings()
 
     internal fun tapCallsChip(chip: ListChip) = list.tapCallsChip(chip)
 

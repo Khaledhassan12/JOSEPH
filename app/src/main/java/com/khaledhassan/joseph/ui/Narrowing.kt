@@ -318,6 +318,8 @@ internal class ListNarrowing(
     val on: Set<ListChip>,
     val searchOpen: Boolean,
     val query: String,
+    /** Whose calls, where Details asked for one person; null otherwise. */
+    val person: Person?,
     val tap: (ListChip) -> Unit,
     val search: (String) -> Unit,
 )
@@ -337,6 +339,7 @@ internal fun narrowingOf(state: UiState, vm: MainViewModel, calls: Boolean): Lis
         on = on,
         searchOpen = if (calls) state.callsNarrowing.searchOpen else state.recordingsNarrowing.searchOpen,
         query = if (calls) state.callsNarrowing.query else state.recordingsNarrowing.query,
+        person = if (calls) state.callsNarrowing.person else state.recordingsNarrowing.person,
         tap = if (calls) vm::tapCallsChip else vm::tapRecordingsChip,
         search = if (calls) vm::setCallsQuery else vm::setQuery,
     )
@@ -405,7 +408,7 @@ internal fun NarrowingHeader(
                 ListSearchField(narrowing, focus, Strings.get(R.string.filter_search_hint))
             }
         }
-        if (listed) NarrowingLine(narrowedBy(narrowing.on, narrowing.query), shown = shown, of = of, onShowAll = onShowAll)
+        if (listed) NarrowingLine(narrowedBy(narrowing.on, narrowing.query, narrowing.person), shown = shown, of = of, onShowAll = onShowAll)
         // The rule caps the header once rows are passing under it -
         // Material's app bars separate from content on scroll the same way.
         // At the top there is nothing to separate it from.

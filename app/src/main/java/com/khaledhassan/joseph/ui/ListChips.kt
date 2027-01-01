@@ -55,7 +55,9 @@ internal fun chipName(chip: ListChip): String = when (chip.kind) {
  * typed into search, in quotes. Empty when nothing narrows: search open with
  * nothing typed leaves every row.
  */
-internal fun narrowedBy(on: Set<ListChip>, query: String): List<String> = buildList {
+internal fun narrowedBy(on: Set<ListChip>, query: String, person: Person? = null): List<String> = buildList {
+    // One person first: it is the step in that took the list to them.
+    person?.let { add(it.caller) }
     ChipKind.entries.filter { it != ChipKind.SEARCH }.forEach { kind ->
         on.filter { it.kind == kind }.forEach { add(chipName(it)) }
     }
@@ -169,6 +171,9 @@ data class RecordingsNarrowing(
      *  used now and then, not every visit, so it does not sit taking height
      *  until the search chip asks for it. */
     val searchOpen: Boolean = false,
+    /** Whose calls these are, where Details' "All calls with ..." asked for
+     *  one person: a step in, not a chip, and Show all steps back out. */
+    val person: Person? = null,
 )
 
 internal fun RecordingsNarrowing.chipsOn(): Set<ListChip> = buildSet {
@@ -206,7 +211,8 @@ internal fun filterRecordings(recordings: List<Recording>, narrowing: Recordings
     val asked = questions(narrowing.chipsOn())
     val q = typed(narrowing.query)
     val digits = typedNumber(q)
-    return recordings.filter { r ->
+    val theirs = narrowing.person?.let { recordingsWith(recordings, it) } ?: recordings
+    return theirs.filter { r ->
         r.chipFacts().answers(asked) && (
             q.isEmpty() || r.caller?.says(q) == true || saysNumber(r.number, r.caller, q, digits) || r.whenLabel.says(q)
             )
@@ -224,6 +230,8 @@ data class CallsNarrowing(
     val notRecorded: Boolean = false,
     val query: String = "",
     val searchOpen: Boolean = false,
+    /** As RecordingsNarrowing's: one person's calls, asked for from Details. */
+    val person: Person? = null,
 )
 
 internal fun CallsNarrowing.chipsOn(): Set<ListChip> = buildSet {
@@ -252,7 +260,8 @@ internal fun filterCalls(calls: List<CallHistory.Call>, narrowing: CallsNarrowin
     val asked = questions(narrowing.chipsOn())
     val q = typed(narrowing.query)
     val digits = typedNumber(q)
-    return calls.filter { call ->
+    val theirs = narrowing.person?.let { callsWith(calls, it) } ?: calls
+    return theirs.filter { call ->
         call.chipFacts().answers(asked) && (q.isEmpty() || call.label.says(q) || saysNumber(call.number, call.label, q, digits))
     }
 }

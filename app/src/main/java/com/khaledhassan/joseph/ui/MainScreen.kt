@@ -305,7 +305,10 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
     // the app. Selection has to come first - Back is how Android users leave a
     // selection, and dropping them to the home screen instead would lose the
     // picking they had just done.
-    BackHandler(enabled = selecting || offHome) {
+    // The details sheet is innermost of all: Back closes it and leaves the
+    // list under it where it was.
+    BackHandler(enabled = state.details != null) { vm.dismissDetails() }
+    BackHandler(enabled = state.details == null && (selecting || offHome)) {
         if (selecting) vm.clearSelection() else vm.back()
     }
 
@@ -354,6 +357,8 @@ internal fun AppScaffold(state: UiState, vm: MainViewModel) {
             if (ready && !locked) ShareSheets(state, vm)
             // The merge's sheet, over the list that asked for it.
             if (ready && !locked) MergeSheets(state, vm)
+            // Details, over the player that asked for it (the ⓘ).
+            if (ready && !locked) DetailsSheet(state, vm)
             // Settings keeps its place while a screen opened from it is up -
             // Recently deleted included, which is drawn by a different branch
             // below, so this lives above them all - and Back lands where the tap

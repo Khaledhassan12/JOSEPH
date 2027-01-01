@@ -178,6 +178,7 @@
     <string name="row_on_earpiece">Diputar lewat earpiece - ketuk untuk pindah ke speaker</string>
     <string name="row_on_speaker">Diputar lewat speaker - ketuk untuk pindah ke earpiece</string>
     <string name="row_collapse">Ciutkan pemutar</string>
+    <string name="row_details">Detail</string>
     <string name="row_pause">Jeda</string>
     <string name="row_position">Posisi dalam rekaman</string>
     <string name="row_unknown_caller">Penelepon tidak diketahui</string>
@@ -267,14 +268,8 @@
     <string name="details_all_calls">Semua panggilan dengan %1$s</string>
     <string name="details_file">File</string>
     <string name="details_folder">Folder</string>
-    <string name="details_kbps">rata-rata sekitar %1$s\u00A0kbps</string>
-    <string name="details_khz">%1$s\u00A0kHz</string>
     <string name="details_length">Durasi</string>
-    <string name="details_mono">mono</string>
     <string name="details_own_storage">Penyimpanan khusus Joseph</string>
     <string name="details_size">Ukuran</string>
-    <string name="details_sound">Audio</string>
-    <string name="details_stereo">stereo</string>
-    <string name="details_unread">File tidak dapat dibaca</string>
     <string name="row_part">Bagian %1$s/%2$s</string>
 </resources>

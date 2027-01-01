@@ -178,6 +178,7 @@
     <string name="row_on_earpiece">Suena por el auricular: toca para usar el altavoz</string>
     <string name="row_on_speaker">Suena por el altavoz: toca para usar el auricular</string>
     <string name="row_collapse">Contraer el reproductor</string>
+    <string name="row_details">Detalles</string>
     <string name="row_pause">Pausar</string>
     <string name="row_position">Posición en la grabación</string>
     <string name="row_unknown_caller">Sin identificar</string>
@@ -267,14 +268,8 @@
     <string name="details_all_calls">Todas las llamadas con %1$s</string>
     <string name="details_file">Archivo</string>
     <string name="details_folder">Carpeta</string>
-    <string name="details_kbps">unos %1$s\u00A0kbps en promedio</string>
-    <string name="details_khz">%1$s\u00A0kHz</string>
     <string name="details_length">Duración</string>
-    <string name="details_mono">mono</string>
     <string name="details_own_storage">Almacenamiento privado de Joseph</string>
     <string name="details_size">Tamaño</string>
-    <string name="details_sound">Audio</string>
-    <string name="details_stereo">estéreo</string>
-    <string name="details_unread">No se pudo leer el archivo</string>
     <string name="row_part">Parte %1$s de %2$s</string>
 </resources>

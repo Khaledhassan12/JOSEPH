@@ -152,6 +152,7 @@
     <string name="row_on_earpiece">Playing through the earpiece - tap for the loudspeaker</string>
     <string name="row_on_speaker">Playing through the loudspeaker - tap for the earpiece</string>
     <string name="row_collapse">Collapse player</string>
+    <string name="row_details">Details</string>
     <string name="row_pause">Pause</string>
     <string name="row_position">Position in the recording</string>
     <string name="row_unknown_caller">Unknown caller</string>
@@ -227,14 +228,8 @@
     <string name="details_all_calls">All calls with %1$s</string>
     <string name="details_file">File</string>
     <string name="details_folder">Folder</string>
-    <string name="details_kbps">about %1$s kbps on average</string>
-    <string name="details_khz">%1$s kHz</string>
     <string name="details_length">Length</string>
-    <string name="details_mono">mono</string>
     <string name="details_own_storage">Joseph\'s own storage</string>
     <string name="details_size">Size</string>
-    <string name="details_sound">Sound</string>
-    <string name="details_stereo">stereo</string>
-    <string name="details_unread">Could not be read</string>
     <string name="row_part">Part %1$s of %2$s</string>
 </resources>

@@ -15079,6 +15079,9 @@ FILE_TAGS = [
     (_A + "ui/ThemeScreen.kt", ("screens",)),
     (_A + "ui/LanguageSheet.kt", ("screens",)),
     (_A + "ui/MergeSheets.kt", ("save", "screens")),
+    # Details, from a recording's player (1.30): the sheet, and the calls
+    # it narrows the list to.
+    (_A + "ui/DetailsSheet.kt", ("screens",)),
     (_A + "ui/ShareSheets.kt", ("save", "screens")),
     (_A + "ui/UpdateSheet.kt", ("screens",)),
     # The message a notification opens (1.18): the screens' checks, which are

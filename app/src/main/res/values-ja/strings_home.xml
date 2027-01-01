@@ -178,6 +178,7 @@
     <string name="row_on_earpiece">受話口で再生中。タップでスピーカーに切り替え</string>
     <string name="row_on_speaker">スピーカーで再生中。タップで受話口に切り替え</string>
     <string name="row_collapse">プレーヤーを折りたたむ</string>
+    <string name="row_details">詳細</string>
     <string name="row_pause">一時停止</string>
     <string name="row_position">再生位置</string>
     <string name="row_unknown_caller">不明な相手</string>
@@ -267,14 +268,8 @@
     <string name="details_all_calls">%1$s との通話をすべて表示</string>
     <string name="details_file">ファイル名</string>
     <string name="details_folder">フォルダ</string>
-    <string name="details_kbps">平均約 %1$s\u00A0kbps</string>
-    <string name="details_khz">%1$s\u00A0kHz</string>
     <string name="details_length">録音時間</string>
-    <string name="details_mono">モノラル</string>
     <string name="details_own_storage">Joseph 専用の保存領域</string>
     <string name="details_size">サイズ</string>
-    <string name="details_sound">音声</string>
-    <string name="details_stereo">ステレオ</string>
-    <string name="details_unread">ファイルを読み取れませんでした</string>
     <string name="row_part">分割 %1$s/%2$s</string>
 </resources>

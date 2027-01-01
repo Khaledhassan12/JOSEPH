@@ -178,6 +178,7 @@
     <string name="row_on_earpiece">O som sai pelo fone do aparelho: toque para usar o alto-falante</string>
     <string name="row_on_speaker">O som sai pelo alto-falante: toque para usar o fone do aparelho</string>
     <string name="row_collapse">Recolher o player</string>
+    <string name="row_details">Detalhes</string>
     <string name="row_pause">Pausar</string>
     <string name="row_position">Posição na gravação</string>
     <string name="row_unknown_caller">Sem identificação</string>
@@ -267,14 +268,8 @@
     <string name="details_all_calls">Todas as chamadas com %1$s</string>
     <string name="details_file">Arquivo</string>
     <string name="details_folder">Pasta</string>
-    <string name="details_kbps">cerca de %1$s\u00A0kbps em média</string>
-    <string name="details_khz">%1$s\u00A0kHz</string>
     <string name="details_length">Duração</string>
-    <string name="details_mono">mono</string>
     <string name="details_own_storage">Armazenamento do próprio Joseph</string>
     <string name="details_size">Tamanho</string>
-    <string name="details_sound">Áudio</string>
-    <string name="details_stereo">estéreo</string>
-    <string name="details_unread">Não foi possível ler o arquivo</string>
     <string name="row_part">Parte %1$s de %2$s</string>
 </resources>
