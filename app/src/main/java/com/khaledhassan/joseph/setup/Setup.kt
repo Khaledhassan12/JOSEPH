@@ -21,6 +21,7 @@ import com.khaledhassan.joseph.capture.PhoneCallsSetting
 import com.khaledhassan.joseph.capture.RecordingMode
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recorder.BackgroundKill
+import com.khaledhassan.joseph.recorder.DebugSwitchesOff
 import com.khaledhassan.joseph.recorder.KeepPaired
 import com.khaledhassan.joseph.recorder.NetworkRevive
 import com.khaledhassan.joseph.recorder.OffReminder
@@ -330,6 +331,7 @@ object Setup {
     internal fun markPaired(context: Context) {
         Prefs.of(context)
             .edit { putBoolean(KEY_PAIRED, true) }
+        DebugSwitchesOff.notePaired(context)
     }
 
     /**
