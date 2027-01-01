@@ -6,6 +6,7 @@ import com.khaledhassan.joseph.calls.CallHistory.Status
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recordings.Recording
+import com.khaledhassan.joseph.text.withoutMarks
 
 /*
  * The chips over the two lists: the one rule that says which are drawn (the
@@ -203,13 +204,11 @@ internal fun RecordingsNarrowing.tapped(chip: ListChip): RecordingsNarrowing = w
  */
 internal fun filterRecordings(recordings: List<Recording>, narrowing: RecordingsNarrowing): List<Recording> {
     val asked = questions(narrowing.chipsOn())
-    val q = narrowing.query.trim()
+    val q = typed(narrowing.query)
+    val digits = typedNumber(q)
     return recordings.filter { r ->
         r.chipFacts().answers(asked) && (
-            q.isEmpty() ||
-                r.caller?.contains(q, ignoreCase = true) == true ||
-                r.number?.contains(q) == true ||
-                r.whenLabel.contains(q, ignoreCase = true)
+            q.isEmpty() || r.caller?.says(q) == true || saysNumber(r.number, r.caller, q, digits) || r.whenLabel.says(q)
             )
     }
 }
@@ -251,10 +250,10 @@ internal fun CallsNarrowing.tapped(chip: ListChip): CallsNarrowing = when (chip.
  *  its chips, then its search - the name as the row shows it, or the number. */
 internal fun filterCalls(calls: List<CallHistory.Call>, narrowing: CallsNarrowing): List<CallHistory.Call> {
     val asked = questions(narrowing.chipsOn())
-    val q = narrowing.query.trim()
+    val q = typed(narrowing.query)
+    val digits = typedNumber(q)
     return calls.filter { call ->
-        call.chipFacts().answers(asked) &&
-            (q.isEmpty() || call.label.contains(q, ignoreCase = true) || call.number?.contains(q) == true)
+        call.chipFacts().answers(asked) && (q.isEmpty() || call.label.says(q) || saysNumber(call.number, call.label, q, digits))
     }
 }
 
@@ -276,3 +275,48 @@ internal fun keyedCalls(calls: List<CallHistory.Call>): List<KeyedCall> {
         KeyedCall(if (repeat == 1) base else "$base#$repeat", call)
     }
 }
+
+/** What was typed, its marks (a right-to-left mark, say) taken out and its
+ *  no-break spaces made ordinary. */
+private fun typed(query: String) = query.withoutMarks().trim().replace('\u00A0', ' ')
+
+/** Whether [typed] is in this, case aside. A keyboard types a plain space,
+ *  and a day has one no line breaks at in half of Joseph's languages
+ *  ("23\u00A0dic", date_day): "23 dic" found nothing (1.26's review). Nor does
+ *  one type the marks between a Hebrew day and its time. */
+private fun String.says(typed: String) = withoutMarks().replace('\u00A0', ' ').contains(typed, ignoreCase = true)
+
+/**
+ * The digits of what was typed, where it is a number and long enough to be
+ * looked for as one: whatever is between them, and with no 0 in front - the
+ * one a number has at home and loses after its country's code. Typed as
+ * people write them, 050 123 45 67 found no +380501234567, nor 07700 900461
+ * its own row (1.30).
+ */
+private fun typedNumber(typed: String): String? =
+    typed.takeIf(::onlyANumber)?.filter { it.isDigit() }?.trimStart('0')?.takeIf { it.length >= NUMBER_TYPED }
+
+private const val NUMBER_TYPED = 5
+
+/** Whether a row's number has what was [typed], or its [digits], or ends them:
+ *  +380501234567 typed for a call that has 0501234567, its country's code
+ *  before all the row has. A caller that is only a number is one too: all a
+ *  file named by number has of it, and a messenger's caller nobody saved. One
+ *  form is still not found: a Russian number's 8 where the other has +7. */
+private fun saysNumber(number: String?, caller: String?, typed: String, digits: String?): Boolean {
+    if (number?.contains(typed) == true) return true
+    if (digits == null) return false
+    val row = (number ?: caller?.takeIf(::onlyANumber))?.filter { it.isDigit() } ?: return false
+    return digits in row || row.trimStart('0').let { it.length >= WHOLE_NUMBER && digits.endsWith(it) }
+}
+
+/** As many digits as a number has with no code before it, or a short one -
+ *  477 - would be found by any that ends in it. */
+private const val WHOLE_NUMBER = 7
+
+/** Whether [text] is a number and nothing else, however it is spaced. */
+private fun onlyANumber(text: String): Boolean =
+    text.withoutMarks().let { plain -> plain.any { it.isDigit() } && plain.all { it.isDigit() || it in NUMBER_MARKS } }
+
+/** What is written between a number's digits, and before them. */
+private const val NUMBER_MARKS = "+-().,;/#* \u00A0\u2010\u2011\u2013"
