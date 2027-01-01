@@ -264,4 +264,17 @@
     <string name="trash_ask_yes">Eliminar para siempre</string>
     <string name="trash_goes_today">se\u00A0elimina\u00A0hoy</string>
     <string name="trash_goes_tomorrow">se\u00A0elimina\u00A0mañana</string>
+    <string name="details_all_calls">Todas las llamadas con %1$s</string>
+    <string name="details_file">Archivo</string>
+    <string name="details_folder">Carpeta</string>
+    <string name="details_kbps">unos %1$s\u00A0kbps en promedio</string>
+    <string name="details_khz">%1$s\u00A0kHz</string>
+    <string name="details_length">Duración</string>
+    <string name="details_mono">mono</string>
+    <string name="details_own_storage">Almacenamiento privado de Joseph</string>
+    <string name="details_size">Tamaño</string>
+    <string name="details_sound">Audio</string>
+    <string name="details_stereo">estéreo</string>
+    <string name="details_unread">No se pudo leer el archivo</string>
+    <string name="row_part">Parte %1$s de %2$s</string>
 </resources>

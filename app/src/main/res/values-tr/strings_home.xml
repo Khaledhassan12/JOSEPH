@@ -264,4 +264,17 @@
     <string name="trash_ask_yes">Kalıcı olarak sil</string>
     <string name="trash_goes_today">bugün\u00A0silinir</string>
     <string name="trash_goes_tomorrow">yarın\u00A0silinir</string>
+    <string name="details_all_calls">%1$s ile yapılan tüm aramalar</string>
+    <string name="details_file">Dosya</string>
+    <string name="details_folder">Klasör</string>
+    <string name="details_kbps">ortalama yaklaşık %1$s\u00A0kbps</string>
+    <string name="details_khz">%1$s\u00A0kHz</string>
+    <string name="details_length">Süre</string>
+    <string name="details_mono">mono</string>
+    <string name="details_own_storage">Joseph’in kendi depolama alanı</string>
+    <string name="details_size">Boyut</string>
+    <string name="details_sound">Ses</string>
+    <string name="details_stereo">stereo</string>
+    <string name="details_unread">Dosya okunamadı</string>
+    <string name="row_part">Parça %1$s / %2$s</string>
 </resources>

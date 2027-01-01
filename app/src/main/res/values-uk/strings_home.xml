@@ -264,4 +264,17 @@
     <string name="trash_ask_yes">Видалити назавжди</string>
     <string name="trash_goes_today">зникне\u00A0сьогодні</string>
     <string name="trash_goes_tomorrow">зникне\u00A0завтра</string>
+    <string name="details_all_calls">Усі виклики: %1$s</string>
+    <string name="details_file">Файл</string>
+    <string name="details_folder">Папка</string>
+    <string name="details_kbps">у середньому близько %1$s\u00A0кбіт/\u2060с</string>
+    <string name="details_khz">%1$s\u00A0кГц</string>
+    <string name="details_length">Тривалість</string>
+    <string name="details_mono">моно</string>
+    <string name="details_own_storage">Пам’ять додатка Joseph</string>
+    <string name="details_size">Розмір</string>
+    <string name="details_sound">Звук</string>
+    <string name="details_stereo">стерео</string>
+    <string name="details_unread">Не вдалося прочитати файл</string>
+    <string name="row_part">Част. %1$s/%2$s</string>
 </resources>

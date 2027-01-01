@@ -264,4 +264,17 @@
     <string name="trash_ask_yes">Hapus permanen</string>
     <string name="trash_goes_today">hari\u00A0terakhir</string>
     <string name="trash_goes_tomorrow">sisa\u00A01\u00A0hari</string>
+    <string name="details_all_calls">Semua panggilan dengan %1$s</string>
+    <string name="details_file">File</string>
+    <string name="details_folder">Folder</string>
+    <string name="details_kbps">rata-rata sekitar %1$s\u00A0kbps</string>
+    <string name="details_khz">%1$s\u00A0kHz</string>
+    <string name="details_length">Durasi</string>
+    <string name="details_mono">mono</string>
+    <string name="details_own_storage">Penyimpanan khusus Joseph</string>
+    <string name="details_size">Ukuran</string>
+    <string name="details_sound">Audio</string>
+    <string name="details_stereo">stereo</string>
+    <string name="details_unread">File tidak dapat dibaca</string>
+    <string name="row_part">Bagian %1$s/%2$s</string>
 </resources>

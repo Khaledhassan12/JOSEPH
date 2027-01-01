@@ -264,4 +264,17 @@
     <string name="trash_ask_yes">מחיקה לצמיתות</string>
     <string name="trash_goes_today">תימחק\u00A0היום</string>
     <string name="trash_goes_tomorrow">תימחק\u00A0מחר</string>
+    <string name="details_all_calls">כל השיחות עם %1$s</string>
+    <string name="details_file">קובץ</string>
+    <string name="details_folder">תיקייה</string>
+    <string name="details_kbps">בערך %1$s\u00A0kbps בממוצע</string>
+    <string name="details_khz">%1$s\u00A0kHz</string>
+    <string name="details_length">משך</string>
+    <string name="details_mono">מונו</string>
+    <string name="details_own_storage">האחסון הפרטי של Joseph</string>
+    <string name="details_size">גודל</string>
+    <string name="details_sound">אודיו</string>
+    <string name="details_stereo">סטריאו</string>
+    <string name="details_unread">Joseph לא הצליח לקרוא את הקובץ</string>
+    <string name="row_part">חלק %1$s/%2$s</string>
 </resources>

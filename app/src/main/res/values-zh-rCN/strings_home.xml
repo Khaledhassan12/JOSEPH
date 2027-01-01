@@ -264,4 +264,17 @@
     <string name="trash_ask_yes">永久删除</string>
     <string name="trash_goes_today">今天永久删除</string>
     <string name="trash_goes_tomorrow">明天永久删除</string>
+    <string name="details_all_calls">与 %1$s 的所有通话</string>
+    <string name="details_file">文件名</string>
+    <string name="details_folder">文件夹</string>
+    <string name="details_kbps">平均约 %1$s\u00A0kbps</string>
+    <string name="details_khz">%1$s\u00A0kHz</string>
+    <string name="details_length">时长</string>
+    <string name="details_mono">单声道</string>
+    <string name="details_own_storage">Joseph 专属存储空间</string>
+    <string name="details_size">大小</string>
+    <string name="details_sound">音频</string>
+    <string name="details_stereo">立体声</string>
+    <string name="details_unread">无法读取文件</string>
+    <string name="row_part">第 %1$s/%2$s 段</string>
 </resources>
