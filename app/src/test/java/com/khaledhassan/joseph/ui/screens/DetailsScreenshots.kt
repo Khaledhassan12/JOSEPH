@@ -6,10 +6,13 @@ import com.khaledhassan.joseph.ui.RecordingDetails
 import com.khaledhassan.joseph.ui.UiState
 import com.khaledhassan.joseph.ui.theme.LightDark
 import com.khaledhassan.joseph.ui.theme.Look
+import com.khaledhassan.joseph.text.Words
 import com.khaledhassan.joseph.ui.theme.LookChoice
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
@@ -29,6 +32,13 @@ import org.robolectric.annotation.GraphicsMode
 @ConscryptMode(ConscryptMode.Mode.OFF)
 @Config(sdk = [36], qualifiers = ScreenTest.PHONE)
 class DetailsScreenshots : ScreenTest() {
+
+    /** The sheet says its values among its words (whole, leftToRight), and
+     *  those read the app's text - which Joseph's own Application sets on the
+     *  phone and no test does. */
+    @Before fun textFromTheApp() {
+        Words.from(RuntimeEnvironment.getApplication())
+    }
 
     /** The sheet open over the list, as the player's ⓘ opens it. */
     private fun details(look: LookChoice = LookChoice()) {
