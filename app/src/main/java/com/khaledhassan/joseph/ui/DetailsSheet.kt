@@ -29,13 +29,12 @@ import androidx.compose.ui.unit.dp
 import com.khaledhassan.joseph.R
 import com.khaledhassan.joseph.language.Strings
 import com.khaledhassan.joseph.recordings.AppFile
-import com.khaledhassan.joseph.recordings.FileNames
 import com.khaledhassan.joseph.recordings.FolderDocument
 import com.khaledhassan.joseph.recordings.MediaStoreItem
 import com.khaledhassan.joseph.recordings.Recording
 import com.khaledhassan.joseph.recordings.RecordingStore
-import com.khaledhassan.joseph.recordings.appCall
 import com.khaledhassan.joseph.text.capitalFirst
+import com.khaledhassan.joseph.text.dotted
 import com.khaledhassan.joseph.text.leftToRight
 import com.khaledhassan.joseph.text.strung
 import com.khaledhassan.joseph.text.whole
@@ -162,15 +161,15 @@ internal fun detailsTitle(recording: Recording): String = recording.caller ?: wh
 
 /** The number, where the title is a name and not the number itself. */
 internal fun otherNumber(recording: Recording): String? =
-    recording.number?.takeIf { number -> recording.caller?.let { !FileNames.isTheNumber(it, number) } ?: true }
+    recording.number?.takeIf { recording.caller?.let { name -> !onlyANumber(name) } ?: true }
 
 /** What the row says with its icons, in words: "Phone call · Incoming · 21 Oct
  *  2026, 16:02". Nothing the title says already, and nothing guessed. */
 internal fun detailsLine(recording: Recording): String = dotted(
     listOfNotNull(
         Strings.get(R.string.row_phone_call).takeIf { recording.app == null },
-        // "Viber call" says the app.
-        recording.app?.takeIf { recording.caller != appCall(it) },
+        // "Viber call" says the app already.
+        recording.app?.takeIf { recording.caller != it },
         (if (recording.incoming) Strings.get(R.string.row_incoming) else Strings.get(R.string.row_outgoing))
             .takeIf { recording.directionKnown },
         Strings.get(R.string.row_message).takeIf { recording.message },
@@ -200,4 +199,6 @@ internal fun folderOf(recording: Recording, chosen: String): String = when (reco
     // A folder that gives no name is "the folder you chose", in words.
     is FolderDocument -> capitalFirst(chosen)
     is AppFile -> Strings.get(R.string.details_own_storage)
+    // A place Joseph has no name for: the folder the user chose, if any.
+    else -> capitalFirst(chosen)
 }

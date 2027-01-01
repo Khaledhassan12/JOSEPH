@@ -206,4 +206,24 @@ class ListChipsTest {
         val searching = CallsNarrowing(searchOpen = true, query = "olivia")
         assertEquals(CallsNarrowing(), searching.tapped(ListChip(ChipKind.SEARCH)))
     }
+
+    @Test fun aPersonNarrowsTheListAndIsNamedFirst() {
+        // Details' "All calls with ...": the person is the narrowing, and the
+        // line says who before it says which chips are on - the step in that
+        // took the list to them.
+        val recordings = listOf(
+            recording("20261021_101100_in.ogg").copy(caller = "Olivia Bennett", number = "+44 20 7946 0000"),
+            recording("20261021_141000_in.ogg").copy(caller = "Olivia Bennett"),
+            recording("20261021_152400_in.ogg").copy(caller = "Tom", number = "+44 20 7946 1111", kept = true),
+        )
+        val person = Person.of("Olivia Bennett", "+44 20 7946 0000", "GB")!!
+        val narrowing = RecordingsNarrowing(person = person, kept = true)
+        val left = filterRecordings(recordings, narrowing)
+        // The chips still narrow within them: hers, and kept - which is none.
+        assertEquals(emptyList<String>(), left.map { it.name })
+        assertEquals(
+            listOf("Olivia Bennett", chipName(ListChip(ChipKind.KEPT))),
+            narrowedBy(narrowing.chipsOn(), narrowing.query, narrowing.person),
+        )
+    }
 }

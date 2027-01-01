@@ -8,7 +8,6 @@ import com.khaledhassan.joseph.calls.PhoneNumbers
 import com.khaledhassan.joseph.calls.VoipApps
 import com.khaledhassan.joseph.recordings.FileNames
 import com.khaledhassan.joseph.recordings.Recording
-import com.khaledhassan.joseph.recordings.appCall
 import com.khaledhassan.joseph.text.withoutMarks
 import java.text.Normalizer
 import java.util.Locale
@@ -33,7 +32,7 @@ import java.util.Locale
  * is what the row shows, a name or a number, and what the list's line says.
  * [country] is the phone's own ([phoneCountry]), to read a number without a
  * country's code by - kept with the rest, so the list is the same after
- * JemRec's process ended.
+ * Joseph's process ended.
  */
 data class Person(val caller: String, val number: String? = null, val country: String? = null) {
     companion object {
@@ -132,9 +131,3 @@ private fun digitsOf(number: String): String =
  * such numbers were one (tried 2026-12-30).
  */
 private fun sameNumber(a: String, b: String?, country: String?): Boolean = a == b || PhoneNumbers.sameWithCountry(a, b, country)
-
-/** Whether [text] is a number and nothing else, however it is spaced. */
-internal fun onlyANumber(text: String): Boolean = text.withoutMarks().let { plain -> plain.any { it.isDigit() } && plain.all { it.isDigit() || it in NUMBER_MARKS } }
-
-/** What is written between a number's digits, and before them. */
-private const val NUMBER_MARKS = "+-().,;/#* \u00A0\u2010\u2011\u2013"

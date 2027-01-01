@@ -324,7 +324,7 @@ private fun saysNumber(number: String?, caller: String?, typed: String, digits: 
 private const val WHOLE_NUMBER = 7
 
 /** Whether [text] is a number and nothing else, however it is spaced. */
-private fun onlyANumber(text: String): Boolean =
+internal fun onlyANumber(text: String): Boolean =
     text.withoutMarks().let { plain -> plain.any { it.isDigit() } && plain.all { it.isDigit() || it in NUMBER_MARKS } }
 
 /** What is written between a number's digits, and before them. */
