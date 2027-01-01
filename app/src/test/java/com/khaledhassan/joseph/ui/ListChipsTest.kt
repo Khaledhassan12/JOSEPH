@@ -46,8 +46,8 @@ class ListChipsTest {
         )
         assertEquals(listOf("Favourites", "WhatsApp", "Messages", "\u201Colivia\u201D"), narrowedBy(on, "  olivia "))
         assertEquals(listOf("Phone"), narrowedBy(setOf(ListChip(ChipKind.SOURCE, PHONE_SOURCE)), ""))
-        // Whose calls they are comes first.
-        assertEquals(listOf("Olivia Bennett", "Phone"), narrowedBy(setOf(ListChip(ChipKind.SOURCE, PHONE_SOURCE)), "", Person("Olivia Bennett", "0501234567")))
+        // Upstream names whose calls they are first, from its Details sheet's
+        // "All calls with ...": Joseph has no such screen, so nothing to name.
     }
 
     @Test fun nothingNarrowsWithNothingLitOrSearchOpenWithNothingTyped() {
