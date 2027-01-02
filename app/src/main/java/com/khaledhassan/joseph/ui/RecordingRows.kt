@@ -609,6 +609,9 @@ private fun SmallIconButton(onClick: () -> Unit, size: Dp, content: @Composable 
     ) { content() }
 }
 
+/** Between a row's lines. */
+internal val LINES_APART = 2.dp
+
 /** Keep and Share, in [tint] - Keep in [kept] once kept. Keep is the mark
  *  itself, filled when kept. Delete is not here: it lives in selection, a
  *  deliberate step. */
