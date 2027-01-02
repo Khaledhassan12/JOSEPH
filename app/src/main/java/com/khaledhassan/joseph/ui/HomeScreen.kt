@@ -143,6 +143,10 @@ fun HomeScreen(
     val filtered = remember(state.recordings, narrowing) { filterRecordings(state.recordings, narrowing) }
     val shown = remember(filtered, state.visibleCount) { filtered.take(state.visibleCount) }
     val days = remember(shown, today) { byDay(shown, now()) { it.startedAtMillis } }
+    val headings = remember(days) { dayKeys(days.map { it.first }) }
+    // Rows move when a recording goes, comes or comes back, not for a chip.
+    val drawn = remember(days) { listKeys(headings, days) { it.name } }
+    val motion = rememberListMotion(state.recordings, drawn) { it.name }
     // A day's count is all of its recordings, not the ones the endless
     // scroll has drawn so far: counted from `shown`, Earlier read 15 beside a
     // tab saying 50, and grew as the list scrolled.
@@ -486,6 +490,7 @@ fun HomeScreen(
                 // call" off nothing starts by itself, the app asks first. The
                 // header already says which mode is on, so this says the one
                 // thing the header cannot: there is nothing here.
+                Covering(motion) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -534,20 +539,23 @@ fun HomeScreen(
                         ) { Text(stringResource(R.string.home_who_called_allow)) }
                     }
                 }
+                }
             }
         } else if (shown.isEmpty()) {
             item {
-                NoMatches(
-                    if (narrowing.messages) {
-                        Strings.get(R.string.home_no_match_messages)
-                    } else if (narrowing.kept) {
-                        Strings.get(R.string.home_no_match_kept)
-                    } else if (narrowing.favorites) {
-                        Strings.get(R.string.home_no_match_starred)
-                    } else {
-                        Strings.get(R.string.home_no_match)
-                    },
-                )
+                Covering(motion) {
+                    NoMatches(
+                        if (narrowing.messages) {
+                            Strings.get(R.string.home_no_match_messages)
+                        } else if (narrowing.kept) {
+                            Strings.get(R.string.home_no_match_kept)
+                        } else if (narrowing.favorites) {
+                            Strings.get(R.string.home_no_match_starred)
+                        } else {
+                            Strings.get(R.string.home_no_match)
+                        },
+                    )
+                }
             }
         } else {
             // A one-time nudge toward the way in that has no button: selection
@@ -569,9 +577,11 @@ fun HomeScreen(
             // Under Today, Yesterday and Earlier, as a phone's call history
             // reads, with no rules between rows: the headings do the grouping.
             days.forEachIndexed { run, (day, rows) ->
-                item(key = "day-$run", contentType = "day") { DayHeading(day, dayCounts[day] ?: rows.size) }
+                item(key = headings[run], contentType = "day") {
+                    MovingRow(motion) { DayHeading(day, dayCounts[day] ?: rows.size) }
+                }
                 items(rows, key = { it.name }, contentType = { "recording" }) { recording ->
-                    RecordingRow(recording, day, state, vm)
+                    MovingRow(motion) { RecordingRow(recording, day, state, vm) }
                 }
             }
 

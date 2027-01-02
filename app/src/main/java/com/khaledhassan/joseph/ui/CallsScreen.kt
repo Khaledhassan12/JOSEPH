@@ -98,6 +98,10 @@ fun CallsScreen(
     val today = dayStamp(now())
     val narrowing = state.callsNarrowing
     val shown = remember(state.calls, narrowing) { filterCalls(state.calls, narrowing) }
+    val headings = remember(days) { dayKeys(days.map { it.first }) }
+    // As on the Recordings tab: rows move when a call comes or goes.
+    val drawn = remember(days) { listKeys(headings, days) { it.key } }
+    val motion = rememberListMotion(state.calls, drawn) { it.at }
     val days = remember(shown, today) { byDay(keyedCalls(shown), now()) { it.call.at } }
     // Where each row stands in the whole tab, not in its day: the entrance
     // plays once from the top, instead of every day's first rows replaying it
@@ -154,34 +158,40 @@ fun CallsScreen(
             }
             if (state.calls.isEmpty()) {
                 item {
-                    Text(
-                        stringResource(R.string.calls_tab_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(32.dp),
-                    )
+                    Covering(motion) {
+                        Text(
+                            stringResource(R.string.calls_tab_empty),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(32.dp),
+                        )
+                    }
                 }
             }
             // The chips and search left nothing: said, as on the Recordings
             // tab, not a blank list under the chips.
             if (state.calls.isNotEmpty() && shown.isEmpty()) {
                 item {
-                    NoMatches(
-                        when {
-                            narrowing.notRecorded -> Strings.get(R.string.calls_no_match_unrecorded)
-                            narrowing.messages -> Strings.get(R.string.home_no_match_messages)
-                            narrowing.kept -> Strings.get(R.string.calls_no_match_kept)
-                            narrowing.favorites -> Strings.get(R.string.calls_no_calls_with_favourite_contacts)
-                            else -> Strings.get(R.string.calls_no_calls_match_your_search)
-                        },
-                    )
+                    Covering(motion) {
+                        NoMatches(
+                            when {
+                                narrowing.notRecorded -> Strings.get(R.string.calls_no_match_unrecorded)
+                                narrowing.messages -> Strings.get(R.string.home_no_match_messages)
+                                narrowing.kept -> Strings.get(R.string.calls_no_match_kept)
+                                narrowing.favorites -> Strings.get(R.string.calls_no_calls_with_favourite_contacts)
+                                else -> Strings.get(R.string.calls_no_calls_match_your_search)
+                            },
+                        )
+                    }
                 }
             }
             // Under Today, Yesterday and Earlier, as on the Recordings tab, with
             // how many each holds.
             days.forEachIndexed { run, (day, rows) ->
-                item(key = "day-$run", contentType = "day") { DayHeading(day, rows.size, calls = true) }
+                item(key = headings[run], contentType = "day") {
+                    MovingRow(motion) { DayHeading(day, rows.size, calls = true) }
+                }
                 itemsIndexed(rows, key = { _, row -> row.key }, contentType = { _, _ -> "call" }) { _, (key, call) ->
                     val recording = call.recording
                     Box(Modifier.entrance(key, entranceAt[key] ?: 0, entering = key in opening, ledger = ledger)) {

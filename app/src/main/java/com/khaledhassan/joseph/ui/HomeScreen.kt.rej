@@ -1,0 +1,128 @@
+--- app/src/main/java/com/khaledhassan/joseph/ui/HomeScreen.kt
++++ app/src/main/java/com/khaledhassan/joseph/ui/HomeScreen.kt
+@@ -410,68 +414,72 @@ fun HomeScreen(
+                 // recording off nothing starts by itself, the app asks first. The
+                 // header already says which mode is on, so this says the one
+                 // thing the header cannot: there is nothing here.
+-                Column(
+-                    modifier = Modifier
+-                        .fillMaxWidth()
+-                        .padding(horizontal = 32.dp, vertical = 56.dp),
+-                    horizontalAlignment = Alignment.CenterHorizontally,
+-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+-                ) {
+-                    Box(
++                Covering(motion) {
++                    Column(
+                         modifier = Modifier
+-                            .size(56.dp)
+-                            .clip(CircleShape)
+-                            .background(MaterialTheme.colorScheme.surfaceVariant),
+-                        contentAlignment = Alignment.Center,
++                            .fillMaxWidth()
++                            .padding(horizontal = 32.dp, vertical = 56.dp),
++                        horizontalAlignment = Alignment.CenterHorizontally,
++                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                     ) {
+-                        Icon(
+-                            Icons.Filled.Phone,
+-                            contentDescription = null,
+-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+-                        )
+-                    }
+-                    Text(
+-                        words(R.string.home_empty_title),
+-                        style = MaterialTheme.typography.titleMedium,
+-                        color = MaterialTheme.colorScheme.onSurface,
+-                    )
+-                    // The exception to saying nothing else, because here the
+-                    // list is empty and WRONG: reinstalling leaves the old
+-                    // recordings on the phone but unreadable, and a person
+-                    // looking at "no recordings" beside a folder full of them
+-                    // is owed the reason rather than left to conclude the app
+-                    // threw their calls away.
+-                    if (!state.canReadAudio) {
+-                        // Conditional: on a first install there is nothing from
+-                        // before, and saying there is would be false.
++                        Box(
++                            modifier = Modifier
++                                .size(56.dp)
++                                .clip(CircleShape)
++                                .background(MaterialTheme.colorScheme.surfaceVariant),
++                            contentAlignment = Alignment.Center,
++                        ) {
++                            Icon(
++                                Icons.Filled.Phone,
++                                contentDescription = null,
++                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
++                            )
++                        }
+                         Text(
+-                            sentences(words(R.string.home_empty_before), AudioAccess.askFor),
+-                            style = MaterialTheme.typography.bodySmall,
+-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+-                            textAlign = TextAlign.Center,
++                            words(R.string.home_empty_title),
++                            style = MaterialTheme.typography.titleMedium,
++                            color = MaterialTheme.colorScheme.onSurface,
+                         )
+-                        FilledTonalButton(
+-                            onClick = {
+-                                haptics.tap()
+-                                audioPermission.launch(AudioAccess.PERMISSIONS)
+-                            },
+-                        ) { Text(words(R.string.home_empty_allow)) }
++                        // The exception to saying nothing else, because here the
++                        // list is empty and WRONG: reinstalling leaves the old
++                        // recordings on the phone but unreadable, and a person
++                        // looking at "no recordings" beside a folder full of them
++                        // is owed the reason rather than left to conclude the app
++                        // threw their calls away.
++                        if (!state.canReadAudio) {
++                            // Conditional: on a first install there is nothing from
++                            // before, and saying there is would be false.
++                            Text(
++                                sentences(words(R.string.home_empty_before), AudioAccess.askFor),
++                                style = MaterialTheme.typography.bodySmall,
++                                color = MaterialTheme.colorScheme.onSurfaceVariant,
++                                textAlign = TextAlign.Center,
++                            )
++                            FilledTonalButton(
++                                onClick = {
++                                    haptics.tap()
++                                    audioPermission.launch(AudioAccess.PERMISSIONS)
++                                },
++                            ) { Text(words(R.string.home_empty_allow)) }
++                        }
+                     }
+                 }
+             }
+         } else if (shown.isEmpty()) {
+             item {
+-                NoMatches(
+-                    if (narrowing.messages) {
+-                        words(R.string.home_no_match_messages)
+-                    } else if (narrowing.kept) {
+-                        words(R.string.home_no_match_kept)
+-                    } else if (narrowing.favorites) {
+-                        words(R.string.home_no_match_starred)
+-                    } else {
+-                        words(R.string.home_no_match)
+-                    },
+-                )
++                Covering(motion) {
++                    NoMatches(
++                        if (narrowing.messages) {
++                            words(R.string.home_no_match_messages)
++                        } else if (narrowing.kept) {
++                            words(R.string.home_no_match_kept)
++                        } else if (narrowing.favorites) {
++                            words(R.string.home_no_match_starred)
++                        } else {
++                            words(R.string.home_no_match)
++                        },
++                    )
++                }
+             }
+         } else {
+             // A one-time nudge toward the way in that has no button: selection

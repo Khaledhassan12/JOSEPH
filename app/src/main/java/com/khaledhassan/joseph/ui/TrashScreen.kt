@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -46,6 +47,8 @@ fun TrashScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier
     if (state.confirmingEmptyTrash) EmptyTrashDialog(state.trashed.size, vm)
     // Its own state, so the foot of the list can say whether it is cut off
     // (ScrollEdges).
+    val drawn = remember(state.trashed) { state.trashed.map { it.uri.toString() } }
+    val motion = rememberListMotion(state.trashed, drawn) { it.uri }
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
@@ -83,6 +86,10 @@ fun TrashScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier
         }
         // By its uri: two copies of one name are two rows here.
         itemsIndexed(state.trashed, key = { _, recording -> recording.uri.toString() }) { index, recording ->
+            // A row deleted fades, and the ones below move up; a restored one
+            // comes back the same way (MovingRow).
+            MovingRow(motion) {
+            Column {
             if (index > 0) HorizontalDivider()
             Row(
                 modifier = Modifier
@@ -118,6 +125,8 @@ fun TrashScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier
                     onClick = { haptics.tap(); vm.restore(recording) },
                     enabled = !state.busy,
                 ) { Text(stringResource(R.string.trash_restore)) }
+            }
+            }
             }
         }
     }
