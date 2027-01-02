@@ -106,9 +106,10 @@ internal fun Modifier.multitrackPanel(c: MultitrackColors, aside: Boolean = fals
     background(c.panel).then(if (aside) Modifier.lineAtEnd(c.line) else Modifier.lineUnder(c.line))
 
 /** A 1dp line down the end edge: Multitrack's side panel ends on it. */
-internal fun Modifier.lineAtEnd(color: Color) = drawBehind {
-    val x = if (layoutDirection == LayoutDirection.Ltr) size.width else 0f
-    drawLine(color, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1.dp.toPx())
+private fun Modifier.lineAtEnd(color: Color) = drawBehind {
+    val line = 1.dp.toPx()
+    val x = if (layoutDirection == LayoutDirection.Ltr) size.width - line / 2 else line / 2
+    drawLine(color, Offset(x, 0f), Offset(x, size.height), strokeWidth = line)
 }
 
 /**
@@ -129,7 +130,9 @@ internal fun ColumnScope.PanelMiddle(content: @Composable () -> Unit) {
 
 /** A 1dp line along the bottom: what Multitrack's panels and lanes end on. */
 internal fun Modifier.lineUnder(color: Color) = drawBehind {
-    drawLine(color, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+    val line = 1.dp.toPx()
+    val y = size.height - line / 2
+    drawLine(color, Offset(0f, y), Offset(size.width, y), strokeWidth = line)
 }
 
 /**

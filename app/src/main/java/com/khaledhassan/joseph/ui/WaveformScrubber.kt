@@ -40,6 +40,9 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 
+/** What the player seeks with, the waveform or the plain slider before it. */
+internal val SeekerHeight = 44.dp
+
 /**
  * The recording as a waveform, in its player: a bar for each slice of its
  * loudness (Waveforms), so where people talk and where it is quiet can be
@@ -86,8 +89,8 @@ internal fun WaveformScrubber(
     // is. Read only in the drawing, so a frame redraws the bars and
     // recomposes nothing. Infinite-animation frames, which the screen tests
     // hold still, so their pictures do not depend on how long a test takes.
-    val glide = remember(durationMs) { PlayheadGlide(position) }
-    val drawn = remember(durationMs) { mutableFloatStateOf(position.toFloat()) }
+    val glide = remember { PlayheadGlide(position) }
+    val drawn = remember { mutableFloatStateOf(position.toFloat()) }
     val reading by rememberUpdatedState(position)
     val now by rememberUpdatedState(positionNow)
     // Not playing, a new position is drawn at once; an unchanged one leaves
