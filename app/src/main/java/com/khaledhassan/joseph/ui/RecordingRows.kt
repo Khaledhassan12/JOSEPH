@@ -819,40 +819,47 @@ private fun Seeker(
         // reading that, a tap never sought.
         val pending = remember { mutableStateOf<Int?>(null) }
         val drag by rememberUpdatedState(onDrag)
+        val asked by rememberUpdatedState(events)
         // The waveform can arrive mid-drag and take the slider's place; the
         // drag then never ends here, and the row's dragging stayed set - the
         // clock frozen, the seek lost. It ends as the slider goes instead.
         DisposableEffect(Unit) {
             onDispose {
                 pending.value?.let {
-                    events.seekTo(it)
+                    asked.seekTo(it)
                     pending.value = null
                     drag(null)
                 }
             }
         }
         // What material3 1.5's deprecated value overload does inside (its
-        // bytecode): a state remembered per range, given the value each
-        // composition, and the change passed straight on - the drag comes
-        // back as [dragging].
-        val range = 0f..state.durationMs.toFloat()
-        val value = (dragging ?: state.positionMs).toFloat().coerceIn(range)
-        val slider = remember(range) { SliderState(value, 0, range) }
-        slider.value = value
-        Slider(
-            state = slider,
-            onValueChange = {
-                pending.value = it.toInt()
-                onDrag(it.toInt())
-            },
-            onValueChangeFinished = {
-                pending.value?.let { events.seekTo(it) }
-                pending.value = null
-                onDrag(null)
-            },
-            colors = SliderDefaults.colors(thumbColor = head, activeTrackColor = played, inactiveTrackColor = rest),
-            modifier = modifier,
-        )
+        // bytecode): a state given the value each composition, and the change
+        // passed straight on - the drag comes back as [dragging]. Its value is
+        // a share of the recording: with a range in milliseconds the state was
+        // made again as the length changed, the session's after the list's
+        // (Playback.play), and let go of a finger already on it.
+        val length by rememberUpdatedState(state.durationMs)
+        val slider = remember { SliderState(0f, 0, 0f..1f) }
+        slider.value = if (length > 0) ((dragging ?: state.positionMs).toFloat() / length).coerceIn(0f, 1f) else 0f
+        LeftToRight {
+            // As tall as the waveform that takes its place: 4dp taller, it
+            // moved the row's controls and every row under them as it went.
+            Slider(
+                state = slider,
+                onValueChange = { share ->
+                    val at = (share * length).roundToInt()
+                    pending.value = at
+                    onDrag(at)
+                },
+                onValueChangeFinished = {
+                    pending.value?.let { events.seekTo(it) }
+                    pending.value = null
+                    onDrag(null)
+                },
+                colors = SliderDefaults.colors(thumbColor = head, activeTrackColor = played, inactiveTrackColor = rest),
+                modifier = modifier.height(SeekerHeight),
+            )
+        }
     }
 }
 

@@ -194,13 +194,17 @@ fun CallsScreen(
                 }
                 itemsIndexed(rows, key = { _, row -> row.key }, contentType = { _, _ -> "call" }) { _, (key, call) ->
                     val recording = call.recording
-                    Box(Modifier.entrance(key, entranceAt[key] ?: 0, entering = key in opening, ledger = ledger)) {
-                        if (recording != null) {
-                            CompositionLocalProvider(LocalPlayerHere provides (playerRow[recording.name] == key)) {
-                                RecordingRow(recording.forCall(call), day, state, vm)
+                    // His entrance as the tab opens, and the move a call's
+                    // coming or going makes (MovingRow).
+                    MovingRow(motion) {
+                        Box(Modifier.entrance(key, entranceAt[key] ?: 0, entering = key in opening, ledger = ledger)) {
+                            if (recording != null) {
+                                CompositionLocalProvider(LocalPlayerHere provides (playerRow[recording.name] == key)) {
+                                    RecordingRow(recording.forCall(call), day, state, vm)
+                                }
+                            } else {
+                                CallRow(call, day)
                             }
-                        } else {
-                            CallRow(call, day)
                         }
                     }
                 }
