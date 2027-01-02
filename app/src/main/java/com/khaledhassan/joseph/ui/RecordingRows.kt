@@ -724,8 +724,6 @@ internal fun RowHead(
     }
 }
 
-/** Between a row's lines. */
-internal val LINES_APART = 2.dp
 
 /**
  * A recording's lines in a row's head: [name] and [meta], and under them
@@ -1340,7 +1338,7 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
             Box(
                 Modifier.matchParentSize()
                     .padding(start = from, end = to, top = 6.dp, bottom = 6.dp)
-                    .shadow(mixed(Color.Transparent, LiftShadow, open), shape)
+                    .shadow(3.dp, shape, ambientColor = mixed(Color.Transparent, LiftShadow, open), spotColor = mixed(Color.Transparent, LiftShadow, open))
                     .then(clip),
             )
         }

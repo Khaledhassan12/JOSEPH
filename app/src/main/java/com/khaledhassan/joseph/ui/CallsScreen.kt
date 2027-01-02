@@ -98,11 +98,11 @@ fun CallsScreen(
     val today = dayStamp(now())
     val narrowing = state.callsNarrowing
     val shown = remember(state.calls, narrowing) { filterCalls(state.calls, narrowing) }
+    val days = remember(shown, today) { byDay(keyedCalls(shown), now()) { it.call.at } }
     val headings = remember(days) { dayKeys(days.map { it.first }) }
     // As on the Recordings tab: rows move when a call comes or goes.
     val drawn = remember(days) { listKeys(headings, days) { it.key } }
     val motion = rememberListMotion(state.calls, drawn) { it.at }
-    val days = remember(shown, today) { byDay(keyedCalls(shown), now()) { it.call.at } }
     // Where each row stands in the whole tab, not in its day: the entrance
     // plays once from the top, instead of every day's first rows replaying it
     // as they scroll in.
