@@ -623,22 +623,9 @@ internal val LINES_APART = 2.dp
  *  itself, filled when kept. Delete is not here: it lives in selection, a
  *  deliberate step. */
 @Composable
-internal fun RowActions(
-    recording: Recording,
-    events: RowEvents,
-    tint: Color,
-    kept: Color,
-    size: Dp = 36.dp,
-    details: Boolean = false,
-) {
+internal fun RowActions(recording: Recording, events: RowEvents, tint: Color, kept: Color, size: Dp = 36.dp) {
     val haptics = LocalHapticFeedback.current
     Row {
-        // The player's alone: a row has no room for a third button at 360dp.
-        if (details) {
-            SmallIconButton({ haptics.tap(); events.details(recording) }, size) {
-                Icon(Icons.Outlined.Info, contentDescription = Strings.get(R.string.row_details), tint = tint, modifier = Modifier.size(20.dp))
-            }
-        }
         SmallIconButton({ haptics.tap(); events.toggleKept(recording) }, size) {
             Icon(
                 if (recording.kept) KeepIcons.Kept else KeepIcons.NotKept,
@@ -650,6 +637,31 @@ internal fun RowActions(
         SmallIconButton({ haptics.tap(); events.share(recording) }, size) {
             Icon(Icons.Filled.Share, contentDescription = Strings.get(R.string.calls_action_share), tint = tint, modifier = Modifier.size(20.dp))
         }
+    }
+}
+
+/**
+ * What stands at the end of the row's name while its player is open: the
+ * earpiece where the phone offers one, and the way to the recording's details
+ * (Details). In the corner, not in the player's bar: a third button there took
+ * the Multitrack timecode's room and it came out "00:01:47 / 00:0..." (the
+ * picture, 2026-01-02).
+ */
+@Composable
+private fun cornerSlot(recording: Recording, state: UiState, events: RowEvents, tint: Color, on: Color): @Composable () -> Unit = {
+    Row {
+        earpieceSlot(state, events, tint, on)?.invoke()
+        DetailsButton(recording, events, tint)
+    }
+}
+
+/** The player's ⓘ: what is known of the recording, and the way from it to
+ *  every call with the person (Details). */
+@Composable
+private fun DetailsButton(recording: Recording, events: RowEvents, tint: Color) {
+    val haptics = LocalHapticFeedback.current
+    SmallIconButton({ haptics.tap(); events.details(recording) }, 40.dp) {
+        Icon(Icons.Outlined.Info, contentDescription = Strings.get(R.string.row_details), tint = tint, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -924,7 +936,7 @@ private fun TransportBar(
         key()
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, content = time)
         Row {
-            RowActions(recording, events, tint, kept, size = 40.dp, details = true)
+            RowActions(recording, events, tint, kept, size = 40.dp)
             SmallIconButton({ haptics.tap(); events.stopPlaying() }, 40.dp) {
                 Icon(Icons.Filled.KeyboardArrowUp, contentDescription = Strings.get(R.string.row_collapse), tint = tint)
             }
@@ -1080,7 +1092,7 @@ private fun MemoRow(recording: Recording, day: Day, state: UiState, events: RowE
                 player,
                 name = { RowName(recording, MaterialTheme.typography.bodyLarge, events) },
                 meta = { RowMeta(recording, day, MaterialTheme.typography.bodySmall, scheme.onSurfaceVariant) },
-                corner = { earpieceSlot(state, events, tint = scheme.secondary, on = scheme.primary)?.invoke() },
+                corner = cornerSlot(recording, state, events, tint = scheme.secondary, on = scheme.primary),
             ) {
                 WaveLine(recording, state, events, c.strip, tint = scheme.secondary, kept = scheme.primary) {
                     Box(
@@ -1181,7 +1193,7 @@ private fun DeckRow(recording: Recording, day: Day, state: UiState, events: RowE
                 player,
                 name = { RowName(recording, MaterialTheme.typography.bodyLarge, events) },
                 meta = { RowMeta(recording, day, mono, mixed(scheme.onSurfaceVariant, c.label, open)) },
-                corner = { earpieceSlot(state, events, tint = scheme.secondary, on = scheme.onSurface)?.invoke() },
+                corner = cornerSlot(recording, state, events, tint = scheme.secondary, on = scheme.onSurface),
             ) {
                 WaveLine(
                     recording, state, events,
@@ -1394,7 +1406,7 @@ private fun MultitrackRow(recording: Recording, day: Day, state: UiState, events
                         player,
                         name = { RowName(recording, multitrackName.copy(color = c.text), events) },
                         meta = { RowMeta(recording, day, multitrackMono, c.muted) },
-                        corner = { earpieceSlot(state, events, tint = c.control, on = MaterialTheme.colorScheme.primary)?.invoke() },
+                        corner = cornerSlot(recording, state, events, tint = c.control, on = MaterialTheme.colorScheme.primary),
                         gap = PHOTO_TO_CLIP,
                     ) {
                         WaveLine(
