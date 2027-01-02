@@ -45,6 +45,24 @@ internal const val ENTRANCE_ROWS = 8
  *  opens with, by key. Pure. */
 internal fun openingRows(keys: List<Any>): Set<Any> = keys.take(ENTRANCE_ROWS).toSet()
 
+/**
+ * The keys a list opened with, taken the first time it has any and kept: a
+ * list that changes under the eye does not take in new rows to the entrance,
+ * or a row that takes another's place would rise in over it.
+ *
+ * A class and not state, as [EntranceLedger] is: nothing observes it, and the
+ * value it gives back is read in the same composition it is written.
+ */
+internal class OpeningRows {
+    private var keys: Set<Any>? = null
+
+    fun keys(now: List<Any>): Set<Any> {
+        keys?.let { return it }
+        if (now.isEmpty()) return emptySet()
+        return openingRows(now).also { keys = it }
+    }
+}
+
 /** Whether [key] still has an entrance to play: it opened with the list, and
  *  it has not played one already. Pure, so the rule can be held to without a
  *  screen. */

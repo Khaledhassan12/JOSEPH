@@ -113,7 +113,13 @@ fun CallsScreen(
     // and the record of which of them have already had their turn. A row that
     // scrolls in later is simply there, and a row scrolled away and back is
     // never animated a second time (Motion.entrance).
-    val opening = remember(days) { openingRows(days.flatMap { it.second }.map { it.key }) }
+    //
+    // Taken once, when the tab first has rows, not again at every change of
+    // the list: read off `days`, a call whose name changed became a row "the
+    // tab opens with" and rose in over the one it replaced, which the covering
+    // row had already hidden (1.31's review, RowMotionTest).
+    val opening = remember(state.homeTab) { OpeningRows() }
+    val openingNow = opening.keys(days.flatMap { it.second }.map { it.key })
     val ledger = remember { EntranceLedger() }
     // The row each recording's player opens under: the topmost of the calls
     // that share it (LocalPlayerHere).
@@ -197,7 +203,7 @@ fun CallsScreen(
                     // His entrance as the tab opens, and the move a call's
                     // coming or going makes (MovingRow).
                     MovingRow(motion) {
-                        Box(Modifier.entrance(key, entranceAt[key] ?: 0, entering = key in opening, ledger = ledger)) {
+                        Box(Modifier.entrance(key, entranceAt[key] ?: 0, entering = key in openingNow, ledger = ledger)) {
                             if (recording != null) {
                                 CompositionLocalProvider(LocalPlayerHere provides (playerRow[recording.name] == key)) {
                                     RecordingRow(recording.forCall(call), day, state, vm)
